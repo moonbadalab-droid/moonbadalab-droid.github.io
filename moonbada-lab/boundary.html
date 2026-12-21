@@ -929,10 +929,10 @@
     }
   };
 
-  const LITE_TOC = (name) => [
-    `1. ${name}의 숨은 강점과 약점`,
-    "2. 관계에서 지치는 이유 분석",
-    "3. 오늘 바로 쓰는 미니 처방"
+  const LITE_TOC = () => [
+    "1. 내 경계가 무너지는 순간과 실전 패턴",
+    "2. '괜찮아' 뒤에 남는 오해와 누적 피로",
+    "3. 오늘 바로 꺼내는 3가지 미니 처방 & 체크"
   ];
 
   const QUESTIONS = [
@@ -1121,7 +1121,7 @@
     if (lite) {
       document.getElementById("lite-title").textContent = `🔒 ${lite.shortName} 핵심 해부 리포트`;
       document.getElementById("lite-hook").textContent = lite.hook;
-      document.getElementById("lite-toc").innerHTML = LITE_TOC(lite.shortName).map(line => `<li>${line}</li>`).join("");
+      document.getElementById("lite-toc").innerHTML = LITE_TOC().map(line => `<li>${line}</li>`).join("");
       const cta = document.getElementById("lite-cta");
       cta.href = lite.url;
       cta.dataset.type = key;
