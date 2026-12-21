@@ -479,7 +479,7 @@
 
     <section class="lite-teaser hidden" id="lite-teaser" aria-label="라이트 해부 리포트">
       <h3 class="lite-title" id="lite-title"></h3>
-      <p class="lite-sub">3분 만에 읽는 내 패턴 · A4 6쪽 PDF · 결제 후 바로 다운로드</p>
+      <p class="lite-sub">A4 6쪽 PDF · 결제 즉시 다운로드</p>
       <p class="lite-hook" id="lite-hook"></p>
       <ul class="lite-toc" id="lite-toc"></ul>
       <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">리포트 열어보기 · 1,900원</a>
@@ -629,9 +629,9 @@ const LITE_REPORTS = {
   }
 };
 
-const LITE_TOC = [
-  "1. 한눈에 보는 나의 강점과 약점",
-  "2. 내가 지치는 이유 분석",
+const LITE_TOC = (name) => [
+  `1. “${name}”의 숨은 강점과 약점`,
+  "2. 에너지가 닳는 이유 분석",
   "3. 오늘 바로 쓰는 미니 처방"
 ];
 
@@ -774,7 +774,7 @@ function showResult() {
   if (lite) {
     $("lite-title").textContent = `🔒 ${t.name} 핵심 해부 리포트`;
     $("lite-hook").textContent = lite.hook;
-    $("lite-toc").innerHTML = LITE_TOC.map(line => `<li>${line}</li>`).join("");
+    $("lite-toc").innerHTML = LITE_TOC(t.name).map(line => `<li>${line}</li>`).join("");
     const cta = $("lite-cta");
     cta.href = lite.url;
     cta.dataset.type = topKey;
