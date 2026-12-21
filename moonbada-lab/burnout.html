@@ -411,6 +411,61 @@
     transition: transform 0.1s, opacity 0.15s;
   }
   .lite-cta:active { transform: scale(0.985); opacity: 0.94; }
+
+  /* 만든 사람 (저자 소개) 카드 — 결과 화면 하단 */
+  .author-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px 18px 17px;
+    box-shadow: var(--shadow);
+    word-break: keep-all;
+  }
+  .author-top { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    background: transparent;
+  }
+  .author-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--terra);
+    margin-bottom: 2px;
+  }
+  .author-name {
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .author-chips {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .author-chips span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    line-height: 1.35;
+  }
+  .author-desc {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
@@ -502,6 +557,24 @@
       <a class="cta-link cta-secondary" href="index.html#tests">← 마음경계 연구소 다른 테스트 보기</a>
       <button class="btn-ghost" id="btn-retry">↻ 테스트 다시 해보기</button>
     </div>
+  </section>
+
+  <!-- 만든 사람 (저자 소개) -->
+  <section class="author-card hidden" id="author-card" aria-label="만든 사람">
+    <div class="author-top">
+      <img class="author-avatar" src="assets/otter-author.png?v=3" alt="수달 소장님" width="62" height="62">
+      <div>
+        <div class="author-kicker">만든 사람</div>
+        <div class="author-name">문바다 · 마음경계 연구소</div>
+      </div>
+    </div>
+    <div class="author-chips">
+      <span>상담심리 석사</span>
+      <span>전문상담교사 2급</span>
+      <span>청소년상담사 2급</span>
+      <span>임상심리사 2급</span>
+    </div>
+    <p class="author-desc">상담 현장에서 만난 마음과 관계의 이야기를 일상의 언어로 풀어냅니다.</p>
   </section>
 
   <footer class="page-foot">
@@ -642,6 +715,7 @@ const $ = (id) => document.getElementById(id);
 
 function show(view) {
   ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  $("author-card").classList.toggle("hidden", view !== "view-result");
 }
 
 function renderQ() {
