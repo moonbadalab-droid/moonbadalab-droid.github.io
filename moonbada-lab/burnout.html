@@ -622,6 +622,10 @@ const LITE_REPORTS = {
   numb: {
     url: "https://litt.ly/moonbada_lab/sale/EaujDGA",
     hook: "무덤덤한 게 괜찮은 게 아니라 마음이 건 비상 브레이크라는 거, 알고 계세요?"
+  },
+  low: {
+    url: "https://litt.ly/moonbada_lab/sale/Q1Q2Ggm",
+    hook: "해야 할 일은 겨우 해내는데, 집에 오면 씻을 힘조차 없는 이유, 알고 계세요?"
   }
 };
 
@@ -764,7 +768,7 @@ function showResult() {
   });
 
   // 안정형일 때는 워크북 안내 대신 유지 팁과 '4가지 유형 다 보기'를 보여 줌
-  // 라이트 해부 리포트 티저 — 해당 유형 리포트가 있을 때만 표시(안정형·저전력형은 숨김)
+  // 라이트 해부 리포트 티저 — 해당 유형 리포트가 있을 때만 표시(안정형은 숨김)
   const lite = isStable ? null : LITE_REPORTS[topKey];
   const teaser = $("lite-teaser");
   if (lite) {
