@@ -446,8 +446,8 @@
     color: var(--ink);
   }
   .author-chips {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: 13px;
   }
@@ -460,11 +460,47 @@
     padding: 4px 10px;
     line-height: 1.35;
   }
-  .author-desc {
-    margin: 12px 0 0;
-    font-size: 14px;
+  .author-role {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .author-points {
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 5px;
+  }
+  .author-points li {
+    position: relative;
+    padding-left: 13px;
+    font-size: 13.5px;
     line-height: 1.62;
     color: var(--muted);
+  }
+  .author-points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0.7;
+  }
+  .author-quote {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--sage);
+    background: var(--sage-soft);
+    border-radius: 0 12px 12px 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    word-break: keep-all;
   }
 </style>
 </head>
@@ -565,7 +601,8 @@
       <img class="author-avatar" src="assets/otter-author.png?v=3" alt="수달 소장님" width="62" height="62">
       <div>
         <div class="author-kicker">만든 사람</div>
-        <div class="author-name">문바다 · 마음경계 연구소</div>
+        <div class="author-name">문바다</div>
+        <div class="author-role">마음경계 연구소 · 상담심리 전공</div>
       </div>
     </div>
     <div class="author-chips">
@@ -574,7 +611,12 @@
       <span>청소년상담사 2급</span>
       <span>임상심리사 2급</span>
     </div>
-    <p class="author-desc">상담 현장에서 만난 마음과 관계의 이야기를 일상의 언어로 풀어냅니다.</p>
+    <ul class="author-points">
+      <li>상담 현장에서 만난 마음과 관계의 이야기를 일상의 언어로 풀어냅니다.</li>
+      <li>내 감정을 이해하고, 관계 속에서 나를 돌아볼 수 있도록 다양한 질문과 워크북을 만듭니다.</li>
+      <li>읽고 지나치는 데 그치지 않고, 직접 답하고 기록하며 나를 이해하고 변화해 갑니다.</li>
+    </ul>
+    <blockquote class="author-quote">“나를 지키는 경계가 우리를 더 오래 만나게 합니다.”</blockquote>
   </section>
 
   <footer class="page-foot">
