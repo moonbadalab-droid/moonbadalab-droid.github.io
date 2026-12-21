@@ -1731,25 +1731,24 @@
   /* ─────────────────────────────────────────────────────────────
      결제 연결 설정 (이 블록만 고치면 됩니다)
 
-     판매 페이지에 상품 4건을 등록한 뒤,
+     리틀리 판매 페이지에 상품 4건을 등록한 뒤,
      1) live 를 true 로 바꾸고
-     2) 각 상품 페이지 주소(smartstore.naver.com/moonbada_lab/products/숫자)를
+     2) 각 상품 직링크(litt.ly/moonbada_lab/sale/코드)를
         b1 · b2 · b3 · set 에 붙여 넣으면
      구매 버튼이 곧바로 그 상품의 결제창으로 연결됩니다.
-     (주소를 비워 두면 스토어 홈으로 연결됩니다.)
-     ※ 스토어 URL은 상품이 1개 이상 등록되어야 활성화됩니다.
+     (주소를 비워 두면 리틀리 스토어 홈으로 연결됩니다.)
      ───────────────────────────────────────────────────────────── */
   const STORE = {
     live: true,
-    home: "https://smartstore.naver.com/moonbada_lab",
-    b1: "https://smartstore.naver.com/moonbada_lab/products/13948850326",
-    b2: "https://smartstore.naver.com/moonbada_lab/products/13948853247",
-    b3: "https://smartstore.naver.com/moonbada_lab/products/13948854471",
-    set: "https://smartstore.naver.com/moonbada_lab/products/13948856507"
+    home: "https://litt.ly/moonbada_lab",
+    b1: "https://litt.ly/moonbada_lab/sale/0SniNsH",
+    b2: "https://litt.ly/moonbada_lab/sale/e59cZhr",
+    b3: "https://litt.ly/moonbada_lab/sale/vNYFMTA",
+    set: "https://litt.ly/moonbada_lab/sale/quQmSfb"
   };
 
   (function () {
-    // 구매 버튼: 준비 전에는 안내 문구를, 준비 후에는 스토어 상품 페이지로
+    // 구매 버튼: 준비 전에는 안내 문구를, 준비 후에는 리틀리 상품 페이지로
     document.querySelectorAll("[data-buy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-buy");
@@ -1774,7 +1773,7 @@
       });
     });
 
-    // 스토어가 열렸으면 '준비 중' 안내를 숨기고 FAQ 문구를 실제 안내로 교체
+    // 판매가 열렸으면 '준비 중' 안내를 숨기고 FAQ 문구를 실제 안내로 교체
     if (STORE.live) {
       var readyEl = document.getElementById("buy-ready");
       if (readyEl) readyEl.hidden = true;
