@@ -708,10 +708,10 @@ const LITE_REPORTS = {
   }
 };
 
-const LITE_TOC = (name) => [
-  `1. ${name}의 숨은 강점과 약점`,
-  "2. 에너지가 닳는 이유 분석",
-  "3. 오늘 바로 쓰는 미니 처방"
+const LITE_TOC = () => [
+  "1. 내 에너지가 닳아 가는 순간과 실전 패턴",
+  "2. 쉬어도 안 풀리는 이유와 숨은 오해",
+  "3. 오늘 바로 꺼내는 3가지 미니 처방 & 체크"
 ];
 
 let idx = 0;
@@ -852,9 +852,9 @@ function showResult() {
   const lite = isStable ? null : LITE_REPORTS[topKey];
   const teaser = $("lite-teaser");
   if (lite) {
-    $("lite-title").textContent = `🔒 ${t.name} 핵심 해부 리포트`;
+    $("lite-title").textContent = `🔒 ${t.name} 심리 분석 리포트`;
     $("lite-hook").textContent = lite.hook;
-    $("lite-toc").innerHTML = LITE_TOC(t.name).map(line => `<li>${line}</li>`).join("");
+    $("lite-toc").innerHTML = LITE_TOC().map(line => `<li>${line}</li>`).join("");
     const cta = $("lite-cta");
     cta.href = lite.url;
     cta.dataset.type = topKey;

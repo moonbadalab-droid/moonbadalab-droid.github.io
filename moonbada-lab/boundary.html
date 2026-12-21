@@ -1119,7 +1119,7 @@
     const lite = LITE_REPORTS[key];
     const teaser = document.getElementById("lite-teaser");
     if (lite) {
-      document.getElementById("lite-title").textContent = `🔒 ${lite.shortName} 핵심 해부 리포트`;
+      document.getElementById("lite-title").textContent = `🔒 ${lite.shortName} 심리 분석 리포트`;
       document.getElementById("lite-hook").textContent = lite.hook;
       document.getElementById("lite-toc").innerHTML = LITE_TOC().map(line => `<li>${line}</li>`).join("");
       const cta = document.getElementById("lite-cta");
