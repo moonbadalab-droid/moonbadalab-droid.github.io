@@ -338,6 +338,71 @@
   .page-foot { align-items: flex-start; text-align: left; }
   .back-link { font-size: 14.5px; }
   .foot-note { font-size: 12.5px; }
+
+  /* 라이트 해부 리포트 티저 카드 */
+  .lite-teaser {
+    margin: 18px 0 16px;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1.5px solid var(--terra);
+    border-radius: 20px;
+    padding: 18px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    word-break: keep-all;
+  }
+  .lite-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .lite-sub {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--terra);
+  }
+  .lite-hook {
+    margin: 6px 0 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .lite-toc {
+    margin: 4px 0 0;
+    padding: 12px 14px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .lite-cta {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--terra);
+    color: #ffffff;
+    border-radius: 15px;
+    padding: 15px 12px;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .lite-cta:active { transform: scale(0.985); opacity: 0.94; }
 </style>
 </head>
 <body>
@@ -404,6 +469,14 @@
 
     <strong style="font-size:14px; display:block; margin-bottom:8px;" id="lbl-routine">오늘 3분 자기자비(Self-Compassion) 연습</strong>
     <ul class="routine-list" id="r-routines"></ul>
+
+    <section class="lite-teaser hidden" id="lite-teaser" aria-label="라이트 해부 리포트">
+      <h3 class="lite-title" id="lite-title"></h3>
+      <p class="lite-sub">결제 즉시 PDF 다운로드 · A4 6쪽</p>
+      <p class="lite-hook" id="lite-hook"></p>
+      <ul class="lite-toc" id="lite-toc"></ul>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">내 유형 핵심 해부 보기 · 1,900원</a>
+    </section>
 
     <div class="sell-box" id="sell-box">
       <span class="sell-badge">PDF 노트</span>
@@ -522,6 +595,33 @@ const STABLE = {
     "하루 한 번, 오늘 잘한 일 하나를 소리 내어 인정해 주기"
   ]
 };
+
+// 라이트 해부 리포트 — 리틀리 판매 블럭 직링크
+// 링크 매핑 원본: handoffs/🛍️-리틀리-라이트-리포트-11종-등록/라이트리포트_11종_링크.json
+const LITE_REPORTS = {
+  director: {
+    url: "https://litt.ly/moonbada_lab/sale/3a5aXyI",
+    hook: "90점을 받고도 남은 10점만 보이는 진짜 이유, 알고 계세요?"
+  },
+  eyes: {
+    url: "https://litt.ly/moonbada_lab/sale/cvKaow5",
+    hook: "남 눈치를 다 맞추고 나면 내가 뭘 원했는지 모르는 이유, 알고 계세요?"
+  },
+  delay: {
+    url: "https://litt.ly/moonbada_lab/sale/vXL0FKQ",
+    hook: "“기왕 할 거면 제대로”가 오히려 시작을 막는 이유, 알고 계세요?"
+  },
+  blame: {
+    url: "https://litt.ly/moonbada_lab/sale/hMVxhEm",
+    hook: "남에겐 다정한데 나에게만 가혹한 그 목소리의 정체, 알고 계세요?"
+  }
+};
+
+const LITE_TOC = [
+  "① 일·마감·칭찬 앞에서 드러나는 내 속마음 패턴",
+  "② 내가 계속 나를 몰아세우는 진짜 이유 & 흔한 오해 3가지",
+  "③ 오늘 바로 쓰는 미니 처방 + 실전 한 문장 3개"
+];
 
 let idx = 0;
 let answers = new Array(QUESTIONS.length).fill(0);
@@ -657,6 +757,21 @@ function showResult() {
   });
 
   // 안정형일 때는 노트 안내 대신 유지 팁과 '4가지 유형 다 보기'를 보여 줌
+  // 라이트 해부 리포트 티저 — 해당 유형 리포트가 있을 때만 표시(안정형은 숨김)
+  const lite = isStable ? null : LITE_REPORTS[topKey];
+  const teaser = $("lite-teaser");
+  if (lite) {
+    $("lite-title").textContent = `🔒 ${t.name} 핵심 해부 리포트`;
+    $("lite-hook").textContent = lite.hook;
+    $("lite-toc").innerHTML = LITE_TOC.map(line => `<li>${line}</li>`).join("");
+    const cta = $("lite-cta");
+    cta.href = lite.url;
+    cta.dataset.type = topKey;
+    teaser.classList.remove("hidden");
+  } else {
+    teaser.classList.add("hidden");
+  }
+
   $("lbl-routine").textContent = isStable ? "유지 팁 한 가지" : "오늘 3분 자기자비(Self-Compassion) 연습";
   $("sell-box").classList.toggle("hidden", isStable);
   $("cta-soon").classList.toggle("hidden", isStable);
@@ -676,6 +791,14 @@ $("btn-start").addEventListener("click", () => { if (typeof gtag === "function")
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
+$("lite-cta").addEventListener("click", () => {
+  if (typeof gtag === "function") {
+    gtag("event", "lite_report_click", {
+      test_name: "perfectionism",
+      result_type: $("lite-cta").dataset.type || ""
+    });
+  }
+});
 </script>
 </body>
 </html>

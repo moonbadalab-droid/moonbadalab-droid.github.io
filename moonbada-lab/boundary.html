@@ -611,6 +611,71 @@
   .stable-note { text-align: left; font-size: 14.5px; }
   .foot-note { font-size: 12.5px; }
   .back-link { font-size: 14.5px; }
+
+  /* 라이트 해부 리포트 티저 카드 */
+  .lite-teaser {
+    margin-top: 22px;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1.5px solid var(--accent);
+    border-radius: 20px;
+    padding: 18px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    word-break: keep-all;
+  }
+  .lite-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .lite-sub {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .lite-hook {
+    margin: 6px 0 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .lite-toc {
+    margin: 4px 0 0;
+    padding: 12px 14px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .lite-cta {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 15px;
+    padding: 15px 12px;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .lite-cta:active { transform: scale(0.985); opacity: 0.94; }
 </style>
 </head>
 <body>
@@ -675,6 +740,14 @@
       <div class="section-label" id="lbl-script">💬 오늘 바로 써먹는 한 마디</div>
       <div class="script-box" id="res-script"></div>
     </div>
+
+    <section class="lite-teaser hidden" id="lite-teaser" aria-label="라이트 해부 리포트">
+      <h3 class="lite-title" id="lite-title"></h3>
+      <p class="lite-sub">결제 즉시 PDF 다운로드 · A4 6쪽</p>
+      <p class="lite-hook" id="lite-hook"></p>
+      <ul class="lite-toc" id="lite-toc"></ul>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">내 유형 핵심 해부 보기 · 1,900원</a>
+    </section>
 
     <div class="row-2">
       <button class="btn btn-soft" id="btn-retry" type="button">🔄 다시 하기</button>
@@ -752,6 +825,37 @@
     why: "상대의 감정과 내 감정을 구분해서 듣고, 버거운 순간에는 짧게 ‘지금은 어렵다’고 말할 수 있는 상태예요. 이 균형은 그냥 유지되는 게 아니라, 작은 거절을 여러 번 해 본 결과예요. 앞으로도 상대가 불편해할까 봐 설명을 길게 붙이지 말고, 한 문장으로만 말하는 습관을 지켜 주세요.",
     script: "\"이번 주는 내 일정이 이미 꽉 찼어. 다음 주 수요일 이후면 가능할 것 같아!\" — 지금처럼 필요한 순간에 짧게 말하고, 미안함을 길게 설명하지 않는 것만으로도 이 균형은 지켜져요."
   };
+
+  // 라이트 해부 리포트 (11종) — 리틀리 판매 블럭 직링크
+  // 링크 매핑 원본: handoffs/🛍️-리틀리-라이트-리포트-11종-등록/라이트리포트_11종_링크.json
+  const LITE_REPORTS = {
+    sponge: {
+      shortName: "스펀지형",
+      url: "https://litt.ly/moonbada_lab/sale/gDYo79P",
+      hook: "거절보다 수락이 먼저 나오는 진짜 이유, 알고 계세요?"
+    },
+    clearwall: {
+      shortName: "투명벽형",
+      url: "https://litt.ly/moonbada_lab/sale/Lu0ucNq",
+      hook: "“응, 괜찮아~”라고 웃고 나서 혼자 짜증이 나는 이유, 알고 계세요?"
+    },
+    ironwall: {
+      shortName: "철벽형",
+      url: "https://litt.ly/moonbada_lab/sale/9oCMr2q",
+      hook: "“혼자 정리할게”라고 말할수록 더 오래 혼자 앓게 되는 이유, 알고 계세요?"
+    },
+    coaster: {
+      shortName: "롤러코스터형",
+      url: "https://litt.ly/moonbada_lab/sale/buY2i3K",
+      hook: "답장 한 글자에 하루가 오르내리는 진짜 이유, 알고 계세요?"
+    }
+  };
+
+  const LITE_TOC = [
+    "① 부탁·카톡·모임에서 드러나는 내 속마음 패턴",
+    "② 내가 계속 무너지는 진짜 이유 & 흔한 오해 3가지",
+    "③ 오늘 바로 쓰는 미니 처방 + 실전 한 문장 3개"
+  ];
 
   const QUESTIONS = [
     {
@@ -930,6 +1034,21 @@
     document.querySelectorAll(".mini-type-card").forEach(c => {
       c.classList.toggle("active", c.dataset.type === key);
     });
+
+    // 라이트 해부 리포트 티저 — 유형별로 갱신, 안정형은 숨김
+    const lite = LITE_REPORTS[key];
+    const teaser = document.getElementById("lite-teaser");
+    if (lite) {
+      document.getElementById("lite-title").textContent = `🔒 ${lite.shortName} 핵심 해부 리포트`;
+      document.getElementById("lite-hook").textContent = lite.hook;
+      document.getElementById("lite-toc").innerHTML = LITE_TOC.map(line => `<li>${line}</li>`).join("");
+      const cta = document.getElementById("lite-cta");
+      cta.href = lite.url;
+      cta.dataset.type = key;
+      teaser.classList.remove("hidden");
+    } else {
+      teaser.classList.add("hidden");
+    }
   }
 
   function showResult() {
@@ -1004,6 +1123,14 @@
     }
   });
   document.getElementById("btn-retry").addEventListener("click", startQuiz);
+  document.getElementById("lite-cta").addEventListener("click", () => {
+    if (typeof gtag === "function") {
+      gtag("event", "lite_report_click", {
+        test_name: "boundary",
+        result_type: document.getElementById("lite-cta").dataset.type || ""
+      });
+    }
+  });
   document.getElementById("btn-toggle-all").addEventListener("click", () => {
     document.getElementById("all-types-list").classList.toggle("hidden");
   });
