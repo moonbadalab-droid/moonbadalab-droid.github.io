@@ -493,7 +493,7 @@
 
   .row-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     margin-top: 16px;
   }
@@ -1050,12 +1050,11 @@
     </div>
 
     <div class="row-2">
-      <button class="btn btn-soft" id="btn-retry" type="button">🔄 다시 하기</button>
-      <button class="btn btn-soft" id="btn-toggle-all" type="button">👀 4가지 유형 다 보기</button>
+      <button class="btn btn-soft" id="btn-retry" type="button">🔁 다시 하기</button>
     </div>
 
     <p class="stable-note hidden" id="stable-note">
-      혹시 특정 관계에서만 유독 지친다면, 아래 <b>4가지 유형 다 보기</b>로 다른 패턴도 살펴보세요.
+      혹시 특정 관계에서만 유독 지친다면, 그 관계를 떠올리며 이 테스트를 한 번 더 해 보세요.
     </p>
 
     <div class="all-types hidden" id="all-types-list"></div>
@@ -1463,9 +1462,6 @@
         result_type: document.getElementById("lite-cta").dataset.type || ""
       });
     }
-  });
-  document.getElementById("btn-toggle-all").addEventListener("click", () => {
-    document.getElementById("all-types-list").classList.toggle("hidden");
   });
 
   // ── 블러 잠금 티저 (유형별 CHAPTER 01~05) ──
