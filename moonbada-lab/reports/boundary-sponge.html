@@ -87,7 +87,7 @@
   .lock-card {
     position: relative; overflow: hidden;
     width: 100%; max-width: 400px;
-    background: linear-gradient(180deg, #ffffff 0%, #fffdf9 56%, #fbf8f2 100%);
+    background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 28px;
     padding: 30px 24px 26px;
@@ -329,10 +329,11 @@
   .def-text { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.56; color: var(--ink); margin: 0; letter-spacing: -0.015em; }
 
   .mini-card {
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     border-radius: 16px; padding: 14px 15px 10px; margin-bottom: 9px;
   }
   .mini-card h4 { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--accent); margin: 0 0 6px; }
+  .mini-card.keep { background: var(--card-inset); }
   .mini-card.keep h4 { color: var(--sage); }
   .mini-card ul { margin: 0; padding: 0; list-style: none; }
   .mini-card li {
@@ -345,17 +346,20 @@
   }
 
   .pull {
-    margin: 18px 0 2px; padding: 15px 2px 0;
-    border-top: 1px solid var(--accent-line);
+    margin: 18px 0 2px; padding: 14px 15px;
+    background: var(--card-inset);
+    border: 1px solid var(--line-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
     font-family: var(--serif); font-weight: 600;
-    font-size: 17.5px; line-height: 1.6; letter-spacing: -0.015em; color: var(--ink);
+    font-size: 17px; line-height: 1.58; letter-spacing: -0.015em; color: var(--ink);
   }
   .pull small { display: block; margin-top: 6px; font-family: var(--sans); font-weight: 600; font-size: 11.5px; letter-spacing: 0; color: var(--dim); }
 
   /* 공통 카드 */
   .dcard {
     display: flex; gap: 13px; align-items: flex-start;
-    padding: 14px 15px; background: var(--card-inset);
+    padding: 14px 15px; background: #ffffff;
     border: 1px solid var(--line-soft); border-radius: 16px; margin-bottom: 9px;
   }
   .dcard .num {
@@ -377,7 +381,7 @@
 
   /* 02 · 장면 */
   .rel {
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     border-radius: 18px; padding: 16px 15px 10px; margin-bottom: 11px;
   }
   .rel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
@@ -402,7 +406,7 @@
 
   /* 03 · 오해 */
   .proj {
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     border-radius: 18px; padding: 16px 15px 14px; margin-bottom: 11px;
   }
   .proj-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 10px; }
@@ -417,7 +421,7 @@
   .trigger {
     display: flex; align-items: flex-start; gap: 10px;
     padding: 11px 13px; border-radius: 13px;
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     font-size: 13.4px; line-height: 1.6; font-weight: 600; color: var(--body);
   }
   .trigger .bolt { flex: none; color: var(--accent); font-size: 13px; }
@@ -429,7 +433,7 @@
   .rx, .ck {
     position: relative; display: flex; align-items: flex-start; gap: 12px;
     padding: 15px 14px; border-radius: 16px; cursor: pointer;
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     transition: border-color 0.2s ease, background 0.2s ease;
   }
   .rx.done, .ck.done { border-color: var(--accent-line); background: var(--accent-soft); }
@@ -484,7 +488,7 @@
   .reading-row {
     display: flex; align-items: flex-start; gap: 11px;
     padding: 12px 13px; border-radius: 14px;
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
   }
   .reading-row .lv {
     flex: none; min-width: 48px; padding: 2px 9px; border-radius: 999px; text-align: center;
@@ -522,7 +526,7 @@
   }
   .disclaimer {
     font-size: 11.8px; line-height: 1.66; color: var(--dim);
-    background: #fbf8f2; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line-soft);
     border-radius: 14px; padding: 13px 14px; margin: 14px 0 14px;
   }
   .copyright { text-align: center; font-size: 11px; line-height: 1.8; letter-spacing: 0.03em; color: var(--dim); margin: 0; }
