@@ -596,11 +596,11 @@
   }
 
   /* ══════════════════════════════════════════════════════════════
-     결과페이지 블러 잠금 v3 — 무료 공개 → 챕터 03~07 블러 잠금 → 🔓 1,900원 심층 웹 리포트 CTA
+     결과페이지 블러 잠금 v3 — 공개 구간 → 챕터 03~07 블러 잠금 → 🔓 1,900원 심층 웹 리포트 CTA
      ══════════════════════════════════════════════════════════════ */
   .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-  /* ── 상단 · 무료 공개 구간 ── */
+  /* ── 상단 · 공개 구간 ── */
   .free-mask { margin-bottom: 0; }
   .free-desire { margin-top: 10px; margin-bottom: 0; }
   .free-mask .psy-box.is-mask,
@@ -932,15 +932,8 @@
   .axis-badge.sub { background: var(--muted); }
 
   /* ══════════════════════════════════════════════════════
-     5호 CHAPTER 01·02 무료 공개 카드 (4호 블러 챕터와 동일 골격)
+     5호 CHAPTER 01·02 무료 카드 (4호 블러 챕터와 동일 골격)
      ══════════════════════════════════════════════════════ */
-  .lb-freechip {
-    flex: none; display: inline-flex; align-items: center; gap: 4px;
-    padding: 3px 9px; border-radius: 999px;
-    font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
-    color: #8FE0BC; background: rgba(95, 201, 154, 0.10);
-    border: 1px solid rgba(95, 201, 154, 0.32); white-space: nowrap;
-  }
   .free-chapter { margin-top: 12px; }
   .free-chapter .ch-body { margin-top: 12px; }
   .ch-part + .ch-part {
@@ -977,17 +970,14 @@
     font-size: 13px; font-weight: 800; color: var(--sage);
   }
 
-  /* ── 고아 단어(한 단어만 단독 줄바꿈) 방지 ── */
-  h1, h2, h3, .lb-title, .hero-tag, .pill, .meta-box strong, .meta-box span,
-  .cta-box-head, .section-lbl, .ch-head, .lb-kicker, .lb-lockchip, .lb-freechip {
-    word-break: keep-all; text-wrap: balance;
-  }
-  p, li, .lead, .desc-text, .lb-lead, .lb-para, .ch-line, .ch-link,
-  .routine-list, .opt-btn, .q-text, .foot-note, .trust-line,
-  .intro-note, .disclaimer-box {
+  /* ── 고아 단어(한 단어만 단독 줄바꿈) 방지 — 자연 흐름(pretty) 기준 ── */
+  h1, h2, h3, p, li, .lead, .desc-text, .res-oneline, .lb-title, .hero-tag, .pill,
+  .meta-box strong, .meta-box span, .cta-box-head, .section-lbl, .ch-head, .lb-kicker,
+  .lb-lockchip, .lb-lead, .lb-para, .ch-line, .ch-link, .routine-list, .opt-btn,
+  .q-text, .foot-note, .trust-line, .intro-note, .disclaimer-box {
     word-break: keep-all; text-wrap: pretty;
   }
-  .result-hero .lead.res-oneline { text-align: center; word-break: keep-all; text-wrap: balance; }
+  .result-hero .lead.res-oneline { text-align: center; }
 
 
 </style>
@@ -995,7 +985,7 @@
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <a href="index.html">← 칼 융 3부작 허브</a>
+    <a href="index.html">← 마음경계 연구소 다른 테스트 보기</a>
   </nav>
 
   <div class="brand">
@@ -1036,7 +1026,7 @@
 
   <!-- 결과 화면 -->
   <section id="view-result" class="card hidden">
-    <!-- ① 상단 · 무료 공개 구간 : 심볼 배지 → 제목 → 한 줄 카피 → 주 원형 온도 → 8원형 막대 → 원형 해설 → CHAPTER 01 빛과 그림자 → CHAPTER 02 오늘의 5분 실행 -->
+    <!-- ① 상단 · 공개 구간 : 심볼 배지 → 제목 → 한 줄 카피 → 주 원형 온도 → 8원형 막대 → 원형 해설 → CHAPTER 01 빛과 그림자 → CHAPTER 02 오늘의 5분 실행 -->
     <div id="teaserFree">
       <div class="result-hero">
         <div class="symbol-badge" id="r-symbol" aria-hidden="true">🔥</div>
@@ -1059,24 +1049,22 @@
 
       <p class="desc-text" id="r-desc"></p>
 
-      <!-- CHAPTER 01 · {원형}의 빛과 그림자 (무료 공개) -->
+      <!-- CHAPTER 01 · {원형}의 빛과 그림자 -->
       <section class="lb-chapter free-chapter" id="ch01" data-chapter="01">
         <header class="lb-head">
           <div class="lb-headrow">
             <p class="lb-kicker"><i></i>CHAPTER 01</p>
-            <span class="lb-freechip">무료 공개</span>
           </div>
           <h3 class="lb-title" id="r-ch01-title"></h3>
         </header>
         <div class="ch-body" id="r-ch01-body"></div>
       </section>
 
-      <!-- CHAPTER 02 · 오늘의 5분 실행 (무료 공개) -->
+      <!-- CHAPTER 02 · 오늘의 5분 실행 -->
       <section class="lb-chapter free-chapter" id="ch02" data-chapter="02">
         <header class="lb-head">
           <div class="lb-headrow">
             <p class="lb-kicker"><i></i>CHAPTER 02</p>
-            <span class="lb-freechip">무료 공개</span>
           </div>
           <h3 class="lb-title" id="r-ch02-title">오늘의 5분 실행</h3>
         </header>
@@ -1109,7 +1097,7 @@
   </section>
 
   <footer class="page-foot">
-    <a class="back-link" href="index.html">← 칼 융 3부작 허브</a>
+    <a class="back-link" href="index.html">← 마음경계 연구소 다른 테스트 보기</a>
     <p class="foot-note">
       본 테스트는 자기 이해를 돕기 위한 참고용 도구이며, 의학적 진단이나 치료를 대신하지 않아요. 결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
     </p>
@@ -2255,12 +2243,12 @@ function shadowLinkJosa(word) {
 
 function chapter01HTML(t) {
   return `<div class="ch-part is-light">
-      <p class="ch-head">${t.icon} ${t.alias}의 빛</p>
+      <p class="ch-head">${t.alias}의 빛</p>
       <div class="chips">${t.lightKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
       <p class="ch-line">${t.lightLine}</p>
     </div>
     <div class="ch-part is-shadow">
-      <p class="ch-head">${t.icon} ${t.alias} — 과해지면 이런 신호가 와요</p>
+      <p class="ch-head">${t.alias} — 과해지면 이런 신호가 와요</p>
       <div class="chips">${t.trapKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
       <p class="ch-line">${t.trapLine}</p>
       <p class="ch-link">이 신호는 4호 「${t.shadowLink}」${shadowLinkJosa(t.shadowLink)} 닿아 있어요.<br><a href="shadow.html">4호 내면의 그림자 테스트 보기 →</a></p>
@@ -2334,7 +2322,7 @@ function showResult(opts) {
       </div>`);
   });
 
-  // 무료 공개 구간 — 풍성한 원형 해설 + CHAPTER 01 빛과 그림자 + CHAPTER 02 오늘의 5분 실행
+  // 공개 구간 — 풍성한 원형 해설 + CHAPTER 01 빛과 그림자 + CHAPTER 02 오늘의 5분 실행
   $("r-desc").textContent = t.desc;
   $("r-ch01-title").textContent = `${t.icon} ${t.alias}의 빛과 그림자`;
   $("r-ch01-body").innerHTML = chapter01HTML(t);

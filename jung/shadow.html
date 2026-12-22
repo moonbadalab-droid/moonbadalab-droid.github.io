@@ -871,12 +871,21 @@
   }
   .lb-note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px; font-size: 11px; color: #8D95A2; }
   .lb-note-privacy { margin: 9px 0 0; font-size: 11.4px; line-height: 1.6; color: #8D95A2; word-break: keep-all; }
+  /* ── 고아 단어(한 단어만 단독 줄바꿈) 방지 — 자연 흐름(pretty) 기준 ── */
+  h1, h2, h3, p, li, .lead, .desc-text, .lb-title, .hero-tag, .pill,
+  .meta-box strong, .meta-box span, .cta-box-head, .section-lbl, .ch-head,
+  .lb-kicker, .lb-lockchip, .lb-lead, .lb-para, .ch-line, .ch-link,
+  .routine-list, .opt-btn, .q-text, .foot-note, .trust-line,
+  .intro-note, .disclaimer-box {
+    word-break: keep-all; text-wrap: pretty;
+  }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <a href="index.html">← 칼 융 3부작 허브</a>
+    <a href="index.html">← 마음경계 연구소 다른 테스트 보기</a>
   </nav>
 
   <div class="brand">
@@ -892,7 +901,7 @@
     <div class="meta-grid">
       <div class="meta-box"><strong>10문항</strong><span>약 2분 소요</span></div>
       <div class="meta-box"><strong>4가지 그림자</strong><span>무의식</span></div>
-      <div class="meta-box"><strong>마주하는 방법</strong></div>
+      <div class="meta-box"><strong>심층분석</strong><span>결과카드 공유</span></div>
     </div>
     <button class="btn-main" id="btn-start" type="button">테스트 시작하기 →</button>
     <div class="disclaimer-box">이 테스트는 칼 융의 분석심리학 개념(페르소나·그림자·투사·통합)을 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 타로·점성술처럼 미래를 예언하거나 점치는 도구가 아니며, 특정 사람을 분석하거나 의학적으로 진단하는 데 쓰지 않아요. 결과는 지금의 내 마음을 비추는 거울로만 써 주세요.</div>
@@ -967,7 +976,7 @@
   </section>
 
   <footer class="page-foot">
-    <a class="back-link" href="index.html">← 칼 융 3부작 허브</a>
+    <a class="back-link" href="index.html">← 마음경계 연구소 다른 테스트 보기</a>
     <p class="foot-note">
       본 테스트는 자기 이해를 돕기 위한 참고용 도구이며, 의학적 진단이나 치료를 대신하지 않아요. 결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
     </p>
@@ -1202,7 +1211,7 @@ const TYPES = {
   "color": "#e87c69",
   "tag": "차분한 척하지만, 속에선 \"네가 내 말을 따라야\"가 끓어오른다",
   "lead": "겉으론 차분하고 이성적인 척하지만, 무의식엔 화를 내고 상대를 통제하며 위에 서고 싶은 충동이 숨어 있어요.",
-  "mask": "\"다 괜찮아요\" 하고 감정 없이 상황을 정리하는 얼굴. 화가 나도 목소리를 낮추고 논리로 상대를 누른다.",
+  "mask": "\"다 괜찮아요\" 하고 감정 없이 상황을 정리하는 얼굴. 화가 나도 목소리를 낮추고 논리로 상대를&nbsp;누른다.",
   "desire": "내 말은 먹히고, 판은 내가 정하고, 누구도 나를 함부로 넘볼 수 없게 하는 것. 화를 내고 통제하며 위에 서고 싶은 마음.",
   "projection": "\"내 말을 안 듣고 자기 멋대로 하는 사람\", \"당당하게 자기 의견을 밀어붙여 분위기를 가져가는 사람\". 저 사람의 뻔뻔함이 유독 눈에 밟힌다면, 그건 내가 눌러 온 얼굴이에요.",
   "leak": "내 제안이 조용히 넘어갔을 때, 약속이 어그러졌을 때, 누가 나에게 명령조로 말할 때 — 갑자기 말투가 차가워지고 상대를 꼼짝 못 하게 몰아붙이는 순간이에요.",
@@ -1244,7 +1253,7 @@ const TYPES = {
   "color": "#b58cc0",
   "tag": "\"난 혼자도 괜찮아\"라고 가장 센 척하지만, 안에선 누가 날 안아 주길 기다린다",
   "lead": "겉으론 강하고 독립적인 척하지만, 무의식엔 기대고 무너지고, 무조건 사랑·보호받고 싶은 절절한 결핍이 숨어 있어요.",
-  "mask": "\"난 혼자도 괜찮아\", \"다 알아서 해\" 하고 쿨하고 단단한 얼굴. 먼저 기대는 법도, 약한 소리도 않는다.",
+  "mask": "\"난 혼자도 괜찮아\", \"다 알아서 해\" 하고 쿨하고 단단한 얼굴. 먼저 기대는 법도, 약한 소리도&nbsp;않는다.",
   "desire": "아무 조건 없이 사랑받고, 내가 무너져도 곁에 있어 주는 사람. 약한 모습을 보여도 버려지지 않을 거라는 확신이 갖고 싶은 마음.",
   "projection": "\"누구에게도 기대지 않고 쿨하게 혼자 서는 사람\", \"응석 부려도 다 받아 주는 사람\". 저 사람이 유독 얄밉다면, 나도 저렇게 누군가에게 기대 보고 싶다는 마음을 내가 거절하고 있는 거예요.",
   "leak": "답장이 늦을 때, 누가 나보다 다른 사람을 더 챙길 때, 힘든 일이 생겼는데 아무도 물어봐 주지 않을 때 — \"난 괜찮아\" 하고 덮고 나서 혼자 무너지는 순간이에요.",
