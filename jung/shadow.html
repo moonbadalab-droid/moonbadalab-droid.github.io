@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4호 내면의 그림자 테스트 · 마음경계 연구소</title>
+<meta name="description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1216">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7D7G8LSTXD');
+</script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
+<meta property="og:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<!-- 4호 전용 OG 썸네일 제작 전까지는 기존 브랜드 OG 이미지를 사용합니다. 제작 후 og-test-04-shadow.png 로 교체 -->
+<meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음경계 연구소 내면의 그림자 테스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
+<meta name="twitter:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (1~3호 테스트·판매 사이트와 동일 톤) */
+  :root {
+    color-scheme: light;
+    --bg: #f8f5ee;
+    --surface: #ffffff;
+    --surface-2: #f1ede4;
+    --ink: #18181b;
+    --muted: #52525b;
+    --sage: #1f6f54;
+    --sage-soft: #edf5f0;
+    --terra: #a8482c;
+    --terra-soft: #fdf3ef;
+    --blue: #2f6f96;
+    --amber: #9a6a12;
+    --plum: #7a4f8c;
+    --line: #e7e3d9;
+    --shadow: 0 12px 30px rgba(24, 24, 27, 0.07);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 18px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 상단 전체 테스트 링크 */
+  .top-nav { margin-bottom: 10px; }
+  .top-nav a {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    text-decoration: none; padding: 5px 9px 5px 2px; border-radius: 8px;
+  }
+  .top-nav a:active { color: var(--sage); }
+  @media (hover: hover) { .top-nav a:hover { color: var(--sage); } }
+
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: var(--sage); font-weight: 700;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand span.sub { color: var(--muted); font-weight: 500; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+  }
+  .pill {
+    display: inline-block;
+    background: var(--terra-soft); color: var(--terra);
+    font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 29px; line-height: 1.3;
+    margin: 0 0 12px; font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lead { font-size: 15.5px; line-height: 1.68; color: var(--muted); margin: 0 0 22px; }
+  .intro-note {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .meta-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .meta-box strong {
+    display: block;
+    font-size: 15.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .meta-box span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .btn-main {
+    width: 100%; border: 0; border-radius: 16px;
+    background: var(--sage); color: #ffffff;
+    font-size: 17px; font-weight: 800; padding: 14px 18px;
+    cursor: pointer; transition: transform 0.12s ease;
+  }
+  .btn-main:active { transform: scale(0.985); }
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--sage); border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .q-text {
+    font-family: 'Hahmlet', serif;
+    font-size: 23px; line-height: 1.42;
+    margin: 8px 0 22px; font-weight: 700;
+    letter-spacing: -0.02em;
+    min-height: 62px;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%; text-align: left;
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 15px 16px;
+    font-size: 15.5px; font-weight: 600; color: var(--ink);
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .opt-label { flex: 1 1 auto; min-width: 0; }
+  .opt-score { flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .opt-check {
+    flex-shrink: 0; width: 14px; text-align: right;
+    color: var(--sage); font-size: 14px; font-weight: 800;
+    opacity: 0; transform: scale(0.6);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .opt-btn.selected {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+    box-shadow: 0 2px 10px rgba(46, 122, 98, 0.16);
+  }
+  .opt-btn.selected .opt-label { font-weight: 700; }
+  .opt-btn.selected .opt-check { opacity: 1; transform: scale(1); }
+  @media (hover: hover) {
+    .opt-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+  }
+  .opt-btn:active { background: var(--sage-soft); border-color: var(--sage); transform: scale(0.99); }
+  .back-row { margin-top: 14px; text-align: center; }
+  .btn-ghost {
+    background: transparent; border: 0; color: var(--muted);
+    font-size: 13px; cursor: pointer; padding: 6px 12px;
+  }
+  .meter-box {
+    background: var(--surface-2); border-radius: 16px; padding: 14px 16px;
+    margin: 14px 0 18px;
+  }
+  .meter-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .meter-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .meter-fill { height: 100%; border-radius: 999px; }
+  .meter-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; display: block; }
+  .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 18px; }
+  .axis-row { font-size: 13px; }
+  .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+  .axis-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .axis-fill { height: 100%; border-radius: 999px; }
+  .rx-box {
+    background: var(--sage-soft); border-left: 4px solid var(--sage);
+    border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
+    font-size: 15px; line-height: 1.68;
+  }
+  .rx-box b { display: block; color: var(--sage); margin-bottom: 4px; font-size: 13px; }
+  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 15px; line-height: 1.7; }
+  .routine-list li { margin-bottom: 6px; }
+
+  /* 판매처 안내 */
+  .sell-box {
+    border: 1.5px dashed var(--line);
+    background: var(--surface-2);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .sell-box .sell-badge {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 700;
+    color: var(--terra); background: var(--terra-soft);
+    border-radius: 999px; padding: 3px 9px; margin-bottom: 8px;
+  }
+  .sell-box b { display: block; font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+  .mini-type-card {
+    background: var(--surface-2); border-radius: 14px;
+    padding: 12px 14px; font-size: 13px;
+  }
+  .mini-type-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .mini-type-sub { font-size: 12px; color: var(--muted); }
+  .all-types { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .stable-note {
+    margin: 14px 4px 0; text-align: center;
+    font-size: 12.5px; line-height: 1.65; color: var(--muted);
+    word-break: keep-all;
+  }
+  .stable-note b { color: var(--sage); }
+  .cta-link {
+    display: block; text-align: center; text-decoration: none;
+    border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800;
+  }
+  .cta-primary { background: var(--terra); color: #ffffff; }
+  .cta-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .cta-soon {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px dashed var(--line); cursor: default;
+  }
+  .hidden { display: none !important; }
+
+  /* 페이지 하단 */
+  .page-foot {
+    display: flex; flex-direction: column; gap: 10px;
+    align-items: center; text-align: center;
+    margin-top: 20px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 11px 18px;
+    box-shadow: var(--shadow);
+  }
+  .back-link:active { border-color: var(--sage); }
+  .foot-note {
+    margin: 0; font-size: 11px; line-height: 1.65;
+    color: var(--muted); word-break: keep-all;
+  }
+
+  /* ══════════════════════════════════════════════════
+     1~3호와 동일한 큰 글씨 · 좌측 정렬 · 순백 카드 기준
+     ══════════════════════════════════════════════════ */
+  :root {
+    --bg: #f8f5ee;
+    --surface-2: #f1ede4;   /* 진행 바·트랙 등 옅은 면에만 */
+    --line: #e7e3d9;
+    --muted: #3f3f46;
+  }
+  html, body { font-size: 17px; }
+  .wrap { max-width: 600px; padding: 22px 18px calc(34px + env(safe-area-inset-bottom)); }
+  .top-nav a { font-size: 13.5px; }
+  .brand { font-size: 13.5px; padding-bottom: 13px; margin-bottom: 20px; }
+  .card { padding: 26px 22px; border-radius: 24px; }
+  .pill { font-size: 13px; padding: 6px 13px; }
+  h1 { font-size: clamp(29px, 7.8vw, 36px); line-height: 1.28; word-break: keep-all; }
+  .lead { font-size: 17.5px; line-height: 1.72; margin-bottom: 24px; word-break: keep-all; }
+  .intro-note { background: var(--surface); border: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; word-break: keep-all; }
+  .meta-box { background: var(--surface); border: 1px solid var(--line); padding: 14px 8px; }
+  .meta-box strong { font-size: 15px; line-height: 1.3; word-break: keep-all; }
+  .meta-box span { font-size: 12px; }
+  .btn-main { font-size: 17.5px; padding: 14px 18px; }
+  .progress-meta { font-size: 13.5px; }
+  .q-text { font-size: 24px; line-height: 1.4; word-break: keep-all; }
+  .opt-btn { font-size: 17px; line-height: 1.5; padding: 16px 17px; }
+  .opt-score { font-size: 12.5px; }
+  .btn-ghost { font-size: 14px; }
+  .meter-box, .battery-box { background: var(--surface); border: 1px solid var(--line); }
+  .meter-top { font-size: 16px; }
+  .meter-sub { font-size: 14px; }
+  .axis-row { font-size: 14px; }
+  .rx-box { background: var(--surface); border: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; word-break: keep-all; }
+  .rx-box b { font-size: 14px; }
+  .routine-list { font-size: 16.5px; line-height: 1.72; }
+  .routine-list li { word-break: keep-all; }
+  .sell-box { background: var(--surface); border: 1px dashed var(--line); }
+  .sell-box b { font-size: 17px; }
+  .sell-box p { font-size: 15.5px; }
+  .mini-type-card { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; font-size: 15px; }
+  .mini-type-card strong { font-size: 16.5px; }
+  .mini-type-sub { font-size: 14px; }
+  .stable-note { text-align: left; font-size: 14.5px; }
+  .cta-link { font-size: 16.5px; padding: 16px; }
+  .cta-secondary { background: var(--surface); }
+  .page-foot { align-items: flex-start; text-align: left; }
+  .back-link { font-size: 14.5px; }
+  .foot-note { font-size: 12.5px; }
+
+  /* ── 4호 추가 요소 ── */
+  .nb { white-space: nowrap; }
+  .period-note {
+    margin: -10px 0 14px;
+    font-size: 14.5px; font-weight: 700; color: var(--sage);
+    line-height: 1.55; word-break: keep-all;
+  }
+  .disclaimer-box {
+    margin-top: 18px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 15px;
+    font-size: 13.5px; line-height: 1.68; color: var(--muted);
+    word-break: keep-all;
+  }
+  .disclaimer-box b { color: var(--ink); }
+  .quiz-guide {
+    margin: 0 0 2px;
+    font-size: 13.5px; color: var(--muted); line-height: 1.55;
+    word-break: keep-all;
+  }
+  .section-lbl { font-size: 14px; display: block; margin-bottom: 8px; }
+  .axis-head { gap: 8px; }
+  .axis-head > span:first-child { min-width: 0; }
+  .axis-head > span:last-child { flex-shrink: 0; }
+  .axis-row.is-top .axis-head span:first-child { color: var(--sage); font-weight: 800; }
+  .combo-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--terra);
+    border-radius: 12px; padding: 14px 16px; margin: 0 0 14px;
+    font-size: 15px; line-height: 1.65;
+  }
+  .combo-box b { display: block; font-size: 13.5px; color: var(--terra); margin-bottom: 4px; }
+  .combo-box strong { display: block; font-size: 16.5px; margin-bottom: 3px; line-height: 1.55; word-break: keep-all; }
+  .combo-box span { color: var(--muted); font-size: 14px; }
+  .desc-text {
+    margin: 0 0 16px;
+    font-size: 16.5px; line-height: 1.72; color: var(--ink);
+    word-break: keep-all;
+  }
+  .dup-note {
+    margin: 0 0 12px;
+    font-size: 14.5px; line-height: 1.62; color: var(--muted);
+    word-break: keep-all;
+  }
+  .share-box {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 16px; padding: 15px 16px; margin-top: 16px;
+  }
+  .share-box > b { display: block; font-size: 13.5px; margin-bottom: 8px; }
+  .share-text {
+    margin: 0 0 12px;
+    font-size: 14.5px; line-height: 1.66; color: var(--ink);
+    white-space: pre-line; word-break: keep-all; overflow-wrap: break-word;
+  }
+  .btn-copy {
+    width: 100%; border: 0; border-radius: 12px;
+    background: var(--sage); color: #ffffff;
+    font-size: 15.5px; font-weight: 800; padding: 13px 14px;
+    cursor: pointer; transition: transform 0.1s ease;
+  }
+  .btn-copy:active { transform: scale(0.99); }
+  .copy-status {
+    min-height: 19px; margin: 7px 0 0;
+    font-size: 12.5px; font-weight: 700; color: var(--sage);
+    text-align: center; word-break: keep-all;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     JUNG DARK THEME — 칼 융 3부작 전용 딥 차콜 · 미드나잇 톤
+     (원본 라이트 CSS 뒤에서 변수와 면·글자 대비를 한 번에 정리)
+     ══════════════════════════════════════════════════════ */
+  :root {
+    color-scheme: dark;
+    --bg: #0F1216;
+    --surface: #171C23;
+    --surface-2: #1E252E;
+    --ink: #ECE9E2;
+    --muted: #A7AEBB;
+    --dim: #8D95A2;
+    --sage: #5FC99A;
+    --sage-fill: #1E7A59;
+    --sage-soft: rgba(63, 163, 124, 0.18);
+    --sage-line: rgba(95, 201, 154, 0.38);
+    --terra: #F08E70;
+    --terra-fill: #A8482C;
+    --terra-soft: rgba(240, 142, 112, 0.15);
+    --terra-line: rgba(240, 142, 112, 0.34);
+    --gold: #D6B46C;
+    --gold-bg: rgba(214, 180, 108, 0.12);
+    --gold-line: rgba(214, 180, 108, 0.32);
+    --blue: #7DBFE2;
+    --amber: #D6B46C;
+    --plum: #C39AD6;
+    --line: #2A323E;
+    --line-soft: #222A34;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { background: var(--bg); }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(72% 40% at 50% -8%, rgba(63, 163, 124, 0.16), transparent 62%),
+      radial-gradient(56% 34% at 100% 16%, rgba(214, 180, 108, 0.07), transparent 66%);
+    z-index: 0;
+  }
+  .wrap { position: relative; z-index: 1; }
+  .card { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+  .top-nav a { color: var(--muted); }
+  .top-nav a:active, .top-nav a:hover { color: var(--sage); }
+  .brand { color: var(--sage); border-bottom-color: var(--line); }
+  .brand span.sub { color: var(--muted); }
+  .pill, .sell-box .sell-badge { background: var(--terra-soft); color: var(--terra); }
+  .lead, .quiz-guide, .dup-note, .foot-note, .theory-note, .mini-tags, .author-role, .author-line { color: var(--muted); }
+  .period-note, .trio-line, .next-step, .author-kicker, .combo-alias { color: var(--sage); }
+  .intro-note { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .meta-box { background: var(--surface); border-color: var(--line); }
+  .meta-box strong { color: var(--ink); }
+  .meta-box span { color: var(--muted); }
+  .disclaimer-box { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+  .disclaimer-box b { color: var(--ink); }
+  .btn-main, .btn-copy { background: var(--sage-fill); color: #ffffff; }
+  .btn-main:hover, .btn-copy:hover { filter: brightness(1.08); }
+  .progress-bar, .meter-track, .axis-track { background: var(--surface-2); border: 1px solid var(--line); }
+  .progress-fill { background: var(--sage-fill); }
+  .opt-btn { background: var(--surface); border-color: #354150; color: var(--ink); }
+  .opt-score { color: var(--muted); }
+  .opt-check { color: var(--sage); }
+  .opt-btn.selected, .opt-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+  .opt-btn.selected { box-shadow: 0 0 0 1px rgba(95, 201, 154, 0.28); }
+  .meter-box { background: var(--surface); border-color: var(--line); }
+  .meter-sub { color: var(--muted); }
+  .axis-row.is-top .axis-head > span:first-child, .axis-row.is-top .axis-head span:first-child { color: var(--sage); }
+  .rx-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .rx-box b { color: var(--sage); }
+  .routine-list { color: var(--ink); }
+  .sell-box { background: var(--surface); border-color: #354150; }
+  .sell-box b { color: var(--ink); }
+  .sell-box p { color: var(--muted); }
+  .share-box { background: var(--surface-2); border-color: var(--line); }
+  .share-text { color: var(--ink); }
+  .copy-status { color: var(--sage); }
+  .cta-link.cta-primary { background: var(--terra-fill); color: #ffffff; }
+  .cta-link.cta-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost { color: var(--muted); }
+  .back-link { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: none; }
+  .back-link:hover { border-color: var(--sage); }
+  .author-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
+  .author-name { color: var(--ink); }
+  .author-chips span { background: var(--sage-soft); color: var(--sage); }
+  .combo-box { background: var(--surface); border-color: var(--line); border-left-color: var(--terra); color: var(--ink); }
+  .combo-box b { color: var(--terra); }
+  .combo-box span { color: var(--muted); }
+  .mini-type-card { background: var(--surface); border-color: var(--line); color: var(--ink); }
+  .mini-type-sub { color: var(--muted); }
+  .stable-note b { color: var(--sage); }
+  .desc-text { color: var(--ink); }
+  .axis-badge { background: var(--sage-fill); color: #ffffff; }
+  .axis-badge.sub { background: #566173; color: #ffffff; }
+  .light-box, .signal-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .light-box b, .signal-box b { color: var(--sage); }
+  .warn-box { background: var(--surface); border-color: var(--line); border-left-color: var(--terra); color: var(--ink); }
+  .warn-box b { color: var(--terra); }
+  .warn-box .link-line { color: var(--ink); }
+  .warn-box a, .trio-box a { color: var(--sage); }
+  .chip { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .wake-box { background: var(--sage-soft); border-color: var(--line); color: var(--ink); }
+  .wake-box b { color: var(--sage); }
+  .trio-box { background: var(--surface); border-color: var(--line); border-left-color: var(--plum); color: var(--ink); }
+  .trio-box b { color: var(--plum); }
+  .trio-box .link-line { color: var(--ink); }
+  .sell-sep { background: var(--line); }
+  .radar-box { background: var(--surface-2); border-color: var(--line); }
+  #r-radar text { fill: var(--muted); }
+  #r-radar text.rd-on { fill: var(--sage); }
+  #r-radar .rd-ring, #r-radar .rd-axis { stroke: #3C4757; }
+  #r-radar .rd-shape { fill: rgba(95, 201, 154, 0.22); stroke: var(--sage); }
+  #r-radar .rd-dot { fill: var(--surface); stroke: var(--sage); }
+  #r-radar .rd-dot-on { fill: var(--sage); }
+
+  /* 칼 융 3부작 시리즈 교차링크 */
+  .series-nav {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+  .series-nav b { display: block; font-size: 13.5px; color: var(--sage); margin-bottom: 9px; }
+  .series-links { display: flex; flex-direction: column; gap: 8px; }
+  .series-links a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 13px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font-size: 15px; font-weight: 700;
+    text-decoration: none; line-height: 1.45;
+  }
+  .series-links a:hover { border-color: var(--sage); color: var(--sage); }
+  ::selection { background: rgba(95, 201, 154, 0.35); color: #ffffff; }
+
+  .series-links .series-sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="index.html">← 칼 융 3부작 허브</a>
+  </nav>
+
+  <div class="brand">
+    <span>🦦 마음경계 연구소 · 4호 테스트</span>
+    <span class="sub">저자 문바다</span>
+  </div>
+
+  <!-- 첫 화면 (유형명 비노출) -->
+  <section id="view-intro" class="card">
+    <span class="pill">2분 자가체크 · 16문항</span>
+    <h1>유독 거슬리는 그 사람,<br>혹시 내 안에 숨어 있을까?</h1>
+    <p class="lead">자꾸 화가 나고 유독 예민해지는 사람이 있다면, 그 사람이 내 안의 그림자를 가리키는 지도일 수 있어요.</p>
+    <p class="period-note">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <div class="intro-note">가면(페르소나)과 그림자, 투사는 칼 융의 분석심리학에서 온 개념을 일상 언어로 풀어 쓴 자기 이해 도구예요.</div>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>16문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>4가지 그림자 유형</strong><span>자기이해 기반</span></div>
+      <div class="meta-box"><strong>맞춤 통합 처방</strong><span>오늘 3분 연습</span></div>
+    </div>
+    <button class="btn-main" id="btn-start" type="button">테스트 시작하기 →</button>
+    <div class="disclaimer-box">이 테스트는 칼 융의 분석심리학 개념(페르소나·그림자·투사·통합)을 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 타로·점성술처럼 미래를 예언하거나 점치는 도구가 아니며, 특정 사람을 분석하거나 의학적으로 진단하는 데 쓰지 않아요. 결과는 지금의 내 마음을 비추는 거울로만 써 주세요.</div>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section id="view-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-step">문항 1 / 16</span>
+        <span id="q-pct">6%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:6%"></div></div>
+    </div>
+    <p class="quiz-guide">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <div class="q-text" id="q-text"></div>
+    <div class="opt-list" id="opt-list"></div>
+    <div class="back-row">
+      <button class="btn-ghost" id="btn-prev" type="button">← 이전 문항</button>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="view-result" class="card hidden">
+    <span class="pill" id="r-badge"></span>
+    <h1 id="r-title"></h1>
+    <p class="lead" id="r-lead"></p>
+
+    <div class="meter-box">
+      <div class="meter-top">
+        <span>가장 뜨거운 그림자 강도</span>
+        <span id="r-pct"></span>
+      </div>
+      <div class="meter-track"><div class="meter-fill" id="r-fill"></div></div>
+      <span class="meter-sub" id="r-meter-sub"></span>
+    </div>
+
+    <div class="axis-list" id="r-axes"></div>
+
+    <div class="combo-box hidden" id="combo-box">
+      <b>🎭 혼합 그림자 읽기</b>
+      <strong id="combo-title"></strong>
+      <span id="combo-scene"></span>
+    </div>
+    <p class="dup-note hidden" id="multi-note">여러 그림자가 고루 높게 나왔어요 — 주 유형부터 읽어 보세요</p>
+    <p class="dup-note hidden" id="mixed-note"></p>
+
+    <p class="desc-text" id="r-desc"></p>
+
+    <div class="rx-box">
+      <b>🦦 수달 소장님의 다정한 처방</b>
+      <span id="r-rx"></span>
+    </div>
+
+    <strong class="section-lbl" id="lbl-routine">오늘 3분 그림자와 대화 연습</strong>
+    <ul class="routine-list" id="r-routines"></ul>
+
+    <div class="sell-box" id="sell-box">
+      <span class="sell-badge">PDF 워크북 · 준비 중</span>
+      <b>📓 『3단계 내면의 그림자 워크북』</b>
+      <p>매일 안 써도 됩니다. 필요한 날, 내 속도로 한 장씩.<br>가면과 그림자를 살펴보는 3단계 셀프 워크북이에요. 지금은 출시 준비 중이에요. 리틀리에서 다른 워크북을 먼저 만나 보세요.</p>
+    </div>
+
+    <p class="stable-note hidden" id="stable-note">
+      지금은 특정 그림자가 두드러지지 않아요. 특정 상황에서만 유독 예민해진다면 아래 <b>4가지 그림자 유형 다 보기</b>도 참고해 보세요.
+    </p>
+    <button class="btn-ghost hidden" id="btn-all-types" type="button" style="margin-top:10px;">👀 4가지 그림자 유형 다 보기</button>
+    <div class="all-types hidden" id="all-types-list"></div>
+
+    <div class="series-nav" aria-label="칼 융 3부작 시리즈">
+      <b>🌌 칼 융 3부작 — 이어서 보기</b>
+      <div class="series-links">
+        <a href="archetype.html"><span>5호 · 나의 원형 찾기<span class="series-sub"> — 반복해서 쓰는 두 얼굴의 원형</span></span><span aria-hidden="true">→</span></a>
+        <a href="individuation.html"><span>6호 · 개성화 여정<span class="series-sub"> — 진짜 나로 가는 마지막 질문</span></span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="share-box">
+      <b>📋 공유용 한 줄</b>
+      <p class="share-text" id="r-share-text"></p>
+      <button class="btn-copy" id="btn-copy" type="button">공유 문구 복사</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="cta-stack">
+      <a class="cta-link cta-primary" id="cta-store" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener noreferrer">🛍️ 리틀리에서 보기</a>
+      <a class="cta-link cta-secondary" href="index.html">← 칼 융 3부작 허브</a>
+      <button class="btn-ghost" id="btn-retry" type="button">↻ 테스트 다시 해보기</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <a class="back-link" href="index.html">← 칼 융 3부작 허브</a>
+    <p class="foot-note">
+      본 테스트는 자기 이해를 돕기 위한 참고용 도구이며, 의학적 진단이나 치료를 대신하지 않아요. 결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
+    </p>
+  </footer>
+</div>
+
+<script>
+// 4호 · 내면의 그림자 찾기 — 16문항 (4축 × 4문항, 4블록 배열: 가면 → 그림자 → 투사 → 욕구)
+const QUESTIONS = [
+  { text: "싫은 부탁도 '괜찮아요'라고 웃으며 들어주고, 나중에 혼자 속이 닳는다.", type: "good" },
+  { text: "힘들어도 '걱정 마, 내가 할게'라고 말하고, 도와달라는 말은 좀처럼 못 꺼낸다.", type: "flawless" },
+  { text: "마음이 복잡해질수록 '객관적으로 보면'이라며 차분하게 상황부터 분석한다.", type: "observer" },
+  { text: "'난 아무거나 괜찮아'라고 양보하고, 결정은 늘 남에게 맡긴다.", type: "tyrant" },
+  { text: "화가 나도 그 자리에서 말하지 못하고, 나중에 혼자서야 '사실 화가 났구나' 하고 알게 된다.", type: "good" },
+  { text: "실수하거나 헤매는 모습을 남에게 보일까 봐, 티가 나지 않게 얼른 덮어 버린다.", type: "flawless" },
+  { text: "서운하거나 속상한 일이 생기면 '별일 아니야'라고 넘기고, 정작 그 감정이 뭔지 모르겠다.", type: "observer" },
+  { text: "남이 나보다 주목받는 장면에서 속으로 질투가 올라오는데, 들키기 싫어 더 웃음으로 덮는다.", type: "tyrant" },
+  { text: "자기 몫은 뻔뻔하게 챙기고 싫은 말도 당당하게 하는 사람을 보면 유독 마음에 걸린다.", type: "good" },
+  { text: "실수해도 태연하게 넘기거나 대충 해 놓고도 당당한 사람을 보면 유독 마음에 걸린다.", type: "flawless" },
+  { text: "감정을 크게 드러내거나 응석을 부리는 사람을 보면 유독 피곤하고 거슬린다.", type: "observer" },
+  { text: "자기 이야기만 한참 하거나 관심을 당연하게 독차지하는 사람을 보면 유독 시큰둥해지고 마음에 걸린다.", type: "tyrant" },
+  { text: "'나를 먼저 챙기면 이기적인 사람이 될 것 같아' 하는 마음에, 내 몫을 뒤로 미룬다.", type: "good" },
+  { text: "'나 지금 좀 힘들어'라고 말하고 싶지만, 그 말이 약해 보일까 봐 삼킨다.", type: "flawless" },
+  { text: "'나 좀 안아 줘' '내 얘기 좀 들어 줘' 같은 말이 스치지만, 재빨리 지워 버린다.", type: "observer" },
+  { text: "사실은 나도 주인공 자리와 특별 대접을 받고 싶지만, 욕심내면 미움받을 것 같아 말하지 못한다.", type: "tyrant" }
+];
+
+const CHOICES = [
+  { label: "전혀 아니다", score: 1 },
+  { label: "가끔 그렇다", score: 2 },
+  { label: "자주 그렇다", score: 3 },
+  { label: "거의 매일 그렇다", score: 4 }
+];
+
+const ORDER = ["good", "flawless", "observer", "tyrant"];
+const PER_TYPE = 4, MIN_SCORE = 1, MAX_SCORE = 4;
+const NET_MAX = PER_TYPE * (MAX_SCORE - MIN_SCORE); // 12
+
+const TYPES = {
+  good: {
+    name: "착한 아이형",
+    icon: "🎀",
+    badge: "🎀 착한 아이 가면 · 자기주장 억압",
+    color: "#e39e54",
+    sub: "웃으며 '괜찮아요'라고 말하지만, 속에선 '나도 좀 챙겨!'라고 외치는 사람",
+    desc: "누구에게나 친절하고 배려 깊은 대신, 정작 나의 화와 서운함은 늘 뒤로 밀려 있어요. 거절하지 못해서 들어준 일이 쌓일수록 웃는 얼굴 뒤에서 지침이 자라요.",
+    rx: "화는 사라지지 않고, 참은 만큼 쌓여요. 오늘은 큰 싸움 없이도 \"그건 좀 힘들어\" 한 문장만 꺼내 보세요.",
+    routines: [
+      "싫은 부탁에 \"지금은 안 돼\"라고 한 번 말해 보기",
+      "서운했던 순간 하나에 \"내가 화가 났구나\"라고 한 줄 적기"
+    ],
+    shareOne: "나의 그림자 유형은 「착한 아이형」 — 웃으며 괜찮다고 말하지만 속에선 나도 좀 챙겨!라고 외치는 사람"
+  },
+  flawless: {
+    name: "무결점 가면형",
+    icon: "🪞",
+    badge: "🪞 무결점 가면 · 약함 숨김",
+    color: "#b58cc0",
+    sub: "빈틈없이 완벽해 보이지만, '도와줘' 한마디가 제일 어려운 사람",
+    desc: "무엇이든 열심히 해내고 주변에서도 믿어 줘요. 그런데 \"힘들어\" \"모르겠어\"라는 말은 끝내 못 꺼내고, 실수할까 봐 혼자 짐을 다 들어요.",
+    rx: "약한 모습은 신뢰를 깎는 게 아니라, 사람이 나에게 더 가까이 오게 해요. 오늘은 작은 일 하나를 일부러 부탁해 보세요.",
+    routines: [
+      "모르는 것 하나를 솔직하게 \"이건 잘 몰라\" 하고 말해 보기",
+      "오늘 한 실수를 \"나는 부족한 게 아니라 이 일이 어려웠다\"로 적어 보기"
+    ],
+    shareOne: "나의 그림자 유형은 「무결점 가면형」 — 빈틈없이 완벽해 보이지만 도와줘 한마디가 제일 어려운 사람"
+  },
+  observer: {
+    name: "냉정한 관찰자형",
+    icon: "🧊",
+    badge: "🧊 냉정한 관찰자 · 감정 분리",
+    color: "#6ab0d1",
+    sub: "다 쿨하게 넘기는 줄 알았는데, 사실 다 보고 있던 사람",
+    desc: "감정에 휩쓸리지 않고 차분하게 상황을 정리하는 편이에요. 하지만 \"별일 아니야\" 하고 넘긴 마음들이 그대로 남아서, 가끔 이유 없이 축 처지곤 해요.",
+    rx: "감정은 분석해야 할 문제가 아니라, 느껴 줘야 할 손님이에요. 오늘은 관찰자를 잠깐 내려놓고, 마음 한 줄만 소리 내어 말해 보세요.",
+    routines: [
+      "지금 마음에 이름 하나 붙여 보기 (예: 서운함 20% / 피곤함 80%)",
+      "누군가에게 오늘 있었던 일을 감정 한 줄까지 얹어 말해 보기"
+    ],
+    shareOne: "나의 그림자 유형은 「냉정한 관찰자형」 — 다 쿨하게 넘기는 줄 알았는데 사실 다 보고 있던 사람"
+  },
+  tyrant: {
+    name: "작은 폭군형",
+    icon: "👑",
+    badge: "👑 작은 폭군 · 인정·주인공 욕구",
+    color: "#e87c69",
+    sub: "'아무거나 괜찮아'라고 양보하지만, 속에선 나도 주인공이고 싶은 사람",
+    desc: "싹싹하고 겸손해 보이지만, 관심의 중심에서 밀려나는 순간 속에서부터 질투와 서운함이 올라와요. 그 마음이 부끄러워서 더 아무것도 원하지 않는 척하게 돼요.",
+    rx: "원하는 걸 원해도 괜찮아요. 욕심은 나빠서 숨기는 게 아니라, 내가 무엇을 좋아하는지 알려 주는 화살표예요.",
+    routines: [
+      "\"나도 이게 갖고 싶어\" \"이번엔 내가 고를래\"라고 한 번 말해 보기",
+      "질투가 올라올 때 \"저 사람이 가진 것 중 내가 갖고 싶은 건 무엇인가\" 한 줄 적기"
+    ],
+    shareOne: "나의 그림자 유형은 「작은 폭군형」 — 아무거나 괜찮다고 양보하지만 속에선 나도 주인공이고 싶은 사람"
+  }
+};
+
+// 안정형 결과 (최고 축 원점수 7점 이하 · 활성도 25% 이하)
+const STABLE = {
+  name: "통합형",
+  icon: "🌿",
+  badge: "🌿 안정 · 그림자 통합 양호",
+  color: "#58b395",
+  sub: "가면과 그림자를 둘 다 내 편으로 데리고 다니는 상태",
+  desc: "지금은 네 가지 그림자가 크게 치올라오는 축이 없어요. 화·약함·서운함·욕심이 올라올 때 그걸 부정하지 않고 \"내 마음이 이런 신호를 보내는구나\" 하고 알아차리고 있어요.",
+  rx: "지금의 균형은 타고난 게 아니라 연습의 결과예요. 잘한 일을 당연하게 넘기지 말고, 하루 한 번은 스스로에게 \"오늘도 잘 다뤘다\"고 말해 주세요.",
+  routines: [
+    "하루 한 번, 오늘 내 마음이 보낸 신호 하나를 알아차리고 이름 붙여 주기"
+  ],
+  shareOne: "나의 그림자 유형은 「통합형」 — 가면과 그림자를 둘 다 내 편으로 데리고 다니는 사람"
+};
+
+// 자주 함께 나오는 혼합 그림자 6조합 (2-3 표 · 키는 ORDER 순서로 정렬)
+const MIXED_COMBOS = {
+  "good+flawless": { scene: "모두에게 잘하고 유능해야 한다는 이중 부담", reading: "「만능 착한 아이」 — 거절도 못 하고 도움도 못 청해서 제일 먼저 지침" },
+  "good+observer": { scene: "맞춰 주다 지쳐서 감정을 꺼 버림", reading: "「다 해주다 지쳐서 무감각」 — 속으론 화가 났는데 스스로도 잘 모름" },
+  "good+tyrant": { scene: "참는 만큼 안에서 토라짐", reading: "「겉으론 착한 아이, 속에선 작은 폭군」 — 양보하다 지쳐서 결국 엉뚱한 데서 삐침" },
+  "flawless+observer": { scene: "약한 모습 숨기며 감정까지 거리 두기", reading: "「빈틈을 감추고 쿨한 척」 — 아무도 내 곁에 못 오게 스스로 벽을 쌓음" },
+  "flawless+tyrant": { scene: "특별해 보이려 애쓰며 완벽을 강요", reading: "「주인공이 되려면 완벽해야」 — 인정 욕구가 완벽 압박으로 바뀜" },
+  "observer+tyrant": { scene: "인정 욕구는 큰데 겸손하고 무관심한 척", reading: "「관심받고 싶은데 쿨한 척」 — 속으론 서운한데 겉으론 아무렇지 않게 넘김" }
+};
+
+function comboKey(a, b) {
+  return ORDER.indexOf(a) <= ORDER.indexOf(b) ? `${a}+${b}` : `${b}+${a}`;
+}
+
+// 3-3 채점 로직
+function scoreShadow(ans) {
+  const sums = { good: 0, flawless: 0, observer: 0, tyrant: 0 };
+  QUESTIONS.forEach((q, i) => { sums[q.type] += ans[i]; });
+
+  const intensity = {};
+  ORDER.forEach(k => {
+    intensity[k] = Math.round(((sums[k] - PER_TYPE * MIN_SCORE) / NET_MAX) * 100);
+  });
+
+  // 최고 축 (동점 시 우선순위: good → flawless → observer → tyrant)
+  let topKey = ORDER[0];
+  ORDER.forEach(k => { if (sums[k] > sums[topKey]) topKey = k; });
+  const top = sums[topKey];
+  const netTop = top - PER_TYPE * MIN_SCORE;
+  const maxPct = Math.round((netTop / NET_MAX) * 100);
+
+  // 안정형(통합형): 최고 축 원점수 7점 이하 (활성도 25% 이하)
+  const isStable = netTop <= 0 || maxPct <= 25;
+
+  // 동점 처리 (혼합 그림자)
+  const tied = ORDER.filter(k => sums[k] === top);
+  const isMixed = !isStable && tied.length > 1;
+  const mixedSecondary = isMixed ? tied.find(k => k !== topKey) : null;
+  const multi = !isStable && tied.length >= 3;
+
+  return { sums, intensity, topKey, top, netTop, maxPct, isStable, tied, isMixed, mixedSecondary, multi };
+}
+
+function buildShareText(res) {
+  const lastLine = "유독 거슬리는 그 사람은, 사실 내 안에 숨어 있던 나였어요.";
+  if (res.isStable) {
+    return [
+      "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
+      "나의 그림자 유형은 「통합형」",
+      STABLE.sub,
+      lastLine
+    ].join("\n");
+  }
+  const t = TYPES[res.topKey];
+  const label = res.isMixed
+    ? `「${t.name} + ${TYPES[res.mixedSecondary].name}」 — 혼합 그림자`
+    : `「${t.name}」`;
+  return [
+    "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
+    `나의 그림자 유형은 ${label}`,
+    t.sub,
+    lastLine
+  ].join("\n");
+}
+
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(0);
+let lastResult = null;
+const $ = (id) => document.getElementById(id);
+
+function show(view) {
+  ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+}
+
+function renderQ() {
+  const q = QUESTIONS[idx];
+  const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+  $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+  $("q-pct").textContent = `${pct}%`;
+  $("q-fill").style.width = `${pct}%`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+
+  const list = $("opt-list");
+  list.innerHTML = "";
+  CHOICES.forEach(c => {
+    const on = answers[idx] === c.score;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = on ? "opt-btn selected" : "opt-btn";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = document.createElement("span");
+    label.className = "opt-label";
+    label.textContent = c.label;
+    const score = document.createElement("span");
+    score.className = "opt-score";
+    score.textContent = c.score + "점";
+    const check = document.createElement("span");
+    check.className = "opt-check";
+    check.setAttribute("aria-hidden", "true");
+    check.textContent = "✓";
+    b.appendChild(label);
+    b.appendChild(score);
+    b.appendChild(check);
+    b.onclick = () => pickOption(b, c);
+    list.appendChild(b);
+  });
+}
+
+// 선택 표시를 잠깐 보여 준 뒤 다음 문항으로 넘어간다 (연타 중복 방지)
+let pickLock = false;
+let pickToken = 0;
+const PICK_DELAY = 220;
+
+function pickOption(btn, choice) {
+  if (pickLock) return;
+  pickLock = true;
+  const token = ++pickToken;
+  btn.blur();
+  answers[idx] = choice.score;
+  const all = $("opt-list").querySelectorAll(".opt-btn");
+  for (let i = 0; i < all.length; i++) {
+    const on = all[i] === btn;
+    all[i].classList.toggle("selected", on);
+    all[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  setTimeout(() => {
+    if (token !== pickToken) return;
+    pickLock = false;
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      renderQ();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showResult();
+    }
+  }, PICK_DELAY);
+}
+
+function showResult() {
+  const res = scoreShadow(answers);
+  lastResult = res;
+  const t = res.isStable ? STABLE : TYPES[res.topKey];
+
+  if (typeof gtag === "function") {
+    gtag("event", "test_complete", {
+      test_name: "shadow",
+      result_type: res.isStable ? "stable" : res.topKey,
+      mixed: res.isMixed
+    });
+  }
+
+  try {
+    localStorage.setItem("mgb_result_shadow", JSON.stringify({
+      name: t.name,
+      icon: t.icon,
+      stable: res.isStable,
+      mixed: res.isMixed,
+      secondary: res.isMixed ? TYPES[res.mixedSecondary].name : null,
+      at: new Date().toISOString()
+    }));
+  } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+  $("r-badge").textContent = res.isStable
+    ? STABLE.badge
+    : (res.isMixed ? `🎭 혼합 그림자 · ${t.name} + ${TYPES[res.mixedSecondary].name}` : t.badge);
+  $("r-title").innerHTML = res.isStable
+    ? `지금은 「<span class="nb">${STABLE.name}</span>」`
+    : `당신은 「<span class="nb">${t.name}</span>」`;
+  $("r-lead").textContent = t.sub;
+  $("r-desc").textContent = t.desc;
+
+  $("r-pct").textContent = `${res.maxPct}%`;
+  const fill = $("r-fill");
+  fill.style.width = `${res.maxPct}%`;
+  fill.style.background = t.color;
+  $("r-meter-sub").textContent = res.isStable
+    ? "통합형 — 네 그림자가 고르게 잠들어 있어요"
+    : t.sub;
+
+  const axes = $("r-axes");
+  axes.innerHTML = "";
+  ORDER.forEach(k => {
+    const tt = TYPES[k];
+    const isTop = !res.isStable && k === res.topKey;
+    axes.insertAdjacentHTML("beforeend", `
+      <div class="axis-row${isTop ? " is-top" : ""}">
+        <div class="axis-head"><span>${tt.name}</span><span>${res.sums[k]} / 16점</span></div>
+        <div class="axis-track"><div class="axis-fill" style="width:${res.intensity[k]}%;background:${tt.color};"></div></div>
+      </div>`);
+  });
+
+  // 혼합 그림자 표시
+  const comboBox = $("combo-box");
+  if (res.isMixed) {
+    const combo = MIXED_COMBOS[comboKey(res.topKey, res.mixedSecondary)] || { reading: `${t.name} + ${TYPES[res.mixedSecondary].name}`, scene: "두 그림자가 함께 켜진 상태" };
+    comboBox.classList.remove("hidden");
+    $("combo-title").textContent = combo.reading;
+    $("combo-scene").textContent = `속마음 풍경 · ${combo.scene}`;
+    $("mixed-note").classList.remove("hidden");
+    $("mixed-note").textContent = `「${TYPES[res.mixedSecondary].name}」도 나란히 높게 나왔어요. 두 그림자는 한 몸을 쓰는 경우가 많아요 — 먼저 「${t.name}」부터 읽고, 나머지 한쪽은 워크북 Day 7에서 함께 다뤄 보세요.`;
+  } else {
+    comboBox.classList.add("hidden");
+    $("mixed-note").classList.add("hidden");
+  }
+  $("multi-note").classList.toggle("hidden", !res.multi);
+
+  $("r-rx").textContent = t.rx;
+  const ul = $("r-routines");
+  ul.innerHTML = "";
+  t.routines.forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = r;
+    ul.appendChild(li);
+  });
+
+  // 안정형(통합형)일 때는 워크북 안내 대신 유지 팁과 '4가지 그림자 유형 다 보기'를 보여 줌
+  $("lbl-routine").textContent = res.isStable ? "유지 팁 한 가지" : "오늘 3분 그림자와 대화 연습";
+  $("sell-box").classList.toggle("hidden", res.isStable);
+  $("stable-note").classList.toggle("hidden", !res.isStable);
+  $("btn-all-types").classList.toggle("hidden", !res.isStable);
+  $("all-types-list").classList.add("hidden");
+  $("all-types-list").innerHTML = ORDER.map(k =>
+    `<div class="mini-type-card"><strong>${TYPES[k].icon} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].badge} · ${TYPES[k].sub}</div></div>`
+  ).join("");
+
+  $("r-share-text").textContent = buildShareText(res);
+  $("btn-copy").textContent = "공유 문구 복사";
+  $("copy-status").textContent = "";
+
+  show("view-result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// 공유 문구 복사 (클립보드 API → textarea 폴백)
+async function copyShareText() {
+  const text = $("r-share-text").textContent;
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+  }
+  const status = $("copy-status");
+  if (ok) {
+    status.textContent = "복사됐어요 ✓ 스레드·카톡에 붙여 넣어 보세요";
+    $("btn-copy").textContent = "복사됨 ✓";
+    setTimeout(() => { $("btn-copy").textContent = "공유 문구 복사"; }, 1800);
+  } else {
+    status.textContent = "복사가 안 되면 위 문구를 길게 눌러 직접 복사해 주세요";
+  }
+}
+
+$("btn-start").onclick = () => {
+  idx = 0;
+  answers.fill(0);
+  pickLock = false;
+  pickToken++;
+  renderQ();
+  show("view-quiz");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (typeof gtag === "function") gtag("event", "test_start", { test_name: "shadow" });
+};
+$("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
+$("btn-retry").onclick = () => {
+  idx = 0;
+  answers.fill(0);
+  pickLock = false;
+  pickToken++;
+  show("view-intro");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
+$("btn-copy").onclick = copyShareText;
+
+// 검증용 노출 (화면 동작에는 영향 없음)
+window.__mgbShadow = { QUESTIONS, TYPES, STABLE, MIXED_COMBOS, ORDER, scoreShadow, buildShareText, copyShareText };
+</script>
+</body>
+</html>
