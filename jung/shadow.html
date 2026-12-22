@@ -386,12 +386,16 @@
     background: var(--surface-2); border: 1px solid var(--line);
     border-radius: 16px; padding: 16px; margin: 16px 0;
   }
-  .share-box > b { display: block; font-size: 13.5px; margin-bottom: 8px; }
-  .share-text {
+  .share-box > b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; margin-bottom: 10px; }
+  .share-hint { font-size: 11.5px; font-weight: 600; color: var(--dim); }
+  .share-card-img {
+    display: block; width: 100%; height: auto;
+    border-radius: 12px; border: 1px solid var(--line);
+    background: #0F1216;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
     margin: 0 0 12px;
-    font-size: 14.5px; line-height: 1.66; color: var(--ink);
-    white-space: pre-line; word-break: keep-all; overflow-wrap: break-word;
   }
+  .share-card-img:not([src]) { display: none; }
   .btn-copy {
     width: 100%; border: 0; border-radius: 12px;
     background: var(--sage); color: #ffffff;
@@ -399,6 +403,14 @@
     cursor: pointer; transition: transform 0.1s ease;
   }
   .btn-copy:active { transform: scale(0.99); }
+  .btn-link-copy {
+    width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px;
+    background: transparent; color: var(--muted);
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 10px 12px; cursor: pointer; transition: transform 0.1s ease;
+  }
+  .btn-link-copy:active { transform: scale(0.99); }
+  @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); border-color: var(--sage-line); } }
   .copy-status {
     min-height: 19px; margin: 8px 0 0;
     font-size: 12.5px; font-weight: 700; color: var(--sage);
@@ -481,7 +493,6 @@
   .sell-box b { color: var(--ink); }
   .sell-box p { color: var(--muted); }
   .share-box { background: var(--surface-2); border-color: var(--line); }
-  .share-text { color: var(--ink); }
   .copy-status { color: var(--sage); }
   .cta-link.cta-primary { background: var(--terra-fill); color: #ffffff; }
   .cta-link.cta-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
@@ -1001,9 +1012,10 @@
     </div>
 
     <div class="share-box">
-      <b>📋 공유용 한 줄</b>
-      <p class="share-text" id="r-share-text"></p>
-      <button class="btn-copy" id="btn-copy" type="button">공유 문구 복사</button>
+      <b>📸 내 결과 카드 <span class="share-hint">4:5 · 1080×1350</span></b>
+      <img class="share-card-img" id="r-card-preview" width="1080" height="1350" alt="내 그림자 결과 카드" decoding="async">
+      <button class="btn-copy" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="btn-link-copy" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
     </div>
 
@@ -1772,17 +1784,418 @@ function showResult(opts) {
     allTypesList.classList.add("hidden");
   }
 
-  $("r-share-text").textContent = buildShareText(res);
-  $("btn-copy").textContent = "공유 문구 복사";
   $("copy-status").textContent = "";
+  const saveBtn = $("btn-save-card");
+  if (saveBtn) saveBtn.textContent = "결과 카드 이미지 저장";
+  prepareResultCard(res);
 
   show("view-result");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// 공유 문구 복사 (클립보드 API → textarea 폴백)
-async function copyShareText() {
-  const text = $("r-share-text").textContent;
+// ── 결과 카드 이미지 (4:5 · 1080×1350 · 브라우저 캔버스에서 100% 생성) ──
+const CARD_W = 1080, CARD_H = 1350;
+const CARD_HOST = "moonbadalab-droid.github.io/jung/shadow.html";
+const CARD_FONT_UI = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+const CARD_FONT_SERIF = "'Hahmlet', 'Noto Serif KR', Georgia, serif";
+const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif";
+let cardState = null;
+
+function cardKeyOf(res) {
+  if (res.isBalanced) return "balanced";
+  return res.isMixed ? `${res.topKey}-${res.mixedSecondary}` : res.topKey;
+}
+
+function cardInfoOf(res) {
+  if (res.isBalanced) {
+    return {
+      icons: [BALANCED.icon],
+      title: `「${BALANCED.name}」`,
+      tag: BALANCED.tag,
+      chips: ["균형", "관찰자", "통합"],
+      pill: `${BALANCED.icon} ${BALANCED.short}`,
+      color: BALANCED.color
+    };
+  }
+  const t = TYPES[res.topKey];
+  if (res.isMixed) {
+    const t2 = TYPES[res.mixedSecondary];
+    return {
+      icons: [t.icon, t2.icon],
+      title: `「${t.name} + ${t2.name}」`,
+      tag: t.tag,
+      chips: [...t.traits.split(" · "), ...t2.traits.split(" · ")],
+      pill: "🎭 혼합 그림자",
+      color: t.color
+    };
+  }
+  return {
+    icons: [t.icon],
+    title: `「${t.name}」`,
+    tag: t.tag,
+    chips: t.traits.split(" · "),
+    pill: null,
+    color: t.color
+  };
+}
+
+function cardRgba(hex, a) {
+  const h = hex.replace("#", "");
+  return `rgba(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}, ${a})`;
+}
+
+function cardRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+// 띄어쓰기 기준 줄바꿈 (한 단어가 너무 길면 글자 단위로 쪼갬)
+function cardWrapText(ctx, text, maxWidth) {
+  const lines = [];
+  let cur = "";
+  for (const word of text.split(" ")) {
+    const next = cur ? `${cur} ${word}` : word;
+    if (ctx.measureText(next).width <= maxWidth) { cur = next; continue; }
+    if (cur) lines.push(cur);
+    if (ctx.measureText(word).width <= maxWidth) { cur = word; continue; }
+    let chunk = "";
+    for (const ch of word) {
+      if (chunk && ctx.measureText(chunk + ch).width > maxWidth) { lines.push(chunk); chunk = ch; }
+      else chunk += ch;
+    }
+    cur = chunk;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function cardFitFont(ctx, text, weight, families, start, min, maxWidth) {
+  let size = start;
+  while (size > min) {
+    ctx.font = `${weight} ${size}px ${families}`;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  return size;
+}
+
+function drawResultCard(canvas, res) {
+  const W = CARD_W, H = CARD_H;
+  const ctx = canvas.getContext("2d");
+  const info = cardInfoOf(res);
+  const accent = info.color;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // 배경 — 딥 차콜 + 유형 포인트 컬러 글로우
+  ctx.fillStyle = "#0F1216";
+  ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(540, 240, 0, 540, 240, 860);
+  g.addColorStop(0, cardRgba(accent, 0.22));
+  g.addColorStop(0.46, cardRgba(accent, 0.07));
+  g.addColorStop(1, "rgba(15, 18, 22, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(940, 1220, 0, 940, 1220, 500);
+  g.addColorStop(0, "rgba(214, 180, 108, 0.08)");
+  g.addColorStop(1, "rgba(214, 180, 108, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 얇은 프레임
+  ctx.strokeStyle = "rgba(236, 233, 226, 0.10)";
+  ctx.lineWidth = 2;
+  cardRoundRect(ctx, 40, 40, W - 80, H - 80, 44);
+  ctx.stroke();
+
+  // ① 상단 캡션
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = `600 28px ${CARD_FONT_UI}`;
+  ctx.fillStyle = "rgba(214, 180, 108, 0.88)";
+  ctx.fillText("마음경계 연구소 · 4호 내면의 그림자", 540, 98);
+  ctx.fillStyle = "rgba(214, 180, 108, 0.45)";
+  ctx.fillRect(518, 116, 44, 2);
+
+  // ② 중앙 심볼 — 큰 컬러 이모지 + 유형 컬러 링
+  const iconN = info.icons.length;
+  const cySym = iconN > 1 ? 232 : 240;
+  const ringR = iconN > 1 ? 104 : 100;
+  g = ctx.createRadialGradient(540, cySym, ringR * 0.25, 540, cySym, ringR * 1.75);
+  g.addColorStop(0, cardRgba(accent, 0.26));
+  g.addColorStop(1, cardRgba(accent, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(540, cySym, ringR * 1.75, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = cardRgba(accent, 0.44);
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.textBaseline = "middle";
+  if (iconN > 1) {
+    ctx.font = `86px ${CARD_FONT_EMOJI}`;
+    info.icons.forEach((ic, i) => ctx.fillText(ic, 540 + (i === 0 ? -56 : 56), cySym + 5));
+  } else {
+    ctx.font = `120px ${CARD_FONT_EMOJI}`;
+    ctx.fillText(info.icons[0], 540, cySym + 8);
+  }
+  ctx.textBaseline = "alphabetic";
+
+  // ③ 혼합·균형 배지 pill
+  if (info.pill) {
+    ctx.font = `700 27px ${CARD_FONT_UI}`;
+    const pw = Math.ceil(ctx.measureText(info.pill).width) + 54;
+    const ph = 46, py = 354;
+    ctx.fillStyle = cardRgba(accent, 0.15);
+    cardRoundRect(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.fill();
+    ctx.strokeStyle = cardRgba(accent, 0.5);
+    ctx.lineWidth = 2;
+    cardRoundRect(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.textBaseline = "middle";
+    ctx.fillText(info.pill, 540, py + ph / 2 + 1);
+    ctx.textBaseline = "alphabetic";
+  }
+
+  // ④ 유형명
+  const titleSize = cardFitFont(ctx, info.title, 800, CARD_FONT_SERIF, 92, 46, 900);
+  ctx.font = `800 ${titleSize}px ${CARD_FONT_SERIF}`;
+  ctx.fillStyle = "#ECE9E2";
+  ctx.fillText(info.title, 540, 486);
+
+  // ⑤ 한 줄 직격 카피 (최대 2줄 → 안 맞으면 폰트 자동 축소)
+  let tagSize = 40;
+  ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+  let tagLines = cardWrapText(ctx, info.tag, 880);
+  while (tagLines.length > 2 && tagSize > 30) {
+    tagSize -= 2;
+    ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+    tagLines = cardWrapText(ctx, info.tag, 880);
+  }
+  const tagLineH = Math.round(tagSize * 1.5);
+  const tagFirstBaseline = 542 + tagSize;
+  ctx.fillStyle = accent;
+  tagLines.forEach((ln, i) => ctx.fillText(ln, 540, tagFirstBaseline + i * tagLineH));
+  const tagBottom = tagFirstBaseline + (tagLines.length - 1) * tagLineH + Math.round(tagSize * 0.3);
+
+  // ⑥ 핵심 키워드 칩
+  let chipsCy = Math.min(tagBottom + 50, 742);
+  let chipFs = 28, chipPad = 22, chipGap = 14;
+  const chipH = 50;
+  let chipWidths = [], chipTotal = 0;
+  while (true) {
+    ctx.font = `700 ${chipFs}px ${CARD_FONT_UI}`;
+    chipWidths = info.chips.map(c => Math.ceil(ctx.measureText(c).width) + chipPad * 2);
+    chipTotal = chipWidths.reduce((a, b) => a + b, 0) + chipGap * (info.chips.length - 1);
+    if (chipTotal <= 900 || chipFs <= 20) break;
+    chipFs -= 2; chipPad -= 1; chipGap -= 1;
+  }
+  let chipX = 540 - chipTotal / 2;
+  info.chips.forEach((c, i) => {
+    ctx.fillStyle = cardRgba(accent, 0.14);
+    cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.fill();
+    ctx.strokeStyle = cardRgba(accent, 0.42);
+    ctx.lineWidth = 1.5;
+    cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.stroke();
+    ctx.fillStyle = "#ECE9E2";
+    ctx.textBaseline = "middle";
+    ctx.fillText(c, chipX + chipWidths[i] / 2, chipsCy + 1);
+    chipX += chipWidths[i] + chipGap;
+  });
+  ctx.textBaseline = "alphabetic";
+
+  // ⑦ 4가지 그림자 점수 막대
+  let rowsTop = 792;
+  if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+  ctx.textAlign = "left";
+  ctx.font = `600 26px ${CARD_FONT_UI}`;
+  ctx.fillStyle = "rgba(167, 174, 187, 0.92)";
+  ctx.fillText("4가지 그림자 강도", 84, rowsTop - 26);
+
+  const barX = 84, barW = W - 168, barH = 14;
+  res.sorted.forEach((k, i) => {
+    const tt = TYPES[k];
+    const rowY = rowsTop + i * 98;
+    const isTop = !res.isBalanced && res.tied.includes(k);
+    ctx.textAlign = "left";
+    ctx.font = `700 32px ${CARD_FONT_UI}, ${CARD_FONT_EMOJI}`;
+    ctx.fillStyle = isTop ? "#ECE9E2" : "#A7AEBB";
+    ctx.fillText(`${tt.icon} ${tt.name}`, barX, rowY + 30);
+    ctx.textAlign = "right";
+    ctx.font = `600 27px ${CARD_FONT_UI}`;
+    ctx.fillStyle = isTop ? tt.color : "#8D95A2";
+    ctx.fillText(`${res.counts[k]} / 10 · ${res.percentages[k]}%`, W - 84, rowY + 30);
+    ctx.fillStyle = "#1E252E";
+    cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.fill();
+    ctx.strokeStyle = "rgba(42, 50, 62, 0.95)";
+    ctx.lineWidth = 1.5;
+    cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.stroke();
+    const pct = res.percentages[k];
+    if (pct > 0) {
+      ctx.fillStyle = tt.color;
+      cardRoundRect(ctx, barX, rowY + 44, Math.max(barH, barW * pct / 100), barH, barH / 2); ctx.fill();
+    }
+  });
+
+  // ⑧ 최하단 — 테스트 링크 한 줄
+  ctx.fillStyle = "rgba(236, 233, 226, 0.12)";
+  ctx.fillRect(84, 1192, W - 168, 2);
+
+  const foot1 = "나도 테스트해 보기";
+  const foot2 = ` · ${CARD_HOST}`;
+  const f1 = 30;
+  let f2 = 24;
+  ctx.font = `800 ${f1}px ${CARD_FONT_UI}`;
+  const fw1 = ctx.measureText(foot1).width;
+  ctx.font = `500 ${f2}px ${CARD_FONT_UI}`;
+  let fw2 = ctx.measureText(foot2).width;
+  while (fw1 + fw2 > 900 && f2 > 16) {
+    f2 -= 1;
+    ctx.font = `500 ${f2}px ${CARD_FONT_UI}`;
+    fw2 = ctx.measureText(foot2).width;
+  }
+  const footX = 540 - (fw1 + fw2) / 2;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.font = `800 ${f1}px ${CARD_FONT_UI}`;
+  ctx.fillStyle = accent;
+  ctx.fillText(foot1, footX, 1248);
+  ctx.font = `500 ${f2}px ${CARD_FONT_UI}`;
+  ctx.fillStyle = "#A7AEBB";
+  ctx.fillText(foot2, footX + fw1, 1248);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+
+  return {
+    key: cardKeyOf(res),
+    title: info.title,
+    titleSize,
+    tagSize,
+    tagLines: tagLines.length,
+    chips: info.chips,
+    chipsCy,
+    rowsTop,
+    pill: info.pill
+  };
+}
+
+function prepareResultCard(res) {
+  const img = $("r-card-preview");
+  if (!res) return;
+  const state = {
+    key: cardKeyOf(res),
+    fileName: `shadow-result-${cardKeyOf(res)}.png`,
+    res,
+    canvas: document.createElement("canvas"),
+    blob: null,
+    url: null,
+    meta: null,
+    error: null,
+    readyPromise: null
+  };
+  state.canvas.width = CARD_W;
+  state.canvas.height = CARD_H;
+  if (cardState && cardState.url) { try { URL.revokeObjectURL(cardState.url); } catch (e) { /* 무시 */ } }
+  cardState = state;
+  window.__shadowCard = state;
+
+  let resolveReady;
+  state.readyPromise = new Promise((resolve) => { resolveReady = resolve; });
+
+  const info = cardInfoOf(res);
+  const draw = () => {
+    if (cardState !== state) { resolveReady(state); return; }
+    try {
+      state.meta = drawResultCard(state.canvas, res);
+      state.canvas.toBlob((blob) => {
+        if (cardState !== state) { resolveReady(state); return; }
+        if (!blob) { state.error = "toBlob failed"; resolveReady(state); return; }
+        state.blob = blob;
+        state.url = URL.createObjectURL(blob);
+        if (img) {
+          img.src = state.url;
+          img.alt = `내 그림자 결과 카드 — ${info.title}`;
+        }
+        resolveReady(state);
+      }, "image/png");
+    } catch (e) {
+      state.error = String(e);
+      resolveReady(state);
+    }
+  };
+
+  if (document.fonts && document.fonts.load) {
+    const loads = [
+      document.fonts.load("700 90px Hahmlet", info.title + "숨겨진폭군"),
+      document.fonts.load("800 40px Hahmlet", info.title + "숨겨진폭군"),
+      document.fonts.load("600 40px Pretendard", info.tag),
+      document.fonts.load("700 32px Pretendard", "4가지 그림자 강도 " + info.chips.join(" ")),
+      document.fonts.load("500 24px Pretendard", "나도 테스트해 보기 " + CARD_HOST)
+    ];
+    Promise.all(loads.map(p => p.catch(() => null)))
+      .then(() => (document.fonts.ready ? document.fonts.ready : null))
+      .catch(() => null)
+      .then(draw);
+  } else {
+    draw();
+  }
+}
+
+async function saveResultCard() {
+  if (!lastResult) return;
+  if (!cardState || cardState.res !== lastResult) prepareResultCard(lastResult);
+  const state = cardState;
+  const btn = $("btn-save-card");
+  const status = $("copy-status");
+  status.textContent = "";
+  if (!state.blob && state.readyPromise) await state.readyPromise;
+  if (!state || !state.blob) {
+    status.textContent = "이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요";
+    return;
+  }
+  const file = new File([state.blob], state.fileName, { type: "image/png" });
+  let shared = false;
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "마음경계 연구소 · 4호 내면의 그림자",
+        text: buildShareText(state.res)
+      });
+      status.textContent = "공유 창을 열었어요 ✓";
+      shared = true;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") { status.textContent = ""; return; }
+    shared = false;
+  }
+  if (shared) return;
+
+  // 공유 시트를 지원하지 않으면(또는 공유가 안 되면) 바로 PNG 다운로드
+  try {
+    const a = document.createElement("a");
+    a.href = state.url;
+    a.download = state.fileName;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    status.textContent = `결과 카드 저장됨 ✓ (${state.fileName})`;
+    if (btn) {
+      btn.textContent = "결과 카드 저장됨 ✓";
+      setTimeout(() => { btn.textContent = "결과 카드 이미지 저장"; }, 2000);
+    }
+  } catch (e) {
+    status.textContent = "저장이 안 되면 카드를 길게 눌러 이미지를 저장해 주세요";
+  }
+}
+
+async function copyTextFallback(text) {
   let ok = false;
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -1804,14 +2217,31 @@ async function copyShareText() {
       document.body.removeChild(ta);
     } catch (e) { ok = false; }
   }
+  return ok;
+}
+
+// 테스트 링크 복사 — DM·댓글에 붙여 넣을 주소 한 줄
+async function copyTestLink() {
   const status = $("copy-status");
+  const btn = $("btn-copy-link");
+  const ok = await copyTextFallback(SHARE_URL);
   if (ok) {
-    status.textContent = "복사됐어요 ✓ 스레드·카톡에 붙여 넣어 보세요";
-    $("btn-copy").textContent = "복사됨 ✓";
-    setTimeout(() => { $("btn-copy").textContent = "공유 문구 복사"; }, 1800);
+    status.textContent = "테스트 링크가 복사됐어요 ✓ 붙여 넣어 공유해 보세요";
+    if (btn) {
+      btn.textContent = "🔗 링크 복사됨 ✓";
+      setTimeout(() => { btn.textContent = "🔗 테스트 링크 복사"; }, 1800);
+    }
   } else {
-    status.textContent = "복사가 안 되면 위 문구를 길게 눌러 직접 복사해 주세요";
+    status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;
   }
+}
+
+// 공유 문구 복사 (기존 호출 호환 — 이미지 저장 시 공유 시트 텍스트로도 쓰임)
+async function copyShareText() {
+  const ok = await copyTextFallback(buildShareText(lastResult));
+  const status = $("copy-status");
+  if (ok) status.textContent = "공유 문구가 복사됐어요 ✓";
+  else status.textContent = "복사가 안 되면 결과 카드를 길게 눌러 저장해 주세요";
 }
 
 // 새로고침하면 저장된 결과를 복원 (같은 브라우저에만 저장)
@@ -1850,10 +2280,11 @@ $("btn-retry").onclick = () => {
   show("view-intro");
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
-$("btn-copy").onclick = copyShareText;
+$("btn-save-card").onclick = saveResultCard;
+$("btn-copy-link").onclick = copyTestLink;
 
 // 검증용 노출 (화면 동작에는 영향 없음)
-window.__mgbShadow = { QUESTIONS, TYPES, BALANCED, MIXED_COMBOS, ORDER, LS_KEY, REPORT_URLS, LB_CHAPTERS, scoreShadow, buildShareText, copyShareText };
+window.__mgbShadow = { QUESTIONS, TYPES, BALANCED, MIXED_COMBOS, ORDER, LS_KEY, REPORT_URLS, LB_CHAPTERS, scoreShadow, buildShareText, copyShareText, cardKeyOf, cardInfoOf, drawResultCard, prepareResultCard, saveResultCard, copyTestLink, copyTextFallback };
 
 $("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
 
