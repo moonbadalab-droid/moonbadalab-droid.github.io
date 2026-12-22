@@ -576,14 +576,14 @@
     <p class="lock-badge">마음경계 연구소 · 4호 그림자 심층 리포트</p>
     <h1 id="lockTitle" class="lock-title">🧊 냉혹한 이기주의자</h1>
     <p class="lock-traits">이기심 · 자기애</p>
-    <p class="lock-guide">리틀리 결제 완료 화면/메일에 적힌<br>열람 비밀번호를 입력해 주세요.</p>
+    <p class="lock-guide">리틀리 결제 완료 화면/메일에 적힌<br>숫자 6자리 비밀번호를 입력해 주세요.</p>
 
     <form id="lockForm" class="lock-form" novalidate>
       <div class="pw-field">
         <label class="sr-only" for="pwInput">열람 비밀번호</label>
-        <input id="pwInput" name="passcode" type="password" inputmode="text"
-               autocomplete="off" autocapitalize="characters" spellcheck="false"
-               enterkeyhint="go" maxlength="24" placeholder="열람 비밀번호"
+        <input id="pwInput" name="passcode" type="password" inputmode="numeric"
+               autocomplete="off" pattern="[0-9]*" spellcheck="false"
+               enterkeyhint="go" maxlength="6" placeholder="숫자 6자리 비밀번호 입력"
                aria-describedby="lockError" aria-invalid="false">
       </div>
       <p id="lockError" class="lock-error" role="alert" aria-live="assertive"></p>
@@ -962,7 +962,7 @@
 (function () {
   'use strict';
 
-  var DEMO_CODE = 'NXJBY3G4';
+  var DEMO_CODE = '581627';
   var UNLOCK_KEY = 'shadow_egoist_report_v1_unlocked';
   var CHECK_KEY = 'shadow_egoist_report_v1_checklist';
   var NOTE_KEY = 'shadow_egoist_report_v1_note';
