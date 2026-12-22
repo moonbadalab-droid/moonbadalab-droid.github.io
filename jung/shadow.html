@@ -541,6 +541,66 @@
   ::selection { background: rgba(95, 201, 154, 0.35); color: #ffffff; }
 
   .series-links .series-sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+
+  /* ── 결과 상단 큰 심볼 배지 (1호 스타일) ── */
+  .result-hero {
+    text-align: center;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .symbol-badge {
+    width: 88px; height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 50px; line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 6px var(--glow, rgba(95,201,154,0.16)), 0 0 30px var(--glow2, rgba(95,201,154,0.38));
+  }
+  .result-hero .pill { margin-bottom: 10px; }
+  .result-hero h1 { margin-bottom: 6px; }
+  .result-hero .combo-alias { margin: 0 0 8px; }
+  .result-hero .lead { margin: 10px 0 0; }
+  .hero-tag {
+    margin: 0 0 8px;
+    font-size: 14px; font-weight: 700; line-height: 1.55;
+    color: var(--c, var(--sage));
+    word-break: keep-all;
+  }
+
+  /* 5호 듀오 심볼 배지 (주 원형 48px + 부 원형 38px) */
+  .duo-badge {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 0 auto 14px;
+  }
+  .duo-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .duo-symbol {
+    border-radius: 50%;
+    display: grid; place-items: center;
+    line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 5px var(--glow, rgba(95,201,154,0.16)), 0 0 24px var(--glow2, rgba(95,201,154,0.34));
+  }
+  .duo-item.primary .duo-symbol { width: 86px; height: 86px; font-size: 48px; }
+  .duo-item.secondary .duo-symbol { width: 68px; height: 68px; font-size: 38px; }
+  .duo-role {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .duo-plus { font-size: 26px; font-weight: 700; color: var(--dim); margin-top: -18px; }
+  @media (max-width: 380px) {
+    .symbol-badge { width: 78px; height: 78px; font-size: 44px; }
+    .duo-item.primary .duo-symbol { width: 76px; height: 76px; font-size: 42px; }
+    .duo-item.secondary .duo-symbol { width: 60px; height: 60px; font-size: 34px; }
+  }
+
 </style>
 </head>
 <body>
@@ -559,7 +619,7 @@
     <span class="pill">2분 자가체크 · 12문항</span>
     <h1>유독 거슬리는 그 사람,<br>혹시 내 안에 숨어 있을까?</h1>
     <p class="lead">자꾸 화가 나고 유독 예민해지는 사람이 있다면, 그 사람이 내 안의 그림자를 가리키는 지도일 수 있어요.</p>
-    <p class="period-note">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="period-note">최근 한 달을 떠올리며, 그 상황에서 내가 가장 비슷하게 반응할 모습을 하나 골라 주세요.</p>
     <div class="intro-note">가면(페르소나)과 그림자, 투사는 칼 융의 분석심리학에서 온 개념을 일상 언어로 풀어 쓴 자기 이해 도구예요.</div>
     <div class="meta-grid">
       <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
@@ -579,7 +639,7 @@
       </div>
       <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
-    <p class="quiz-guide">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="quiz-guide">최근 한 달을 떠올리며, 그 상황에서 내가 가장 비슷하게 반응할 모습을 하나 골라 주세요.</p>
     <div class="q-text" id="q-text"></div>
     <div class="opt-list" id="opt-list"></div>
     <div class="back-row">
@@ -589,9 +649,13 @@
 
   <!-- 결과 화면 -->
   <section id="view-result" class="card hidden">
-    <span class="pill" id="r-badge"></span>
-    <h1 id="r-title"></h1>
-    <p class="lead" id="r-lead"></p>
+    <div class="result-hero">
+      <div class="symbol-badge" id="r-symbol" style="--c:#e39e54;--glow:rgba(227,158,84,0.16);--glow2:rgba(227,158,84,0.42);" aria-hidden="true">😇</div>
+      <span class="pill" id="r-badge"></span>
+      <h1 id="r-title"></h1>
+      <p class="hero-tag" id="r-tag"></p>
+      <p class="lead" id="r-lead"></p>
+    </div>
 
     <div class="meter-box">
       <div class="meter-top">
@@ -665,38 +729,271 @@
 </div>
 
 <script>
-// 4호 · 내면의 그림자 찾기 — 12문항 (4축 × 3문항, 3블록 배열: 일상 행동 → 타인 투사 → 숨은 욕구)
+// 4호 · 내면의 그림자 찾기 — 12문항 상황 선택형 (4유형 × 12문항 · 답지 순서 고정 셔플)
 const QUESTIONS = [
-  { text: "싫은 부탁도 '괜찮아요'라고 웃으며 들어주고, 나중에 혼자 속이 닳는다.", type: "good" },
-  { text: "힘들어도 '걱정 마, 내가 할게'라고 말하고, 도와달라는 말은 좀처럼 못 꺼낸다.", type: "flawless" },
-  { text: "마음이 복잡해질수록 '객관적으로 보면'이라며 차분하게 상황부터 분석한다.", type: "observer" },
-  { text: "'난 아무거나 괜찮아'라고 양보하고, 결정은 늘 남에게 맡긴다.", type: "tyrant" },
-  { text: "자기 몫은 뻔뻔하게 챙기고 싫은 말도 당당하게 하는 사람을 보면 유독 마음에 걸린다.", type: "good" },
-  { text: "실수해도 태연하게 넘기거나 대충 해 놓고도 당당한 사람을 보면 유독 마음에 걸린다.", type: "flawless" },
-  { text: "감정을 크게 드러내거나 응석을 부리는 사람을 보면 유독 피곤하고 거슬린다.", type: "observer" },
-  { text: "자기 이야기만 한참 하거나 관심을 당연하게 독차지하는 사람을 보면 유독 시큰둥해지고 마음에 걸린다.", type: "tyrant" },
-  { text: "'나를 먼저 챙기면 이기적인 사람이 될 것 같아' 하는 마음에, 내 몫을 뒤로 미룬다.", type: "good" },
-  { text: "'나 지금 좀 힘들어'라고 말하고 싶지만, 그 말이 약해 보일까 봐 삼킨다.", type: "flawless" },
-  { text: "'나 좀 안아 줘' '내 얘기 좀 들어 줘' 같은 말이 스치지만, 재빨리 지워 버린다.", type: "observer" },
-  { text: "사실은 나도 주인공 자리와 특별 대접을 받고 싶지만, 욕심내면 미움받을 것 같아 말하지 못한다.", type: "tyrant" }
+  {
+    "q": "약속 시간이 10분 넘었는데 친구에게 연락이 없을 때, 나는?",
+    "opts": [
+      {
+        "t": "\"나도 시간 맞춰 나왔는데…\" 하고 표정이 굳거나, 다음엔 나도 늦게 나와 보고 싶어진다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"왜 늦었는지\" 차분히 묻고, 자주 이러면 다음 약속 시간을 조정하면 된다고 정리한다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"바빴겠지, 나는 괜찮아\" 하며 웃어넘기지만 속으로는 서운함이 쌓인다.",
+        "k": "good"
+      },
+      {
+        "t": "\"아무 일 없는 얼굴로 있으려고\" 기다리는 동안 할 일을 꺼내 태연하게 보낸다.",
+        "k": "flawless"
+      }
+    ]
+  },
+  {
+    "q": "팀 회의에서 내가 준비한 아이디어를 동료가 자기 것처럼 설명하며 칭찬을 받을 때, 나는?",
+    "opts": [
+      {
+        "t": "겉으론 축하하는 척하지만, 나중에 \"그거 내가 정리한 거야\"라고 한 번쯤 티를 내고 싶어진다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"결과가 좋으면 됐지\" 하고 넘기면서도, 다음 자료는 내가 먼저 완벽하게 잡아 둬야지 싶어진다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"그 아이디어 좋아!\" 하고 같이 웃어 주지만 속에선 '내가 준비한 건데' 하는 서운함이 남는다.",
+        "k": "good"
+      },
+      {
+        "t": "누가 냈는지는 중요하지 않다며, 발표 내용에 틀린 부분이 없는지부터 차분히 살핀다.",
+        "k": "observer"
+      }
+    ]
+  },
+  {
+    "q": "내가 가고 싶어서 고른 식당인데, 친구가 '거긴 별로 같아'라며 다른 곳을 고를 때?",
+    "opts": [
+      {
+        "t": "\"왜 별로 같아?\" 하고 이유를 들어 본 뒤, 내 선택이 합리적이었는지 다시 따져 본다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"그러자\"고 말해 놓고, 그날 내내 \"난 그 집 가고 싶었는데\" 하는 표정이 은근히 나온다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"그럼 다른 곳 가자!\" 하고 내가 가고 싶었던 마음은 슬쩍 접는다.",
+        "k": "good"
+      },
+      {
+        "t": "\"아, 그렇구나\" 하고 재빨리 다른 대안을 찾아 분위기가 어색해지지 않게 정리한다.",
+        "k": "flawless"
+      }
+    ]
+  },
+  {
+    "q": "내 실수가 팀 모두에게 드러나고, 분위기가 잠깐 굳을 때?",
+    "opts": [
+      {
+        "t": "\"제가 빨리 수습할게요\" 하고 밤늦게까지 혼자 고치고, 힘들다는 말은 하지 않는다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"제가 아니었어요, 정말 미안해요\" 하고 계속 사과하며 동료들 기분까지 살핀다.",
+        "k": "good"
+      },
+      {
+        "t": "\"왜 이 실수만 나한테 부각되지?\" 하고 주변을 탓하거나, 다른 사람 실수는 왜 넘어가는지 마음에 걸린다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"원인이 뭐였는지\"부터 차분히 정리하고, 감정보다 재발 방지책을 적는다.",
+        "k": "observer"
+      }
+    ]
+  },
+  {
+    "q": "친구가 빌려 간 물건을 망가뜨리고 '미안, 나중에 고쳐 줄게'라고 말할 때?",
+    "opts": [
+      {
+        "t": "\"아니야, 신경 쓰지 마\" 하고 오히려 상대가 미안해하지 않게 안심시킨다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"수리할 수 있는 정도인지\" 견적이나 방법을 알아보고, 다음엔 빌려주지 않겠다고 담담히 정리한다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"진짜 실수인 척한 건가?\" 하고 상대 태도를 슬쩍 떠보고, 사과가 부족하면 은근히 몇 번 더 꺼낸다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"괜찮아, 내가 쓰다 보면 또 그러지 뭐\" 하고 웃어넘기지만, 집에 와서 다시 떠올리면 화가 난다.",
+        "k": "good"
+      }
+    ]
+  },
+  {
+    "q": "모임에서 내 이야기를 끊고 다른 사람이 자기 이야기만 한참 할 때?",
+    "opts": [
+      {
+        "t": "저 사람이 왜 저렇게 말이 많은지 멀리서 관찰하고, 내가 굳이 끼어들 필요는 없다고 정리한다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"아, 그래서 그랬구나\" 하고 그 사람 말을 잘 받아 주지만, 내 이야기는 뒤로 밀려 속이 답답하다.",
+        "k": "good"
+      },
+      {
+        "t": "\"난 괜찮아, 더 하고 싶은 말이 있나 보지\" 하고 별일 아닌 얼굴로 넘긴다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"내 이야기는 하나도 안 궁금한가\" 하는 서운함이 올라와 슬쩍 표정이 기죽는다.",
+        "k": "tyrant"
+      }
+    ]
+  },
+  {
+    "q": "내가 애써 준비한 선물에 상대가 기대만큼 기뻐하지 않을 때?",
+    "opts": [
+      {
+        "t": "\"마음에 안 들었나\" 싶어 \"내가 센스가 없었나 봐\" 하고 오히려 내 탓을 한다.",
+        "k": "good"
+      },
+      {
+        "t": "\"다음엔 더 확실히 맞는 걸 준비해야지\" 하고 그날 밤 더 나은 대안을 찾아본다.",
+        "k": "flawless"
+      },
+      {
+        "t": "취향 차이일 뿐이라고 담담히 정리하고, 감정은 크게 동요하지 않는다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"내 정성이 별거 아닌 건가\" 하는 서운함에 한동안 삐쳐 있게 된다.",
+        "k": "tyrant"
+      }
+    ]
+  },
+  {
+    "q": "이미 지쳐 있는데 누군가 나에게 부탁을 들어달라고 할 때?",
+    "opts": [
+      {
+        "t": "\"나한테 부탁할 거면 평소에 나를 챙겼어야지\" 하는 마음이 스치고, 들어주고도 표정이 굳는다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"어쩔 수 없지\" 하며 내 일을 미루더라도 부탁을 들어준다.",
+        "k": "good"
+      },
+      {
+        "t": "\"할 수 있어\" 하고 끝까지 해내고 나서, 왜 아무도 내 힘든 건 안 물어보는지 서운해진다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"내가 지금 할 수 있는 일인지\" 계산해서, 안 되면 짧게 거절한다.",
+        "k": "observer"
+      }
+    ]
+  },
+  {
+    "q": "대화 중에 누군가 나를 콕 집어 칭찬할 때?",
+    "opts": [
+      {
+        "t": "\"저는 별로 한 게 없어요\" 하고 멋쩍게 손사래 치며 공을 다른 사람에게 돌린다.",
+        "k": "good"
+      },
+      {
+        "t": "\"당연히 더 잘해야지\" 하고 겸손하게 넘기지만, 그 칭찬을 오래 기억하고 더 완벽해 보이려 한다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"그냥 해야 할 일을 했을 뿐\"이라며 담담하게 받아들이고, 큰 감정은 느끼지 않는다.",
+        "k": "observer"
+      },
+      {
+        "t": "꽤 기분이 좋아서, 다른 사람들도 나를 알아봐 줬으면 하는 마음이 은근히 올라온다.",
+        "k": "tyrant"
+      }
+    ]
+  },
+  {
+    "q": "연인이나 친구가 나 외에 다른 사람과 꽤 친하게 지내는 모습을 볼 때?",
+    "opts": [
+      {
+        "t": "\"둘이 친하면 좋지\" 하고 웃지만, 속에선 나도 더 챙겨 줬으면 하는 마음이 있다.",
+        "k": "good"
+      },
+      {
+        "t": "두 사람의 관계를 객관적으로 보고, 내가 과하게 신경 쓰는 건지 차분히 점검한다.",
+        "k": "observer"
+      },
+      {
+        "t": "왜 저 사람에게는 더 다정한지, 나는 덜 중요한 건지 계속 신경 쓰이고 서운함이 올라온다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"난 그런 걸로 흔들리지 않아\" 하며 태연한 척, 오히려 그 관계를 자연스럽게 묻는다.",
+        "k": "flawless"
+      }
+    ]
+  },
+  {
+    "q": "맡은 일이 생각보다 잘 안 풀려서 주변에서 '도와줄까?' 하고 물을 때?",
+    "opts": [
+      {
+        "t": "도움이 필요한 부분과 아닌 부분을 구분해서, 필요한 것만 짧게 요청한다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"진작 물어보지\" 하는 고마움과 서운함이 섞이고, 도와주는 사람 태도까지 눈에 걸린다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"금방 끝나요, 제가 할게요\" 하고 혼자 붙잡고, 도움을 받으면 지는 것 같은 기분이 든다.",
+        "k": "flawless"
+      },
+      {
+        "t": "\"아니 괜찮아, 내가 할게\" 하고 거절하지만, 누가 한 번 더 챙겨 줬으면 한다.",
+        "k": "good"
+      }
+    ]
+  },
+  {
+    "q": "SNS에서 다른 사람의 성취(승진, 여행, 발표 등)를 볼 때?",
+    "opts": [
+      {
+        "t": "\"나도 저만큼 해내야지\" 하고 부족한 부분을 체크리스트로 정리한다.",
+        "k": "flawless"
+      },
+      {
+        "t": "축하는 하는데 속으로는 왜 저 사람은 저렇게 잘 풀리는지 신경 쓰이고, 나도 저 자리에 서고 싶어진다.",
+        "k": "tyrant"
+      },
+      {
+        "t": "\"사는 단계가 다르지 뭐\" 하고 담담하게 넘기며, 굳이 비교하지 않으려 한다.",
+        "k": "observer"
+      },
+      {
+        "t": "\"와, 진짜 좋겠다\" 하고 축하하면서도, 나는 뭘 하고 있나 싶어 마음이 가라앉는다.",
+        "k": "good"
+      }
+    ]
+  }
 ];
 
-const CHOICES = [
-  { label: "전혀 아니다", score: 1 },
-  { label: "가끔 그렇다", score: 2 },
-  { label: "자주 그렇다", score: 3 },
-  { label: "거의 매일 그렇다", score: 4 }
-];
-
+// 유형 키 · 동점 시에는 이 표 순서를 우선순위로만 사용한다 (우열 아님)
 const ORDER = ["good", "flawless", "observer", "tyrant"];
-const PER_TYPE = 3, MIN_SCORE = 1, MAX_SCORE = 4;
-const NET_MAX = PER_TYPE * (MAX_SCORE - MIN_SCORE); // 9
 
 const TYPES = {
   good: {
     name: "착한 아이형",
-    icon: "🎀",
-    badge: "🎀 착한 아이 가면 · 자기주장 억압",
+    icon: "😇",
+    badge: "😇 착한 아이 가면 · 자기주장 억압",
+    tag: "웃으며 '괜찮아요' · 속으론 '나도 챙겨!'",
     color: "#e39e54",
     sub: "웃으며 '괜찮아요'라고 말하지만, 속에선 '나도 좀 챙겨!'라고 외치는 사람",
     desc: "누구에게나 친절하고 배려 깊은 대신, 정작 나의 화와 서운함은 늘 뒤로 밀려 있어요. 거절하지 못해서 들어준 일이 쌓일수록 웃는 얼굴 뒤에서 지침이 자라요.",
@@ -709,8 +1006,9 @@ const TYPES = {
   },
   flawless: {
     name: "무결점 가면형",
-    icon: "🪞",
-    badge: "🪞 무결점 가면 · 약함 숨김",
+    icon: "🎭",
+    badge: "🎭 무결점 가면 · 약함 숨김",
+    tag: "빈틈없는 완벽 · '도와줘'가 제일 어려운",
     color: "#b58cc0",
     sub: "빈틈없이 완벽해 보이지만, '도와줘' 한마디가 제일 어려운 사람",
     desc: "무엇이든 열심히 해내고 주변에서도 믿어 줘요. 그런데 \"힘들어\" \"모르겠어\"라는 말은 끝내 못 꺼내고, 실수할까 봐 혼자 짐을 다 들어요.",
@@ -725,6 +1023,7 @@ const TYPES = {
     name: "냉정한 관찰자형",
     icon: "🧊",
     badge: "🧊 냉정한 관찰자 · 감정 분리",
+    tag: "쿨하게 넘기는 척 · 사실 다 보고 있는",
     color: "#6ab0d1",
     sub: "다 쿨하게 넘기는 줄 알았는데, 사실 다 보고 있던 사람",
     desc: "감정에 휩쓸리지 않고 차분하게 상황을 정리하는 편이에요. 하지만 \"별일 아니야\" 하고 넘긴 마음들이 그대로 남아서, 가끔 이유 없이 축 처지곤 해요.",
@@ -739,6 +1038,7 @@ const TYPES = {
     name: "작은 폭군형",
     icon: "👑",
     badge: "👑 작은 폭군 · 인정·주인공 욕구",
+    tag: "양보하는 척 · 주인공이고 싶은",
     color: "#e87c69",
     sub: "'아무거나 괜찮아'라고 양보하지만, 속에선 나도 주인공이고 싶은 사람",
     desc: "싹싹하고 겸손해 보이지만, 관심의 중심에서 밀려나는 순간 속에서부터 질투와 서운함이 올라와요. 그 마음이 부끄러워서 더 아무것도 원하지 않는 척하게 돼요.",
@@ -751,11 +1051,12 @@ const TYPES = {
   }
 };
 
-// 안정형 결과 (최고 축 원점수 6점 이하 · 활성도 33% 이하)
+// 네 그림자가 3개씩 고르게 나온 '통합형' 결과
 const STABLE = {
   name: "통합형",
   icon: "🌿",
-  badge: "🌿 안정 · 그림자 통합 양호",
+  badge: "🌿 통합형 · 네 그림자가 고르게 균형",
+  tag: "가면과 그림자를 둘 다 내 편으로",
   color: "#58b395",
   sub: "가면과 그림자를 둘 다 내 편으로 데리고 다니는 상태",
   desc: "지금은 네 가지 그림자가 크게 치올라오는 축이 없어요. 화·약함·서운함·욕심이 올라올 때 그걸 부정하지 않고 \"내 마음이 이런 신호를 보내는구나\" 하고 알아차리고 있어요.",
@@ -780,33 +1081,31 @@ function comboKey(a, b) {
   return ORDER.indexOf(a) <= ORDER.indexOf(b) ? `${a}+${b}` : `${b}+${a}`;
 }
 
-// 3-3 채점 로직
+// 채점: 유형별 선택 수(0~12, 합계 12) → 최고 득점 유형이 메인 그림자
 function scoreShadow(ans) {
-  const sums = { good: 0, flawless: 0, observer: 0, tyrant: 0 };
-  QUESTIONS.forEach((q, i) => { sums[q.type] += ans[i]; });
-
-  const intensity = {};
-  ORDER.forEach(k => {
-    intensity[k] = Math.round(((sums[k] - PER_TYPE * MIN_SCORE) / NET_MAX) * 100);
+  const counts = { good: 0, flawless: 0, observer: 0, tyrant: 0 };
+  QUESTIONS.forEach((q, i) => {
+    const pick = ans[i];
+    if (pick >= 0 && q.opts[pick]) counts[q.opts[pick].k] += 1;
   });
 
-  // 최고 축 (동점 시 우선순위: good → flawless → observer → tyrant)
-  let topKey = ORDER[0];
-  ORDER.forEach(k => { if (sums[k] > sums[topKey]) topKey = k; });
-  const top = sums[topKey];
-  const netTop = top - PER_TYPE * MIN_SCORE;
-  const maxPct = Math.round((netTop / NET_MAX) * 100);
+  const percentages = {};
+  ORDER.forEach(k => { percentages[k] = Math.round((counts[k] / QUESTIONS.length) * 100); });
 
-  // 안정형(통합형): 최고 축 원점수 6점 이하 (활성도 33% 이하)
-  const isStable = netTop <= 0 || maxPct <= 33;
+  // 정렬: 선택 수 ↓ → 표 순서(동점 시 우선순위로만 사용)
+  const sorted = [...ORDER].sort((a, b) => counts[b] - counts[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
+  const topKey = sorted[0];
+  const topCount = counts[topKey];
+  const topPct = percentages[topKey];
+  const tied = ORDER.filter(k => counts[k] === topCount);
 
-  // 동점 처리 (혼합 그림자)
-  const tied = ORDER.filter(k => sums[k] === top);
-  const isMixed = !isStable && tied.length > 1;
+  // 네 그림자가 3개씩 완전히 고르면 통합형, 2~3개 동점이면 혼합 그림자 안내
+  const isStable = tied.length === ORDER.length;
+  const isMixed = !isStable && tied.length >= 2;
   const mixedSecondary = isMixed ? tied.find(k => k !== topKey) : null;
   const multi = !isStable && tied.length >= 3;
 
-  return { sums, intensity, topKey, top, netTop, maxPct, isStable, tied, isMixed, mixedSecondary, multi };
+  return { counts, percentages, sorted, topKey, topCount, topPct, tied, isStable, isMixed, mixedSecondary, multi };
 }
 
 function buildShareText(res) {
@@ -832,9 +1131,15 @@ function buildShareText(res) {
 }
 
 let idx = 0;
-let answers = new Array(QUESTIONS.length).fill(0);
+let answers = new Array(QUESTIONS.length).fill(-1);
 let lastResult = null;
 const $ = (id) => document.getElementById(id);
+
+function hexToRgba(hex, a) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
 
 function show(view) {
   ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
@@ -846,31 +1151,27 @@ function renderQ() {
   $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
   $("q-pct").textContent = `${pct}%`;
   $("q-fill").style.width = `${pct}%`;
-  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.q}`;
   $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
 
   const list = $("opt-list");
   list.innerHTML = "";
-  CHOICES.forEach(c => {
-    const on = answers[idx] === c.score;
+  q.opts.forEach((opt, j) => {
+    const on = answers[idx] === j;
     const b = document.createElement("button");
     b.type = "button";
     b.className = on ? "opt-btn selected" : "opt-btn";
     b.setAttribute("aria-pressed", on ? "true" : "false");
     const label = document.createElement("span");
     label.className = "opt-label";
-    label.textContent = c.label;
-    const score = document.createElement("span");
-    score.className = "opt-score";
-    score.textContent = c.score + "점";
+    label.textContent = opt.t;
     const check = document.createElement("span");
     check.className = "opt-check";
     check.setAttribute("aria-hidden", "true");
     check.textContent = "✓";
     b.appendChild(label);
-    b.appendChild(score);
     b.appendChild(check);
-    b.onclick = () => pickOption(b, c);
+    b.onclick = () => pickOption(b, j);
     list.appendChild(b);
   });
 }
@@ -880,12 +1181,12 @@ let pickLock = false;
 let pickToken = 0;
 const PICK_DELAY = 220;
 
-function pickOption(btn, choice) {
+function pickOption(btn, choiceIndex) {
   if (pickLock) return;
   pickLock = true;
   const token = ++pickToken;
   btn.blur();
-  answers[idx] = choice.score;
+  answers[idx] = choiceIndex;
   const all = $("opt-list").querySelectorAll(".opt-btn");
   for (let i = 0; i < all.length; i++) {
     const on = all[i] === btn;
@@ -925,9 +1226,18 @@ function showResult() {
       stable: res.isStable,
       mixed: res.isMixed,
       secondary: res.isMixed ? TYPES[res.mixedSecondary].name : null,
+      topCount: res.topCount,
+      tied: res.tied,
       at: new Date().toISOString()
     }));
   } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+  // 결과 상단 큰 심볼 배지
+  const sym = $("r-symbol");
+  sym.textContent = t.icon;
+  sym.style.setProperty("--c", t.color);
+  sym.style.setProperty("--glow", hexToRgba(t.color, 0.16));
+  sym.style.setProperty("--glow2", hexToRgba(t.color, 0.42));
 
   $("r-badge").textContent = res.isStable
     ? STABLE.badge
@@ -935,26 +1245,28 @@ function showResult() {
   $("r-title").innerHTML = res.isStable
     ? `지금은 「<span class="nb">${STABLE.name}</span>」`
     : `당신은 「<span class="nb">${t.name}</span>」`;
+  $("r-tag").textContent = t.tag;
+  $("r-tag").style.color = t.color;
   $("r-lead").textContent = t.sub;
   $("r-desc").textContent = t.desc;
 
-  $("r-pct").textContent = `${res.maxPct}%`;
+  $("r-pct").textContent = `${res.topPct}%`;
   const fill = $("r-fill");
-  fill.style.width = `${res.maxPct}%`;
+  fill.style.width = `${res.topPct}%`;
   fill.style.background = t.color;
   $("r-meter-sub").textContent = res.isStable
-    ? "통합형 — 네 그림자가 고르게 잠들어 있어요"
-    : t.sub;
+    ? `12문항 중 네 그림자가 3개씩 고르게 나왔어요`
+    : `12문항 중 ${res.topCount}개 선택 · ${t.name}`;
 
   const axes = $("r-axes");
   axes.innerHTML = "";
-  ORDER.forEach(k => {
+  res.sorted.forEach(k => {
     const tt = TYPES[k];
-    const isTop = !res.isStable && k === res.topKey;
+    const isTop = !res.isStable && res.tied.includes(k);
     axes.insertAdjacentHTML("beforeend", `
       <div class="axis-row${isTop ? " is-top" : ""}">
-        <div class="axis-head"><span>${tt.name}</span><span>${res.sums[k]} / 12점</span></div>
-        <div class="axis-track"><div class="axis-fill" style="width:${res.intensity[k]}%;background:${tt.color};"></div></div>
+        <div class="axis-head"><span>${tt.icon} ${tt.name}</span><span>${res.counts[k]} / 12 · ${res.percentages[k]}%</span></div>
+        <div class="axis-track"><div class="axis-fill" style="width:${res.percentages[k]}%;background:${tt.color};"></div></div>
       </div>`);
   });
 
@@ -966,7 +1278,7 @@ function showResult() {
     $("combo-title").textContent = combo.reading;
     $("combo-scene").textContent = `속마음 풍경 · ${combo.scene}`;
     $("mixed-note").classList.remove("hidden");
-    $("mixed-note").textContent = `「${TYPES[res.mixedSecondary].name}」도 나란히 높게 나왔어요. 두 그림자는 한 몸을 쓰는 경우가 많아요 — 먼저 「${t.name}」부터 읽고, 나머지 한쪽은 워크북 Day 7에서 함께 다뤄 보세요.`;
+    $("mixed-note").textContent = `「${TYPES[res.mixedSecondary].name}」도 나란히 높게 나왔어요. 두 그림자는 한 몸을 쓰는 경우가 많아요 — 먼저 「${t.name}」부터 읽고, 나머지 한쪽도 함께 살펴보세요.`;
   } else {
     comboBox.classList.add("hidden");
     $("mixed-note").classList.add("hidden");
@@ -982,7 +1294,7 @@ function showResult() {
     ul.appendChild(li);
   });
 
-  // 안정형(통합형)일 때는 워크북 안내 대신 유지 팁과 '4가지 그림자 유형 다 보기'를 보여 줌
+  // 통합형일 때는 워크북 안내 대신 유지 팁과 '4가지 그림자 유형 다 보기'를 보여 줌
   $("lbl-routine").textContent = res.isStable ? "유지 팁 한 가지" : "오늘 3분 그림자와 대화 연습";
   $("sell-box").classList.toggle("hidden", res.isStable);
   $("stable-note").classList.toggle("hidden", !res.isStable);
@@ -1036,7 +1348,7 @@ async function copyShareText() {
 
 $("btn-start").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   renderQ();
@@ -1047,7 +1359,7 @@ $("btn-start").onclick = () => {
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   show("view-intro");
