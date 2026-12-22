@@ -244,7 +244,7 @@
   .sell-box b { display: block; font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
   .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
-  .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-bottom: 6px; }
 
   .mini-type-card {
     background: var(--surface-2); border-radius: 14px;
@@ -275,7 +275,7 @@
   .page-foot {
     display: flex; flex-direction: column; gap: 10px;
     align-items: center; text-align: center;
-    margin-top: 20px;
+    margin-top: 20px; padding-bottom: 8px;
   }
   .back-link {
     display: inline-flex; align-items: center; gap: 6px;
@@ -301,7 +301,7 @@
     --muted: #3f3f46;
   }
   html, body { font-size: 17px; }
-  .wrap { max-width: 600px; padding: 22px 18px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 600px; padding: 22px 18px calc(64px + env(safe-area-inset-bottom)); }
   .top-nav a { font-size: 13.5px; }
   .brand { font-size: 13.5px; padding-bottom: 13px; margin-bottom: 20px; }
   .card { padding: 26px 22px; border-radius: 24px; }
@@ -385,7 +385,7 @@
   }
   .share-box {
     background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: 16px; padding: 15px 16px; margin-top: 16px;
+    border-radius: 16px; padding: 15px 16px 18px; margin: 16px 0 18px;
   }
   .share-box > b { display: block; font-size: 13.5px; margin-bottom: 8px; }
   .share-text {
@@ -401,7 +401,7 @@
   }
   .btn-copy:active { transform: scale(0.99); }
   .copy-status {
-    min-height: 19px; margin: 7px 0 0;
+    min-height: 19px; margin: 8px 0 0;
     font-size: 12.5px; font-weight: 700; color: var(--sage);
     text-align: center; word-break: keep-all;
   }
@@ -555,11 +555,9 @@
     border-radius: 50%;
     display: grid; place-items: center;
     font-size: 50px; line-height: 1;
-    background:
-      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
-      var(--surface-2);
-    border: 2px solid var(--c, var(--sage));
-    box-shadow: 0 0 0 6px var(--glow, rgba(95,201,154,0.16)), 0 0 30px var(--glow2, rgba(95,201,154,0.38));
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    box-shadow: none;
   }
   .result-hero .pill { margin-bottom: 10px; }
   .result-hero h1 { margin-bottom: 6px; }
@@ -657,13 +655,13 @@
   .cta-report {
     display: block; width: 100%;
     border: 0; border-radius: 15px;
-    background: linear-gradient(180deg, #F08E76 0%, #e87c69 55%, #DE705C 100%);
+    background: #e87c69;
     color: #1C0F0C;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
     line-height: 1.4; padding: 15px 12px;
     cursor: pointer;
-    box-shadow: 0 12px 26px rgba(232, 124, 105, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    box-shadow: none;
     transition: transform 0.12s ease, filter 0.12s ease;
     word-break: keep-all;
   }
@@ -683,10 +681,8 @@
     margin: 18px 0 0;
     padding: 18px 16px 16px;
     border-radius: 20px;
-    border: 1px solid rgba(232, 124, 105, 0.32);
-    background:
-      radial-gradient(80% 90% at 50% 0%, rgba(232, 124, 105, 0.14), transparent 70%),
-      linear-gradient(180deg, #1C232C 0%, #171C23 100%);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
     text-align: center;
   }
   .cta-box-head {
@@ -740,13 +736,13 @@
     position: relative; margin-top: 10px;
   }
   .lb-lead {
-    margin: 0 0 9px; font-size: 12.8px; line-height: 1.6; font-weight: 600;
+    margin: 0 0 7px; font-size: 12.8px; line-height: 1.6; font-weight: 600;
     color: #C7B6AA; word-break: keep-all;
   }
   .lb-body-blur {
-    max-height: 126px;
+    max-height: 60px;
     overflow: hidden;
-    padding: 3px 0 8px;
+    padding: 2px 0 4px;
     filter: blur(5.5px);
     -webkit-filter: blur(5.5px);
     transform: translateZ(0);
@@ -754,8 +750,8 @@
     user-select: none;
     -webkit-user-select: none;
     opacity: 0.82;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.35) 85%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.35) 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.40) 76%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.40) 76%, transparent 100%);
   }
   .lb-para {
     margin: 0 0 11px; font-size: 13.8px; line-height: 1.78;
