@@ -219,7 +219,7 @@
   .axis-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
   .axis-fill { height: 100%; border-radius: 999px; }
   .rx-box {
-    background: var(--sage-soft); border-left: 4px solid var(--sage);
+    background: var(--sage-soft); border: 1px solid var(--line);
     border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
     font-size: 15px; line-height: 1.68;
   }
@@ -450,7 +450,7 @@
   .meter-box { background: var(--surface); border-color: var(--line); }
   .meter-sub { color: var(--muted); }
   .axis-row.is-top .axis-head > span:first-child, .axis-row.is-top .axis-head span:first-child { color: var(--sage); }
-  .rx-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .rx-box { background: var(--surface); border-color: var(--line); color: var(--ink); }
   .rx-box b { color: var(--sage); }
   .routine-list { color: var(--ink); }
   .sell-box { background: var(--surface); border-color: #354150; }
@@ -469,16 +469,16 @@
   .desc-text { color: var(--ink); }
   .axis-badge { background: var(--sage-fill); color: #ffffff; }
   .axis-badge.sub { background: #566173; color: #ffffff; }
-  .light-box, .signal-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .light-box, .signal-box { background: var(--surface); border-color: var(--line); color: var(--ink); }
   .light-box b, .signal-box b { color: var(--sage); }
-  .warn-box { background: var(--surface); border-color: var(--line); border-left-color: var(--terra); color: var(--ink); }
+  .warn-box { background: var(--surface); border-color: var(--line); color: var(--ink); }
   .warn-box b { color: var(--terra); }
   .warn-box .link-line { color: var(--ink); }
   .warn-box a, .trio-box a { color: var(--sage); }
   .chip { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
   .wake-box { background: var(--sage-soft); border-color: var(--line); color: var(--ink); }
   .wake-box b { color: var(--sage); }
-  .trio-box { background: var(--surface); border-color: var(--line); border-left-color: var(--plum); color: var(--ink); }
+  .trio-box { background: var(--surface); border-color: var(--line); color: var(--ink); }
   .trio-box b { color: var(--plum); }
   .trio-box .link-line { color: var(--ink); }
   .sell-sep { background: var(--line); }
@@ -588,9 +588,7 @@
     font-size: 16px; line-height: 1.68; color: var(--ink);
     word-break: keep-all;
   }
-  .psy-box.is-proj { border-left: 4px solid var(--terra); }
   .psy-box.is-proj b { color: var(--terra); }
-  .psy-box.is-leak { border-left: 4px solid var(--gold); }
   .psy-box.is-leak b { color: var(--gold); }
   @media (max-width: 460px) {
     .psy-box { padding: 13px 14px; }
@@ -880,14 +878,12 @@
   }
   .light-box, .signal-box {
     background: var(--surface); border: 1px solid var(--line);
-    border-left: 4px solid var(--sage);
     border-radius: 12px; padding: 14px 16px; margin: 0 0 12px;
     font-size: 15.5px; line-height: 1.68; word-break: keep-all;
   }
   .light-box b, .signal-box b { display: block; font-size: 14px; color: var(--sage); margin-bottom: 8px; }
   .warn-box {
     background: var(--surface); border: 1px solid var(--line);
-    border-left: 4px solid var(--terra);
     border-radius: 12px; padding: 14px 16px; margin: 0 0 12px;
     font-size: 15.5px; line-height: 1.68; word-break: keep-all;
   }
@@ -907,7 +903,6 @@
   }
   .trio-box {
     background: var(--surface); border: 1px solid var(--line);
-    border-left: 4px solid var(--plum);
     border-radius: 12px; padding: 14px 16px; margin: 0 0 14px;
     font-size: 15.5px; line-height: 1.68; word-break: keep-all;
   }
@@ -936,6 +931,64 @@
   }
   .axis-badge.sub { background: var(--muted); }
 
+  /* ══════════════════════════════════════════════════════
+     5호 CHAPTER 01·02 무료 공개 카드 (4호 블러 챕터와 동일 골격)
+     ══════════════════════════════════════════════════════ */
+  .lb-freechip {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
+    color: #8FE0BC; background: rgba(95, 201, 154, 0.10);
+    border: 1px solid rgba(95, 201, 154, 0.32); white-space: nowrap;
+  }
+  .free-chapter { margin-top: 12px; }
+  .free-chapter .ch-body { margin-top: 12px; }
+  .ch-part + .ch-part {
+    margin-top: 15px; padding-top: 14px;
+    border-top: 1px solid #222A34;
+  }
+  .ch-head {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 0 9px; font-size: 13.5px; font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.45;
+    color: #5FC99A;
+  }
+  .ch-part.is-shadow .ch-head { color: #F08E70; }
+  .ch-line {
+    margin: 0; font-size: 15.5px; line-height: 1.72;
+    color: var(--ink);
+  }
+  .ch-link {
+    margin: 11px 0 0; font-size: 13.5px; line-height: 1.66;
+    color: var(--muted);
+  }
+  .ch-link a { color: var(--sage); font-weight: 700; text-decoration: none; }
+  .free-chapter .chips { margin: 0 0 10px; }
+  .free-chapter .routine-list {
+    list-style: none; margin: 2px 0 2px; padding: 0;
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 15.5px; line-height: 1.68; color: var(--ink);
+  }
+  .free-chapter .routine-list li {
+    position: relative; padding-left: 24px;
+  }
+  .free-chapter .routine-list li::before {
+    content: "\2713"; position: absolute; left: 0; top: 0;
+    font-size: 13px; font-weight: 800; color: var(--sage);
+  }
+
+  /* ── 고아 단어(한 단어만 단독 줄바꿈) 방지 ── */
+  h1, h2, h3, .lb-title, .hero-tag, .pill, .meta-box strong, .meta-box span,
+  .cta-box-head, .section-lbl, .ch-head, .lb-kicker, .lb-lockchip, .lb-freechip {
+    word-break: keep-all; text-wrap: balance;
+  }
+  p, li, .lead, .desc-text, .lb-lead, .lb-para, .ch-line, .ch-link,
+  .routine-list, .opt-btn, .q-text, .foot-note, .trust-line,
+  .intro-note, .disclaimer-box {
+    word-break: keep-all; text-wrap: pretty;
+  }
+  .result-hero .lead.res-oneline { text-align: center; word-break: keep-all; text-wrap: balance; }
+
 
 </style>
 </head>
@@ -953,12 +1006,12 @@
   <!-- 첫 화면 (원형 이름 비노출) -->
   <section id="view-intro" class="card">
     <span class="pill">2분 자가체크 · 12문항</span>
-    <h1>내가 반복해서 쓰는 캐릭터,<br>어떤 원형으로 움직이고 있을까?</h1>
+    <h1>내 안에<br>어떤 원형이<br>잠들어 있을까?</h1>
     <p class="lead">성격을 하나로 정의하지 않아요. 상황마다 반복해서 꺼내 쓰는 8가지 원형 중, 지금 나를 가장 크게 움직이는 주 원형 하나를 찾아봐요.</p>
     <div class="meta-grid">
       <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
       <div class="meta-box"><strong>8가지 원형</strong><span>내면의 인물</span></div>
-      <div class="meta-box"><strong>마주하는 방법</strong></div>
+      <div class="meta-box"><strong>심층분석</strong><span>결과카드 공유</span></div>
     </div>
     <button class="btn-main" id="btn-start" type="button">테스트 시작하기 →</button>
     <div class="disclaimer-box">이 테스트는 칼 융의 원형 이론에서 출발해 현대적으로 정리한 모델(캐롤 피어슨의 확장 모델 참고)을 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 사람을 진단해 단정하거나, 미래를 예언하거나, 특정 사람을 분석하는 데 쓰지 않아요. 원형은 고정된 성격이 아니라 지금 내가 자주 쓰는 패턴이에요. 결과는 지금의 내 마음을 비추는 거울로만 써 주세요.</div>
@@ -983,14 +1036,14 @@
 
   <!-- 결과 화면 -->
   <section id="view-result" class="card hidden">
-    <!-- ① 상단 · 무료 공개 구간 : 심볼 배지 → 제목 → 한 줄 카피 → 주 원형 온도 → 8원형 막대 → 원형 해설·빛·신호·사용법·5분 실행 -->
+    <!-- ① 상단 · 무료 공개 구간 : 심볼 배지 → 제목 → 한 줄 카피 → 주 원형 온도 → 8원형 막대 → 원형 해설 → CHAPTER 01 빛과 그림자 → CHAPTER 02 오늘의 5분 실행 -->
     <div id="teaserFree">
       <div class="result-hero">
         <div class="symbol-badge" id="r-symbol" aria-hidden="true">🔥</div>
         <span class="pill" id="r-badge"></span>
         <h1 id="r-title"></h1>
         <p class="hero-tag" id="r-tag"></p>
-        <p class="lead" id="r-lead"></p>
+        <p class="lead res-oneline" id="r-lead"></p>
       </div>
 
       <div class="meter-box">
@@ -1005,16 +1058,32 @@
       <div class="axis-list" id="r-axes"></div>
 
       <p class="desc-text" id="r-desc"></p>
-      <div id="r-light-wrap"></div>
-      <div id="r-warn-wrap"></div>
 
-      <div class="rx-box">
-        <b>🦦 수달 소장님의 원형 사용법</b>
-        <div id="r-rx"></div>
-      </div>
+      <!-- CHAPTER 01 · {원형}의 빛과 그림자 (무료 공개) -->
+      <section class="lb-chapter free-chapter" id="ch01" data-chapter="01">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker"><i></i>CHAPTER 01</p>
+            <span class="lb-freechip">무료 공개</span>
+          </div>
+          <h3 class="lb-title" id="r-ch01-title"></h3>
+        </header>
+        <div class="ch-body" id="r-ch01-body"></div>
+      </section>
 
-      <strong class="section-lbl" id="lbl-routine">오늘 5분 실행</strong>
-      <ul class="routine-list" id="r-routines"></ul>
+      <!-- CHAPTER 02 · 오늘의 5분 실행 (무료 공개) -->
+      <section class="lb-chapter free-chapter" id="ch02" data-chapter="02">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker"><i></i>CHAPTER 02</p>
+            <span class="lb-freechip">무료 공개</span>
+          </div>
+          <h3 class="lb-title" id="r-ch02-title">오늘의 5분 실행</h3>
+        </header>
+        <div class="ch-body">
+          <ul class="routine-list" id="r-routines"></ul>
+        </div>
+      </section>
     </div>
 
     <div class="lock-zone" id="lockZone"></div>
@@ -1329,7 +1398,7 @@ const TYPES = {
     lightLine: "어려운 일 앞에서 뒷걸음치기보다 먼저 나서는 힘.",
     trapKeys: ["승부욕", "번아웃", "약한 모습 못 보임"],
     trapLine: "쉬지 못하고 혼자 다 짊어진다. 도움을 요청하면 지는 것 같고, 약한 모습을 보이면 나라는 사람 전체가 흔들릴 것 같아 삼킨다.",
-    shadowLink: "무결점 가면형 · 작은 폭군형"
+    shadowLink: "숨겨진 폭군"
   },
   caregiver: {
     alias: "온기 돌보미",
@@ -1349,7 +1418,7 @@ const TYPES = {
     lightLine: "상대의 기분을 먼저 알아채고, 말하지 않아도 필요한 것을 챙기는 온기.",
     trapKeys: ["자기희생", "거절 못 함", "과잉책임"],
     trapLine: "남의 필요만 챙기다 내 마음·몸은 뒷전이 된다. “이기적이면 어쩌지” 하는 마음에 부탁을 다 들어주고, 나중에 혼자 지쳐 있다.",
-    shadowLink: "착한 아이형"
+    shadowLink: "부서진 의존자"
   },
   explorer: {
     alias: "새길 탐험가",
@@ -1369,7 +1438,7 @@ const TYPES = {
     lightLine: "새로운 곳과 새로운 방식 앞에서 눈이 반짝이는 힘.",
     trapKeys: ["도피성 이동", "지루함 못 견딤", "뿌리내리기 어려움"],
     trapLine: "싫증이 나면 “더 좋은 게 있을지도” 하며 바로 다음으로 옮겨 간다. 떠나는 걸 자유라고 느끼지만, 쌓아 둔 것과 곁을 자꾸 놓치게 된다.",
-    shadowLink: "냉정한 관찰자형"
+    shadowLink: "냉혹한 이기주의자"
   },
   sage: {
     alias: "꿰뚫는 현자",
@@ -1389,7 +1458,7 @@ const TYPES = {
     lightLine: "감정에 휩쓸리기보다 한 발 물러서서 전체를 보는 눈.",
     trapKeys: ["생각만 하다 멈춤", "냉소", "우유부단"],
     trapLine: "머리로는 다 알지만 정작 삶에서는 물러서게 된다. 완벽히 이해되기 전에는 움직이지 못하고, “다 소용없다”는 냉소로 새는 경우도 있다.",
-    shadowLink: "냉정한 관찰자형"
+    shadowLink: "냉혹한 이기주의자"
   },
   creator: {
     alias: "만드는 창조자",
@@ -1409,7 +1478,7 @@ const TYPES = {
     lightLine: "없는 것을 있는 것으로 만드는 힘.",
     trapKeys: ["완벽주의", "시작 못 함", "결과물=내 가치"],
     trapLine: "머릿속은 넘치는데 꺼내지 못하고, 조금 아쉬우면 아예 안 내놓는다. 결과물이 마음에 안 들면 “나는 재능이 없나 봐” 하고 나 전체를 깎아내린다.",
-    shadowLink: "무결점 가면형"
+    shadowLink: "가면 쓴 질투자"
   },
   ruler: {
     alias: "판 짜는 통치자",
@@ -1429,7 +1498,7 @@ const TYPES = {
     lightLine: "어수선한 상황을 구조로 잡고 우선순위를 정하는 힘.",
     trapKeys: ["통제욕", "다 내가 정해야 안심", "사람까지 통제"],
     trapLine: "다 내가 정하고 챙겨야 안심이 되고, 남에게 맡기면 불안해진다. “내가 안 하면 안 돼”가 쌓여 지치고, 곁을 숨 막히게 하기도 한다.",
-    shadowLink: "무결점 가면형 · 작은 폭군형"
+    shadowLink: "숨겨진 폭군"
   },
   harmonizer: {
     alias: "연결 조율자",
@@ -1449,7 +1518,7 @@ const TYPES = {
     lightLine: "사람들 사이의 공기를 먼저 읽고 어색함을 풀어 내는 힘.",
     trapKeys: ["눈치 보기", "내 목소리 숨김", "평균 속 안주"],
     trapLine: "“다들 괜찮아?”만 묻다 보면 정작 내 의견은 사라진다. 튀지 않으려고 참고, 평균에 맞추다 “내가 뭘 좋아하는지 모르겠다”는 공허함이 온다.",
-    shadowLink: "착한 아이형"
+    shadowLink: "부서진 의존자"
   },
   rebel: {
     alias: "틀 깨는 반항아",
@@ -1469,7 +1538,7 @@ const TYPES = {
     lightLine: "당연함을 의심하고 안 바뀌는 판에 변화를 만드는 힘.",
     trapKeys: ["반항이 습관", "무조건 반대", "소모적 분노"],
     trapLine: "안 바뀌는 판에 지쳐, 대안 없이 불만만 쌓일 때가 있다. 반대하는 것 자체가 정체성이 되어 버리면 정작 내가 원하는 것도 잃는다.",
-    shadowLink: "작은 폭군형"
+    shadowLink: "숨겨진 폭군"
   }
 };
 
@@ -2179,21 +2248,30 @@ function bindCommonEvents() {
 }
 
 
-function lightBoxHTML(t) {
-  return `<div class="light-box">
-    <b>${t.icon} ${t.alias}의 빛</b>
-    <div class="chips">${t.lightKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
-    <span>${t.lightLine}</span>
-  </div>`;
+function shadowLinkJosa(word) {
+  const last = word.charCodeAt(word.length - 1);
+  return (last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 > 0) ? "과" : "와";
 }
 
-function warnBoxHTML(t) {
-  return `<div class="warn-box">
-    <b>${t.icon} ${t.alias} — 과해지면 이런 신호가 와요</b>
-    <div class="chips">${t.trapKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
-    <span>${t.trapLine}</span>
-    <span class="link-line">이 신호는 4호 「${t.shadowLink}」과 닿아 있어요.<br><a href="shadow.html">4호 내면의 그림자 테스트 보기 →</a></span>
-  </div>`;
+function chapter01HTML(t) {
+  return `<div class="ch-part is-light">
+      <p class="ch-head">${t.icon} ${t.alias}의 빛</p>
+      <div class="chips">${t.lightKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+      <p class="ch-line">${t.lightLine}</p>
+    </div>
+    <div class="ch-part is-shadow">
+      <p class="ch-head">${t.icon} ${t.alias} — 과해지면 이런 신호가 와요</p>
+      <div class="chips">${t.trapKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+      <p class="ch-line">${t.trapLine}</p>
+      <p class="ch-link">이 신호는 4호 「${t.shadowLink}」${shadowLinkJosa(t.shadowLink)} 닿아 있어요.<br><a href="shadow.html">4호 내면의 그림자 테스트 보기 →</a></p>
+    </div>`;
+}
+
+// 요약문 마지막 두 단어를 한 줄에 묶어 ‘힘.’ 같은 고아 단어를 막는다
+function keepLastTwoWords(text) {
+  const esc = text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const i = esc.lastIndexOf(" ");
+  return i < 0 ? esc : esc.slice(0, i) + "&nbsp;" + esc.slice(i + 1);
 }
 
 function showResult(opts) {
@@ -2235,7 +2313,7 @@ function showResult(opts) {
   $("r-title").innerHTML = `당신의 원형은 「<span class="nb">${t.alias}</span>」`;
   $("r-tag").textContent = t.sub;
   $("r-tag").style.color = t.color;
-  $("r-lead").textContent = t.lightLine;
+  $("r-lead").innerHTML = keepLastTwoWords(t.lightLine);
 
   $("r-pct").textContent = `${res.topPct}%`;
   const fill = $("r-fill");
@@ -2256,13 +2334,11 @@ function showResult(opts) {
       </div>`);
   });
 
-  // 무료 공개 구간 — 풍성한 원형 해설 + 빛 + 과해질 때의 신호 + 사용법 + 오늘 5분 실행
+  // 무료 공개 구간 — 풍성한 원형 해설 + CHAPTER 01 빛과 그림자 + CHAPTER 02 오늘의 5분 실행
   $("r-desc").textContent = t.desc;
-  $("r-light-wrap").innerHTML = lightBoxHTML(t);
-  $("r-warn-wrap").innerHTML = warnBoxHTML(t);
-  $("r-rx").innerHTML = `<p>${t.rx}</p>`;
+  $("r-ch01-title").textContent = `${t.icon} ${t.alias}의 빛과 그림자`;
+  $("r-ch01-body").innerHTML = chapter01HTML(t);
 
-  $("lbl-routine").textContent = `오늘 5분 실행 · ${t.alias}`;
   const ul = $("r-routines");
   ul.innerHTML = "";
   t.routines.forEach(r => {
