@@ -502,18 +502,6 @@
     line-height: 1.4;
     color: var(--ink);
   }
-  .share-preview {
-    margin: 0;
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 13px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
   .share-btn {
     width: 100%;
     border: 0;
@@ -539,6 +527,143 @@
   }
   .share-toast.show { display: block; }
   .share-toast.err { color: var(--terra); }
+
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-23 · 1호 템플릿(7bd0a29) 결과 화면 통일
+     블러 잠금 티저 5챕터 · 웹 리포트 CTA · 순백 플랫 4:5 결과 카드 · 다시 하기 단독
+     ══════════════════════════════════════════════════════════════ */
+  :root { --accent: var(--sage); --accent-soft: var(--sage-soft); }
+
+  .btn {
+    appearance: none; width: 100%; border: none; border-radius: 16px;
+    padding: 14px 18px; font-family: inherit; font-size: 17.5px; font-weight: 700;
+    cursor: pointer; text-align: center; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-soft { background: #ffffff; color: var(--ink); border: 1px solid var(--line); }
+  .btn-sage { background: var(--sage); color: #ffffff; }
+  .row-2 { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+
+  /* ── 블러 잠금 챕터 01~05 — 순백·1px 테두리·24px 라운드 ── */
+  .lock-zone { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+  .lock-zone.hidden { display: none !important; }
+  .lb-chapter {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 22px 22px 18px;
+    word-break: keep-all;
+  }
+  .lb-headrow {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin: 0 0 8px;
+  }
+  .lb-kicker {
+    display: flex; align-items: center; gap: 6px; margin: 0;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--sage);
+  }
+  .lb-kicker i {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--sage); display: inline-block;
+  }
+  .lb-lockchip {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em;
+    color: var(--sage); background: var(--sage-soft); white-space: nowrap;
+  }
+  .lb-title {
+    margin: 0; font-family: 'Hahmlet', Georgia, serif;
+    font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .lb-body { margin-top: 10px; }
+  .lb-lead { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; font-weight: 600; color: var(--ink); }
+  .lb-body-blur {
+    max-height: 58px; overflow: hidden; padding: 2px 0 4px;
+    filter: blur(5.5px); -webkit-filter: blur(5.5px);
+    transform: translateZ(0); opacity: 0.85;
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.40) 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.40) 78%, transparent 100%);
+  }
+  .lb-para { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: var(--ink); word-break: keep-all; }
+  .lb-para:last-child { margin-bottom: 0; }
+
+  /* ── 하단 단일 결제 CTA — IMG_3951 문구 ── */
+  .cta-box {
+    margin-top: 16px;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1.5px solid var(--sage);
+    border-radius: 20px; padding: 18px 17px;
+    display: flex; flex-direction: column; gap: 10px;
+    word-break: keep-all;
+  }
+  .cta-box.hidden { display: none !important; }
+  .cta-box-head {
+    margin: 0; font-family: 'Hahmlet', Georgia, serif;
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink);
+  }
+  .cta-box-head small {
+    display: block; margin-top: 5px;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13px; font-weight: 600; line-height: 1.55; letter-spacing: 0; color: var(--muted);
+  }
+  .cta-box .lite-cta {
+    margin-top: 4px; background: var(--sage); color: #ffffff;
+    font-size: 16px; padding: 15px 10px; line-height: 1.4; border-radius: 15px;
+  }
+  .cta-box .lite-cta[data-type="none"] { font-size: 14.5px; letter-spacing: -0.02em; }
+  .cta-note {
+    margin: 2px 0 0; text-align: center; font-size: 12.5px; line-height: 1.55;
+    color: var(--muted); word-break: keep-all;
+  }
+
+  /* ── 내 결과 카드 — 바깥 중복 박스 없이 순백 플랫 4:5 PNG ── */
+  .share-box {
+    margin-top: 16px; background: transparent; border: 0; border-radius: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .result-card-preview {
+    display: block; width: 100%; height: auto;
+    border-radius: 14px; border: 1px solid var(--line); background: #ffffff;
+  }
+  .result-card-preview:not([src]) { display: none; }
+  .share-link-btn {
+    width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+    color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 700;
+    padding: 13px 16px; cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s; word-break: keep-all;
+  }
+  .share-link-btn:active { transform: scale(0.985); border-color: var(--sage); }
+  @media (hover: hover) { .share-link-btn:hover { border-color: var(--sage); color: var(--sage); } }
+
+  /* ── 만든 사람 카드 — Hahmlet 21px · 24px radius · 20px 22px 패딩 ── */
+  .author-card { border-radius: 24px; padding: 20px 22px; }
+  .author-top { gap: 14px; }
+  .author-avatar { width: 58px; height: 58px; }
+  .author-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 2px; }
+  .author-name { font-size: 21px; line-height: 1.35; }
+  .author-role { font-size: 15px; line-height: 1.55; margin-top: 2px; }
+  .author-chips { gap: 7px; margin-top: 14px; }
+  .author-chips span { font-size: 12.5px; padding: 5px 11px; }
+  .author-line { margin: 14px 0 0; font-size: 15px; line-height: 1.62; }
+
+  /* ── PDF 워크북 안내 카드 (결과 카드 밖 · 결과 카드와 18px 간격) ── */
+  .upsell-card {
+    margin-top: 18px; background: var(--surface); border: 1.5px solid var(--sage);
+    border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .upsell-card.hidden { display: none !important; }
+  .upsell-badge { font-size: 13px; font-weight: 700; color: var(--sage); }
+  .upsell-title {
+    margin: 0; font-family: 'Hahmlet', Georgia, serif;
+    font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35;
+  }
+  .upsell-desc { margin: 0; font-size: 15.5px; line-height: 1.62; color: var(--muted); }
+  .upsell-card .btn { margin-top: 2px; }
+
 </style>
 </head>
 <body>
@@ -605,39 +730,45 @@
     <strong style="font-size:14px; display:block; margin-bottom:8px;" id="lbl-routine">오늘 당장 5분 회복 루틴</strong>
     <ul class="routine-list" id="r-routines"></ul>
 
-    <section class="lite-teaser hidden" id="lite-teaser" aria-label="라이트 해부 리포트">
-      <h3 class="lite-title" id="lite-title"></h3>
-      <p class="lite-sub">A4 6쪽 PDF · 결제 즉시 다운로드</p>
-      <p class="lite-hook" id="lite-hook"></p>
-      <ul class="lite-toc" id="lite-toc"></ul>
-      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">리포트 열어보기 · 1,900원</a>
+    <!-- 1호 템플릿(7bd0a29): 블러 잠금 티저 5챕터 -->
+    <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
+
+    <!-- 하단 단일 결제 CTA (IMG_3951 문구) -->
+    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
+      <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,900원</a>
+      <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
 
-    <div class="sell-box" id="sell-box">
-      <span class="sell-badge">PDF 워크북</span>
-      <b>📘 「3단계 번아웃 리셋 워크북」</b>
-      <p>내 방전 유형에 맞춘 3단계 회복 루틴을 필요한 날, 조금씩 따라 해 볼 수 있는 A4 26쪽 PDF 워크북이에요.</p>
+    <!-- 📸 내 결과 카드 — 외곽 박스 없음 · 순백 플랫 4:5 PNG -->
+    <div class="share-box" id="share-card" aria-label="내 결과 카드">
+      <span class="share-kicker">📸 내 결과 카드</span>
+      <p class="share-title">이 결과를 카드로 저장하거나 링크로 나눠 보세요</p>
+      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
+      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="share-link-btn" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
+      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="row-2">
+      <button class="btn btn-soft" id="btn-retry" type="button">🔁 다시 하기</button>
     </div>
 
     <p class="stable-note hidden" id="stable-note">
-      지금은 특정 유형이 두드러지지 않아요. 요즘 유독 지치는 순간이 있다면 아래 <b>4가지 유형 다 보기</b>도 참고해 보세요.
+      지금은 특정 유형이 두드러지지 않아요. 요즘 유독 지치는 순간이 있다면, 이 테스트를 한 번 더 해 보며 지금의 리듬을 확인해 보세요.
     </p>
-    <button class="btn-ghost hidden" id="btn-all-types" style="margin-top:10px;">👀 4가지 유형 다 보기</button>
+
     <div class="all-types hidden" id="all-types-list"></div>
+  </section>
 
-    <div class="share-box" id="share-box">
-      <span class="share-kicker">결과 공유하기</span>
-      <p class="share-title">이 결과를 친구에게도 보여 주세요</p>
-      <p class="share-preview" id="share-preview"></p>
-      <button class="share-btn" id="btn-share" type="button">📋 공유 문구 복사</button>
-      <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
-    </div>
-
-    <div class="cta-stack">
-      <a class="cta-link cta-primary" id="cta-soon" href="index.html#book2">📘 워크북 자세히 보기</a>
-      <a class="cta-link cta-secondary" href="index.html#tests">← 마음경계 연구소 다른 테스트 보기</a>
-      <button class="btn-ghost" id="btn-retry">↻ 테스트 다시 해보기</button>
-    </div>
+  <!-- 판매처 안내 카드 (PDF 워크북) -->
+  <section class="upsell-card hidden" id="screen-upsell">
+    <div class="upsell-badge">📘 PDF 워크북</div>
+    <h3 class="upsell-title">3단계 번아웃 리셋 워크북</h3>
+    <p class="upsell-desc">
+      내 방전 유형에 맞춘 3단계 회복 루틴을 필요한 날, 조금씩 따라 해 볼 수 있는 A4 26쪽 PDF 워크북이에요.
+    </p>
+    <a class="btn btn-sage" href="index.html#book2" style="text-decoration:none">📘 워크북 자세히 보기 →</a>
   </section>
 
   <!-- 만든 사람 (저자 소개) -->
@@ -766,24 +897,11 @@ const STABLE = {
 // 라이트 해부 리포트 — 리틀리 판매 블럭 직링크
 // 링크 매핑 원본: handoffs/🛍️-리틀리-라이트-리포트-11종-등록/라이트리포트_11종_링크.json
 const LITE_REPORTS = {
-  heat: {
-    url: "https://litt.ly/moonbada_lab/sale/IddVCjj",
-    hook: "몸은 누웠는데 머리만 쉬지 못하는 이유, 알고 계세요?"
-  },
-  leak: {
-    url: "https://litt.ly/moonbada_lab/sale/SI90cXG",
-    hook: "사람을 챙기느라 내 배터리가 먼저 바닥나는 이유, 알고 계세요?"
-  },
-  numb: {
-    url: "https://litt.ly/moonbada_lab/sale/EaujDGA",
-    hook: "무덤덤한 게 괜찮은 게 아니라 마음이 건 비상 브레이크라는 거, 알고 계세요?"
-  },
-  low: {
-    url: "https://litt.ly/moonbada_lab/sale/Q1Q2Ggm",
-    hook: "해야 할 일은 겨우 해내는데, 집에 오면 씻을 힘조차 없는 이유, 알고 계세요?"
-  }
+  heat: { shortName: "과열형", url: "https://litt.ly/moonbada_lab/sale/IddVCjj", hook: "몸은 누웠는데 머리만 쉬지 못하는 이유, 알고 계세요?" },
+  leak: { shortName: "누전형", url: "https://litt.ly/moonbada_lab/sale/SI90cXG", hook: "사람을 챙기느라 내 배터리가 먼저 바닥나는 이유, 알고 계세요?" },
+  numb: { shortName: "무감각형", url: "https://litt.ly/moonbada_lab/sale/EaujDGA", hook: "무덤덤한 게 괜찮은 게 아니라 마음이 건 비상 브레이크라는 거, 알고 계세요?" },
+  low: { shortName: "저전력형", url: "https://litt.ly/moonbada_lab/sale/Q1Q2Ggm", hook: "해야 할 일은 겨우 해내는데, 집에 오면 씻을 힘조차 없는 이유, 알고 계세요?" }
 };
-
 const LITE_TOC = () => [
   "1. 내 에너지가 닳아 가는 순간과 실전 패턴",
   "2. 쉬어도 안 풀리는 이유와 숨은 오해",
@@ -791,7 +909,6 @@ const LITE_TOC = () => [
 ];
 
 const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/burnout.html";
-let lastShareText = "";
 function buildShareText(t) {
   return `🦦 마음경계 연구소 · 번아웃 유형 테스트\n나의 유형은 「${t.name}」\n${t.batSub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
 }
@@ -804,6 +921,7 @@ const $ = (id) => document.getElementById(id);
 function show(view) {
   ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
   $("author-card").classList.toggle("hidden", view !== "view-result");
+  $("screen-upsell").classList.toggle("hidden", view !== "view-result" || lastStable);
 }
 
 function renderQ() {
@@ -929,34 +1047,32 @@ function showResult() {
     ul.appendChild(li);
   });
 
-  // 안정형일 때는 워크북 안내 대신 유지 팁과 '4가지 유형 다 보기'를 보여 줌
-  // 라이트 해부 리포트 티저 — 해당 유형 리포트가 있을 때만 표시(안정형은 숨김)
+  // ── 1호 템플릿(7bd0a29) 결과 화면: 블러 티저 5챕터 + 웹 리포트 CTA + 4:5 결과 카드 ──
+  lastDetailKey = isStable ? "stable" : topKey;
+  lastScores = sums;
+  lastStable = isStable;
   const lite = isStable ? null : LITE_REPORTS[topKey];
-  const teaser = $("lite-teaser");
+  const ctaBox = $("cta");
+  const ctaBtn = $("lite-cta");
   if (lite) {
-    $("lite-title").textContent = `🔒 ${t.name} 심리 분석 리포트`;
-    $("lite-hook").textContent = lite.hook;
-    $("lite-toc").innerHTML = LITE_TOC().map(line => `<li>${line}</li>`).join("");
-    const cta = $("lite-cta");
-    cta.href = lite.url;
-    cta.dataset.type = topKey;
-    teaser.classList.remove("hidden");
+    ctaBtn.textContent = `🔓 ${lite.shortName} 웹 리포트 열기 · 1,900원`;
+    ctaBtn.href = lite.url;
+    ctaBtn.dataset.type = topKey;
+    $("cta-sub").textContent = CTA_SUB[topKey] || "";
+    ctaBox.classList.remove("hidden");
   } else {
-    teaser.classList.add("hidden");
+    ctaBox.classList.add("hidden");
+    ctaBtn.dataset.type = "";
   }
+  renderLockZone(lastDetailKey);
+  prepareResultCard(lastDetailKey);
 
   $("lbl-routine").textContent = isStable ? "가벼운 예방 루틴" : "오늘 당장 5분 회복 루틴";
-  $("sell-box").classList.toggle("hidden", isStable);
-  $("cta-soon").classList.toggle("hidden", isStable);
   $("stable-note").classList.toggle("hidden", !isStable);
-  $("btn-all-types").classList.toggle("hidden", !isStable);
-  $("all-types-list").classList.toggle("hidden", true);
+  $("all-types-list").classList.add("hidden");
   $("all-types-list").innerHTML = order.map(k =>
     `<div class="mini-type-card"><strong>${TYPES[k].badge} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].batSub}</div></div>`
   ).join("");
-
-  lastShareText = buildShareText(t);
-  $("share-preview").textContent = lastShareText;
 
   show("view-result");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -966,7 +1082,6 @@ $("btn-start").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pic
 $("btn-start").addEventListener("click", () => { if (typeof gtag === "function") gtag("event", "test_start", { test_name: "burnout" }); });
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
-$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
 $("lite-cta").addEventListener("click", () => {
   if (typeof gtag === "function") {
     gtag("event", "lite_report_click", {
@@ -995,37 +1110,389 @@ function legacyCopy(text) {
   return ok;
 }
 
-let shareToastTimer = null;
-async function copyShareText(text) {
-  let ok = false;
-  try {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      await navigator.clipboard.writeText(text);
-      ok = true;
+  // ── 블러 잠금 티저 (유형별 CHAPTER 01~05) ──
+  const TEASER = {"heat": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 과각성 · 잠들기 전 반추 · 휴식 죄책감 · 알림 경계 · 완벽 리허설 · 충전 실패.", "과열형 구조 3줄 — 1) 눕는 순간 머리가 켜진다 — 내일 할 일·지난 실수·답장하지 않은 메시지가 줄줄이 올라온다. 2) 쉬는 날에도 “이래도 되나” 하는 죄책감이 올라와, 쉼을 허락받지 못한다. 3) 생각만 굴리다 잠든다 — 몸은 쉬었는데 머리는 한숨도 쉬지 못한다.", "핵심 강점 3 — 놓치지 않는 준비성, 빠른 원인 파악, 책임감과 추진력.", "지치는 지점 3 — 꺼지지 않는 스위치, 충전이 안 되는 밤, 이름 없는 압박감."]}, {"no": "02", "title": "일상에서 배터리가 새는 3가지 장면", "lead": "아침·업무·퇴근 후 — 배터리가 새는 세 장면.", "paras": ["알람을 끄는 순간 — 겉으로는 “5분만 더… 어, 오늘 할 일 뭐 있지.” 속으로는 “눈 뜨기도 전에 이미 지각한 기분이다. 오늘 다 못 하면 어쩌지.” 일어나자마자 메신저와 할 일 목록부터 확인한다. 하루가 시작되기도 전에 뇌가 이미 풀가동이다.", "소파에 누웠을 때 — 겉으로는 “나 오늘 좀 쉬어야겠다…” 속으로는 “내일 회의에서 뭐라고 하지? 지난주에 한 말실수했다.” 몸은 눕는데 머리는 내일의 회의를 다시 연습한다. 좋아하던 영상도 10분을 못 넘긴다.", "주말 내내 쉬었을 때 — 겉으로는 “이래도 되나… 그래도 좀 쉬어야지.” 속으로는 “남들은 뭐 하면서 준비하고 있는데, 나만 뒤처지는 거 아닐까.” 알림 배지 하나에 마음이 다시 켜진다. 쉬는 날일수록 죄책감이 크고, 월요일이 더 무겁다."]}, {"no": "03", "title": "내가 쉬지 못하는 진짜 이유, 그리고 흔한 오해", "lead": "과열이 자동화된 이유와, 흔한 오해 세 가지.", "paras": ["신경계 과각성 — “몸은 쉬는데 뇌는 경계를 푼 적이 없다.” 위협이 끝났는데도 교감신경이 켜져 있으면, 누워도 생각과 심장이 뛴다. 쉼이 회복이 아니라 불안으로 바뀐다.", "정서적 소진 — 마슬라크 번아웃 3요인 중 첫 번째. 에너지가 바닥나면 뇌는 “하나라도 더 처리해야” 하고 빈틈을 채운다. 소진이 클수록 편히 쉬지 못한다.", "반추 · 억제 반동 — “생각을 멈추려 할수록 더 커진다.” 억누른 걱정은 밤에 다시 올라온다. 의지가 약해서가 아니라, 뇌가 미완성된 일을 계속 붙잡기 때문이다.", "흔한 오해 3 — “쉬면 쉴수록 더 나빠진다.”의 실제는 쉬어서 나빠지는 게 아니라, 신경계를 켜 둔 채 쉬어서 회복이 안 되는 것이다. 먼저 꺼 줘야 충전이 된다. “생각을 멈추면 된다.”의 실제는 생각은 멈추라고 할수록 더 선명해진다. 답은 멈추기가 아니라 종이에 꺼내 두기다. “나는 원래 계획을 다 불안해하는 사람이다.”의 실제는 지금은 계획과 불안이 닮은 얼굴을 하고 있을 뿐이다. 필요한 건 촘촘한 계획이 아니라, 오늘 밤 끌 수 있는 스위치 하나다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · “내일 9시의 나에게 위임” 메모 — 잠들기 전 걱정 꺼내 두기 — 잠자리에 들기 전, 머릿속에 떠오른 걱정과 할 일을 종이에 한 줄씩 3개만 적는다. 아래에 “내일 9시의 내가 확인한다” 한 줄을 쓰고 덮는다.", "처방 2 · 타이머 10분, 4초 들이쉬고 6초 내쉬기 — 몸의 온도부터 낮추기 — 타이머를 10분에 맞추고 따뜻한 물 한 잔을 손에 쥔다. 4초 들이쉬고 6초 내쉬기를 5회 한다. 남은 시간은 천천히 물을 마시며 호흡만 본다.", "처방 3 · 알림 하나만 2시간 끄기 — 스위치 하나를 직접 잠그기 — 오늘 나를 가장 자주 켜는 알림 하나를 고른다. 단톡방·메일·앱 배지 중 하나를 골라 2시간만 끈다.", "실전 한 문장 3 — “이건 내일 9시의 내가 판단한다. 지금은 덮는다.” / “쉬는 것도 오늘의 할 일이야. 지금은 쉰다.” / “지금은 해결할 시간이 아니야. 한 줄 적고 내일 보자.”"]}, {"no": "05", "title": "나의 배터리, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 아무것도 안 하고 쉬는 날이면 “이래도 되나” 하는 죄책감이나 초조함이 올라온다. ☐ 잠자리에 누워도 내일 할 일이나 실수 걱정이 계속 떠올라 푹 잔 느낌이 없다. ☐ 핸드폰 알림이나 메신저 배지가 떠 있으면 쉬는 중에도 마음이 놓이지 않는다. ☐ 좋아하던 영상·취미를 틀어도 끝까지 집중하지 못하고 다음 할 일을 떠올린다. ☐ “쉬어야지” 하면서도 쉬는 중에 할 일을 더 떠올리거나 계획을 다시 짠다.", "결과 읽기 — 0~1개 · 지금은 과열 신호가 비교적 낮다. 현재의 휴식 리듬을 그대로 믿어도 좋다. / 2~3개 · 과열형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 신경계가 제대로 쉬지 못하고 있다. 불면·불안·무기력이 2주 이상 이어지면 전문 상담이나 진료를 함께 고려해 본다."]}]}, "leak": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 관계 감정노동 · 눈치 보기 · 거절 못 함 · 분위기 수습 · 폐 끼침 걱정 · 혼자 삭이기.", "누전형 구조 3줄 — 1) 상대의 표정·말투가 내 일보다 먼저 들어온다 — “기분이 안 좋아 보이는데.” 2) 거절하지 못해 떠안고, 분위기를 맞추느라 “괜찮아요”가 먼저 나온다. 3) 집에 와서야 혼자 삭인다 — 사람을 만난 날일수록 더 지치고, 내 일은 밤에 남는다.", "핵심 강점 3 — 분위기를 읽는 촉, 관계의 윤활유, 곁에 있으면 편한 사람.", "지치는 지점 3 — 내 일은 늘 뒷순서, 떠안은 부탁의 뒷정산, 사람이 없는 날도 긴장."]}, {"no": "02", "title": "일상에서 배터리가 새는 3가지 장면", "lead": "아침·업무·퇴근 후 — 배터리가 새는 세 장면.", "paras": ["단톡방에 답장이 없을 때 — 겉으로는 “ㅎㅎ 괜찮아, 다들 바쁘지 뭐.” 속으로는 “내 말에 기분 상한 걸까? 두 시간째 아무도 답이 없다.” 읽씹이 아니어도 방금 보낸 문장을 다시 읽는다. 쓸데없이 “죄송해요”를 붙일까 고민한다.", "싫은 부탁을 받았을 때 — 겉으로는 “아… 네, 제가 할게요.” 속으로는 “지금은 진짜 아닌데… 거절하면 나한테 실망할까 봐.” 거절하는 에너지가 받아들이는 에너지보다 크게 느껴진다. 떠안은 일은 퇴근 뒤 혼자 처리한다.", "퇴근 후 소파에 앉았을 때 — 겉으로는 “오늘 별일 없었어.” 속으로는 “그 사람 표정이 끝까지 마음에 걸려. 내가 뭘 잘못했나.” 집에 와서도 오늘 만난 사람들의 얼굴을 한 명씩 복기한다. 몸보다 머리가 먼저 지친다."]}, {"no": "03", "title": "내가 먼저 바닥나는 진짜 이유, 그리고 흔한 오해", "lead": "눈치가 자동화된 이유와, 흔한 오해 세 가지.", "paras": ["정서적 소진 — 마슬라크 번아웃 3요인 중 첫 번째. “일”보다 “사람”에서 기운이 먼저 마른다. 마음 쓰는 관계는 업무량에 잘 드러나지 않고, 소진으로만 나타난다.", "신경계 과각성 — “분위기가 안 좋으면 내 안테나가 먼저 켜진다.” 작은 표정 변화를 위협으로 읽는 동안, 몸은 쉬어도 계속 긴장 상태를 유지한다.", "냉소 · 거리 두기 — 마슬라크 번아웃 3요인의 두 번째 얼굴. 계속 맞춰 주다 지치면, 어느 날 “알 게 뭐야” 하고 마음이 먼저 문을 닫는다.", "흔한 오해 3 — “내가 잘하면 표정은 나아지겠지.”의 실제는 상대의 기분은 대부분 그 사람의 하루에서 온다. 내가 맞춰 준다고 그 사람의 날이 바뀌지는 않는다. 표정은 내 성적표가 아니다. “거절하면 미움받는다.”의 실제는 한 번의 거절로 관계가 끊기지 않는다. 정말 멀어지는 건 거절이 아니라 말하지 않은 서운함이 쌓여서다. “나는 원래 착해서 참는 사람이다.”의 실제는 참는 건 착함이 아니라 오래 쓴 안전장치다. 그 장치를 쓰지 않아도 괜찮은 순간에 한 번씩 꺼 보는 게 회복이다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · 10초 보류 문장 — “확인해 보고 내일 말씀드릴게요” — 오늘 온 부탁 하나에 바로 “네” 대신 “확인해 보고 내일 말씀드릴게요.”라고 답한다. 거절도 수락도 아닌 10초의 유예 문장.", "처방 2 · 가장 지치는 알림 2시간 끄기 — 사람에게서 새는 길 잠그기 — 오늘 나를 가장 자주 긴장시키는 단톡방이나 연락처 하나를 고른다. 그곳의 알림만 2시간 끈다.", "처방 3 · “그건 내가 감당하기 어려워” — 짧게 거절하기 — 거절할 때 이유를 길게 설명하지 않고 한 문장만 말한다. “그건 내가 지금 감당하기 어려워. 미안해.”", "실전 한 문장 3 — “그건 내가 지금 감당하기 어려워. 미안해.” / “아까 그 말이 나는 조금 서운했어.” / “나 오늘 좀 지쳐서 내일 이야기하자.”"]}, {"no": "05", "title": "나의 배터리, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 일이나 과제보다 사람 표정 살피고 분위기 맞추는 데 기운이 훨씬 많이 빠진다. ☐ 도움이 필요한 순간에도 폐 끼칠까 봐 혼자 끌어안다 결국 더 지쳐 버린다. ☐ 싫은 부탁을 거절하지 못해 떠안고 나서, 혼자 삭이느라 밤에 더 피곤해진다. ☐ 답장을 보낼지 말지 고민하느라 보낸 문장을 여러 번 고쳐 쓴 적이 있다. ☐ 사람을 만난 날일수록 집에 와서 혼자 기운이 다 빠져 아무것도 못 한다.", "결과 읽기 — 0~1개 · 지금은 사람 사이에서의 소모가 비교적 적다. 현재의 거리 감각을 그대로 믿어도 좋다. / 2~3개 · 누전형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 타인을 향한 긴장이 오래 쌓였다. 위축·불안·우울이 2주 이상 이어지면 전문 상담이나 진료를 함께 고려해 본다."]}]}, "numb": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 감정 차단 · 무덤덤 · 성취감 저하 · 냉소 · 감각 둔화 · 보호 브레이크.", "무감각형 구조 3줄 — 1) 속상하고 화날 일이 쌓여도 — “어쩔 수 없지” 하고 그 자리에서 스위치를 내린다. 2) 짜증도 기대도 올라오지 않는다 — 잘해도 성취감이 없고, 좋아하던 영상도 금방 시들하다. 3) 하루가 그냥 지나가길 바란다 — 게으른 게 아니라, 마음이 스스로 보호막을 친 상태다.", "핵심 강점 3 — 감정에 휘둘리지 않는 침착함, 기대를 줄이는 힘, 자기 통제력.", "지치는 지점 3 — 기쁨도 같이 꺼진다, “그냥 하루가 지나간다”, 쌓여만 가는 신호."]}, {"no": "02", "title": "일상에서 배터리가 새는 3가지 장면", "lead": "아침·업무·퇴근 후 — 배터리가 새는 세 장면.", "paras": ["알람이 울렸을 때 — 겉으로는 “아, 그냥 일어나야지…” 속으로는 “왜 일어나야 하지. 그냥 이대로 있으면 안 되나.” 알람을 끄고 천장을 오래 본다. 씻고 밥 챙기는 사소한 일도 큰 숙제처럼 무겁다.", "칭찬을 들었을 때 — 겉으로는 “아, 감사합니다.” 속으로는 “그런가 보다. 잘해도 별로 달라지는 건 없는데.” 잘 해내도 성취감이 남지 않는다. 해야 할 일은 해내지만, 그 안에 의미가 잘 느껴지지 않는다.", "좋아하던 것을 틀었을 때 — 겉으로는 “그냥 볼 거 없나…” 속으로는 “예전엔 좋아했는데, 지금은 뭐가 재미있는지 모르겠다.” 좋아하던 영상·취미도 금방 시들하고 눕기만 한다. 멍하니 화면을 넘기다 잠든다."]}, {"no": "03", "title": "내 마음이 꺼져 버린 진짜 이유, 그리고 흔한 오해", "lead": "스위치가 내려간 이유와, 흔한 오해 세 가지.", "paras": ["냉소 · 거리 두기 — 마슬라크 번아웃 3요인 중 두 번째. “어차피 별로 달라지지 않아” 하고 마음이 거리를 둔다. 무심함은 기대를 접은 자리에서 온다.", "효능감 저하 — 마슬라크 번아웃 3요인 중 세 번째. 잘해도 “별 의미 없다”고 느끼는 상태다. 성취가 쌓여도 에너지로 바뀌지 않는다.", "과각성 뒤의 차단 — 정서적 소진이 오래 쌓이면 신경계는 문을 잠근다. 감각을 끄면 당장은 편하지만, 기쁨과 입맛·햇빛 같은 감각까지 함께 둔해진다.", "흔한 오해 3 — “나는 원래 무심한 사람이다.”의 실제는 성격이 차가워서가 아니라 너무 오래 참아서 꺼진 것이다. 예전에 좋아했던 것, 웃었던 일이 그 증거다. “그냥 쉬면 돌아온다.”의 실제는 무감각은 쉼만으로 잘 열리지 않는다. 필요한 건 큰 목표가 아니라 작은 감각 하나를 다시 켜는 일이다. “아무 느낌도 안 드니 괜찮은 걸 거다.”의 실제는 느낌이 안 드는 것 자체가 신호다. 감정은 보통 불편한 쪽부터 돌아온다. 짜증·서운함·눈물은 회로가 다시 켜지는 소리다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · 5분 감각 그라운딩 산책 — 휴대폰 없이, 온도만 느끼기 — 점심시간 5분, 휴대폰을 주머니에 넣고 밖이나 창가에서 걷는다. 햇빛의 온도, 바람의 결, 발바닥에 닿는 감각만 하나씩 짚는다.", "처방 2 · “가장 덜 싫었던 순간” 한 단어 — 좋았던 일이 아니어도 된다 — 하루가 끝나면 오늘 가장 덜 싫었던 순간 하나를 떠올려, ‘한 단어’로 적는다. “조금 시원”, “그냥 그럼”, “덜 지침”도 괜찮다.", "처방 3 · 몸이 편한 자세 하나 만들기 — 신호를 몸부터 켜기 — 하루 한 번, 목받침을 대거나 발을 올리거나 어깨를 내리는 것만 한다. “지금 몸이 조금 편해졌나?” 하고 한 번 물어본다.", "실전 한 문장 3 — “오늘은 좀 쉬고 싶어. 다음에 보자.” / “지금 안 되는 게 정상이야. 한 가지만 해 보자.” / “괜찮은 척 안 해도 돼. 지금 느껴지는 것 하나만 봐.”"]}, {"no": "05", "title": "나의 배터리, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 예전엔 속상하거나 화났을 일에도 요즘은 그냥 무덤덤하게 “어쩔 수 없지” 하고 넘긴다. ☐ 내가 하는 일이나 노력이 별 의미 없게 느껴지고, 잘 해내도 성취감이 거의 없다. ☐ 내 감정이 지금 슬픈 건지 화난 건지 잘 모르겠고, 그냥 얼른 하루가 지나가기만 바란다. ☐ 좋아하던 취미·영상을 틀어도 금방 시들하고 눕기만 한다. ☐ 씻거나 밥 챙겨 먹는 사소한 일상 루틴조차 큰 숙제처럼 무겁게 느껴진다.", "결과 읽기 — 0~1개 · 지금은 감정 회로가 비교적 잘 열려 있다. 현재의 감각을 그대로 믿어도 좋다. / 2~3개 · 무감각형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 마음이 오래 문을 잠근 채다. 무기력·무쾌감이 2주 이상 이어지면 전문 상담이나 진료를 함께 고려해 본다."]}]}, "low": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 정서적 소진 · 겉모습은 멀쩡 · 퇴근 후 방전 · 기본 루틴이 숙제 · 좋아하던 것도 시들 · 의지로 버티기.", "저전력형 구조 3줄 — 1) 해야 할 일은 어떻게든 해낸다 — 일·약속·집안의 ‘꼭 해야 하는 것’은 의지로 버틴다. 2) 문을 닫는 순간 꺼진다 — 집에 오면 씻고 밥 먹는 기본 동작조차 시작이 안 된다. 3) 좋아하던 것도 시들하다 — 취미·영상을 틀어도 금방 지겹고, 결국 눕기만 한다.", "핵심 강점 3 — 맡은 일은 해내는 끈기, 군더더기 없는 집중, 조용한 성실함.", "지치는 지점 3 — 26%의 배터리, 기본 동작이 숙제, 쉬어도 남는 피곤."]}, {"no": "02", "title": "일상에서 배터리가 새는 3가지 장면", "lead": "아침·업무·퇴근 후 — 배터리가 새는 세 장면.", "paras": ["알람을 끄는 순간 — 겉으로는 “……5분만 더. 아니, 일어나야지.” 속으로는 “눈 뜨는 것부터 일이다. 오늘 하루도 버틸 수 있을까.” 세수하고 밥 먹는 아침 루틴도 버겁다. 겨우 몸을 일으켜 하루를 ‘버티기 모드’로 시작한다.", "소파에 눕는 순간 — 겉으로는 “나 잠깐만 누울게…” 속으로는 “씻어야 하는데, 밥도 먹어야 하는데, 몸이 안 움직인다.” 가방을 내려놓고 눕는 순간 그대로 멈춘다. 씻고 밥 먹는 기본 루틴이 큰 숙제처럼 무겁다.", "주말 내내 쉬었을 때 — 겉으로는 “이번 주말엔 아무것도 안 해야지.” 속으로는 “쉬었는데 왜 아직도 피곤하지. 좋아하던 것도 재미없다.” 누워만 있어도 충전이 안 된다. 좋아하던 취미·영상을 틀어도 금방 시들해진다."]}, {"no": "03", "title": "내가 늘 저전력인 진짜 이유, 그리고 흔한 오해", "lead": "저전력이 자동화된 이유와, 흔한 오해 세 가지.", "paras": ["정서적 소진 — “마음의 연료가 먼저 바닥났다.” 마슬라크 번아웃 3요인 중 첫 번째. 감정 에너지가 마르면 몸은 겨우 돌아가지만, 집에 오면 기본 동작부터 멈춘다.", "밤 충전 실패 — “자도 잔 것 같지 않다.” 짧게 깬 잠과 늦게까지 남은 긴장이 겹치면 밤새 충전이 제대로 이뤄지지 않는다. 아침 배터리도 낮게 시작한다.", "하루치를 다 쓰는 방식 — “해내느라 전부 쓴다.” 의지로 버티는 시간이 길수록 저녁에 남는 기력은 없다. 저녁의 무기력은 게으름이 아니라 소진의 결과다.", "흔한 오해 3 — “의지가 약해서 그렇다.”의 실제는 저녁에 멈추는 건 게으름이 아니라 에너지가 실제로 바닥에 닿아서다. 더 조이면 더 빨리 꺼진다. “쉬면 금방 회복된다.”의 실제는 주말 내내 누워 있어도 밤잠이 충전되지 않으면 배터리는 차지 않는다. 필요한 건 누워 있는 시간이 아니라 제대로 꺼 두는 시간이다. “나는 원래 활력이 없는 사람이다.”의 실제는 해야 할 일은 해내는 사람이다. 남은 게 없어서 멈출 뿐이다. 자책 대신 충전하는 순서를 바꾸면 된다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · 퇴근 직후 15분 ‘전원 끄기’ — 어두운 방에서 눈 감고 눕기 — 집에 돌아오자마자 타이머를 15분에 맞춘다. 연락·집안일·씻기는 미루고, 불을 끈 어두운 방에서 눈을 감고 눕는다.", "처방 2 · 오늘 할 일 3개 중 1개만 남기기 — 과감히 내일로 넘기기 — 오늘 할 일을 3개만 적고, 가장 급하지 않은 1개에 줄을 긋는다. 옆에 “내일 아침에 한다”고 쓰고 덮는다.", "처방 3 · 가장 무거운 기본 동작, 절반만 하기 — 씻기·정리 문턱 낮추기 — 씻기·정리처럼 오늘 가장 무겁게 느껴지는 기본 루틴 하나를 고른다. 샤워는 5분으로, 설거지는 물에 담가 두기로 ‘절반’만 한다.", "실전 한 문장 3 — “지금은 15분만 꺼 둔다. 씻기는 그다음에.” / “오늘은 1개만 남기고, 나머지는 내일 아침에.” / “완벽하게 말고, 절반만. 절반도 한 거야.”"]}, {"no": "05", "title": "나의 배터리, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 퇴근 후나 주말에 좋아하던 취미·영상을 틀어도 금방 시들하고 눕기만 한다. ☐ 하루를 버티고 나면 누가 작은 말만 걸어도 대답할 기력이 남지 않는다. ☐ 씻거나 밥 챙겨 먹는 사소한 일상 루틴조차 큰 숙제처럼 무겁게 느껴진다. ☐ 해야 할 일은 해내지만, 끝내고 나면 너무 지쳐 나머지 하루는 거의 아무것도 못 한다. ☐ 주말 내내 쉬어도 월요일 아침이 여전히 버겁고, 기운이 찬 느낌이 없다.", "결과 읽기 — 0~1개 · 지금은 저전력 신호가 비교적 낮다. 현재의 휴식 리듬을 그대로 믿어도 좋다. / 2~3개 · 저전력형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 에너지가 오래 바닥에 닿아 있다. 무기력·불면·우울이 2주 이상 이어지면 전문 상담이나 진료를 함께 고려해 본다."]}]}};
+  const CTA_SUB = {"heat": "오늘 꺼지지 않은 그 알람 다음 이야기가 여기서 이어져요", "leak": "오늘 맞춰 준 그 마음 다음 이야기가 여기서 이어져요", "numb": "오늘 꺼 둔 그 스위치 다음 이야기가 여기서 이어져요", "low": "오늘 버틴 그 배터리 다음 이야기가 여기서 이어져요"};
+  let lastDetailKey = "heat";
+  let lastScores = null;
+  let lastStable = false;
+
+  function renderLockZone(key) {
+    const host = document.getElementById("lockZone");
+    const data = TEASER[key];
+    if (!data) {
+      host.innerHTML = "";
+      host.classList.add("hidden");
+      return;
     }
-  } catch (e) { ok = false; }
-  if (!ok) ok = legacyCopy(text);
-
-  const toast = $("share-toast");
-  toast.textContent = ok
-    ? "복사됐어요 ✓ 카톡·스레드에 붙여 넣어 보세요"
-    : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
-  toast.classList.toggle("err", !ok);
-  toast.classList.add("show");
-  clearTimeout(shareToastTimer);
-  shareToastTimer = setTimeout(() => { toast.classList.remove("show"); }, 3200);
-
-  if (ok) {
-    const btn = $("btn-share");
-    const label = btn.dataset.label || btn.textContent;
-    btn.dataset.label = label;
-    btn.textContent = "✓ 복사됐어요";
-    setTimeout(() => { btn.textContent = label; }, 2200);
+    host.classList.remove("hidden");
+    host.innerHTML = data.chapters.map(ch => `
+      <section class="lb-chapter" id="ch${ch.no}" data-chapter="${ch.no}">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker"><i></i>CHAPTER ${ch.no}</p>
+            <span class="lb-lockchip">🔒 잠김</span>
+          </div>
+          <h2 class="lb-title">${ch.title}</h2>
+        </header>
+        <div class="lb-body">
+          <p class="lb-lead">${ch.lead}</p>
+          <div class="lb-body-blur" aria-hidden="true">
+            ${ch.paras.map(p => `<p class="lb-para">${p}</p>`).join("")}
+          </div>
+        </div>
+      </section>`).join("");
   }
-  return ok;
-}
 
-$("btn-share").addEventListener("click", () => { copyShareText(lastShareText); });
+
+
+
+  // ══════════════════════════════════════════════════════
+  //  4:5 결과 카드 (1080×1350) — 6호 개성화 카드 레이아웃 · 1호 밝은 크림 톤
+  //  (상단 캡션 · 원형 심볼 · 「유형명」 · 한 줄 훅 · 키워드 칩 3 · 4가지 유형 강도)
+  // ══════════════════════════════════════════════════════
+  const CARD_W = 1080, CARD_H = 1350;
+  const CARD_CAPTION = "마음경계 연구소 · 2호 내 마음 배터리 테스트";
+  const CARD_FONT_UI = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  const CARD_FONT_SERIF = "'Hahmlet', 'Noto Serif KR', Georgia, serif";
+  const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif";
+  const CARD_TYPE_COLORS = {heat: "#a8482c", leak: "#9a6a12", numb: "#1f6f54", low: "#2f6f96"};
+  const CARD_TYPE_ICONS = {heat: "🔥", leak: "⚡", numb: "🧊", low: "🔋"};
+  const CARD_TYPE_TAGS = {heat: "휴식 실패 · 과각성 신호", leak: "관계 감정소모 신호", numb: "냉소 · 감정 차단 신호", low: "정서적 소진 신호"};
+  const CARD_ZERO = {heat: 0, leak: 0, numb: 0, low: 0};
+  const CARD_TYPE_NAMES = {heat: "과열형", leak: "누전형", numb: "무감각형", low: "저전력형"};
+  const CARD_CHIPS = {heat: ["과각성", "잠들기 전 반추", "휴식 죄책감"], leak: ["관계 감정노동", "눈치 보기", "거절 못 함"], numb: ["감정 차단", "무덤덤", "성취감 저하"], low: ["정서적 소진", "겉모습은 멀쩡", "퇴근 후 방전"], stable: ["충전 양호", "균형", "회복"]};
+  let cardState = null;
+
+  function cardRgba(hex, a) {
+    const h = hex.replace("#", "");
+    return `rgba(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}, ${a})`;
+  }
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function cardWrapText(ctx, text, maxWidth) {
+    const lines = [];
+    let cur = "";
+    for (const word of text.split(" ")) {
+      const next = cur ? `${cur} ${word}` : word;
+      if (ctx.measureText(next).width <= maxWidth) { cur = next; continue; }
+      if (cur) lines.push(cur);
+      if (ctx.measureText(word).width <= maxWidth) { cur = word; continue; }
+      let chunk = "";
+      for (const ch of word) {
+        if (chunk && ctx.measureText(chunk + ch).width > maxWidth) { lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      cur = chunk;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function cardFitFont(ctx, text, weight, families, start, min, maxWidth) {
+    let size = start;
+    while (size > min) {
+      ctx.font = `${weight} ${size}px ${families}`;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function cardInfoOf(key) {
+    if (key === "stable") {
+      return {
+        key: "stable", icon: "🔋", title: `「${STABLE.name}」`,
+        tag: "지금은 에너지가 안정적으로 유지되고 있어요",
+        chips: CARD_CHIPS.stable, color: "#1f6f54"
+      };
+    }
+    const t = TYPES[key];
+    return {
+      key: key, icon: CARD_TYPE_ICONS[key], title: `「${t.name}」`, tag: CARD_TYPE_TAGS[key],
+      chips: CARD_CHIPS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
+    };
+  }
+
+  function drawResultCard(canvas, key) {
+    const W = CARD_W, H = CARD_H;
+    const ctx = canvas.getContext("2d");
+    const info = cardInfoOf(key);
+    const accent = info.color;
+
+    ctx.clearRect(0, 0, W, H);
+    // 플랫 순백(#FFFFFF) 카드 + 얇은 1px 테두리(#E7E3D9)
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+
+    // 얇은 1px 프레임
+    ctx.strokeStyle = "#E7E3D9";
+    ctx.lineWidth = 1;
+    cardRoundRect(ctx, 40.5, 40.5, W - 81, H - 81, 44);
+    ctx.stroke();
+
+    // ① 상단 캡션 (가운데)
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.font = `700 28px ${CARD_FONT_UI}`;
+    ctx.fillStyle = accent;
+    ctx.fillText(CARD_CAPTION, 540, 110);
+
+    // ② 원형 심볼 배지 (그라데이션 없이 플랫 순백)
+    const cySym = 278, ringR = 100;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cardRgba(accent, 0.55);
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.stroke();
+
+    // ③ 큰 컬러 이모지
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `120px ${CARD_FONT_EMOJI}`;
+    ctx.fillText(info.icon, 540, cySym + 8);
+    ctx.textBaseline = "alphabetic";
+
+    // ④ 큰 제목 「유형명」
+    const titleSize = cardFitFont(ctx, info.title, 800, CARD_FONT_SERIF, 92, 46, 900);
+    ctx.font = `800 ${titleSize}px ${CARD_FONT_SERIF}`;
+    ctx.fillStyle = "#18181b";
+    ctx.fillText(info.title, 540, 514);
+
+    // ⑤ 한 줄 훅 (유형별 색)
+    let tagSize = 40;
+    ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+    let tagLines = cardWrapText(ctx, info.tag, 880);
+    while (tagLines.length > 2 && tagSize > 28) {
+      tagSize -= 2;
+      ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+      tagLines = cardWrapText(ctx, info.tag, 880);
+    }
+    const tagLineH = Math.round(tagSize * 1.5);
+    const tagFirstBaseline = 570 + tagSize;
+    ctx.fillStyle = accent;
+    tagLines.forEach((ln, i) => ctx.fillText(ln, 540, tagFirstBaseline + i * tagLineH));
+    const tagBottom = tagFirstBaseline + (tagLines.length - 1) * tagLineH + Math.round(tagSize * 0.3);
+
+    // ⑥ 키워드 칩 3개
+    let chipsCy = Math.min(tagBottom + 50, 782);
+    let chipFs = 28, chipPad = 22, chipGap = 14;
+    const chipH = 50;
+    let chipWidths = [], chipTotal = 0;
+    while (true) {
+      ctx.font = `700 ${chipFs}px ${CARD_FONT_UI}`;
+      chipWidths = info.chips.map(c => Math.ceil(ctx.measureText(c).width) + chipPad * 2);
+      chipTotal = chipWidths.reduce((a, b) => a + b, 0) + chipGap * (info.chips.length - 1);
+      if (chipTotal <= 900 || chipFs <= 20) break;
+      chipFs -= 2; chipPad -= 1; chipGap -= 1;
+    }
+    let chipX = 540 - chipTotal / 2;
+    info.chips.forEach((c, i) => {
+      ctx.fillStyle = cardRgba(accent, 0.10);
+      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.fill();
+      ctx.strokeStyle = cardRgba(accent, 0.42);
+      ctx.lineWidth = 1.5;
+      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.stroke();
+      ctx.fillStyle = "#18181b";
+      ctx.textBaseline = "middle";
+      ctx.fillText(c, chipX + chipWidths[i] / 2, chipsCy + 1);
+      chipX += chipWidths[i] + chipGap;
+    });
+    ctx.textBaseline = "alphabetic";
+
+    // ⑦ 4가지 배터리 유형 강도 (하단 URL·중복 푸터 없음)
+    const counts = lastScores || CARD_ZERO;
+    const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const total = QUESTIONS.length;
+    const ROW_STEP = 106;
+    let rowsTop = 870;
+    if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+    ctx.textAlign = "left";
+    ctx.font = `600 26px ${CARD_FONT_UI}`;
+    ctx.fillStyle = "#6b6b73";
+    ctx.fillText("4가지 배터리 유형 강도", 84, rowsTop - 26);
+
+    const barX = 84, barW = W - 168, barH = 14;
+    orderKeys.forEach((k, i) => {
+      const tt = TYPES[k];
+      const rowY = rowsTop + i * ROW_STEP;
+      const isTop = k === key;
+      const pct = Math.round((counts[k] / total) * 100);
+      ctx.textAlign = "left";
+      ctx.font = `700 32px ${CARD_FONT_UI}, ${CARD_FONT_EMOJI}`;
+      ctx.fillStyle = isTop ? "#18181b" : "#52525b";
+      ctx.fillText(`${CARD_TYPE_ICONS[k]} ${CARD_TYPE_NAMES[k]}`, barX, rowY + 30);
+      ctx.textAlign = "right";
+      ctx.font = `600 27px ${CARD_FONT_UI}`;
+      ctx.fillStyle = isTop ? CARD_TYPE_COLORS[k] : "#6b6b73";
+      ctx.fillText(`${counts[k]} / ${total} · ${pct}%`, W - 84, rowY + 30);
+      ctx.fillStyle = "#efeae0";
+      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.fill();
+      ctx.strokeStyle = "#e0dacd";
+      ctx.lineWidth = 1.5;
+      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.stroke();
+      if (pct > 0) {
+        ctx.fillStyle = CARD_TYPE_COLORS[k];
+        cardRoundRect(ctx, barX, rowY + 44, Math.max(barH, barW * pct / 100), barH, barH / 2); ctx.fill();
+      }
+    });
+
+    return {
+      key: key, title: info.title, caption: CARD_CAPTION,
+      titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
+      chips: info.chips, chipsCy: chipsCy, rowsTop: rowsTop, rowStep: ROW_STEP
+    };
+  }
+
+  function prepareResultCard(key) {
+    const img = document.getElementById("r-card-preview");
+    const state = {
+      key: key,
+      fileName: `burnout-result-${key}.png`,
+      canvas: document.createElement("canvas"),
+      blob: null, url: null, meta: null, readyPromise: null
+    };
+    state.canvas.width = CARD_W;
+    state.canvas.height = CARD_H;
+    if (cardState && cardState.url) { try { URL.revokeObjectURL(cardState.url); } catch (e) { /* 무시 */ } }
+    cardState = state;
+    window.__burnoutCard = state;
+
+    let resolveReady;
+    state.readyPromise = new Promise((resolve) => { resolveReady = resolve; });
+    const info = cardInfoOf(key);
+    const draw = () => {
+      if (cardState !== state) { resolveReady(state); return; }
+      try {
+        state.meta = drawResultCard(state.canvas, key);
+        state.canvas.toBlob((blob) => {
+          if (cardState !== state) { resolveReady(state); return; }
+          if (!blob) { resolveReady(state); return; }
+          state.blob = blob;
+          state.url = URL.createObjectURL(blob);
+          if (img) { img.src = state.url; img.alt = `${info.title} 결과 카드`; }
+          resolveReady(state);
+        }, "image/png");
+      } catch (e) {
+        console.error(e);
+        resolveReady(state);
+      }
+    };
+    if (document.fonts && document.fonts.load) {
+      const loads = [
+        document.fonts.load("800 92px Hahmlet", info.title + "과열형누전형무감각형저전력형"),
+        document.fonts.load("600 40px Pretendard", info.tag),
+        document.fonts.load("700 32px Pretendard", "4가지 배터리 유형 강도 " + info.chips.join(" ")),
+        document.fonts.load("600 26px Pretendard", "4가지 배터리 유형 강도")
+      ];
+      Promise.all(loads.map(p => p.catch(() => null)))
+        .then(() => (document.fonts.ready ? document.fonts.ready : null))
+        .catch(() => null)
+        .then(draw);
+    } else {
+      draw();
+    }
+  }
+
+  async function saveResultCard() {
+    const status = document.getElementById("copy-status");
+    const btn = document.getElementById("btn-save-card");
+    const state = cardState;
+    if (!state) return;
+    if (!state.blob && state.readyPromise) await state.readyPromise;
+    if (!state.blob) {
+      status.textContent = "이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요";
+      status.classList.add("show");
+      return;
+    }
+    const file = new File([state.blob], state.fileName, { type: "image/png" });
+    let shared = false;
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "마음경계 연구소 · 2호 내 마음 배터리 테스트",
+          text: buildShareText(lastDetailKey === "stable" ? STABLE : TYPES[lastDetailKey])
+        });
+        status.textContent = "공유 창을 열었어요 ✓";
+        status.classList.remove("err");
+        status.classList.add("show");
+        shared = true;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      shared = false;
+    }
+    if (shared) return;
+    try {
+      const a = document.createElement("a");
+      a.href = state.url;
+      a.download = state.fileName;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      status.textContent = "결과 카드가 저장됐어요 ✓";
+      status.classList.remove("err");
+      status.classList.add("show");
+      if (btn) {
+        btn.textContent = "결과 카드 저장됨 ✓";
+        setTimeout(() => { btn.textContent = "결과 카드 이미지 저장"; }, 2000);
+      }
+    } catch (e) {
+      status.textContent = "저장이 안 되면 카드를 길게 눌러 이미지를 저장해 주세요";
+      status.classList.add("show");
+    }
+  }
+
+  async function copyTestLink() {
+    const status = document.getElementById("copy-status");
+    const btn = document.getElementById("btn-copy-link");
+    let ok = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(SHARE_URL);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) ok = legacyCopy(SHARE_URL);
+    if (ok) {
+      status.textContent = "테스트 링크가 복사됐어요 ✓ 붙여 넣어 공유해 보세요";
+      status.classList.remove("err");
+      status.classList.add("show");
+      if (btn) {
+        btn.textContent = "🔗 링크 복사됨 ✓";
+        setTimeout(() => { btn.textContent = "🔗 테스트 링크 복사"; }, 1800);
+      }
+    } else {
+      status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;
+      status.classList.add("err", "show");
+    }
+  }
+
+  document.getElementById("btn-save-card").addEventListener("click", saveResultCard);
+  document.getElementById("btn-copy-link").addEventListener("click", copyTestLink);
+  window.__burnoutLive = {
+    SHARE_URL: SHARE_URL, CARD_W: CARD_W, CARD_H: CARD_H,
+    getCardState: () => cardState, cardInfoOf: cardInfoOf, drawResultCard: drawResultCard,
+    prepareResultCard: prepareResultCard, TEASER: TEASER, CTA_SUB: CTA_SUB
+  };
 </script>
 </body>
 </html>
