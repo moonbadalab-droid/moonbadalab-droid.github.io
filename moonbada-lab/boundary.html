@@ -803,6 +803,181 @@
   }
   .share-toast.show { display: block; }
   .share-toast.err { color: var(--accent); }
+
+  /* ══════════════════════════════════════════════════
+     2026-12-23 · 1호 블러 티저 · 웹 리포트 CTA · 4:5 결과 카드
+     ══════════════════════════════════════════════════ */
+
+  /* '오늘 바로 써먹는 한 마디' 제목–대사 사이 여백 축소 (8~10px) */
+  .script-block { margin-top: 14px; }
+  #lbl-script { margin-bottom: 0; }
+  #res-script { padding-top: 5px; padding-bottom: 14px; }
+
+  /* ── 블러 잠금 챕터 01~05 — 원본 카드(순백·1px 테두리·24px 라운드) 톤 그대로 ── */
+  .lock-zone { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+  .lock-zone.hidden { display: none !important; }
+  .lb-chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 22px 22px 18px;
+    word-break: keep-all;
+  }
+  .lb-headrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+  .lb-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+  .lb-kicker i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .lb-lockchip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    white-space: nowrap;
+  }
+  .lb-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .lb-body { margin-top: 10px; }
+  .lb-lead {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lb-body-blur {
+    max-height: 58px;
+    overflow: hidden;
+    padding: 2px 0 4px;
+    filter: blur(5.5px);
+    -webkit-filter: blur(5.5px);
+    transform: translateZ(0);
+    opacity: 0.85;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.40) 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.40) 78%, transparent 100%);
+  }
+  .lb-para {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .lb-para:last-child { margin-bottom: 0; }
+
+  /* ── 하단 단일 결제 CTA — IMG_3951 (6호 개성화) 웹 리포트 CTA 문구 · 1호 라이트 톤 ── */
+  .cta-box {
+    margin-top: 0;
+    background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    border: 1.5px solid var(--accent);
+    border-radius: 20px;
+    padding: 18px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    word-break: keep-all;
+  }
+  .cta-box-head {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .cta-box-head small {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0;
+    color: var(--text-dim);
+  }
+  .cta-box .lite-cta {
+    margin-top: 4px;
+    font-size: 16px;
+    padding: 15px 10px;
+    line-height: 1.4;
+  }
+  .cta-box .lite-cta[data-type="coaster"] { font-size: 14.5px; letter-spacing: -0.02em; }
+  .cta-note {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    word-break: keep-all;
+  }
+
+  /* ── 4:5 결과 카드 저장 · 테스트 링크 복사 ── */
+  .result-card-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .result-card-preview:not([src]) { display: none; }
+  .share-link-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    word-break: keep-all;
+  }
+  .share-link-btn:active { transform: scale(0.985); border-color: var(--accent); }
+  @media (hover: hover) {
+    .share-link-btn:hover { border-color: var(--accent); color: var(--accent); }
+  }
+
 </style>
 </head>
 <body>
@@ -863,18 +1038,27 @@
       <div class="insight-box" id="res-why"></div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block script-block">
       <div class="section-label" id="lbl-script">💬 오늘 바로 써먹는 한 마디</div>
       <div class="script-box" id="res-script"></div>
     </div>
 
-    <section class="lite-teaser hidden" id="lite-teaser" aria-label="라이트 해부 리포트">
-      <h3 class="lite-title" id="lite-title"></h3>
-      <p class="lite-sub">A4 6쪽 PDF · 결제 즉시 다운로드</p>
-      <p class="lite-hook" id="lite-hook"></p>
-      <ul class="lite-toc" id="lite-toc"></ul>
-      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">리포트 열어보기 · 1,900원</a>
+    <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
+
+    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
+      <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,900원</a>
+      <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
+
+    <div class="share-box" id="share-card" aria-label="내 결과 카드">
+      <span class="share-kicker">📸 내 결과 카드</span>
+      <p class="share-title">이 결과를 카드로 저장하거나 링크로 나눠 보세요</p>
+      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
+      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="share-link-btn" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
+      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
 
     <div class="row-2">
       <button class="btn btn-soft" id="btn-retry" type="button">🔄 다시 하기</button>
@@ -1205,20 +1389,23 @@
       c.classList.toggle("active", c.dataset.type === key);
     });
 
-    // 라이트 해부 리포트 티저 — 유형별로 갱신, 안정형은 숨김
+    // 블러 티저 챕터 5개 + 웹 리포트 CTA — 유형별로 갱신, 안정형은 숨김
+    lastDetailKey = key;
     const lite = LITE_REPORTS[key];
-    const teaser = document.getElementById("lite-teaser");
+    const ctaBox = document.getElementById("cta");
+    const ctaBtn = document.getElementById("lite-cta");
     if (lite) {
-      document.getElementById("lite-title").textContent = `🔒 ${lite.shortName} 심리 분석 리포트`;
-      document.getElementById("lite-hook").textContent = lite.hook;
-      document.getElementById("lite-toc").innerHTML = LITE_TOC().map(line => `<li>${line}</li>`).join("");
-      const cta = document.getElementById("lite-cta");
-      cta.href = lite.url;
-      cta.dataset.type = key;
-      teaser.classList.remove("hidden");
+      ctaBtn.textContent = `🔓 ${lite.shortName} 웹 리포트 열기 · 1,900원`;
+      ctaBtn.href = lite.url;
+      ctaBtn.dataset.type = key;
+      document.getElementById("cta-sub").textContent = CTA_SUB[key] || "";
+      ctaBox.classList.remove("hidden");
     } else {
-      teaser.classList.add("hidden");
+      ctaBox.classList.add("hidden");
+      ctaBtn.dataset.type = "";
     }
+    renderLockZone(key);
+    prepareResultCard(key);
   }
 
   function showResult() {
@@ -1226,7 +1413,8 @@
     elResult.classList.remove("hidden");
     elAuthor.classList.remove("hidden");
 
-    const sorted = Object.entries(computeScores()).sort((a, b) => b[1] - a[1]);
+    lastScores = computeScores();
+    const sorted = Object.entries(lastScores).sort((a, b) => b[1] - a[1]);
     const topKey = sorted[0][0];
     const topScore = sorted[0][1];
     const topPct = Math.round((topScore / QUESTIONS.length) * 100);
@@ -1305,6 +1493,400 @@
   document.getElementById("btn-toggle-all").addEventListener("click", () => {
     document.getElementById("all-types-list").classList.toggle("hidden");
   });
+
+  // ── 블러 잠금 티저 (유형별 CHAPTER 01~05) ──
+  const TEASER = {"sponge": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 과잉공감 · 선제 양보 · 자동 합리화 · 감정 흡수 · 사후 후회 · 지연된 울컥.", "스펀지형 구조 3줄 — 1) 상대의 표정·말투·한숨이 먼저 들어온다 — 0.5초 만에 “내가 뭘 잘못했나?”가 켜진다. 2) 내 기분은 뒤로 밀리고, “괜찮아~”가 자동으로 나온다. 3) 집에 와서야 서운함이 도착한다 — 만성 피로 · 이유 없는 울컥 · “다 내가 참으면 되는데”.", "핵심 강점 3 — 먼저 알아채는 공감, 관계의 완충재, 기댈 수 있는 안식처.", "지치는 지점 3 — 내 기분은 늘 뒷순서, “괜찮아” 뒤에 남는 피로, 어느 날 갑자기."]}, {"no": "02", "title": "일상 속 경계가 흔들리는 3가지 장면", "lead": "부탁·카톡·표정 — 경계가 흔들리는 세 장면.", "paras": ["부탁과 모임 초대가 들어올 때 — 겉으로는 “아… 네! 제가 할게요!” · “아무거나 좋아~” 속으로는 하기 싫은 건 아닌데, 지금은 아닌데… 거절하면 서운해할까 봐 일단 받았다. / “난 이게 좋은데, 네가 싫어하면 안 되니까.” 거절보다 수락이 먼저 나온다. 이유를 대느라 “미안해”를 세 번 붙이고, 메뉴·장소·할 일을 다 떠안고 나서 혼자 후회한다.", "카톡 답장이 늦을 때 — 겉으로는 “아무것도 아니야 ㅎㅎ” (아무것도 아닌 척) 속으로는 “왜 아직 안 읽지? 내가 어제 뭘 잘못했나.” 침묵을 ‘내 잘못’으로 읽고 머릿속 시나리오를 재생한다. 답장 한 글자에 심장이 내려앉는다.", "상대 표정이 어두워질 때 — 겉으로는 “괜찮아? 내가 뭐 잘못했어?” 속으로는 “저 사람 기분이 내 성적표 같다.” 한숨·표정을 0.5초 만에 감지하고, 내 기분보다 먼저 달래러 간다. 돌아오는 길엔 “같이” 지쳐 있다."]}, {"no": "03", "title": "내가 무너지는 진짜 이유, 그리고 흔한 오해", "lead": "참는 게 자동이 된 이유와, 흔한 오해 세 가지.", "paras": ["합리화 — “내가 참으면 끝나.” 그럴듯한 이유를 붙여 감정을 잠시 덮는다. 문제는 그 이유가 맞는 날보다 틀린 날이 훨씬 많다는 것.", "반동형성 — 속이 상할수록 목소리는 더 부드러워진다. “아니야, 괜찮아!”가 나오는 날일수록 거의 항상 괜찮지 않다.", "타인 감정 흡수 — 한숨이 내 가슴을 먼저 조여 온다. 상대의 기분이 내 기분 자리로 흘러들어와, 만나고 나면 “같이” 지친다.", "흔한 오해 3 — “내가 참으면 이 상황이 끝난다.”의 실제는 참아서 끝나는 건 그 순간의 불편함뿐이다. 서운함은 장부에 남아, 아주 작은 일에 뒤늦게 터진다. “상대가 기분이 나쁜 건 나 때문이다.”의 실제는 대부분의 기분은 나와 무관한 그 사람의 하루에서 온다. 상대의 표정은 내 성적표가 아니다. “거절하면 관계가 끝난다.”의 실제는 관계는 한 번의 거절로 끊기지 않는다. 정말 멀어지는 건 거절 때문이 아니라, 말하지 않은 서운함이 쌓여서다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · “잠깐 확인할게” 문장 — 거절 대신 5분 유예하기 — 부탁을 받으면 “지금 확인 좀 하고 5분 뒤에 알려줄게.”라고 말한다. 거절도 수락도 아닌 유예 문장.", "처방 2 · 답장 전 3초 — 내 기분 한 단어 적기 — 답장을 쓰기 전 메모에 `서운함` `지침` `화남` `괜찮음` 중 하나만 적는다. 보내는 문장은 그대로 보내도 된다.", "처방 3 · “아무거나 좋아” 대신 “난 이게 좋아” — 메뉴 하나 — 오늘 식사에서만큼은 내가 한 가지를 골라 말한다. “아무거나 좋아”가 입에서 나오려는 순간, “난 이게 좋아”로 바꾼다.", "실전 한 문장 3 — “그건 나는 안 하고 싶어. 너를 못 믿어서는 아니야.” / “그 부분은 내가 미안해. 이것도 나는 서운했어.” / “화난 마음 이해해. 나도 잠깐 정리하고 이야기하자.”"]}, {"no": "05", "title": "나의 경계, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 상대의 말투·표정·한숨 변화를 3초 안에 알아챈다. ☐ 부탁을 받으면 “싫다”보다 “어떻게 하지”가 먼저 떠오른다. ☐ “괜찮아”라고 말하고 나서, 집에 와서야 서운함이 올라온다. ☐ 혼자 있을 때 이유 없이 축 처지거나 울컥하는 순간이 있다. ☐ 갈등이 생기면 분위기를 푸는 쪽은 늘 나다.", "결과 읽기 — 0~1개 · 지금은 균형이 비교적 지켜지고 있다. 지금의 감각을 그대로 믿어도 좋다. / 2~3개 · 스펀지형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 내 감정을 돌보는 시간이 필요하다. 이유 없는 울컥·무기력이 2주 이상 이어지면 전문 상담을 함께 고려해 본다."]}]}, "clearwall": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 거절 알레르기 · 분위기 눈치 · 선제 웃음 · ‘별일 아니야’ · 지연된 폭발 · 일괄 정리.", "투명벽형 구조 3줄 — 1) 부탁이 오거나 분위기가 어려워지면 — 0.2초 만에 “내가 웃으면 되지”가 켜진다. 2) 입에서는 “응, 괜찮아~”가 먼저 나오고, 진짜 마음은 뒤로 밀려 보이지 않는 곳에 쌓인다. 3) 어느 날 아주 작은 일 하나에 선이 한꺼번에 무너진다 — 갑작스러운 약속 취소 · 답장 끊김 · 잠수.", "핵심 강점 3 — 빠른 분위기 수습, 함께 있으면 편한 사람, 갈등 없는 윤활유.", "지치는 지점 3 — 싫다는 말을 못 해서, 웃고 나면 이유 없는 짜증, 어느 날 갑자기."]}, {"no": "02", "title": "일상 속 경계가 흔들리는 3가지 장면", "lead": "부탁·카톡·표정 — 경계가 흔들리는 세 장면.", "paras": ["부탁과 모임 초대가 들어올 때 — 겉으로는 “아, 그거? 응! 내가 할게~” · “난 다 좋아! 어디든 상관없어~” 속으로는 오늘은 진짜 아닌데… 근데 남들은 다 바쁘다는데 나만 안 된다고 하면… / “나는 여기 가고 싶은데… 내가 말하면 다들 싫어할까 봐.” 거절 문장을 지어내느라 카톡을 20분 켰다 껐다 한다. 결국 “응 괜찮아~”를 보내고, 보내자마자 한숨이 나온다. 메뉴·장소·역할을 먼저 양보하고, 나중에 “왜 나만 정했어”라는 말에 혼자 상처받는다.", "카톡 답장이 늦을 때 — 겉으로는 “ㅎㅎ 아냐아냐 천천히 해~” (더 다정하게) 속으로는 내가 뭐 잘못 보냈나. 보낸 메시지를 처음부터 다시 읽어 본다. 서운함을 ‘괜찮은 척’으로 덮고, 대신 답장은 더 짧게·더 늦게 해서 조용히 복수한다. 상대는 그 의미를 모른다.", "상대 표정이 어두워질 때 — 겉으로는 “어, 뭐 잘못됐어? 하하, 분위기 뭐야~” (괜히 농담) 속으로는 내가 뭔가 했나. 빨리 분위기를 돌려 놓아야 해. 0.5초 만에 비위를 맞춰 공기를 바꿔 놓고, 정작 자기가 왜 그랬는지는 나중에야 안다. 상대의 어두운 표정이 내 몫의 짐으로 넘어온다."]}, {"no": "03", "title": "“괜찮아” 뒤에 무너지는 이유, 그리고 흔한 오해", "lead": "‘아니오’가 ‘괜찮아’로 바뀌는 이유와, 흔한 오해 세 가지.", "paras": ["억압 — “별일 아니야.” 서운함이 올라오는 순간을 ‘별일 아닌 일’로 덮어 버린다. 감정은 사라진 게 아니라, 못 본 채 쌓인다.", "반동형성 — 속이 상할수록 목소리는 더 밝아진다. “완전 괜찮아!”가 나오는 날일수록, 마음속엔 ‘정말 괜찮지 않음’이 크게 적혀 있다.", "수동 공격 — 말 대신 행동으로 ‘나 화났어’를 알린다. 직접 거절하지 못한 마음이 약속 당일 핑계, 늦은 답장, 갑작스러운 잠수로 새어 나온다.", "흔한 오해 3 — “웃으면서 넘기면 분위기가 편해진다.”의 실제는 편해지는 건 그 순간의 공기뿐이다. 내 선은 유리처럼 투명해서 상대 눈에는 보이지 않고, 다음에도 같은 부탁이 온다. “싫다고 말하면 이기적인 사람이 된다.”의 실제는 “아니오”는 이기심이 아니라 정보 제공이다. 선을 말해야 상대가 내 한계를 알고 피해 갈 수 있다. “싸우지 않은 게 관계를 지킨 것.”의 실제는 싸움을 미룬 것이지 없앤 게 아니다. ‘별일 아니야’로 쌓아 둔 장부는 아주 작은 일에 한꺼번에 청구된다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · “이번 주는 안 되는 날” 먼저 알리기 — 거절 전에 선을 꺼내 두기 — 부탁이 오기 전에, 이번 주 수요일은 안 된다고 한 줄 먼저 보낸다. “이번 주는 내 일정이 이미 꽉 차서 어렵고, 다음 주 수요일 이후면 가능할 것 같아!”", "처방 2 · “어려워. 다음 주엔 가능해.” — 짧은 거절 틀 하나 — 오늘 부탁 하나를 받으면 웃으며 넘기지 말고, `안 되는 것` + `가능한 시점` 두 조각으로만 답한다. 이유는 두 개까지.", "처방 3 · “별일 아니야” 대신 “조금 걸렸어” — 서운함 한 스푼 — 오늘 한 번, 마음에 걸린 일을 “화난 건 아니고, 아까 그 말에 나 조금 걸렸어.”라고 한 문장만 꺼낸다.", "실전 한 문장 3 — “이번 주는 내 일정이 이미 꽉 차서 어렵고, 다음 주 수요일 이후면 가능할 것 같아!” / “화난 건 아니야. 아까 그 말에 나 조금 걸렸어. 별일 아니면 넘어가도 좋아.” / “잠깐, 나 이거 좀 부담스러워. 다른 방법으로 할 수 있을까?”"]}, {"no": "05", "title": "나의 경계, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 싫다는 말이 목까지 올라왔는데, 웃음으로 넘긴 적이 있다. ☐ 약속을 잡아 놓고 “왜 잡았지” 하며 취소할 핑계를 고민한 적이 있다. ☐ “별일 아니야” 하고 넘긴 일이 며칠 뒤 엉뚱한 곳에서 터진 적이 있다. ☐ 남의 눈치를 보느라 내가 먹고 싶은 것·하고 싶은 것을 미뤄 왔다. ☐ 분위기가 어려워지면 갈등을 풀기보다 웃거나 그 자리를 피한다.", "결과 읽기 — 0~1개 · 지금은 선을 말하는 감각이 비교적 잘 지켜지고 있다. 지금의 감각을 그대로 믿어도 좋다. / 2~3개 · 투명벽형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 내 선을 말하는 연습이 필요하다. 부탁 하나를 오늘 짧게 거절해 보고, 참다가 한꺼번에 관계가 버거워지지 않게 해 보자."]}]}, "ironwall": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 선 긋기 마스터 · 사전 셔터 · 감정 격리 · 혼자 동굴 · 거리 측정 · 뒤늦은 아쉬움.", "철벽형 구조 3줄 — 1) 누군가 한 걸음 더 들어오면 — 0.2초 만에 “적당한 거리가 안전한데”가 켜진다. 2) 감정이 올라오기 전에 말을 줄이고 자리를 뜨고, “혼자 정리할 시간이 필요해”로 문을 닫는다. 3) 동굴 안에서 쉬는 줄 알았는데 — 혼자 곱씹다 나오고, 아무도 그 시간을 모른다.", "핵심 강점 3 — 흔들리지 않는 중심, 과잉을 부르지 않는 예의, 위기 때의 냉정함.", "지치는 지점 3 — 가까워질수록 드는 숨, 혼자 곱씹는 밤, “너는 속을 모르겠어”."]}, {"no": "02", "title": "일상 속 경계가 흔들리는 3가지 장면", "lead": "부탁·카톡·표정 — 경계가 흔들리는 세 장면.", "paras": ["부탁과 모임 초대가 들어올 때 — 겉으로는 “아… 그날은 좀 어려울 것 같아.” · “저는 그냥 듣고 있을게요.” 속으로는 내 시간이 먼저다. 근데 이유를 대긴 해야… 짧게 말하고 빨리 끝내자. / 끼어들면 엮이고, 엮이면 신경 쓸 일이 늘어난다. 거절은 빠르고 단호하다. 다만 그 뒤 미안함은 말하지 않은 채, 상대가 서운해할까 봐 답장을 늦춘다. 모임에선 편하게 웃다가, 일이 끝나면 가장 먼저 자리를 뜬다.", "카톡이 자꾸 물어올 때 — 겉으로는 “별거 아니야. 그냥 좀 피곤해서.” (두 글자로 줄인다) 속으로는 괜히 꺼내면 더 깊어지고, 더 깊어지면 감당이 안 돼. 지금은 닫아 두자. 답장이 점점 짧아지고 ‘읽음’만 남긴 채 대화창을 닫는다. 상대는 ‘화난 걸까, 나 때문일까’로 밤을 새는데, 나는 그 밤을 모른다.", "상대 표정이 어두워질 때 — 겉으로는 “…” (조용히 한 걸음 물러서서 지켜본다) 속으로는 물어보면 내가 감당해야 해. 괜히 건드리면 더 깊이 들어온다. 상대가 어두워지면 먼저 묻기보다 지켜보다 슬쩍 자리를 피한다. ‘내가 뭘 잘못했나’가 아니라 ‘내가 어디까지 맡아야 하나’를 먼저 묻는다."]}, {"no": "03", "title": "벽 안쪽에서 무너지는 이유, 그리고 흔한 오해", "lead": "닫는 게 안전해진 이유와, 흔한 오해 세 가지.", "paras": ["감정 격리 — “화난 것도 아니고, 그냥 정리할 게 있어.” 사건은 기억하는데 그때의 감정은 따로 떼어 둔다. 떼어 두면 덜 아프지만, 기쁨도 함께 떼어 놓는다.", "지성화 — “그건 이렇게 하면 돼.” 가슴이 아니라 해결책으로 답한다. “속상했어”를 “그 상황은 논리적으로 이래”로 바꿔 두면 마음이 들킬 일이 없다.", "회피 · 철수 — “나중에 얘기하자.” 불편해지면 자리를 뜨고 입을 닫는다. 그 순간은 버티지만, 미해결된 일은 다음 대화의 문턱을 더 높인다.", "흔한 오해 3 — “가까워지면 다시 아파진다.”의 실제는 거리는 상처를 막아 주지만 기쁨도 함께 가린다. 벽 안쪽에서 안전한 게 아니라, 그냥 닫혀 있는 것이다. “혼자 정리하는 게 제일 빠르다.”의 실제는 정리는 되지만, 그 시간 내내 상대는 ‘무슨 일이지’로 밤을 샌다. 혼자 있는 시간을 주는 것과 말없이 문을 닫는 것은 다르다. “표현하지 않으면 감정도 사라진다.”의 실제는 감정은 사라지지 않고 몸의 긴장과 거리로 남는다. 말하지 않은 서운함은 다음 사람에게 더 빨리 철벽을 세우게 한다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · 동굴에 들어가기 전에 “언제 나올지” 말하기 — 혼자 정리 + 복귀 시간 — 자리를 피하기 전에 한 문장만 남긴다. “화난 건 아니고, 혼자 정리할 시간이 조금 필요해서 그래. 생각 정리되면 저녁에 다시 이야기하자.”", "처방 2 · “별거 아니야” 대신 몸의 감각 한 단어 — 지성화에서 빠져나오기 — 감정이 안 잡히면 몸을 본다. 가슴이 조였는지, 턱이 굳었는지, 손이 찼는지. 한 가지만 말로 옮긴다. “아까 그 말에 나 가슴이 좀 조이더라.”", "처방 3 · 오늘 한 번, 벽을 1cm 낮추기 — 사실 옆에 기분 한 스푼 — 오늘 가까운 사람에게 있었던 일을 말할 때, 사실 뒤에 기분 한 문장을 붙인다. “회의가 길어졌어. 좀 지쳤어.”", "실전 한 문장 3 — “화난 건 아니고, 혼자 정리할 시간이 조금 필요해서 그래. 생각 정리되면 저녁에 다시 이야기하자.” / “나 표현을 잘 안 하는 편이라서, 아까 그 말이 나한테는 좀 아팠어. 싸우자는 건 아니야.” / “나 천천히 가까워지는 스타일이야. 내 속도만 이해해 주면 고마워.”"]}, {"no": "05", "title": "나의 경계, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 힘들 때 누군가에게 말하기보다 혼자 정리하는 게 편하다. ☐ 상대가 내 개인 시간·공간을 물으면 슬슬 숨이 막힌다. ☐ 감정이 격해지면 말을 멈추고 자리를 피하거나 답장을 끊는다. ☐ “난 괜찮아”라고 말해 놓고 밤에 혼자 곱씹는다. ☐ 가까워지기 전에 “어차피 잘 안 맞을 거야” 하고 미리 마음을 접어 본 적이 있다.", "결과 읽기 — 0~1개 · 지금은 가까운 사람에게 문을 열어 두는 감각이 비교적 잘 지켜지고 있다. 지금의 속도를 믿어도 좋다. / 2~3개 · 철벽형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 혼자만의 벽이 너무 두꺼워졌을 수 있다. 안전한 한 사람에게 ‘혼자 정리할 시간’과 ‘돌아올 시간’을 함께 말해 보자. 외로움이 2주 이상 이어지면 전문 상담을 함께 고려해 본다."]}]}, "coaster": {"chapters": [{"no": "01", "title": "한눈에 보는 나", "lead": "키워드와 강점, 지치는 지점을 한눈에.", "paras": ["핵심 키워드 — 온도 민감형 · 답장 확인 · 즉각 반응 · 흑백 온도 · 항의 카톡 · 안정감 갈증.", "롤러코스터형 구조 3줄 — 1) 답장·말투·이모티콘이 조금만 달라져도 — 0.2초 만에 “혹시 마음이 식었나?”가 켜진다. 2) 불안이 올라오면 확인하고 싶어서 장문 카톡 · 연락 · 질문이 이어진다. 3) 다정한 한 마디에 세상이 다시 따뜻해진다 — 하루가 상대의 온도계로 오르내린다.", "핵심 강점 3 — 온전한 몰입, 빠른 눈치, 풍부한 애정 표현.", "지치는 지점 3 — 답장을 기다리는 시간, 장문 카톡 뒤의 후회, 어제와 오늘의 온도 비교."]}, {"no": "02", "title": "일상 속 경계가 흔들리는 3가지 장면", "lead": "부탁·카톡·표정 — 경계가 흔들리는 세 장면.", "paras": ["부탁과 모임 초대가 들어올 때 — 겉으로는 “응! 나 갈게~” · “나도 같이 가도 돼? 어디 가는데?” 속으로는 안 나가면 둘이 멀어질 것 같아. 지금 안 보면 나를 잊을지도 몰라. / 나만 빠지는 건가? 다른 사람이랑 더 친해지면 어떡하지. 피곤해도 약속을 잡는다. 그런데 지쳐서 나가면 “나랑 있는 거 재미없나?” 하고 상대 표정을 살핀다. 누가 누구와 다정하게 이야기하는지 계속 신경 쓰이고, 집에 와서도 그 장면을 재생한다.", "카톡 답장이 늦을 때 — 겉으로는 “바빠?ㅎㅎ” → “일하는 중이야? 나 잘못했어?” 속으로는 읽고도 안 답한 건가. 어제보다 말투가 짧은데. 내가 뭘 잘못했지. 한 시간 안에 카톡을 여러 번 보내고 대화창을 5분마다 연다. 답이 오면 반가운 마음보다 서운함이 먼저 올라와 “이제야 보네”가 나간다.", "상대 표정이 어두워질 때 — 겉으로는 “왜 저래… 나 때문인가?” (하루 종일 물어본다) 속으로는 혹시 마음이 식었나. 아까 내가 한 말 때문인가. 표정 하나를 ‘거절 신호’로 크게 읽는다. 궁금증을 못 참고 “나한테 화난 거 있어?”를 몇 번이고 확인한다. 확인이 끝나도 불안은 잘 내려가지 않는다."]}, {"no": "03", "title": "온도에 흔들리는 진짜 이유, 그리고 흔한 오해", "lead": "확인하지 않으면 불안한 이유와, 흔한 오해 세 가지.", "paras": ["행동화 — “지금 당장 풀어야 해.” 불안을 말로 정리하기 전에 장문 카톡·전화·확인 질문으로 먼저 쏟아낸다. 쏟고 나면 잠깐 괜찮다가, 더 큰 후회가 온다.", "흑백사고 — “어제는 100점, 오늘은 0점.” 다정한 날엔 세상이 다 따뜻하고, 말투 하나에 ‘마음이 식었나’로 간다. 온도의 중간이 없다.", "항의 행동 — “나 신경 쓰이지 않아?” 확인받고 싶어서 일부러 서운한 티를 내거나 시험해 보는 질문을 던진다. 돌아오는 반응까지 불안으로 읽는다.", "흔한 오해 3 — “답장이 늦으면 마음이 식은 것이다.”의 실제는 대부분은 회의, 운전, 배터리, 그냥 졸음이다. 상대의 속도는 내 가치의 체온계가 아니고, 내 마음의 온도계도 아니다. “확인하면 불안이 가라앉는다.”의 실제는 확인은 1분쯤 괜찮게 해 주다가, 다음엔 더 작은 신호까지 기다리게 만든다. 확인하는 만큼 불안의 기준선이 올라간다. “더 붙어 있어야 관계가 안 끊긴다.”의 실제는 조여 오는 손은 상대를 숨 쉬게 두지 않는다. 안정감은 상대를 더 꽉 잡는 게 아니라, 내 안에 둥지를 만드는 데서 온다."]}, {"no": "04", "title": "오늘 바로 쓰는 3가지 미니 처방", "lead": "가장 끌리는 하나만, 오늘 한 번.", "paras": ["처방 1 · “기다리는 10분”에 손과 몸을 쓰기 — 확인 대신 몸을 움직이기 — 답장이 안 오면 타이머 10분을 켜고, 그동안 세수·스쿼트·설거지처럼 손이 바쁜 일 하나를 한다. 타이머가 울리기 전엔 대화창을 열지 않는다.", "처방 2 · 불안을 ‘질문’이 아니라 ‘부탁’으로 바꾸기 — “왜 안 읽었어?” 대신 — “왜 아직 안 읽었어?”가 나오려는 순간, 한 호흡 쉬고 “나 지금 좀 불안한데, 바쁘면 바쁘다고 한 마디만 해 줘.”로 바꾼다.", "처방 3 · 붙어 있는 30분을 나에게 떼어 주기 — 내 둥지를 만드는 시간 — 오늘 30분은 상대가 아니라 나를 위해 쓴다. 내 친구에게 카톡, 내 운동, 내 계획 한 가지. 상대와 있을 때도 “지금은 나 할 거 하고 있을게.”라고 미리 말해 둔다.", "실전 한 문장 3 — “방금 답장이 늦어서 잠깐 신경 쓰였는데, 바쁜 거지? 나는 이럴 때 미리 한 마디만 해 주면 마음이 훨씬 편해.” / “지금 내가 좀 불안해서 그런데, 화난 거 아니지? 한 번만 말해 주면 내가 정리할게.” / “지금 바로 얘기하면 내가 과하게 말할 것 같아. 30분만 정리하고 다시 통화하자. 피하는 거 아니야.”"]}, {"no": "05", "title": "나의 경계, 한눈에 체크하기", "lead": "지난 한 달을 떠올리며 다섯 줄 체크.", "paras": ["☐ 답장이 평소보다 늦으면 하루 종일 그 일이 신경 쓰인다. ☐ 상대의 말투·이모티콘·연락 빈도를 어제와 비교해 본 적이 있다. ☐ 불안하면 장문 카톡을 보내거나 전화를 계속 시도한다. ☐ 불안해서 약속을 억지로 잡거나, 멀어질까 봐 먼저 달려간다. ☐ 상대가 다정하면 세상이 반짝이고, 조금만 식으면 “마음이 식었나”로 걱정이 시작된다.", "결과 읽기 — 0~1개 · 지금은 내 리듬을 지키며 관계의 온도를 비교적 안정적으로 읽고 있다. 지금의 감각을 믿어도 좋다. / 2~3개 · 롤러코스터형 패턴이 일상에서 자주 켜지고 있다. 미니 처방 하나를 오늘부터. / 4~5개 · 불안에 내 하루를 많이 내어 주고 있다. 오늘 ‘나를 위한 30분’ 하나를 정해 보고, 불안이 잠을 못 이룰 만큼 이어지면 전문 상담을 함께 고려해 본다."]}]}};
+  const CTA_SUB = {"sponge": "오늘 참은 그 마음 다음 이야기가 여기서 이어져요", "clearwall": "오늘 웃으며 넘긴 그 다음 이야기가 여기서 이어져요", "ironwall": "오늘 닫아 둔 문 다음 이야기가 여기서 이어져요", "coaster": "오늘 흔들린 온도 다음 이야기가 여기서 이어져요"};
+  let lastDetailKey = "sponge";
+  let lastScores = null;
+
+  function renderLockZone(key) {
+    const host = document.getElementById("lockZone");
+    const data = TEASER[key];
+    if (!data) {
+      host.innerHTML = "";
+      host.classList.add("hidden");
+      return;
+    }
+    host.classList.remove("hidden");
+    host.innerHTML = data.chapters.map(ch => `
+      <section class="lb-chapter" id="ch${ch.no}" data-chapter="${ch.no}">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker"><i></i>CHAPTER ${ch.no}</p>
+            <span class="lb-lockchip">🔒 잠김</span>
+          </div>
+          <h2 class="lb-title">${ch.title}</h2>
+        </header>
+        <div class="lb-body">
+          <p class="lb-lead">${ch.lead}</p>
+          <div class="lb-body-blur" aria-hidden="true">
+            ${ch.paras.map(p => `<p class="lb-para">${p}</p>`).join("")}
+          </div>
+        </div>
+      </section>`).join("");
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  //  4:5 결과 카드 (1080×1350) — 6호 개성화 카드 레이아웃 · 1호 밝은 크림 톤
+  //  (상단 캡션 · 원형 심볼 · 「유형명」 · 한 줄 훅 · 키워드 칩 3 · 4가지 유형 강도)
+  // ══════════════════════════════════════════════════════
+  const CARD_W = 1080, CARD_H = 1350;
+  const CARD_CAPTION = "마음경계 연구소 · 1호 관계 경계선 테스트";
+  const CARD_FONT_UI = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  const CARD_FONT_SERIF = "'Hahmlet', 'Noto Serif KR', Georgia, serif";
+  const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif";
+  const CARD_TYPE_COLORS = { sponge: "#9a5a12", clearwall: "#2a6484", ironwall: "#a8482c", coaster: "#6f4a96" };
+  const CARD_TYPE_NAMES = { sponge: "스펀지형", clearwall: "투명벽형", ironwall: "철벽형", coaster: "롤러코스터형" };
+  const CARD_CHIPS = {
+    sponge: ["과잉공감", "감정 흡수", "선제 양보"],
+    clearwall: ["거절 알레르기", "분위기 눈치", "선제 웃음"],
+    ironwall: ["선 긋기 마스터", "사전 셔터", "감정 격리"],
+    coaster: ["온도 민감형", "답장 확인", "흑백 온도"],
+    stable: ["균형", "거리두기", "안정"]
+  };
+  let cardState = null;
+
+  function cardRgba(hex, a) {
+    const h = hex.replace("#", "");
+    return `rgba(${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}, ${a})`;
+  }
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function cardWrapText(ctx, text, maxWidth) {
+    const lines = [];
+    let cur = "";
+    for (const word of text.split(" ")) {
+      const next = cur ? `${cur} ${word}` : word;
+      if (ctx.measureText(next).width <= maxWidth) { cur = next; continue; }
+      if (cur) lines.push(cur);
+      if (ctx.measureText(word).width <= maxWidth) { cur = word; continue; }
+      let chunk = "";
+      for (const ch of word) {
+        if (chunk && ctx.measureText(chunk + ch).width > maxWidth) { lines.push(chunk); chunk = ch; }
+        else chunk += ch;
+      }
+      cur = chunk;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function cardFitFont(ctx, text, weight, families, start, min, maxWidth) {
+    let size = start;
+    while (size > min) {
+      ctx.font = `${weight} ${size}px ${families}`;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function cardInfoOf(key) {
+    if (key === "stable") {
+      return {
+        key: "stable", icon: STABLE.icon, title: `「${STABLE.name}」`,
+        tag: "안정형 · 지금의 균형이 이미 건강해요",
+        chips: CARD_CHIPS.stable, color: "#1f6f54"
+      };
+    }
+    const t = TYPES[key];
+    return {
+      key: key, icon: t.icon, title: `「${t.name}」`, tag: t.tag,
+      chips: CARD_CHIPS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
+    };
+  }
+
+  function drawResultCard(canvas, key) {
+    const W = CARD_W, H = CARD_H;
+    const ctx = canvas.getContext("2d");
+    const info = cardInfoOf(key);
+    const accent = info.color;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#f8f5ee";
+    ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(540, 278, 0, 540, 278, 860);
+    g.addColorStop(0, cardRgba(accent, 0.14));
+    g.addColorStop(0.46, cardRgba(accent, 0.05));
+    g.addColorStop(1, "rgba(248, 245, 238, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 얇은 프레임
+    ctx.strokeStyle = "rgba(24, 24, 27, 0.10)";
+    ctx.lineWidth = 2;
+    cardRoundRect(ctx, 40, 40, W - 80, H - 80, 44);
+    ctx.stroke();
+
+    // ① 상단 캡션 (가운데)
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.font = `700 28px ${CARD_FONT_UI}`;
+    ctx.fillStyle = accent;
+    ctx.fillText(CARD_CAPTION, 540, 110);
+
+    // ② 원형 심볼 배지
+    const cySym = 278, ringR = 100;
+    g = ctx.createRadialGradient(540, cySym, ringR * 0.25, 540, cySym, ringR * 1.75);
+    g.addColorStop(0, cardRgba(accent, 0.18));
+    g.addColorStop(1, cardRgba(accent, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(540, cySym, ringR * 1.75, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cardRgba(accent, 0.55);
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.stroke();
+
+    // ③ 큰 컬러 이모지
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `120px ${CARD_FONT_EMOJI}`;
+    ctx.fillText(info.icon, 540, cySym + 8);
+    ctx.textBaseline = "alphabetic";
+
+    // ④ 큰 제목 「유형명」
+    const titleSize = cardFitFont(ctx, info.title, 800, CARD_FONT_SERIF, 92, 46, 900);
+    ctx.font = `800 ${titleSize}px ${CARD_FONT_SERIF}`;
+    ctx.fillStyle = "#18181b";
+    ctx.fillText(info.title, 540, 514);
+
+    // ⑤ 한 줄 훅 (유형별 색)
+    let tagSize = 40;
+    ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+    let tagLines = cardWrapText(ctx, info.tag, 880);
+    while (tagLines.length > 2 && tagSize > 28) {
+      tagSize -= 2;
+      ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
+      tagLines = cardWrapText(ctx, info.tag, 880);
+    }
+    const tagLineH = Math.round(tagSize * 1.5);
+    const tagFirstBaseline = 570 + tagSize;
+    ctx.fillStyle = accent;
+    tagLines.forEach((ln, i) => ctx.fillText(ln, 540, tagFirstBaseline + i * tagLineH));
+    const tagBottom = tagFirstBaseline + (tagLines.length - 1) * tagLineH + Math.round(tagSize * 0.3);
+
+    // ⑥ 키워드 칩 3개
+    let chipsCy = Math.min(tagBottom + 50, 782);
+    let chipFs = 28, chipPad = 22, chipGap = 14;
+    const chipH = 50;
+    let chipWidths = [], chipTotal = 0;
+    while (true) {
+      ctx.font = `700 ${chipFs}px ${CARD_FONT_UI}`;
+      chipWidths = info.chips.map(c => Math.ceil(ctx.measureText(c).width) + chipPad * 2);
+      chipTotal = chipWidths.reduce((a, b) => a + b, 0) + chipGap * (info.chips.length - 1);
+      if (chipTotal <= 900 || chipFs <= 20) break;
+      chipFs -= 2; chipPad -= 1; chipGap -= 1;
+    }
+    let chipX = 540 - chipTotal / 2;
+    info.chips.forEach((c, i) => {
+      ctx.fillStyle = cardRgba(accent, 0.10);
+      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.fill();
+      ctx.strokeStyle = cardRgba(accent, 0.42);
+      ctx.lineWidth = 1.5;
+      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.stroke();
+      ctx.fillStyle = "#18181b";
+      ctx.textBaseline = "middle";
+      ctx.fillText(c, chipX + chipWidths[i] / 2, chipsCy + 1);
+      chipX += chipWidths[i] + chipGap;
+    });
+    ctx.textBaseline = "alphabetic";
+
+    // ⑦ 4가지 경계선 유형 강도 (하단 URL·중복 푸터 없음)
+    const counts = lastScores || { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
+    const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const total = QUESTIONS.length;
+    const ROW_STEP = 106;
+    let rowsTop = 870;
+    if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+    ctx.textAlign = "left";
+    ctx.font = `600 26px ${CARD_FONT_UI}`;
+    ctx.fillStyle = "#6b6b73";
+    ctx.fillText("4가지 경계선 유형 강도", 84, rowsTop - 26);
+
+    const barX = 84, barW = W - 168, barH = 14;
+    orderKeys.forEach((k, i) => {
+      const tt = TYPES[k];
+      const rowY = rowsTop + i * ROW_STEP;
+      const isTop = k === key;
+      const pct = Math.round((counts[k] / total) * 100);
+      ctx.textAlign = "left";
+      ctx.font = `700 32px ${CARD_FONT_UI}, ${CARD_FONT_EMOJI}`;
+      ctx.fillStyle = isTop ? "#18181b" : "#52525b";
+      ctx.fillText(`${tt.icon} ${CARD_TYPE_NAMES[k]}`, barX, rowY + 30);
+      ctx.textAlign = "right";
+      ctx.font = `600 27px ${CARD_FONT_UI}`;
+      ctx.fillStyle = isTop ? CARD_TYPE_COLORS[k] : "#6b6b73";
+      ctx.fillText(`${counts[k]} / ${total} · ${pct}%`, W - 84, rowY + 30);
+      ctx.fillStyle = "#efeae0";
+      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.fill();
+      ctx.strokeStyle = "#e0dacd";
+      ctx.lineWidth = 1.5;
+      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.stroke();
+      if (pct > 0) {
+        ctx.fillStyle = CARD_TYPE_COLORS[k];
+        cardRoundRect(ctx, barX, rowY + 44, Math.max(barH, barW * pct / 100), barH, barH / 2); ctx.fill();
+      }
+    });
+
+    return {
+      key: key, title: info.title, caption: CARD_CAPTION,
+      titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
+      chips: info.chips, chipsCy: chipsCy, rowsTop: rowsTop, rowStep: ROW_STEP
+    };
+  }
+
+  function prepareResultCard(key) {
+    const img = document.getElementById("r-card-preview");
+    const state = {
+      key: key,
+      fileName: `boundary-result-${key}.png`,
+      canvas: document.createElement("canvas"),
+      blob: null, url: null, meta: null, readyPromise: null
+    };
+    state.canvas.width = CARD_W;
+    state.canvas.height = CARD_H;
+    if (cardState && cardState.url) { try { URL.revokeObjectURL(cardState.url); } catch (e) { /* 무시 */ } }
+    cardState = state;
+    window.__boundaryCard = state;
+
+    let resolveReady;
+    state.readyPromise = new Promise((resolve) => { resolveReady = resolve; });
+    const info = cardInfoOf(key);
+    const draw = () => {
+      if (cardState !== state) { resolveReady(state); return; }
+      try {
+        state.meta = drawResultCard(state.canvas, key);
+        state.canvas.toBlob((blob) => {
+          if (cardState !== state) { resolveReady(state); return; }
+          if (!blob) { resolveReady(state); return; }
+          state.blob = blob;
+          state.url = URL.createObjectURL(blob);
+          if (img) { img.src = state.url; img.alt = `${info.title} 결과 카드`; }
+          resolveReady(state);
+        }, "image/png");
+      } catch (e) {
+        console.error(e);
+        resolveReady(state);
+      }
+    };
+    if (document.fonts && document.fonts.load) {
+      const loads = [
+        document.fonts.load("800 92px Hahmlet", info.title + "스펀지형투명벽형철벽형롤러코스터형"),
+        document.fonts.load("600 40px Pretendard", info.tag),
+        document.fonts.load("700 32px Pretendard", "4가지 경계선 유형 강도 " + info.chips.join(" ")),
+        document.fonts.load("600 26px Pretendard", "4가지 경계선 유형 강도")
+      ];
+      Promise.all(loads.map(p => p.catch(() => null)))
+        .then(() => (document.fonts.ready ? document.fonts.ready : null))
+        .catch(() => null)
+        .then(draw);
+    } else {
+      draw();
+    }
+  }
+
+  async function saveResultCard() {
+    const status = document.getElementById("copy-status");
+    const btn = document.getElementById("btn-save-card");
+    const state = cardState;
+    if (!state) return;
+    if (!state.blob && state.readyPromise) await state.readyPromise;
+    if (!state.blob) {
+      status.textContent = "이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요";
+      status.classList.add("show");
+      return;
+    }
+    const file = new File([state.blob], state.fileName, { type: "image/png" });
+    let shared = false;
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "마음경계 연구소 · 1호 관계 경계선 테스트",
+          text: buildShareText(lastDetailKey)
+        });
+        status.textContent = "공유 창을 열었어요 ✓";
+        status.classList.remove("err");
+        status.classList.add("show");
+        shared = true;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      shared = false;
+    }
+    if (shared) return;
+    try {
+      const a = document.createElement("a");
+      a.href = state.url;
+      a.download = state.fileName;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      status.textContent = "결과 카드가 저장됐어요 ✓";
+      status.classList.remove("err");
+      status.classList.add("show");
+      if (btn) {
+        btn.textContent = "결과 카드 저장됨 ✓";
+        setTimeout(() => { btn.textContent = "결과 카드 이미지 저장"; }, 2000);
+      }
+    } catch (e) {
+      status.textContent = "저장이 안 되면 카드를 길게 눌러 이미지를 저장해 주세요";
+      status.classList.add("show");
+    }
+  }
+
+  async function copyTestLink() {
+    const status = document.getElementById("copy-status");
+    const btn = document.getElementById("btn-copy-link");
+    let ok = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(SHARE_URL);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) ok = legacyCopy(SHARE_URL);
+    if (ok) {
+      status.textContent = "테스트 링크가 복사됐어요 ✓ 붙여 넣어 공유해 보세요";
+      status.classList.remove("err");
+      status.classList.add("show");
+      if (btn) {
+        btn.textContent = "🔗 링크 복사됨 ✓";
+        setTimeout(() => { btn.textContent = "🔗 테스트 링크 복사"; }, 1800);
+      }
+    } else {
+      status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;
+      status.classList.add("err", "show");
+    }
+  }
+
+  document.getElementById("btn-save-card").addEventListener("click", saveResultCard);
+  document.getElementById("btn-copy-link").addEventListener("click", copyTestLink);
+  window.__boundaryLive = {
+    SHARE_URL: SHARE_URL, CARD_W: CARD_W, CARD_H: CARD_H,
+    getCardState: () => cardState, cardInfoOf: cardInfoOf, drawResultCard: drawResultCard,
+    prepareResultCard: prepareResultCard, TEASER: TEASER, CTA_SUB: CTA_SUB
+  };
 
   // ── 결과 공유 (모바일 인앱 브라우저 포함 복사) ──
   function legacyCopy(text) {
