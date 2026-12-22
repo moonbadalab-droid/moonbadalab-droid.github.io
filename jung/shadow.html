@@ -385,7 +385,7 @@
   }
   .share-box {
     background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: 16px; padding: 15px 16px 18px; margin: 16px 0 18px;
+    border-radius: 16px; padding: 16px; margin: 16px 0;
   }
   .share-box > b { display: block; font-size: 13.5px; margin-bottom: 8px; }
   .share-text {
@@ -405,6 +405,7 @@
     font-size: 12.5px; font-weight: 700; color: var(--sage);
     text-align: center; word-break: keep-all;
   }
+  .copy-status:empty { display: none; margin: 0; }
 
   /* ══════════════════════════════════════════════════════
      JUNG DARK THEME — 칼 융 3부작 전용 딥 차콜 · 미드나잇 톤
@@ -461,7 +462,8 @@
   .meta-box span { color: var(--muted); }
   .disclaimer-box { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
   .disclaimer-box b { color: var(--ink); }
-  .btn-main, .btn-copy { background: var(--sage-fill); color: #ffffff; }
+  .btn-main { background: var(--sage-fill); color: #ffffff; }
+  .btn-copy { background: linear-gradient(135deg, #2d7a5b 0%, #1f5c43 100%); color: #FFFFFF; }
   .btn-main:hover, .btn-copy:hover { filter: brightness(1.08); }
   .progress-bar, .meter-track, .axis-track { background: var(--surface-2); border: 1px solid var(--line); }
   .progress-fill { background: var(--sage-fill); }
@@ -655,8 +657,8 @@
   .cta-report {
     display: block; width: 100%;
     border: 0; border-radius: 15px;
-    background: #e87c69;
-    color: #1C0F0C;
+    background: linear-gradient(135deg, #a64637 0%, #7f3126 100%);
+    color: #FFFFFF;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
     line-height: 1.4; padding: 15px 12px;
@@ -1539,13 +1541,16 @@ function scoreShadow(ans) {
   return { counts, percentages, sorted, topKey, topCount, topPct, minCount, tied, isBalanced, isMixed, mixedSecondary, multi };
 }
 
+const SHARE_URL = "https://moonbadalab-droid.github.io/jung/shadow.html";
 function buildShareText(res) {
   const lastLine = "내가 유독 싫어하는 그 사람은, 사실 내 무의식에 숨어 있던 나였어요.";
   if (res.isBalanced) {
     return [
       "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
       `나의 그림자 유형은 「${BALANCED.name}」 — ${BALANCED.short}`,
-      lastLine
+      lastLine,
+      "",
+      `나도 해 보기 👉 ${SHARE_URL}`
     ].join("\n");
   }
   const t = TYPES[res.topKey];
@@ -1556,7 +1561,9 @@ function buildShareText(res) {
     "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
     `나의 그림자 유형은 ${label}`,
     t.tag,
-    lastLine
+    lastLine,
+    "",
+    `나도 해 보기 👉 ${SHARE_URL}`
   ].join("\n");
 }
 
