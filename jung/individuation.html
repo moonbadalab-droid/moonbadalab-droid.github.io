@@ -1258,13 +1258,16 @@ function computeResult(ans) {
   return { counts, percentages, rank, stage, topCount, tied };
 }
 
+const SHARE_URL = "https://moonbadalab-droid.github.io/jung/individuation.html";
 function buildShareText(res) {
   const t = STAGES[res.stage];
   return [
     "🦦 마음경계 연구소 · 6호 개성화 여정 테스트",
     `나의 개성화 여정은 「${t.name}」 — ${t.alias}`,
     t.shareLine,
-    "남들이 바라는 나 말고, 진짜 내 삶은 어디쯤 와 있을까?"
+    "남들이 바라는 나 말고, 진짜 내 삶은 어디쯤 와 있을까?",
+    "",
+    `나도 해 보기 👉 ${SHARE_URL}`
   ].join("\n");
 }
 

@@ -1295,6 +1295,7 @@ function scoreArchetype(ans) {
   return { counts, percentages, rank, primary, secondary, topCount, multiTop, twinPrimary, twinSecondary };
 }
 
+const SHARE_URL = "https://moonbadalab-droid.github.io/jung/archetype.html";
 function buildArchetypeShareText(res) {
   const lastLine = "나를 움직이는 건 성격 하나가 아니라, 두 얼굴의 원형이에요.";
   const A = TYPES[res.primary], B = TYPES[res.secondary];
@@ -1304,14 +1305,18 @@ function buildArchetypeShareText(res) {
       "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
       `나의 원형은 「${A.alias} × ${B.alias}」 쌍둥이 주 원형 — ${combo} (두 원형이 똑같이 강해요)`,
       "두 원형이 똑같이 강해요. 점수 차이는 없어요.",
-      lastLine
+      lastLine,
+      "",
+      `나도 해 보기 👉 ${SHARE_URL}`
     ].join("\n");
   }
   return [
     "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
     `나의 원형은 「${A.alias} × ${B.alias}」 — ${combo}`,
     `${A.share_line} — 그 곁에 ${B.shareAside}`,
-    lastLine
+    lastLine,
+    "",
+    `나도 해 보기 👉 ${SHARE_URL}`
   ].join("\n");
 }
 
