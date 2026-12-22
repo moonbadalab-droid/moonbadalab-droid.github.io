@@ -735,6 +735,74 @@
     line-height: 1.55;
     color: var(--text-dim);
   }
+
+  /* 결과 공유 블록 */
+  .share-box {
+    margin-top: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .share-kicker {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .share-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .share-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .share-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--sage);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .share-btn:active { transform: scale(0.985); }
+  .share-toast {
+    display: none;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sage);
+  }
+  .share-toast.show { display: block; }
+  .share-toast.err { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -818,6 +886,14 @@
     </p>
 
     <div class="all-types hidden" id="all-types-list"></div>
+
+    <div class="share-box" id="share-box">
+      <span class="share-kicker">결과 공유하기</span>
+      <p class="share-title">이 결과를 친구에게도 보여 주세요</p>
+      <p class="share-preview" id="share-preview"></p>
+      <button class="share-btn" id="btn-share" type="button">📋 공유 문구 복사</button>
+      <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
+    </div>
   </section>
 
   <!-- 판매처 안내 카드 -->
@@ -1013,6 +1089,18 @@
   let step = 0;
   let answers = new Array(QUESTIONS.length).fill(-1);
 
+  // ── 결과 공유 ──
+  const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/boundary.html";
+  let currentShareKey = "sponge";
+  function buildShareText(key) {
+    const t = key === "stable" ? STABLE : TYPES[key];
+    return `🦦 마음경계 연구소 · 관계 경계선 유형 테스트\n나의 유형은 「${t.name}」\n${t.sub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
+  }
+  function updateSharePreview() {
+    const p = document.getElementById("share-preview");
+    if (p) p.textContent = buildShareText(currentShareKey);
+  }
+
   const elIntro = document.getElementById("screen-intro");
   const elQuiz = document.getElementById("screen-quiz");
   const elResult = document.getElementById("screen-result");
@@ -1108,6 +1196,8 @@
     document.getElementById("res-sub").textContent = t.sub;
     document.getElementById("res-why").textContent = t.why;
     document.getElementById("res-script").textContent = t.script;
+    currentShareKey = key;
+    updateSharePreview();
     document.getElementById("lbl-why").textContent = key === "stable" ? "🌿 지금의 균형, 이렇게 지키면 좋아요" : "🧠 왜 자꾸 지칠까요?";
     document.getElementById("lbl-script").textContent = key === "stable" ? "💬 이 균형을 지키는 한 마디" : "💬 오늘 바로 써먹는 한 마디";
 
@@ -1214,6 +1304,59 @@
   });
   document.getElementById("btn-toggle-all").addEventListener("click", () => {
     document.getElementById("all-types-list").classList.toggle("hidden");
+  });
+
+  // ── 결과 공유 (모바일 인앱 브라우저 포함 복사) ──
+  function legacyCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  let shareToastTimer = null;
+  async function copyShareText(text) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) ok = legacyCopy(text);
+
+    const toast = document.getElementById("share-toast");
+    toast.textContent = ok
+      ? "복사됐어요 ✓ 카톡·스레드에 붙여 넣어 보세요"
+      : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
+    toast.classList.toggle("err", !ok);
+    toast.classList.add("show");
+    clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(() => { toast.classList.remove("show"); }, 3200);
+
+    if (ok) {
+      const btn = document.getElementById("btn-share");
+      const label = btn.dataset.label || btn.textContent;
+      btn.dataset.label = label;
+      btn.textContent = "✓ 복사됐어요";
+      setTimeout(() => { btn.textContent = label; }, 2200);
+    }
+    return ok;
+  }
+
+  document.getElementById("btn-share").addEventListener("click", () => {
+    copyShareText(buildShareText(currentShareKey));
   });
 </script>
 </body>
