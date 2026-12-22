@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5호 나의 원형 찾기 테스트 · 마음경계 연구소</title>
+<meta name="description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1216">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7D7G8LSTXD');
+</script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="5호 · 나의 원형 찾기 테스트 | 마음경계 연구소">
+<meta property="og:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<!-- 5호 전용 OG 썸네일 제작 전까지는 기존 브랜드 OG 이미지를 사용합니다. 제작 후 og-test-05-archetype.png 로 교체 -->
+<meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음경계 연구소 나의 원형 찾기 테스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5호 · 나의 원형 찾기 테스트 | 마음경계 연구소">
+<meta name="twitter:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (1~3호 테스트·4호·판매 사이트와 동일 톤) */
+  :root {
+    color-scheme: light;
+    --bg: #f8f5ee;
+    --surface: #ffffff;
+    --surface-2: #f1ede4;
+    --ink: #18181b;
+    --muted: #52525b;
+    --sage: #1f6f54;
+    --sage-soft: #edf5f0;
+    --terra: #a8482c;
+    --terra-soft: #fdf3ef;
+    --blue: #2f6f96;
+    --amber: #9a6a12;
+    --plum: #7a4f8c;
+    --line: #e7e3d9;
+    --shadow: 0 12px 30px rgba(24, 24, 27, 0.07);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 18px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-nav { margin-bottom: 10px; }
+  .top-nav a {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    text-decoration: none; padding: 5px 9px 5px 2px; border-radius: 8px;
+  }
+  .top-nav a:active { color: var(--sage); }
+  @media (hover: hover) { .top-nav a:hover { color: var(--sage); } }
+
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: var(--sage); font-weight: 700;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand span.sub { color: var(--muted); font-weight: 500; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+  }
+  .pill {
+    display: inline-block;
+    background: var(--terra-soft); color: var(--terra);
+    font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 29px; line-height: 1.3;
+    margin: 0 0 12px; font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lead { font-size: 15.5px; line-height: 1.68; color: var(--muted); margin: 0 0 22px; }
+  .intro-note {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .meta-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .meta-box strong {
+    display: block;
+    font-size: 15.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .meta-box span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .btn-main {
+    width: 100%; border: 0; border-radius: 16px;
+    background: var(--sage); color: #ffffff;
+    font-size: 17px; font-weight: 800; padding: 14px 18px;
+    cursor: pointer; transition: transform 0.12s ease;
+  }
+  .btn-main:active { transform: scale(0.985); }
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--sage); border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .q-text {
+    font-family: 'Hahmlet', serif;
+    font-size: 23px; line-height: 1.42;
+    margin: 8px 0 22px; font-weight: 700;
+    letter-spacing: -0.02em;
+    min-height: 62px;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%; text-align: left;
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 15px 16px;
+    font-size: 15.5px; font-weight: 600; color: var(--ink);
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .opt-label { flex: 1 1 auto; min-width: 0; }
+  .opt-score { flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .opt-check {
+    flex-shrink: 0; width: 14px; text-align: right;
+    color: var(--sage); font-size: 14px; font-weight: 800;
+    opacity: 0; transform: scale(0.6);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .opt-btn.selected {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+    box-shadow: 0 2px 10px rgba(46, 122, 98, 0.16);
+  }
+  .opt-btn.selected .opt-label { font-weight: 700; }
+  .opt-btn.selected .opt-check { opacity: 1; transform: scale(1); }
+  @media (hover: hover) {
+    .opt-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+  }
+  .opt-btn:active { background: var(--sage-soft); border-color: var(--sage); transform: scale(0.99); }
+  .back-row { margin-top: 14px; text-align: center; }
+  .btn-ghost {
+    background: transparent; border: 0; color: var(--muted);
+    font-size: 13px; cursor: pointer; padding: 6px 12px;
+  }
+  .meter-box {
+    background: var(--surface-2); border-radius: 16px; padding: 14px 16px;
+    margin: 14px 0 18px;
+  }
+  .meter-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .meter-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .meter-fill { height: 100%; border-radius: 999px; }
+  .meter-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; display: block; }
+  .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 18px; }
+  .axis-row { font-size: 13px; }
+  .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+  .axis-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .axis-fill { height: 100%; border-radius: 999px; }
+  .rx-box {
+    background: var(--sage-soft); border-left: 4px solid var(--sage);
+    border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
+    font-size: 15px; line-height: 1.68;
+  }
+  .rx-box b { display: block; color: var(--sage); margin-bottom: 4px; font-size: 13px; }
+  .rx-box p { margin: 0 0 8px; }
+  .rx-box p:last-child { margin-bottom: 0; }
+  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 15px; line-height: 1.7; }
+  .routine-list li { margin-bottom: 6px; }
+
+  .sell-box {
+    border: 1.5px dashed var(--line);
+    background: var(--surface-2);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .sell-box .sell-badge {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 700;
+    color: var(--terra); background: var(--terra-soft);
+    border-radius: 999px; padding: 3px 9px; margin-bottom: 8px;
+  }
+  .sell-box b { display: block; font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .sell-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+  .mini-type-card {
+    background: var(--surface-2); border-radius: 14px;
+    padding: 12px 14px; font-size: 13px;
+  }
+  .mini-type-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .mini-type-sub { font-size: 12px; color: var(--muted); }
+  .all-types { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .stable-note {
+    margin: 14px 4px 0; text-align: center;
+    font-size: 12.5px; line-height: 1.65; color: var(--muted);
+    word-break: keep-all;
+  }
+  .stable-note b { color: var(--sage); }
+  .cta-link {
+    display: block; text-align: center; text-decoration: none;
+    border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800;
+  }
+  .cta-primary { background: var(--terra); color: #ffffff; }
+  .cta-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .hidden { display: none !important; }
+
+  .page-foot {
+    display: flex; flex-direction: column; gap: 10px;
+    align-items: center; text-align: center;
+    margin-top: 20px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 11px 18px;
+    box-shadow: var(--shadow);
+  }
+  .back-link:active { border-color: var(--sage); }
+  .foot-note {
+    margin: 0; font-size: 11px; line-height: 1.65;
+    color: var(--muted); word-break: keep-all;
+  }
+
+  /* ══════════════════════════════════════════════════
+     1~3호·4호와 동일한 큰 글씨 · 좌측 정렬 · 순백 카드 기준
+     ══════════════════════════════════════════════════ */
+  :root {
+    --bg: #f8f5ee;
+    --surface-2: #f1ede4;
+    --line: #e7e3d9;
+    --muted: #3f3f46;
+  }
+  html, body { font-size: 17px; }
+  .wrap { max-width: 600px; padding: 22px 18px calc(34px + env(safe-area-inset-bottom)); }
+  .top-nav a { font-size: 13.5px; }
+  .brand { font-size: 13.5px; padding-bottom: 13px; margin-bottom: 20px; }
+  .card { padding: 26px 22px; border-radius: 24px; }
+  .pill { font-size: 13px; padding: 6px 13px; }
+  h1 { font-size: clamp(29px, 7.8vw, 36px); line-height: 1.28; word-break: keep-all; }
+  .lead { font-size: 17.5px; line-height: 1.72; margin-bottom: 24px; word-break: keep-all; }
+  .intro-note { background: var(--surface); border: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; word-break: keep-all; }
+  .meta-box { background: var(--surface); border: 1px solid var(--line); padding: 14px 8px; }
+  .meta-box strong { font-size: 15px; line-height: 1.3; word-break: keep-all; }
+  .meta-box span { font-size: 12px; }
+  .btn-main { font-size: 17.5px; padding: 14px 18px; }
+  .progress-meta { font-size: 13.5px; }
+  .q-text { font-size: 24px; line-height: 1.4; word-break: keep-all; }
+  .opt-btn { font-size: 17px; line-height: 1.5; padding: 16px 17px; }
+  .opt-score { font-size: 12.5px; }
+  .btn-ghost { font-size: 14px; }
+  .meter-box { background: var(--surface); border: 1px solid var(--line); }
+  .meter-top { font-size: 16px; }
+  .meter-sub { font-size: 14px; }
+  .axis-row { font-size: 14px; }
+  .rx-box { background: var(--surface); border: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; word-break: keep-all; }
+  .rx-box b { font-size: 14px; }
+  .routine-list { font-size: 16.5px; line-height: 1.72; }
+  .routine-list li { word-break: keep-all; }
+  .sell-box { background: var(--surface); border: 1px dashed var(--line); }
+  .sell-box b { font-size: 17px; }
+  .sell-box p { font-size: 15.5px; }
+  .mini-type-card { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; font-size: 15px; }
+  .mini-type-card strong { font-size: 16.5px; }
+  .mini-type-sub { font-size: 14px; line-height: 1.6; }
+  .stable-note { text-align: left; font-size: 14.5px; }
+  .cta-link { font-size: 16.5px; padding: 16px; }
+  .cta-secondary { background: var(--surface); }
+  .page-foot { align-items: flex-start; text-align: left; }
+  .back-link { font-size: 14.5px; }
+  .foot-note { font-size: 12.5px; }
+
+  /* ── 5호 추가 요소 ── */
+  .nb { white-space: nowrap; }
+  .period-note {
+    margin: -10px 0 14px;
+    font-size: 14.5px; font-weight: 700; color: var(--sage);
+    line-height: 1.55; word-break: keep-all;
+  }
+  .disclaimer-box {
+    margin-top: 18px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 15px;
+    font-size: 13.5px; line-height: 1.68; color: var(--muted);
+    word-break: keep-all;
+  }
+  .disclaimer-box b { color: var(--ink); }
+  .quiz-guide {
+    margin: 0 0 2px;
+    font-size: 13.5px; color: var(--muted); line-height: 1.55;
+    word-break: keep-all;
+  }
+  .section-lbl { font-size: 14px; display: block; margin-bottom: 8px; }
+  .combo-alias {
+    font-family: 'Hahmlet', serif;
+    font-size: 20px; font-weight: 700; color: var(--sage);
+    margin: -4px 0 12px; line-height: 1.45; letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+  .axis-head { gap: 8px; align-items: flex-start; }
+  .axis-head > span:first-child { min-width: 0; }
+  .axis-head > span:last-child { flex-shrink: 0; white-space: nowrap; }
+  .axis-row.is-top .axis-head > span:first-child { color: var(--sage); font-weight: 800; }
+  .axis-row.is-sub .axis-head > span:first-child { font-weight: 700; }
+  .axis-badge {
+    display: inline-block; font-size: 10.5px; font-weight: 800;
+    color: #ffffff; background: var(--sage); border-radius: 999px;
+    padding: 1px 7px; margin-left: 4px; vertical-align: 1px; white-space: nowrap;
+  }
+  .axis-badge.sub { background: var(--muted); }
+  .desc-text {
+    margin: 0 0 16px;
+    font-size: 16.5px; line-height: 1.72; color: var(--ink);
+    word-break: keep-all;
+  }
+  .dup-note {
+    margin: 0 0 12px;
+    font-size: 14.5px; line-height: 1.62; color: var(--muted);
+    word-break: keep-all;
+  }
+  .light-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--sage);
+    border-radius: 12px; padding: 14px 16px; margin: 0 0 12px;
+    font-size: 15.5px; line-height: 1.68; word-break: keep-all;
+  }
+  .light-box b { display: block; font-size: 14px; color: var(--sage); margin-bottom: 8px; }
+  .warn-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--terra);
+    border-radius: 12px; padding: 14px 16px; margin: 0 0 12px;
+    font-size: 15.5px; line-height: 1.68; word-break: keep-all;
+  }
+  .warn-box b { display: block; font-size: 14px; color: var(--terra); margin-bottom: 8px; }
+  .warn-box .link-line { display: block; margin-top: 10px; font-size: 15px; color: var(--ink); }
+  .warn-box a { color: var(--sage); font-weight: 700; text-decoration: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .chip {
+    display: inline-block; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 3px 10px; font-size: 12.5px; font-weight: 700; color: var(--ink);
+  }
+  .wake-box {
+    background: var(--sage-soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; margin: 0 0 14px;
+    font-size: 15.5px; line-height: 1.66; word-break: keep-all;
+  }
+  .wake-box b { display: block; color: var(--sage); font-size: 13.5px; margin-bottom: 3px; }
+  .mini-tags { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .share-box {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 16px; padding: 15px 16px; margin-top: 16px;
+  }
+  .share-box > b { display: block; font-size: 13.5px; margin-bottom: 8px; }
+  .share-text {
+    margin: 0 0 12px;
+    font-size: 14.5px; line-height: 1.66; color: var(--ink);
+    white-space: pre-line; word-break: keep-all; overflow-wrap: break-word;
+  }
+  .btn-copy {
+    width: 100%; border: 0; border-radius: 12px;
+    background: var(--sage); color: #ffffff;
+    font-size: 15.5px; font-weight: 800; padding: 13px 14px;
+    cursor: pointer; transition: transform 0.1s ease;
+  }
+  .btn-copy:active { transform: scale(0.99); }
+  .copy-status {
+    min-height: 19px; margin: 7px 0 0;
+    font-size: 12.5px; font-weight: 700; color: var(--sage);
+    text-align: center; word-break: keep-all;
+  }
+  .theory-note {
+    margin: 16px 2px 0;
+    font-size: 12.5px; line-height: 1.66; color: var(--muted);
+    word-break: keep-all;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     JUNG DARK THEME — 칼 융 3부작 전용 딥 차콜 · 미드나잇 톤
+     (원본 라이트 CSS 뒤에서 변수와 면·글자 대비를 한 번에 정리)
+     ══════════════════════════════════════════════════════ */
+  :root {
+    color-scheme: dark;
+    --bg: #0F1216;
+    --surface: #171C23;
+    --surface-2: #1E252E;
+    --ink: #ECE9E2;
+    --muted: #A7AEBB;
+    --dim: #8D95A2;
+    --sage: #5FC99A;
+    --sage-fill: #1E7A59;
+    --sage-soft: rgba(63, 163, 124, 0.18);
+    --sage-line: rgba(95, 201, 154, 0.38);
+    --terra: #F08E70;
+    --terra-fill: #A8482C;
+    --terra-soft: rgba(240, 142, 112, 0.15);
+    --terra-line: rgba(240, 142, 112, 0.34);
+    --gold: #D6B46C;
+    --gold-bg: rgba(214, 180, 108, 0.12);
+    --gold-line: rgba(214, 180, 108, 0.32);
+    --blue: #7DBFE2;
+    --amber: #D6B46C;
+    --plum: #C39AD6;
+    --line: #2A323E;
+    --line-soft: #222A34;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { background: var(--bg); }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(72% 40% at 50% -8%, rgba(63, 163, 124, 0.16), transparent 62%),
+      radial-gradient(56% 34% at 100% 16%, rgba(214, 180, 108, 0.07), transparent 66%);
+    z-index: 0;
+  }
+  .wrap { position: relative; z-index: 1; }
+  .card { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+  .top-nav a { color: var(--muted); }
+  .top-nav a:active, .top-nav a:hover { color: var(--sage); }
+  .brand { color: var(--sage); border-bottom-color: var(--line); }
+  .brand span.sub { color: var(--muted); }
+  .pill, .sell-box .sell-badge { background: var(--terra-soft); color: var(--terra); }
+  .lead, .quiz-guide, .dup-note, .foot-note, .theory-note, .mini-tags, .author-role, .author-line { color: var(--muted); }
+  .period-note, .trio-line, .next-step, .author-kicker, .combo-alias { color: var(--sage); }
+  .intro-note { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .meta-box { background: var(--surface); border-color: var(--line); }
+  .meta-box strong { color: var(--ink); }
+  .meta-box span { color: var(--muted); }
+  .disclaimer-box { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+  .disclaimer-box b { color: var(--ink); }
+  .btn-main, .btn-copy { background: var(--sage-fill); color: #ffffff; }
+  .btn-main:hover, .btn-copy:hover { filter: brightness(1.08); }
+  .progress-bar, .meter-track, .axis-track { background: var(--surface-2); border: 1px solid var(--line); }
+  .progress-fill { background: var(--sage-fill); }
+  .opt-btn { background: var(--surface); border-color: #354150; color: var(--ink); }
+  .opt-score { color: var(--muted); }
+  .opt-check { color: var(--sage); }
+  .opt-btn.selected, .opt-btn:hover { border-color: var(--sage); background: var(--sage-soft); }
+  .opt-btn.selected { box-shadow: 0 0 0 1px rgba(95, 201, 154, 0.28); }
+  .meter-box { background: var(--surface); border-color: var(--line); }
+  .meter-sub { color: var(--muted); }
+  .axis-row.is-top .axis-head > span:first-child, .axis-row.is-top .axis-head span:first-child { color: var(--sage); }
+  .rx-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .rx-box b { color: var(--sage); }
+  .routine-list { color: var(--ink); }
+  .sell-box { background: var(--surface); border-color: #354150; }
+  .sell-box b { color: var(--ink); }
+  .sell-box p { color: var(--muted); }
+  .share-box { background: var(--surface-2); border-color: var(--line); }
+  .share-text { color: var(--ink); }
+  .copy-status { color: var(--sage); }
+  .cta-link.cta-primary { background: var(--terra-fill); color: #ffffff; }
+  .cta-link.cta-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost { color: var(--muted); }
+  .back-link { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: none; }
+  .back-link:hover { border-color: var(--sage); }
+  .author-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
+  .author-name { color: var(--ink); }
+  .author-chips span { background: var(--sage-soft); color: var(--sage); }
+  .combo-box { background: var(--surface); border-color: var(--line); border-left-color: var(--terra); color: var(--ink); }
+  .combo-box b { color: var(--terra); }
+  .combo-box span { color: var(--muted); }
+  .mini-type-card { background: var(--surface); border-color: var(--line); color: var(--ink); }
+  .mini-type-sub { color: var(--muted); }
+  .stable-note b { color: var(--sage); }
+  .desc-text { color: var(--ink); }
+  .axis-badge { background: var(--sage-fill); color: #ffffff; }
+  .axis-badge.sub { background: #566173; color: #ffffff; }
+  .light-box, .signal-box { background: var(--surface); border-color: var(--line); border-left-color: var(--sage); color: var(--ink); }
+  .light-box b, .signal-box b { color: var(--sage); }
+  .warn-box { background: var(--surface); border-color: var(--line); border-left-color: var(--terra); color: var(--ink); }
+  .warn-box b { color: var(--terra); }
+  .warn-box .link-line { color: var(--ink); }
+  .warn-box a, .trio-box a { color: var(--sage); }
+  .chip { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .wake-box { background: var(--sage-soft); border-color: var(--line); color: var(--ink); }
+  .wake-box b { color: var(--sage); }
+  .trio-box { background: var(--surface); border-color: var(--line); border-left-color: var(--plum); color: var(--ink); }
+  .trio-box b { color: var(--plum); }
+  .trio-box .link-line { color: var(--ink); }
+  .sell-sep { background: var(--line); }
+  .radar-box { background: var(--surface-2); border-color: var(--line); }
+  #r-radar text { fill: var(--muted); }
+  #r-radar text.rd-on { fill: var(--sage); }
+  #r-radar .rd-ring, #r-radar .rd-axis { stroke: #3C4757; }
+  #r-radar .rd-shape { fill: rgba(95, 201, 154, 0.22); stroke: var(--sage); }
+  #r-radar .rd-dot { fill: var(--surface); stroke: var(--sage); }
+  #r-radar .rd-dot-on { fill: var(--sage); }
+
+  /* 칼 융 3부작 시리즈 교차링크 */
+  .series-nav {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+  .series-nav b { display: block; font-size: 13.5px; color: var(--sage); margin-bottom: 9px; }
+  .series-links { display: flex; flex-direction: column; gap: 8px; }
+  .series-links a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 13px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font-size: 15px; font-weight: 700;
+    text-decoration: none; line-height: 1.45;
+  }
+  .series-links a:hover { border-color: var(--sage); color: var(--sage); }
+  ::selection { background: rgba(95, 201, 154, 0.35); color: #ffffff; }
+
+  .series-links .series-sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="index.html">← 칼 융 3부작 허브</a>
+  </nav>
+
+  <div class="brand">
+    <span>🦦 마음경계 연구소 · 5호 테스트</span>
+    <span class="sub">저자 문바다</span>
+  </div>
+
+  <!-- 첫 화면 (원형 이름 비노출) -->
+  <section id="view-intro" class="card">
+    <span class="pill">2분 자가체크 · 16문항</span>
+    <h1>내가 반복해서 쓰는 캐릭터,<br>어떤 원형으로 움직이고 있을까?</h1>
+    <p class="lead">성격을 하나로 정의하지 않아요. 나를 움직이는 주 원형 하나, 그 옆을 채우는 부 원형 하나 — 두 얼굴의 조합으로 내 본캐를 찾아봐요.</p>
+    <p class="period-note">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <div class="intro-note">원형은 칼 융의 원형 이론에서 출발해 현대적으로 정리한 모델(캐롤 피어슨의 확장 모델 참고)을 바탕으로, 마음경계 연구소가 8원형 자기이해 도구로 다시 풀어 쓴 거예요.</div>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>16문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>8원형 조합</strong><span>주 원형 + 부 원형</span></div>
+      <div class="meta-box"><strong>맞춤 균형 처방</strong><span>오늘 5분 실행</span></div>
+    </div>
+    <button class="btn-main" id="btn-start" type="button">테스트 시작하기 →</button>
+    <div class="disclaimer-box">이 테스트는 칼 융의 원형 이론에서 출발해 현대적으로 정리한 모델(캐롤 피어슨의 확장 모델 참고)을 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 사람을 진단해 단정하거나, 미래를 예언하거나, 특정 사람을 분석하는 데 쓰지 않아요. 원형은 고정된 성격이 아니라 지금 내가 자주 쓰는 패턴이에요. 결과는 지금의 내 마음을 비추는 거울로만 써 주세요.</div>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section id="view-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-step">문항 1 / 16</span>
+        <span id="q-pct">6%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:6%"></div></div>
+    </div>
+    <p class="quiz-guide">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <div class="q-text" id="q-text"></div>
+    <div class="opt-list" id="opt-list"></div>
+    <div class="back-row">
+      <button class="btn-ghost" id="btn-prev" type="button">← 이전 문항</button>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="view-result" class="card hidden">
+    <span class="pill" id="r-badge"></span>
+    <h1 id="r-title"></h1>
+    <p class="combo-alias" id="r-combo-alias"></p>
+    <p class="lead" id="r-lead"></p>
+
+    <div class="meter-box">
+      <div class="meter-top">
+        <span id="r-meter-label">주 원형 온도</span>
+        <span id="r-pct"></span>
+      </div>
+      <div class="meter-track"><div class="meter-fill" id="r-fill"></div></div>
+      <span class="meter-sub" id="r-meter-sub"></span>
+    </div>
+
+    <div class="axis-list" id="r-axes"></div>
+    <p class="dup-note hidden" id="dup-note"></p>
+
+    <div id="r-light-wrap"></div>
+    <div id="r-warn-wrap"></div>
+
+    <p class="desc-text" id="r-desc"></p>
+
+    <div class="rx-box">
+      <b>🦦 수달 소장님의 원형 사용법</b>
+      <div id="r-rx"></div>
+    </div>
+
+    <strong class="section-lbl" id="lbl-routine">오늘 5분 실행</strong>
+    <ul class="routine-list" id="r-routines"></ul>
+
+    <div class="wake-box hidden" id="wake-box"></div>
+
+    <p class="stable-note hidden" id="explore-note">
+      8원형 도감을 펼쳐 “이건 나 같은데” 하고 걸리는 두 개를 골라, 주 원형·부 원형으로 삼아 보세요.
+    </p>
+    <button class="btn-ghost hidden" id="btn-all-types" type="button" style="margin-top:10px;">👀 8원형 도감 다 보기</button>
+    <div class="all-types hidden" id="all-types-list"></div>
+
+    <div class="sell-box" id="sell-box">
+      <span class="sell-badge">PDF 워크북 · 준비 중</span>
+      <b>📓 『3단계 나의 원형 워크북』</b>
+      <p>매일 안 써도 됩니다. 필요한 날, 내 속도로 한 장씩.<br>내 원형의 빛과 다이얼을 살펴보는 3단계 셀프 워크북이에요. 지금은 출시 준비 중이에요. 리틀리에서 다른 워크북을 먼저 만나 보세요.</p>
+    </div>
+
+    <div class="series-nav" aria-label="칼 융 3부작 시리즈">
+      <b>🌌 칼 융 3부작 — 이어서 보기</b>
+      <div class="series-links">
+        <a href="shadow.html"><span>4호 · 내면의 그림자 찾기<span class="series-sub"> — 유독 거슬리는 사람이라는 거울</span></span><span aria-hidden="true">→</span></a>
+        <a href="individuation.html"><span>6호 · 개성화 여정<span class="series-sub"> — 진짜 나로 가는 마지막 질문</span></span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="share-box">
+      <b>📋 공유용 한 줄</b>
+      <p class="share-text" id="r-share-text"></p>
+      <button class="btn-copy" id="btn-copy" type="button">공유 문구 복사</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="cta-stack">
+      <a class="cta-link cta-primary" id="cta-store" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener noreferrer">🛍️ 리틀리에서 보기</a>
+      <a class="cta-link cta-secondary" href="index.html">← 칼 융 3부작 허브</a>
+      <button class="btn-ghost" id="btn-retry" type="button">↻ 테스트 다시 해보기</button>
+    </div>
+
+    <p class="theory-note">
+      칼 융 원형 이론에서 출발한 현대적 확장 모델(캐롤 피어슨의 확장 모델 참고)을 일상 언어로 풀어 쓴 자기 탐구 도구예요.
+      원형은 고정된 성격이 아니라 지금 내가 자주 쓰는 패턴이에요. 사람을 진단해 단정하거나 미래를 예언하거나 특정 사람을 분석하는 데 쓰지 않아요.
+    </p>
+  </section>
+
+  <footer class="page-foot">
+    <a class="back-link" href="index.html">← 칼 융 3부작 허브</a>
+    <p class="foot-note">
+      본 테스트는 자기 이해를 돕기 위한 참고용 도구이며, 의학적 진단이나 치료를 대신하지 않아요. 결과는 서버로 전송되지 않고 지금 쓰고 있는 브라우저에만 저장됩니다.
+    </p>
+  </footer>
+</div>
+
+<script>
+// 5호 · 나의 원형 찾기 — 16문항 (8원형 × 핵심 1 + 일상 1)
+const QUESTIONS = [
+  { text: "어려운 일이 닥칠수록 ‘내가 해결해야지’ 하고 정면으로 부딪히는 편이다.", type: "hero", role: "core" },
+  { text: "가까운 사람이 힘들어하면 내 일을 미뤄서라도 먼저 챙기게 된다.", type: "caregiver", role: "core" },
+  { text: "새로운 곳·새로운 경험 없이 똑같은 일상이 반복되면 답답해진다.", type: "explorer", role: "core" },
+  { text: "무슨 일이든 ‘왜 그런지’ 이유를 이해하고 넘어가야 직성이 풀린다.", type: "sage", role: "core" },
+  { text: "머릿속에 떠오른 생각을 글이나 그림·물건·콘텐츠로 꺼내 놓고 싶다.", type: "creator", role: "core" },
+  { text: "어수선한 상황을 보면 계획을 세우고 구조를 잡아야 마음이 놓인다.", type: "ruler", role: "core" },
+  { text: "사람들 사이가 어색해지면 내가 나서서 분위기를 맞춰 보려 한다.", type: "harmonizer", role: "core" },
+  { text: "당연하게 여겨지는 규칙이나 분위기에 ‘왜 그래야 하지?’라는 생각이 먼저 든다.", type: "rebel", role: "core" },
+  { text: "떠오른 생각을 글·그림·요리·영상 같은 새로운 무언가로 만들어 보려고 시도했다.", type: "creator", role: "daily" },
+  { text: "익숙한 루틴을 깨고 새 장소·새 취미·새 방식 같은 새로운 시도를 해 봤다.", type: "explorer", role: "daily" },
+  { text: "내 방식대로 해야 직성이 풀려서, 시키는 대로 하는 게 답답했던 적이 많다.", type: "rebel", role: "daily" },
+  { text: "힘든 일이 있어도 다른 사람에게 약한 모습을 보이기보다 혼자 해내려고 했다.", type: "hero", role: "daily" },
+  { text: "할 일이 여러 개면 우선순위를 정하고 내 통제 안에 두려고 했다.", type: "ruler", role: "daily" },
+  { text: "모임이나 대화에서 내 의견보다 ‘다들 괜찮아?’를 먼저 물은 적이 많다.", type: "harmonizer", role: "daily" },
+  { text: "결정을 내리기 전에 자료를 찾아보거나 혼자 조용히 정리하는 시간을 가졌다.", type: "sage", role: "daily" },
+  { text: "주변 사람의 기분·상태를 살피고 먼저 챙기거나 도와줬다.", type: "caregiver", role: "daily" }
+];
+
+const CHOICES = [
+  { label: "전혀 아니다", score: 1 },
+  { label: "가끔 그렇다", score: 2 },
+  { label: "자주 그렇다", score: 3 },
+  { label: "거의 매일 그렇다", score: 4 }
+];
+
+// 8원형 키 · 표 순서(동점 시 표기 순서로만 사용 — 우열 아님)
+const ORDER = ["hero", "caregiver", "explorer", "sage", "creator", "ruler", "harmonizer", "rebel"];
+
+const TYPES = {
+  hero: {
+    alias: "불꽃 영웅",
+    icon: "🔥",
+    badge: "🔥 불꽃 영웅 · 돌파의 힘",
+    color: "#e87c69",
+    sub: "막히면 일단 부딪혀서 길을 뚫는 사람",
+    desc: "어려운 일 앞에서 뒷걸음치기보다 먼저 나서는 힘이 있어요. 위기에서 오히려 침착하게 중심을 잡고, 맡은 일은 끝까지 해내려는 책임감이 강해요. 그런데 그 힘이 과해지면 혼자 다 짊어지고 “나 좀 힘들어”라는 말을 삼키게 돼요.",
+    rx: "영웅의 진짜 용기는 부딪히는 것만이 아니라, 약한 모습을 보여 주는 것이에요. 오늘은 딱 한 사람에게 “도와줘”라고 말해 보세요.",
+    routines: [
+      "오늘 해낸 일 하나에 소리 내어 “수고했어”라고 말하기",
+      "“내가 다 해야 해”가 떠오르면 해야 할 일 하나를 다른 사람에게 넘기기"
+    ],
+    share_line: "막히면 부딪혀서 길을 뚫고",
+    shareAside: "앞장서는 용기",
+    lightKeys: ["용기", "추진력", "책임감"],
+    lightLine: "어려운 일 앞에서 뒷걸음치기보다 먼저 나서는 힘.",
+    trapKeys: ["승부욕", "번아웃", "약한 모습 못 보임"],
+    trapLine: "쉬지 못하고 혼자 다 짊어진다. 도움을 요청하면 지는 것 같고, 약한 모습을 보이면 나라는 사람 전체가 흔들릴 것 같아 삼킨다.",
+    shadowLink: "무결점 가면형 · 작은 폭군형"
+  },
+  caregiver: {
+    alias: "온기 돌보미",
+    icon: "🧣",
+    badge: "🧣 온기 돌보미 · 곁의 힘",
+    color: "#e39e54",
+    sub: "곁에 있으면 마음이 놓이는 사람",
+    desc: "상대의 기분을 먼저 알아채고, 말하지 않아도 필요한 것을 챙기는 사람이에요. 곁에 있는 사람이 “이 사람과 있으면 안심된다”고 느끼게 하는 온기가 강점이에요. 그런데 그 온기를 다 남에게 쓰면, 정작 내 마음과 몸은 뒷전이 돼요.",
+    rx: "돌보는 이의 첫 번째 돌봄 대상은 나 자신이에요. 오늘은 나에게 따뜻한 물 한 잔과 15분을 먼저 선물해 보세요.",
+    routines: [
+      "오늘 나에게도 15분 — 따뜻한 물 한 잔, 산책, 아무것도 안 하기",
+      "부탁을 들어주기 전에 “지금은 안 돼”라고 한 번 말해 보기"
+    ],
+    share_line: "곁에 있는 사람을 먼저 챙기고",
+    shareAside: "곁을 챙기는 온기",
+    lightKeys: ["공감", "돌봄", "신뢰"],
+    lightLine: "상대의 기분을 먼저 알아채고, 말하지 않아도 필요한 것을 챙기는 온기.",
+    trapKeys: ["자기희생", "거절 못 함", "과잉책임"],
+    trapLine: "남의 필요만 챙기다 내 마음·몸은 뒷전이 된다. “이기적이면 어쩌지” 하는 마음에 부탁을 다 들어주고, 나중에 혼자 지쳐 있다.",
+    shadowLink: "착한 아이형"
+  },
+  explorer: {
+    alias: "새길 탐험가",
+    icon: "🧭",
+    badge: "🧭 새길 탐험가 · 호기심의 힘",
+    color: "#58b395",
+    sub: "익숙한 지도를 접고 새 길로 가는 사람",
+    desc: "새로운 곳과 새로운 방식 앞에서 눈이 반짝이는 사람이에요. 낯선 환경도 빨리 익히고, “한번 해 보자” 하는 가벼운 용기가 있어요. 그런데 지루함을 못 견뎌서, 쌓아 둔 것과 곁을 자꾸 놓치고 다음으로 옮겨 갈 때가 있어요.",
+    rx: "떠나는 것만이 탐험이 아니에요. 오늘은 지금 있는 자리에서 새로 해 볼 것 하나를 찾아 5분만 해 보세요.",
+    routines: [
+      "떠나고 싶을 때 “여기서 새로 해볼 것” 하나 찾아 5분만 해 보기",
+      "오늘 가 보지 않은 길·메뉴·방식 하나 골라 보기"
+    ],
+    share_line: "익숙한 지도를 접고 새 길로 가고",
+    shareAside: "새 길을 향한 발걸음",
+    lightKeys: ["호기심", "자유", "적응력"],
+    lightLine: "새로운 곳과 새로운 방식 앞에서 눈이 반짝이는 힘.",
+    trapKeys: ["도피성 이동", "지루함 못 견딤", "뿌리내리기 어려움"],
+    trapLine: "싫증이 나면 “더 좋은 게 있을지도” 하며 바로 다음으로 옮겨 간다. 떠나는 걸 자유라고 느끼지만, 쌓아 둔 것과 곁을 자꾸 놓치게 된다.",
+    shadowLink: "냉정한 관찰자형"
+  },
+  sage: {
+    alias: "꿰뚫는 현자",
+    icon: "🦉",
+    badge: "🦉 꿰뚫는 현자 · 통찰의 힘",
+    color: "#6ab0d1",
+    sub: "다 돌아간 뒤 혼자 정리하고 깨닫는 사람",
+    desc: "무슨 일이든 “왜 그런지” 이해하고 넘어가야 직성이 풀리는 사람이에요. 감정에 휩쓸리기보다 한 발 물러서서 전체를 보는 눈이 있어요. 그런데 그 눈이 과해지면, 머리로는 다 알면서 정작 삶에서는 물러서 있게 돼요.",
+    rx: "다 이해한 뒤에만 움직이지 않아도 괜찮아요. 오늘은 알고 있는 것 하나를 누군가에게 3문장으로 설명해 보세요. 그 말이 당신을 행동으로 데려갑니다.",
+    routines: [
+      "알고 있는 것 하나를 누군가에게 3문장으로 설명하기",
+      "결정 고민이 10분을 넘으면 타이머를 끄고 일단 고르기"
+    ],
+    share_line: "다 돌아간 뒤 혼자 정리하고 깨닫고",
+    shareAside: "이유를 꿰뚫는 눈",
+    lightKeys: ["통찰", "분석", "배움"],
+    lightLine: "감정에 휩쓸리기보다 한 발 물러서서 전체를 보는 눈.",
+    trapKeys: ["생각만 하다 멈춤", "냉소", "우유부단"],
+    trapLine: "머리로는 다 알지만 정작 삶에서는 물러서게 된다. 완벽히 이해되기 전에는 움직이지 못하고, “다 소용없다”는 냉소로 새는 경우도 있다.",
+    shadowLink: "냉정한 관찰자형"
+  },
+  creator: {
+    alias: "만드는 창조자",
+    icon: "🎨",
+    badge: "🎨 만드는 창조자 · 표현의 힘",
+    color: "#b58cc0",
+    sub: "머릿속 조각을 세상에 꺼내 놓는 사람",
+    desc: "머릿속에 이미지가 떠오르면 글로, 그림으로, 물건으로, 콘텐츠로 꺼내 놓고 싶어지는 사람이에요. 없는 것을 있는 것으로 만드는 힘이 있어요. 그런데 마음에 안 들면 아예 안 내놓고, 결과물이 곧 내 가치처럼 느껴져 스스로를 깎아내리곤 해요.",
+    rx: "70점짜리 초안 하나가 100점짜리 상상보다 세요. 오늘은 아쉬워도 하나 꺼내 놓고, 고치기는 내일로 미뤄 보세요.",
+    routines: [
+      "오늘 70점짜리 초안 하나만 남기고 고치기는 내일로",
+      "떠오른 생각 3줄을 5분 안에 써 보기"
+    ],
+    share_line: "머릿속 조각을 세상에 꺼내고",
+    shareAside: "머릿속 조각을 꺼내는 손",
+    lightKeys: ["상상력", "표현", "독창성"],
+    lightLine: "없는 것을 있는 것으로 만드는 힘.",
+    trapKeys: ["완벽주의", "시작 못 함", "결과물=내 가치"],
+    trapLine: "머릿속은 넘치는데 꺼내지 못하고, 조금 아쉬우면 아예 안 내놓는다. 결과물이 마음에 안 들면 “나는 재능이 없나 봐” 하고 나 전체를 깎아내린다.",
+    shadowLink: "무결점 가면형"
+  },
+  ruler: {
+    alias: "판 짜는 통치자",
+    icon: "👑",
+    badge: "👑 판 짜는 통치자 · 질서의 힘",
+    color: "#7b86d6",
+    sub: "어수선한 판을 질서로 바꾸는 사람",
+    desc: "어수선한 상황을 보면 구조를 잡고 우선순위를 정해야 마음이 놓이는 사람이에요. 맡은 판을 안정적으로 굴러가게 하는 책임감과 판단력이 강해요. 그런데 다 내가 정하고 챙겨야 안심이 되면, 지치고 곁을 숨 막히게 할 때가 있어요.",
+    rx: "모든 걸 다 잡고 있지 않아도 판은 돌아가요. 오늘은 내가 정하지 않아도 되는 일 하나를 다른 사람에게 맡겨 보세요.",
+    routines: [
+      "오늘 내가 정하지 않아도 되는 일 하나를 다른 사람에게 맡기기",
+      "할 일 목록을 3개로 줄이고 나머지는 내려놓기"
+    ],
+    share_line: "어수선한 판을 질서로 바꾸고",
+    shareAside: "판을 정리하는 손",
+    lightKeys: ["계획", "책임", "판단력"],
+    lightLine: "어수선한 상황을 구조로 잡고 우선순위를 정하는 힘.",
+    trapKeys: ["통제욕", "다 내가 정해야 안심", "사람까지 통제"],
+    trapLine: "다 내가 정하고 챙겨야 안심이 되고, 남에게 맡기면 불안해진다. “내가 안 하면 안 돼”가 쌓여 지치고, 곁을 숨 막히게 하기도 한다.",
+    shadowLink: "무결점 가면형 · 작은 폭군형"
+  },
+  harmonizer: {
+    alias: "연결 조율자",
+    icon: "🤝",
+    badge: "🤝 연결 조율자 · 사이의 힘",
+    color: "#48a6a0",
+    sub: "사이의 온도를 맞추는 사람",
+    desc: "사람들 사이의 공기를 먼저 읽고, 어색해지면 나서서 분위기를 맞추는 사람이에요. 누구도 소외되지 않게 챙기는 연결의 힘이 있어요. 그런데 “다들 괜찮아?”만 묻다 보면, 정작 내 의견은 사라지고 내가 뭘 좋아하는지 모르겠다는 공허함이 와요.",
+    rx: "함께 맞추는 것도 능력이지만, 내 목소리도 그 온도의 한 부분이에요. 오늘은 모임에서 “나는 이게 좋아”를 한 번 말해 보세요.",
+    routines: [
+      "오늘 한 번 “나는 이게 좋아”라고 내 의견 말하기",
+      "모임 뒤 “오늘 나는 어땠나”를 한 줄로 적기"
+    ],
+    share_line: "사이의 온도를 맞추고",
+    shareAside: "사이의 온도를 맞추는 마음",
+    lightKeys: ["공감", "협력", "소통"],
+    lightLine: "사람들 사이의 공기를 먼저 읽고 어색함을 풀어 내는 힘.",
+    trapKeys: ["눈치 보기", "내 목소리 숨김", "평균 속 안주"],
+    trapLine: "“다들 괜찮아?”만 묻다 보면 정작 내 의견은 사라진다. 튀지 않으려고 참고, 평균에 맞추다 “내가 뭘 좋아하는지 모르겠다”는 공허함이 온다.",
+    shadowLink: "착한 아이형"
+  },
+  rebel: {
+    alias: "틀 깨는 반항아",
+    icon: "⚡",
+    badge: "⚡ 틀 깨는 반항아 · 물음표의 힘",
+    color: "#c96f8e",
+    sub: "당연한 말에 물음표를 던지는 사람",
+    desc: "“그래서 왜 그래야 하는데?” 하고 당연함을 의심하는 힘이 있어요. 불편한 진실을 말하거나, 안 바뀌는 판에 변화를 만들 때 진가가 나와요. 그런데 반대하는 것 자체가 습관이 되면, 정작 내가 원하는 것까지 잃어 버려요.",
+    rx: "물음표 다음에는 내 대안을 한 줄 붙여 보세요. “그럼 나는 어떻게 할래?”가 반항을 변화로 바꿔 줍니다.",
+    routines: [
+      "불만을 말하기 전에 “그럼 나는 어떻게?” 한 줄 쓰기",
+      "바꾸고 싶은 것 하나만 골라 오늘 작게 시도하기"
+    ],
+    share_line: "당연한 말에 물음표를 던지고",
+    shareAside: "물음표를 던지는 용기",
+    lightKeys: ["독립심", "용기", "변화 추진"],
+    lightLine: "당연함을 의심하고 안 바뀌는 판에 변화를 만드는 힘.",
+    trapKeys: ["반항이 습관", "무조건 반대", "소모적 분노"],
+    trapLine: "안 바뀌는 판에 지쳐, 대안 없이 불만만 쌓일 때가 있다. 반대하는 것 자체가 정체성이 되어 버리면 정작 내가 원하는 것도 잃는다.",
+    shadowLink: "작은 폭군형"
+  }
+};
+
+// 탐색형 (최고 원점수 6점 이하 · 온도 33% 이하)
+const EXPLORE = {
+  name: "탐색형",
+  icon: "🌱",
+  badge: "🌱 탐색형 · 아직 켜지지 않은 원형",
+  color: "#58b395",
+  sub: "지금은 어떤 원형이 두드러지지 않아요",
+  desc: "16문항의 응답이 전반적으로 낮게 나왔어요. 이건 “원형이 없다”는 뜻이 아니에요. 원형은 고정된 성격이 아니라 지금 자주 쓰는 방식이라, 컨디션이나 시기에 따라 얼마든지 달라져요. 8원형 도감을 읽으며 “이건 나 같은데” 하고 걸리는 두 개를 골라 주 원형·부 원형으로 삼아 보세요.",
+  rx: "지금은 어느 쪽도 단정하지 않을게요. 8원형 중 끌리는 원형 2개를 골라, 그 원형의 빛과 5분 실행부터 시작해 보세요.",
+  routines: [
+    "8원형 도감에서 끌리는 원형 2개에 동그라미 치기",
+    "오늘 “나답다”고 느낀 순간 하나 기록하기"
+  ]
+};
+
+// 8×7 = 56조합 별칭표 (행 = 주 원형, 열 = 부 원형 · 대각선 없음)
+const COMBOS = {
+  hero: {
+    caregiver: "지키는 불꽃",
+    explorer: "길을 여는 개척자",
+    sage: "지도를 그리는 영웅",
+    creator: "밀어붙여 완성하는 창작자",
+    ruler: "결단하는 리더",
+    harmonizer: "함께 뛰는 영웅",
+    rebel: "판을 뒤집는 불꽃"
+  },
+  caregiver: {
+    hero: "품에 안은 방패",
+    explorer: "길 위의 쉼터",
+    sage: "다정한 멘토",
+    creator: "마음을 짓는 사람",
+    ruler: "든든한 울타리",
+    harmonizer: "곁의 온도",
+    rebel: "지키려는 반항아"
+  },
+  explorer: {
+    hero: "앞장서는 개척자",
+    caregiver: "돌아올 곳이 있는 모험가",
+    sage: "지도를 그리는 여행자",
+    creator: "재료를 찾아 만드는 사람",
+    ruler: "판을 넓히는 항해자",
+    harmonizer: "함께 떠나는 동료",
+    rebel: "틀 밖의 개척자"
+  },
+  sage: {
+    hero: "알고 행동하는 사람",
+    caregiver: "곁을 살피는 지혜",
+    explorer: "호기심 많은 연구자",
+    creator: "생각을 형태로 만드는 사람",
+    ruler: "틀을 설계하는 사람",
+    harmonizer: "사이를 읽는 통찰",
+    rebel: "질문하는 현자"
+  },
+  creator: {
+    hero: "밀어붙여 만드는 사람",
+    caregiver: "마음을 담는 창작자",
+    explorer: "새 재료를 찾는 창작자",
+    sage: "생각을 짓는 사람",
+    ruler: "작품을 세상에 내놓는 사람",
+    harmonizer: "함께 만드는 사람",
+    rebel: "틀을 깨는 창작자"
+  },
+  ruler: {
+    hero: "결단을 내리는 지휘관",
+    caregiver: "사람 챙기는 리더",
+    explorer: "판을 넓히는 기획자",
+    sage: "전략을 짜는 사람",
+    creator: "판을 설계하는 사람",
+    harmonizer: "권한을 나누는 리더",
+    rebel: "규칙을 다시 쓰는 사람"
+  },
+  harmonizer: {
+    hero: "용기를 북돋는 조율자",
+    caregiver: "곁을 보살피는 연결자",
+    explorer: "사람을 잇는 모험가",
+    sage: "이야기를 꿰는 사람",
+    creator: "판을 꾸미는 사람",
+    ruler: "사람 사이의 규칙",
+    rebel: "목소리를 내는 조율자"
+  },
+  rebel: {
+    hero: "앞장서는 반항아",
+    caregiver: "약자를 지키는 반항아",
+    explorer: "새 길을 여는 반항아",
+    sage: "이유 있게 묻는 반항아",
+    creator: "대안을 만드는 반항아",
+    ruler: "규칙을 바꾸는 통치자",
+    harmonizer: "정면으로 말하는 조율자"
+  }
+};
+
+function comboAlias(a, b) {
+  return (COMBOS[a] && COMBOS[a][b]) || null;
+}
+
+// 3-3 · 3-4 채점 로직
+function scoreArchetype(ans) {
+  const core = {}, daily = {};
+  QUESTIONS.forEach((q, i) => {
+    if (q.role === "core") core[q.type] = ans[i];
+    else daily[q.type] = ans[i];
+  });
+
+  // 원점수(3~12) 와 원형 온도(0~100%)
+  const S = {}, P = {};
+  ORDER.forEach(k => {
+    S[k] = core[k] * 2 + daily[k];
+    P[k] = Math.round(((S[k] - 3) / 9) * 100);
+  });
+
+  // 정렬: 원점수 ↓ → 핵심 문항 ↓ → 표 순서(ORDER)
+  const rank = [...ORDER].sort((a, b) =>
+    S[b] - S[a] || core[b] - core[a] || ORDER.indexOf(a) - ORDER.indexOf(b)
+  );
+
+  const maxS = S[rank[0]];
+  const isExplore = maxS <= 6; // 온도 33% 이하 → 탐색형
+
+  let primary = null, secondary = null;
+  let twinPrimary = false, twinSecondary = false, multiTop = false;
+
+  if (!isExplore) {
+    primary = rank[0];
+    secondary = rank[1];
+
+    // 3개 이상이 최고점 완전 동점이면 상위 2개 조합 + 다중 동점 안내 (규칙 5·7)
+    multiTop = ORDER.filter(k => S[k] === S[rank[0]] && core[k] === core[rank[0]]).length >= 3;
+
+    // 1·2위 완전 동점 → 쌍둥이 주 원형 / 2·3위 완전 동점 → 쌍둥이 부 원형
+    const twinPrimaryRaw = S[rank[0]] === S[rank[1]] && core[rank[0]] === core[rank[1]];
+    const twinSecondaryRaw = S[rank[1]] === S[rank[2]] && core[rank[1]] === core[rank[2]];
+    twinPrimary = !multiTop && twinPrimaryRaw;
+    twinSecondary = !multiTop && !twinPrimary && twinSecondaryRaw;
+  }
+
+  return { core, daily, S, P, rank, maxS, isExplore, primary, secondary, twinPrimary, twinSecondary, multiTop };
+}
+
+function buildArchetypeShareText(res) {
+  const lastLine = "나를 움직이는 건 성격 하나가 아니라, 두 얼굴의 원형이에요.";
+  if (res.isExplore) {
+    return [
+      "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
+      "아직 내 주 원형은 탐색 중 🌱 8원형 중 끌리는 두 개를 골라 시작해 보려 해요.",
+      lastLine
+    ].join("\n");
+  }
+  const A = TYPES[res.primary], B = TYPES[res.secondary];
+  const combo = comboAlias(res.primary, res.secondary);
+  if (res.twinPrimary) {
+    return [
+      "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
+      `나의 원형은 「${A.alias} × ${B.alias}」 쌍둥이 주 원형 — ${combo} (두 원형이 똑같이 강해요)`,
+      "두 원형이 똑같이 강해요. 점수 차이는 없어요.",
+      lastLine
+    ].join("\n");
+  }
+  return [
+    "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
+    `나의 원형은 「${A.alias} × ${B.alias}」 — ${combo}`,
+    `${A.share_line} — 그 곁에 ${B.shareAside}`,
+    lastLine
+  ].join("\n");
+}
+
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(0);
+let lastResult = null;
+const $ = (id) => document.getElementById(id);
+
+function show(view) {
+  ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+}
+
+function renderQ() {
+  const q = QUESTIONS[idx];
+  const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+  $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+  $("q-pct").textContent = `${pct}%`;
+  $("q-fill").style.width = `${pct}%`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+
+  const list = $("opt-list");
+  list.innerHTML = "";
+  CHOICES.forEach(c => {
+    const on = answers[idx] === c.score;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = on ? "opt-btn selected" : "opt-btn";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = document.createElement("span");
+    label.className = "opt-label";
+    label.textContent = c.label;
+    const score = document.createElement("span");
+    score.className = "opt-score";
+    score.textContent = c.score + "점";
+    const check = document.createElement("span");
+    check.className = "opt-check";
+    check.setAttribute("aria-hidden", "true");
+    check.textContent = "✓";
+    b.appendChild(label);
+    b.appendChild(score);
+    b.appendChild(check);
+    b.onclick = () => pickOption(b, c);
+    list.appendChild(b);
+  });
+}
+
+let pickLock = false;
+let pickToken = 0;
+const PICK_DELAY = 220;
+
+function pickOption(btn, choice) {
+  if (pickLock) return;
+  pickLock = true;
+  const token = ++pickToken;
+  btn.blur();
+  answers[idx] = choice.score;
+  const all = $("opt-list").querySelectorAll(".opt-btn");
+  for (let i = 0; i < all.length; i++) {
+    const on = all[i] === btn;
+    all[i].classList.toggle("selected", on);
+    all[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  setTimeout(() => {
+    if (token !== pickToken) return;
+    pickLock = false;
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      renderQ();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showResult();
+    }
+  }, PICK_DELAY);
+}
+
+function lightBoxHTML(t) {
+  return `<div class="light-box">
+    <b>${t.icon} ${t.alias}의 빛</b>
+    <div class="chips">${t.lightKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+    <span>${t.lightLine}</span>
+  </div>`;
+}
+
+function warnBoxHTML(t) {
+  return `<div class="warn-box">
+    <b>${t.icon} ${t.alias} — 과해지면 이런 신호가 와요</b>
+    <div class="chips">${t.trapKeys.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+    <span>${t.trapLine}</span>
+    <span class="link-line">이 신호는 4호 「${t.shadowLink}」과 닿아 있어요.<br><a href="shadow.html">4호 내면의 그림자 테스트 보기 →</a></span>
+  </div>`;
+}
+
+function showResult() {
+  const res = scoreArchetype(answers);
+  lastResult = res;
+  const { S, P, rank, isExplore } = res;
+
+  if (typeof gtag === "function") {
+    gtag("event", "test_complete", {
+      test_name: "archetype",
+      result_type: isExplore ? "explore" : res.primary,
+      secondary: isExplore ? null : res.secondary,
+      twin: res.twinPrimary
+    });
+  }
+
+  try {
+    localStorage.setItem("mgb_result_archetype", JSON.stringify({
+      primary: isExplore ? null : res.primary,
+      secondary: isExplore ? null : res.secondary,
+      twinPrimary: res.twinPrimary,
+      twinSecondary: res.twinSecondary,
+      temperatures: P,
+      explore: isExplore,
+      at: new Date().toISOString()
+    }));
+  } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+  // 초기화
+  const lightWrap = $("r-light-wrap");
+  const warnWrap = $("r-warn-wrap");
+  lightWrap.innerHTML = "";
+  warnWrap.innerHTML = "";
+  $("wake-box").classList.add("hidden");
+  $("wake-box").innerHTML = "";
+  $("dup-note").classList.add("hidden");
+  $("dup-note").textContent = "";
+  $("explore-note").classList.add("hidden");
+  $("btn-all-types").classList.add("hidden");
+  $("all-types-list").classList.add("hidden");
+  $("sell-box").classList.remove("hidden");
+
+  let badge, title, aliasLine, lead, descText, meterLabel, meterPct, meterColor, meterSub;
+  let routineLabel = "오늘 5분 실행";
+  let routineItems = [];
+  let rxHtml;
+  let shareText;
+
+  if (isExplore) {
+    badge = EXPLORE.badge;
+    title = `지금은 「${EXPLORE.name}」`;
+    aliasLine = "— 8원형 중 끌리는 두 개를 골라 봐요";
+    lead = "지금은 어떤 원형도 뚜렷하게 두드러지지 않아요. 이건 원형이 없다는 뜻이 아니에요.";
+    descText = EXPLORE.desc;
+    meterLabel = "가장 높은 원형 온도";
+    meterPct = P[rank[0]];
+    meterColor = EXPLORE.color;
+    meterSub = "탐색형 — 최고 원형 온도 33% 이하";
+    rxHtml = `<p>${EXPLORE.rx}</p>`;
+    routineItems = EXPLORE.routines;
+
+    $("explore-note").classList.remove("hidden");
+    $("btn-all-types").classList.remove("hidden");
+    $("all-types-list").innerHTML = ORDER.map(k => {
+      const tt = TYPES[k];
+      return `<div class="mini-type-card">
+        <strong>${tt.badge}</strong>
+        <div class="mini-type-sub">${tt.alias} — ${tt.sub}
+        <span class="mini-tags">빛: ${tt.lightKeys.join(" · ")} / 과해지면: ${tt.trapKeys.join(" · ")}</span></div>
+      </div>`;
+    }).join("");
+    shareText = buildArchetypeShareText(res);
+  } else {
+    const A = TYPES[res.primary], B = TYPES[res.secondary];
+    const combo = comboAlias(res.primary, res.secondary);
+
+    if (res.twinPrimary) {
+      badge = `🧭 쌍둥이 주 원형 · ${A.alias} + ${B.alias}`;
+      title = `당신의 원형은 「${A.alias} × ${B.alias}」 — 쌍둥이 주 원형`;
+      aliasLine = `— ${combo}`;
+      lead = `${A.sub} — 그 힘이 ${B.sub}만큼 똑같이 커요`;
+      descText = `${A.desc} ${B.desc}`;
+      meterLabel = "쌍둥이 주 원형 온도";
+      meterPct = P[res.primary];
+      meterColor = A.color;
+      meterSub = `원점수 ${S[res.primary]} / 12 · ${A.alias} · ${B.alias}`;
+      $("dup-note").classList.remove("hidden");
+      $("dup-note").textContent = "두 원형이 같은 점수로 나왔어요. 점수 차이는 없어요.";
+
+      lightWrap.innerHTML = lightBoxHTML(A) + lightBoxHTML(B);
+      warnWrap.innerHTML = warnBoxHTML(A) + warnBoxHTML(B);
+      rxHtml = `<p>${A.rx}</p><p>${B.rx}</p>`;
+      routineLabel = `오늘 5분 실행 · ${A.alias} + ${B.alias}`;
+      routineItems = [...A.routines, ...B.routines];
+
+      const next = TYPES[rank[2]];
+      $("wake-box").classList.remove("hidden");
+      $("wake-box").innerHTML = `<b>🌱 부 원형 깨우기</b>부 원형은 다음 순위 원형 <b>${next.alias}</b>예요 — ${next.routines[0]}`;
+    } else {
+      badge = `🧭 ${A.alias} × ${B.alias}`;
+      title = `당신의 원형은 「${A.alias} × ${B.alias}」`;
+      aliasLine = `— ${combo}`;
+      lead = `${A.sub} 그 곁에 ${B.sub}`;
+      descText = A.desc;
+      meterLabel = "주 원형 온도";
+      meterPct = P[res.primary];
+      meterColor = A.color;
+      meterSub = `원점수 ${S[res.primary]} / 12 · ${A.alias}`;
+
+      lightWrap.innerHTML = lightBoxHTML(A);
+      warnWrap.innerHTML = warnBoxHTML(A);
+      rxHtml = `<p>${A.rx}</p>`;
+      routineLabel = `오늘 5분 실행 · ${A.alias}`;
+      routineItems = A.routines;
+
+      $("wake-box").classList.remove("hidden");
+      $("wake-box").innerHTML = `<b>🌱 부 원형 ${B.alias} 깨우기</b>${B.routines[0]}`;
+
+      const notes = [];
+      if (res.twinSecondary) {
+        const C = TYPES[rank[2]];
+        notes.push(`부 원형 후보가 둘이에요: ${B.alias} · ${C.alias} — 부 원형 후보 둘 다 함께 강해요`);
+      }
+      if (res.multiTop) notes.push("여러 원형이 나란히 높게 나왔어요 — 주 원형부터 읽어 보세요");
+      if (notes.length) {
+        $("dup-note").classList.remove("hidden");
+        $("dup-note").textContent = notes.join(" ");
+      }
+    }
+    shareText = buildArchetypeShareText(res);
+  }
+
+  $("r-badge").textContent = badge;
+  if (isExplore) {
+    $("r-title").textContent = title;
+  } else if (res.twinPrimary) {
+    const A = TYPES[res.primary], B = TYPES[res.secondary];
+    $("r-title").innerHTML = `당신의 원형은 「<span class="nb">${A.alias} ×</span> <span class="nb">${B.alias}」</span> — 쌍둥이 주 원형`;
+  } else {
+    const A = TYPES[res.primary], B = TYPES[res.secondary];
+    $("r-title").innerHTML = `당신의 원형은 「<span class="nb">${A.alias} ×</span> <span class="nb">${B.alias}」</span>`;
+  }
+  $("r-combo-alias").textContent = aliasLine;
+  $("r-lead").textContent = lead;
+  $("r-desc").textContent = descText;
+  $("r-meter-label").textContent = meterLabel;
+  $("r-pct").textContent = `${meterPct}%`;
+  const fill = $("r-fill");
+  fill.style.width = `${meterPct}%`;
+  fill.style.background = meterColor;
+  $("r-meter-sub").textContent = meterSub;
+
+  // 8원형 온도 바 (순위순 · 주·부 원형 강조)
+  const axes = $("r-axes");
+  axes.innerHTML = "";
+  rank.forEach(k => {
+    const tt = TYPES[k];
+    let cls = "axis-row";
+    let badgeHtml = "";
+    if (!isExplore) {
+      if (res.twinPrimary && (k === res.primary || k === res.secondary)) {
+        cls += " is-top";
+        badgeHtml = `<span class="axis-badge">쌍둥이 주</span>`;
+      } else if (k === res.primary) {
+        cls += " is-top";
+        badgeHtml = `<span class="axis-badge">주</span>`;
+      } else if (k === res.secondary) {
+        cls += " is-sub";
+        badgeHtml = `<span class="axis-badge sub">부</span>`;
+      } else if (res.twinSecondary && k === rank[2]) {
+        cls += " is-sub";
+        badgeHtml = `<span class="axis-badge sub">부 후보</span>`;
+      }
+    }
+    axes.insertAdjacentHTML("beforeend", `
+      <div class="${cls}">
+        <div class="axis-head"><span>${tt.icon} ${tt.alias}${badgeHtml}</span><span>${S[k]} / 12점 · ${P[k]}%</span></div>
+        <div class="axis-track"><div class="axis-fill" style="width:${P[k]}%;background:${tt.color};"></div></div>
+      </div>`);
+  });
+
+  $("r-rx").innerHTML = rxHtml;
+  $("lbl-routine").textContent = routineLabel;
+  const ul = $("r-routines");
+  ul.innerHTML = "";
+  routineItems.forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = r;
+    ul.appendChild(li);
+  });
+
+  $("r-share-text").textContent = shareText;
+  $("btn-copy").textContent = "공유 문구 복사";
+  $("copy-status").textContent = "";
+
+  show("view-result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function copyShareText() {
+  const text = $("r-share-text").textContent;
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+  }
+  const status = $("copy-status");
+  if (ok) {
+    status.textContent = "복사됐어요 ✓ 스레드·카톡에 붙여 넣어 보세요";
+    $("btn-copy").textContent = "복사됨 ✓";
+    setTimeout(() => { $("btn-copy").textContent = "공유 문구 복사"; }, 1800);
+  } else {
+    status.textContent = "복사가 안 되면 위 문구를 길게 눌러 직접 복사해 주세요";
+  }
+}
+
+$("btn-start").onclick = () => {
+  idx = 0;
+  answers.fill(0);
+  pickLock = false;
+  pickToken++;
+  renderQ();
+  show("view-quiz");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (typeof gtag === "function") gtag("event", "test_start", { test_name: "archetype" });
+};
+$("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
+$("btn-retry").onclick = () => {
+  idx = 0;
+  answers.fill(0);
+  pickLock = false;
+  pickToken++;
+  show("view-intro");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
+$("btn-copy").onclick = copyShareText;
+
+// 검증용 노출 (화면 동작에는 영향 없음)
+window.__mgbArchetype = { QUESTIONS, TYPES, EXPLORE, COMBOS, ORDER, scoreArchetype, comboAlias, buildArchetypeShareText, copyShareText };
+</script>
+</body>
+</html>
