@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>4호 내면의 그림자 테스트 · 마음경계 연구소</title>
-<meta name="description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<meta name="description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 12문항, 약 2분이면 내 안의 그림자 유형을 알 수 있어요.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1216">
 <meta name="author" content="마음경계 연구소 · 문바다">
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
-<meta property="og:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<meta property="og:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 12문항, 약 2분이면 내 안의 그림자 유형을 알 수 있어요.">
 <!-- 4호 전용 OG 썸네일 제작 전까지는 기존 브랜드 OG 이미지를 사용합니다. 제작 후 og-test-04-shadow.png 로 교체 -->
 <meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="마음경계 연구소 내면의 그림자 테스트">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
-<meta name="twitter:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 16문항 2분이면 내 안의 그림자 유형을 알 수 있어요.">
+<meta name="twitter:description" content="유독 거슬리는 그 사람, 사실 내 안에 숨어 있던 나였어요. 12문항, 약 2분이면 내 안의 그림자 유형을 알 수 있어요.">
 <meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-image.png?v=1">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
@@ -557,13 +557,13 @@
 
   <!-- 첫 화면 (유형명 비노출) -->
   <section id="view-intro" class="card">
-    <span class="pill">2분 자가체크 · 16문항</span>
+    <span class="pill">2분 자가체크 · 12문항</span>
     <h1>유독 거슬리는 그 사람,<br>혹시 내 안에 숨어 있을까?</h1>
     <p class="lead">자꾸 화가 나고 유독 예민해지는 사람이 있다면, 그 사람이 내 안의 그림자를 가리키는 지도일 수 있어요.</p>
     <p class="period-note">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
     <div class="intro-note">가면(페르소나)과 그림자, 투사는 칼 융의 분석심리학에서 온 개념을 일상 언어로 풀어 쓴 자기 이해 도구예요.</div>
     <div class="meta-grid">
-      <div class="meta-box"><strong>16문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
       <div class="meta-box"><strong>4가지 그림자 유형</strong><span>자기이해 기반</span></div>
       <div class="meta-box"><strong>맞춤 통합 처방</strong><span>오늘 3분 연습</span></div>
     </div>
@@ -575,10 +575,10 @@
   <section id="view-quiz" class="card hidden">
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="q-step">문항 1 / 16</span>
-        <span id="q-pct">6%</span>
+        <span id="q-step">문항 1 / 12</span>
+        <span id="q-pct">8%</span>
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:6%"></div></div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
     <p class="quiz-guide">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
     <div class="q-text" id="q-text"></div>
@@ -666,16 +666,12 @@
 </div>
 
 <script>
-// 4호 · 내면의 그림자 찾기 — 16문항 (4축 × 4문항, 4블록 배열: 가면 → 그림자 → 투사 → 욕구)
+// 4호 · 내면의 그림자 찾기 — 12문항 (4축 × 3문항, 3블록 배열: 일상 행동 → 타인 투사 → 숨은 욕구)
 const QUESTIONS = [
   { text: "싫은 부탁도 '괜찮아요'라고 웃으며 들어주고, 나중에 혼자 속이 닳는다.", type: "good" },
   { text: "힘들어도 '걱정 마, 내가 할게'라고 말하고, 도와달라는 말은 좀처럼 못 꺼낸다.", type: "flawless" },
   { text: "마음이 복잡해질수록 '객관적으로 보면'이라며 차분하게 상황부터 분석한다.", type: "observer" },
   { text: "'난 아무거나 괜찮아'라고 양보하고, 결정은 늘 남에게 맡긴다.", type: "tyrant" },
-  { text: "화가 나도 그 자리에서 말하지 못하고, 나중에 혼자서야 '사실 화가 났구나' 하고 알게 된다.", type: "good" },
-  { text: "실수하거나 헤매는 모습을 남에게 보일까 봐, 티가 나지 않게 얼른 덮어 버린다.", type: "flawless" },
-  { text: "서운하거나 속상한 일이 생기면 '별일 아니야'라고 넘기고, 정작 그 감정이 뭔지 모르겠다.", type: "observer" },
-  { text: "남이 나보다 주목받는 장면에서 속으로 질투가 올라오는데, 들키기 싫어 더 웃음으로 덮는다.", type: "tyrant" },
   { text: "자기 몫은 뻔뻔하게 챙기고 싫은 말도 당당하게 하는 사람을 보면 유독 마음에 걸린다.", type: "good" },
   { text: "실수해도 태연하게 넘기거나 대충 해 놓고도 당당한 사람을 보면 유독 마음에 걸린다.", type: "flawless" },
   { text: "감정을 크게 드러내거나 응석을 부리는 사람을 보면 유독 피곤하고 거슬린다.", type: "observer" },
@@ -694,8 +690,8 @@ const CHOICES = [
 ];
 
 const ORDER = ["good", "flawless", "observer", "tyrant"];
-const PER_TYPE = 4, MIN_SCORE = 1, MAX_SCORE = 4;
-const NET_MAX = PER_TYPE * (MAX_SCORE - MIN_SCORE); // 12
+const PER_TYPE = 3, MIN_SCORE = 1, MAX_SCORE = 4;
+const NET_MAX = PER_TYPE * (MAX_SCORE - MIN_SCORE); // 9
 
 const TYPES = {
   good: {
@@ -756,7 +752,7 @@ const TYPES = {
   }
 };
 
-// 안정형 결과 (최고 축 원점수 7점 이하 · 활성도 25% 이하)
+// 안정형 결과 (최고 축 원점수 6점 이하 · 활성도 33% 이하)
 const STABLE = {
   name: "통합형",
   icon: "🌿",
@@ -802,8 +798,8 @@ function scoreShadow(ans) {
   const netTop = top - PER_TYPE * MIN_SCORE;
   const maxPct = Math.round((netTop / NET_MAX) * 100);
 
-  // 안정형(통합형): 최고 축 원점수 7점 이하 (활성도 25% 이하)
-  const isStable = netTop <= 0 || maxPct <= 25;
+  // 안정형(통합형): 최고 축 원점수 6점 이하 (활성도 33% 이하)
+  const isStable = netTop <= 0 || maxPct <= 33;
 
   // 동점 처리 (혼합 그림자)
   const tied = ORDER.filter(k => sums[k] === top);
@@ -958,7 +954,7 @@ function showResult() {
     const isTop = !res.isStable && k === res.topKey;
     axes.insertAdjacentHTML("beforeend", `
       <div class="axis-row${isTop ? " is-top" : ""}">
-        <div class="axis-head"><span>${tt.name}</span><span>${res.sums[k]} / 16점</span></div>
+        <div class="axis-head"><span>${tt.name}</span><span>${res.sums[k]} / 12점</span></div>
         <div class="axis-track"><div class="axis-fill" style="width:${res.intensity[k]}%;background:${tt.color};"></div></div>
       </div>`);
   });
