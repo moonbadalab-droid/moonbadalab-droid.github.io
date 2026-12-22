@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1216">
+<meta name="robots" content="noindex, nofollow">
+<title>🥀 부서진 의존자 · 4호 그림자 심층 리포트 | 마음경계 연구소</title>
+<meta name="description" content="4호 내면의 그림자 심층 리포트 — 🥀 부서진 의존자 (의존성 · 취약성). 가면, 억눌린 욕망, 투사, 관계별 폭발 패턴, 감정 신호, 오늘의 통합 처방까지.">
+<meta name="author" content="마음경계 연구소 · 문바다">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A5%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0F1216;
+    --card: #171C23;
+    --card-2: #1B2129;
+    --card-inset: #12171D;
+    --line: #2A323E;
+    --line-soft: #222A34;
+    --ink: #ECE9E2;
+    --body: #D8D4CC;
+    --muted: #9AA3AE;
+    --dim: #868F9C;
+    --flame: #b58cc0;
+    --flame-deep: #976fa2;
+    --flame-soft: rgba(181, 140, 192, 0.13);
+    --flame-line: rgba(181, 140, 192, 0.36);
+    --sage: #8fd0b0;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.46);
+    --r: 22px;
+    --serif: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.72;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(70% 38% at 50% -8%, rgba(181, 140, 192, 0.20), transparent 64%),
+      radial-gradient(52% 30% at 100% 12%, rgba(181, 140, 192, 0.08), transparent 70%),
+      radial-gradient(60% 36% at 0% 84%, rgba(120, 140, 170, 0.06), transparent 72%);
+  }
+  .serif { font-family: var(--serif); letter-spacing: -0.02em; }
+  p { margin: 0; }
+  button { font-family: var(--sans); }
+  ::selection { background: rgba(181, 140, 192, 0.35); color: #ffffff; }
+  :focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; border-radius: 8px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* ─────────────────────────────
+     1단계 · 비밀번호 잠금 화면
+     ───────────────────────────── */
+  .lock-screen {
+    position: relative; z-index: 1;
+    min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px 20px calc(26px + env(safe-area-inset-bottom));
+  }
+  .lock-card {
+    position: relative; overflow: hidden;
+    width: 100%; max-width: 400px;
+    background: linear-gradient(180deg, #1B212A 0%, #171C23 52%);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 30px 24px 26px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    text-align: center;
+  }
+  .lock-card::before {
+    content: ""; position: absolute; top: 0; left: 20%; right: 20%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--flame), transparent);
+  }
+  .lock-card::after {
+    content: ""; position: absolute; top: -72px; left: 50%; transform: translateX(-50%);
+    width: 250px; height: 190px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(181, 140, 192, 0.26), transparent 78%);
+  }
+  .lock-card > * { position: relative; z-index: 1; }
+  .lock-badge {
+    display: inline-block; margin: 0 0 24px;
+    padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--flame-line);
+    background: var(--flame-soft);
+    color: #d0b3d8; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+  }
+  .lock-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 37px; line-height: 1.24; letter-spacing: -0.03em;
+    color: #F8F2E9; margin: 0 0 8px;
+    text-shadow: 0 0 34px rgba(181, 140, 192, 0.38);
+  }
+  .lock-traits {
+    display: inline-block; margin: 0 0 22px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--flame);
+  }
+  .lock-guide {
+    font-size: 14px; line-height: 1.68; color: var(--muted); margin: 0 0 22px;
+  }
+  .lock-form { text-align: left; }
+  .pw-field { position: relative; }
+  #pwInput {
+    width: 100%; height: 54px; padding: 0 16px;
+    border-radius: 14px; border: 1px solid var(--line);
+    background: #0F1216; color: var(--ink);
+    font: 600 16px var(--sans); letter-spacing: 0.08em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #pwInput::placeholder { color: #5C6672; letter-spacing: 0; font-weight: 500; }
+  #pwInput:focus { border-color: var(--flame); box-shadow: 0 0 0 3px rgba(181, 140, 192, 0.18); }
+  #pwInput[aria-invalid="true"] { border-color: #b58cc0; box-shadow: 0 0 0 3px rgba(181, 140, 192, 0.14); }
+  .lock-error {
+    min-height: 20px; margin: 10px 2px 0;
+    font-size: 12.8px; font-weight: 600; color: #d3afdc;
+    opacity: 0; visibility: hidden; transform: translateY(-2px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .lock-error.show { opacity: 1; visibility: visible; transform: none; }
+  .lock-btn {
+    margin-top: 6px; width: 100%; height: 54px;
+    border: 0; border-radius: 14px; cursor: pointer;
+    background-color: #b58cc0;
+    background-image: linear-gradient(135deg, #c9a8d2 0%, #b58cc0 48%, #a37aae 100%);
+    color: #161117; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 12px 26px rgba(181, 140, 192, 0.24);
+    transition: transform 0.12s ease, filter 0.2s ease;
+  }
+  .lock-btn:active { transform: scale(0.985); }
+  @media (hover: hover) { .lock-btn:hover { filter: brightness(1.05); } }
+  .lock-tip {
+    margin: 16px 0 0; font-size: 11.5px; color: #8C95A2; letter-spacing: 0.02em; text-align: center;
+  }
+  .lock-foot {
+    margin: 16px 0 0; font-size: 11px; color: #5A636F; letter-spacing: 0.05em; text-align: center;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-7px); }
+    30% { transform: translateX(6px); }
+    45% { transform: translateX(-5px); }
+    60% { transform: translateX(4px); }
+    75% { transform: translateX(-2px); }
+    90% { transform: translateX(1px); }
+  }
+  .lock-form.shake { animation: shake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+  /* ─────────────────────────────
+     2단계 · 웹 리포트
+     ───────────────────────────── */
+  .report {
+    position: relative; z-index: 1;
+    padding-bottom: calc(26px + env(safe-area-inset-bottom));
+    opacity: 0; transform: translateY(8px);
+  }
+  .report.ready { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease; }
+
+  .progress-track {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--flame-deep), var(--flame) 55%, #d7bede);
+    box-shadow: 0 0 12px rgba(181, 140, 192, 0.65);
+    transition: width 0.08s linear;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(15, 18, 22, 0.90);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .topbar-inner {
+    max-width: 430px; margin: 0 auto;
+    padding: 9px 16px 9px;
+  }
+  .topbar-brand {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .topbar-brand strong {
+    font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink);
+    letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .topbar-brand span { font-size: 10.5px; font-weight: 600; color: var(--dim); letter-spacing: 0.02em; white-space: nowrap; }
+  .chips {
+    display: flex; gap: 5px; overflow-x: auto;
+    padding: 1px 0 2px;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; padding: 7px 9px; border-radius: 999px;
+    border: 1px solid var(--line); background: #141A21;
+    color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+    cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .chip.active {
+    background: var(--flame-soft); border-color: var(--flame-line); color: #d8bedf;
+  }
+
+  .wrap { max-width: 430px; margin: 0 auto; padding: 0 18px; }
+
+  /* 히어로 */
+  .hero { padding: 28px 2px 6px; }
+  .hero-badge {
+    display: inline-block; margin: 0 0 16px;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--flame-line); background: var(--flame-soft);
+    color: #ccafd4; font-size: 11.5px; font-weight: 700;
+  }
+  .hero-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 42px; line-height: 1.16; letter-spacing: -0.035em;
+    color: #F8F2E9; margin: 0 0 8px;
+    text-shadow: 0 0 34px rgba(181, 140, 192, 0.26);
+  }
+  .hero-traits {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--flame);
+    margin: 0 0 20px;
+  }
+  .hero-quote {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 19.5px; line-height: 1.58; letter-spacing: -0.015em;
+    color: #F2E9DD; margin: 0 0 16px;
+    padding-left: 14px; border-left: 2px solid var(--flame);
+  }
+  .hero-lead { font-size: 14.8px; line-height: 1.78; color: var(--muted); margin: 0 0 18px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .meta-pill {
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+    padding: 5px 10px; border-radius: 999px; background: rgba(154, 163, 174, 0.09);
+    border: 1px solid var(--line-soft);
+  }
+  .flavor-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--dim); margin: 0 0 8px; }
+  .flavor-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .flavor {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    font-size: 12px; font-weight: 700; color: #E3DED6;
+  }
+  .flavor i { width: 5px; height: 5px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 8px rgba(181, 140, 192, 0.8); }
+
+  /* 목차 카드 */
+  .toc-card {
+    background: var(--card); border: 1px solid var(--line-soft);
+    border-radius: 20px; padding: 6px 16px 8px; margin: 22px 0 16px;
+  }
+  .toc-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--dim); padding: 10px 2px 4px; }
+  .toc-list { list-style: none; margin: 0; padding: 0; }
+  .toc-list li + li { border-top: 1px solid var(--line-soft); }
+  .toc-btn {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 11px 2px; background: none; border: 0; cursor: pointer;
+    text-align: left; color: var(--ink); font: 600 14px var(--sans); letter-spacing: -0.01em;
+  }
+  .toc-no { flex: none; width: 22px; font-family: var(--serif); font-weight: 600; font-size: 13.5px; color: var(--flame); }
+  .toc-arrow { margin-left: auto; color: #55606C; font-size: 12px; }
+  .toc-btn:active .toc-txt { color: var(--flame); }
+
+  /* 챕터 공통 */
+  .chapter {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #181E26 0%, #171C23 100%);
+    border: 1px solid var(--line-soft);
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    margin: 0 0 16px;
+    scroll-margin-top: 102px;
+  }
+  .chapter::before {
+    content: ""; position: absolute; top: 0; left: 22px; width: 34px; height: 2px;
+    background: var(--flame); border-radius: 2px; opacity: 0.9;
+  }
+  .chap-kicker {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.18em; color: var(--flame);
+    margin: 0 0 8px;
+  }
+  .chap-kicker .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 10px rgba(181, 140, 192, 0.9); }
+  .chap-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 25px; line-height: 1.34; letter-spacing: -0.025em;
+    color: #F8F2E9; margin: 0 0 8px;
+  }
+  .chap-sub { font-size: 13.5px; line-height: 1.62; font-weight: 600; color: #afa6b1; margin: 0 0 18px; }
+  .chapter p.para { font-size: 14.6px; line-height: 1.8; color: var(--body); margin: 0 0 12px; }
+  .chapter p.para b { color: #F4EFE7; font-weight: 700; }
+  .chapter p.para .hl { color: #d7bedd; font-weight: 700; }
+  .chapter h3.sub-head {
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--flame);
+    margin: 18px 0 9px;
+  }
+  .chapter h3.sub-head.soft { color: var(--dim); }
+
+  /* 01 · 가면 vs 그림자 */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 16px 0 16px; }
+  .compare-head {
+    padding: 8px 8px; border-radius: 10px; text-align: center;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .compare-head.mask { background: rgba(154, 163, 174, 0.10); color: var(--muted); }
+  .compare-head.shadow { background: var(--flame-soft); color: #d1b5d9; }
+  .compare-cell {
+    background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 12px;
+    padding: 10px 10px; font-size: 12.4px; line-height: 1.52; color: #D3CEC6;
+  }
+  .compare-cell.shadow { background: rgba(181, 140, 192, 0.07); border-color: rgba(181, 140, 192, 0.22); color: #e8dfea; }
+
+  .mini-card {
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    border-radius: 16px; padding: 14px 15px 10px; margin-bottom: 9px;
+  }
+  .mini-card h4 { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--flame); margin: 0 0 6px; }
+  .mini-card.keep h4 { color: var(--sage); }
+  .mini-card ul { margin: 0; padding: 0; list-style: none; }
+  .mini-card li {
+    position: relative; padding: 4px 0 4px 13px;
+    font-size: 13.4px; line-height: 1.58; color: #D6D1C9;
+  }
+  .mini-card li::before {
+    content: ""; position: absolute; left: 1px; top: 12.5px; width: 5px; height: 5px;
+    border-radius: 50%; background: currentColor; opacity: 0.5;
+  }
+
+  .pull {
+    margin: 18px 0 2px; padding: 15px 2px 0;
+    border-top: 1px solid rgba(181, 140, 192, 0.30);
+    font-family: var(--serif); font-weight: 600;
+    font-size: 17.5px; line-height: 1.6; letter-spacing: -0.015em; color: #f0eaf1;
+  }
+  .pull small { display: block; margin-top: 6px; font-family: var(--sans); font-weight: 600; font-size: 11.5px; letter-spacing: 0; color: var(--dim); }
+
+  /* 02 · 욕망 */
+  .dcard {
+    display: flex; gap: 13px; align-items: flex-start;
+    padding: 14px 15px; background: var(--card-inset);
+    border: 1px solid var(--line-soft); border-radius: 16px; margin-bottom: 9px;
+  }
+  .dcard .num {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--flame-soft); border: 1px solid var(--flame-line);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--flame);
+  }
+  .dcard > div > b { display: block; font-size: 14.6px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .dcard span { display: block; font-size: 13.2px; line-height: 1.66; color: #C4BDB3; }
+  .dcard span strong { color: #dbc6e1; font-weight: 700; }
+
+  .layers { margin: 14px 0 12px; }
+  .layer {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 13px; border-radius: 14px;
+    border: 1px solid var(--line-soft); background: var(--card-inset);
+  }
+  .layer .l-tag { flex: none; width: 62px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--dim); white-space: nowrap; }
+  .layer .l-txt { font-size: 13.4px; line-height: 1.55; font-weight: 600; color: #DDD8D0; }
+  .layer.top { border-color: rgba(181, 140, 192, 0.40); background: rgba(181, 140, 192, 0.09); }
+  .layer.top .l-txt { color: #d8bfdf; }
+  .layer.deep { border-color: rgba(181, 140, 192, 0.26); }
+  .layer.deep .l-txt { font-family: var(--serif); font-weight: 600; font-size: 14.6px; color: #f1ecf2; }
+  .layer-arrow { text-align: center; font-size: 12px; color: var(--dim); line-height: 1; padding: 4px 0; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 4px; }
+  .tag-row span {
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(143, 208, 176, 0.10); border: 1px solid rgba(143, 208, 176, 0.30);
+    color: #B7E2CE; font-size: 12.2px; font-weight: 700;
+  }
+
+  /* 03 · 투사 */
+  .proj {
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    border-radius: 18px; padding: 16px 15px 14px; margin-bottom: 11px;
+  }
+  .proj-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 10px; }
+  .proj-no { flex: none; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.05; color: var(--flame); }
+  .proj-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--dim); margin: 0 0 2px; }
+  .proj-title { font-size: 15.2px; font-weight: 800; line-height: 1.46; color: var(--ink); margin: 0; }
+  .proj-row { font-size: 13.3px; line-height: 1.68; color: #CEC8BF; margin: 0 0 7px; }
+  .proj-row b { color: var(--flame); font-weight: 700; margin-right: 5px; }
+  .mirror {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(181, 140, 192, 0.08); border: 1px dashed rgba(181, 140, 192, 0.34);
+    font-family: var(--serif); font-weight: 600; font-size: 13.8px; line-height: 1.6; color: #eae2ec;
+  }
+  .mirror em { display: block; margin-bottom: 2px; font-style: normal; font-family: var(--sans); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: #c3a5cb; }
+
+  /* 04 · 관계별 패턴 */
+  .rel {
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    border-radius: 18px; padding: 16px 15px 10px; margin-bottom: 11px;
+  }
+  .rel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .rel-title { font-size: 17px; font-weight: 800; color: #F4EFE7; letter-spacing: -0.02em; margin: 0; }
+  .rel-tag {
+    flex: none; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--flame-soft); border: 1px solid var(--flame-line); color: #cbaed3;
+  }
+  .rel-sub { font-size: 12.4px; font-weight: 600; color: var(--dim); margin: 0 0 10px; }
+  .rel-dl { margin: 0; }
+  .rel-row {
+    display: grid; grid-template-columns: 58px 1fr; gap: 9px;
+    padding: 9px 0; border-top: 1px solid var(--line-soft);
+    font-size: 13.2px; line-height: 1.64; color: #CEC8BF;
+  }
+  .rel-row dt { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--dim); padding-top: 2px; }
+  .rel-row dd { margin: 0; }
+  .rel-row.voice dd { color: #dac9df; font-weight: 600; }
+  .rel-row.need dd { color: #f1ecf2; font-family: var(--serif); font-weight: 600; }
+  .rel-row.step dd { color: #B7E2CE; }
+
+  /* 05 · 신호 */
+  .trigger-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0 16px; }
+  .trigger {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 13px; border-radius: 13px;
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    font-size: 13.6px; font-weight: 600; color: #E6E1D9;
+  }
+  .trigger .bolt { flex: none; color: var(--flame); font-size: 13px; }
+  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+  .signal {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 11px 12px; border-radius: 13px;
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    font-size: 12.5px; line-height: 1.56; color: #D4CFC7;
+  }
+  .signal i { flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 8px rgba(181, 140, 192, 0.75); }
+  .speech-diff { list-style: none; margin: 0 0 14px; padding: 0; }
+  .speech-diff li {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px;
+    padding: 10px 0; border-top: 1px solid var(--line-soft);
+    font-size: 13px; line-height: 1.5;
+  }
+  .speech-diff .from { color: #9AA3AE; }
+  .speech-diff .arrow { color: var(--flame); font-weight: 700; }
+  .speech-diff .to { color: #ddcce2; font-weight: 700; }
+  .speech-diff li.text-line { display: block; color: #CFC9C0; }
+
+  /* 06 · 처방 체크리스트 */
+  .rx-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 12px; }
+  .rx {
+    position: relative; display: flex; align-items: flex-start; gap: 12px;
+    padding: 15px 14px; border-radius: 16px; cursor: pointer;
+    background: var(--card-inset); border: 1px solid var(--line-soft);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .rx.done { border-color: var(--flame-line); background: rgba(181, 140, 192, 0.08); }
+  .rx-check {
+    -webkit-appearance: none; appearance: none;
+    flex: none; width: 24px; height: 24px; margin: 2px 0 0;
+    border-radius: 8px; border: 1.5px solid #3A4452; background: #0F1216;
+    cursor: pointer; position: relative;
+    transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .rx-check::after {
+    content: ""; position: absolute; left: 7px; top: 4px;
+    width: 8px; height: 12px;
+    border-right: 2.4px solid #161117; border-bottom: 2.4px solid #161117;
+    transform: rotate(40deg) scale(0.6); opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .rx-check:checked { background: var(--flame); border-color: var(--flame); box-shadow: 0 0 0 4px rgba(181, 140, 192, 0.16); }
+  .rx-check:checked::after { opacity: 1; transform: rotate(40deg) scale(1); }
+  .rx-body { flex: 1; min-width: 0; }
+  .rx-title { display: block; font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 5px; line-height: 1.45; }
+  .rx-title .rx-step { font-family: var(--serif); color: var(--flame); margin-right: 6px; }
+  .rx.done .rx-title { color: #eadeed; }
+  .rx-desc { display: block; font-size: 13.2px; line-height: 1.68; color: #CFC9C0; }
+  .rx-why { display: block; margin-top: 7px; font-size: 12.2px; line-height: 1.62; color: var(--dim); }
+  .rx-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+  .rx-count { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .rx-count b { color: var(--flame); }
+  .rx-reset {
+    background: none; border: 0; padding: 6px 2px; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--dim);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .rx-done-note { display: none; margin: 10px 0 0; font-size: 12.6px; line-height: 1.62; color: var(--sage); font-weight: 600; }
+  .rx-done-note.show { display: block; }
+  .chapter p.save-note { margin: 10px 0 0; font-size: 11.8px; line-height: 1.6; color: var(--dim); }
+
+  /* 07 · 기록 노트 */
+  .note-card { background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 14px 12px; }
+  .note-q { font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #F5ECE5; margin: 0 0 12px; letter-spacing: -0.02em; }
+  #noteInput {
+    width: 100%; min-height: 94px; resize: vertical;
+    padding: 12px 13px; border-radius: 12px;
+    background: #0F1216; border: 1px solid var(--line); color: var(--ink);
+    font: 500 14px/1.66 var(--sans); outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #noteInput::placeholder { color: #5C6672; }
+  #noteInput:focus { border-color: var(--flame); box-shadow: 0 0 0 3px rgba(181, 140, 192, 0.16); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .note-status { font-size: 11.5px; color: var(--dim); }
+  .note-status.saved { color: var(--sage); font-weight: 600; }
+  .note-count { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .chapter p.note-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.62; color: var(--dim); }
+
+  /* 푸터 */
+  .report-footer { max-width: 430px; margin: 0 auto; padding: 0 18px; }
+  .closing {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 18.5px; line-height: 1.62; letter-spacing: -0.02em; color: #F4E9E1;
+    text-align: center; padding: 22px 6px 20px;
+    border-top: 1px solid var(--line-soft); margin: 12px 0 0;
+  }
+  .series-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--dim); margin: 0 0 8px; }
+  .series-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line-soft); margin-bottom: 8px;
+    opacity: 0.72;
+  }
+  .series-item .s-title { display: block; font-size: 13.8px; font-weight: 700; color: var(--ink); }
+  .series-item .s-sub { display: block; font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .series-item button {
+    flex: none; border: 1px solid var(--line); background: var(--card-inset);
+    color: var(--dim); border-radius: 999px; padding: 7px 11px;
+    font-size: 11.5px; font-weight: 700; cursor: not-allowed;
+  }
+  .disclaimer {
+    font-size: 11.8px; line-height: 1.66; color: #8C95A1;
+    background: #13181F; border: 1px solid var(--line-soft);
+    border-radius: 14px; padding: 13px 14px; margin: 14px 0 14px;
+  }
+  .copyright { text-align: center; font-size: 11px; line-height: 1.8; letter-spacing: 0.03em; color: #5E6774; margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .lock-form.shake { animation: none; }
+    .report.ready { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     1단계 · 비밀번호 잠금 화면
+     ══════════════════════════════════════════ -->
+<main id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+  <section class="lock-card">
+    <p class="lock-badge">마음경계 연구소 · 4호 그림자 심층 리포트</p>
+    <h1 id="lockTitle" class="lock-title">🥀 부서진 의존자</h1>
+    <p class="lock-traits">의존성 · 취약성</p>
+    <p class="lock-guide">리틀리 결제 완료 화면/메일에 적힌<br>열람 비밀번호를 입력해 주세요.</p>
+
+    <form id="lockForm" class="lock-form" novalidate>
+      <div class="pw-field">
+        <label class="sr-only" for="pwInput">열람 비밀번호</label>
+        <input id="pwInput" name="passcode" type="password" inputmode="text"
+               autocomplete="off" autocapitalize="characters" spellcheck="false"
+               enterkeyhint="go" maxlength="24" placeholder="열람 비밀번호"
+               aria-describedby="lockError" aria-invalid="false">
+      </div>
+      <p id="lockError" class="lock-error" role="alert" aria-live="assertive"></p>
+      <button id="unlockBtn" class="lock-btn" type="submit">리포트 열기</button>
+    </form>
+  </section>
+  <p class="lock-foot">마음경계 연구소 · 4호 내면의 그림자</p>
+</main>
+
+<!-- ══════════════════════════════════════════
+     2단계 · 웹 리포트 (잠금 해제 후 펼쳐짐)
+     ══════════════════════════════════════════ -->
+<div id="report" class="report" hidden>
+
+  <div class="progress-track" aria-hidden="true">
+    <div id="progressBar" class="progress-bar" role="progressbar" aria-label="읽음 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <strong>🥀 부서진 의존자</strong>
+        <span>4호 그림자 심층 리포트</span>
+      </div>
+      <nav class="chips" id="chipNav" aria-label="목차 빠른 이동">
+        <button class="chip" type="button" data-target="s01">01 가면</button>
+        <button class="chip" type="button" data-target="s02">02 욕망</button>
+        <button class="chip" type="button" data-target="s03">03 투사</button>
+        <button class="chip" type="button" data-target="s04">04 관계</button>
+        <button class="chip" type="button" data-target="s06">06 처방</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 히어로 -->
+    <section class="hero" aria-label="리포트 표지">
+      <p class="hero-badge">마음경계 연구소 · 4호 그림자 심층 리포트</p>
+      <h1 class="hero-title">🥀 부서진 의존자</h1>
+      <p class="hero-traits">의존성 · 취약성</p>
+      <p class="hero-quote">“난 혼자도 괜찮아”라고 가장 센 척하지만, 안에선 누가 날 안아 주길 기다린다</p>
+      <p class="hero-lead">겉으론 강하고 독립적인 척하지만, 무의식엔 기대고 무너지고, 무조건 사랑·보호받고 싶은 절절한 결핍이 숨어 있어요.</p>
+      <div class="hero-meta">
+        <span class="meta-pill">읽는 시간 약 6분</span>
+        <span class="meta-pill">7개 챕터</span>
+        <span class="meta-pill">한 줄 기록 노트 포함</span>
+      </div>
+      <p class="flavor-label">이 그림자를 이루는 결</p>
+      <div class="flavor-row">
+        <span class="flavor"><i></i>의존성</span>
+        <span class="flavor"><i></i>취약성</span>
+        <span class="flavor"><i></i>결핍</span>
+        <span class="flavor"><i></i>사랑받고 싶음</span>
+        <span class="flavor"><i></i>버림받을 두려움</span>
+      </div>
+    </section>
+
+    <!-- 목차 -->
+    <nav class="toc-card" aria-label="리포트 목차">
+      <p class="toc-label">이 리포트의 목차</p>
+      <ol class="toc-list">
+        <li><button class="toc-btn" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">겉으로 쓰는 가면</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s02"><span class="toc-no">02</span><span class="toc-txt">무의식에 억눌린 진짜 욕망</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">내가 유독 싫어하는 사람 (투사 해부)</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">관계별 그림자 폭발 패턴</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">일상에서 터지는 순간 &amp; 감정 신호</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s06"><span class="toc-no">06</span><span class="toc-txt">오늘 바로 쓰는 4가지 통합 처방</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn" type="button" data-target="s07"><span class="toc-no">07</span><span class="toc-txt">한 줄 기록 노트</span><span class="toc-arrow">›</span></button></li>
+      </ol>
+    </nav>
+
+    <!-- 01 -->
+    <section id="s01" class="chapter" aria-labelledby="t01">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+      <h2 id="t01" class="chap-title">겉으로 쓰는 가면</h2>
+      <p class="chap-sub">“난 혼자도 괜찮아”라고 말하는 가장 단단한 얼굴 뒤</p>
+
+      <p class="para">“난 혼자도 괜찮아.” “다 알아서 해.” 짐을 혼자 들고, 힘든 일도 웃음으로 넘기고, 누구에게도 먼저 기대지 않는 얼굴. 사람들은 그런 당신을 <b>강하고 독립적인 사람</b>이라고 부릅니다.</p>
+      <p class="para">하지만 그 단단함은 타고난 게 아니에요. 안에서 무너지고 싶은 마음을 단단히 붙들고, <span class="hl">“아무도 나를 안아 주지 않으니까 내가 나를 꼭 붙들어야 해”</span>라고 스스로에게 말해 온 얼굴에 가깝습니다.</p>
+
+      <div class="compare" role="table" aria-label="가면과 그림자 비교">
+        <div class="compare-head mask" role="columnheader">겉으로 보이는 나</div>
+        <div class="compare-head shadow" role="columnheader">안에 숨은 나</div>
+        <div class="compare-cell mask" role="cell">“난 혼자도 괜찮다”고 말한다</div>
+        <div class="compare-cell shadow" role="cell">사실은 누가 먼저 안아 주길 기다린다</div>
+        <div class="compare-cell mask" role="cell">부탁을 잘 못 하고 다 알아서 한다</div>
+        <div class="compare-cell shadow" role="cell">내가 먼저 손 내밀지 않으면 버려질까 봐 두렵다</div>
+        <div class="compare-cell mask" role="cell">감정 기복이 없는 사람처럼 보인다</div>
+        <div class="compare-cell shadow" role="cell">혼자 있을 때 밀려오는 불안과 싸운다</div>
+        <div class="compare-cell mask" role="cell">누구에게나 다정하고 잘 맞춰 준다</div>
+        <div class="compare-cell shadow" role="cell">‘나도 여기 있어’를 알아봐 주길 바란다</div>
+      </div>
+
+      <div class="mini-card keep">
+        <h4>이 가면이 지켜 온 것</h4>
+        <ul>
+          <li>짐을 혼자 들 수 있다는 단단함</li>
+          <li>누구에게 기대지 않고 버틸 수 있는 힘</li>
+          <li>누구보다 먼저 남의 마음을 살피는 섬세함</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>그리고 그 대가</h4>
+        <ul>
+          <li>아무도 모르는 외로움</li>
+          <li>“괜찮다”고 덮을수록 커지는 ‘나를 붙들어 줄 사람’에 대한 갈망</li>
+          <li>먼저 기대지 못해서 더 깊어지는 서운함</li>
+        </ul>
+      </div>
+
+      <p class="pull">‘괜찮아’는 방패다. 문제는 그 방패 뒤에서 누군가 문을 두드려 주길 계속 기다리고 있다는 것.</p>
+    </section>
+
+    <!-- 02 -->
+    <section id="s02" class="chapter" aria-labelledby="t02">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 02</p>
+      <h2 id="t02" class="chap-title">무의식에 억눌린 진짜 욕망</h2>
+      <p class="chap-sub">“아무 조건 없이 사랑받고 싶다” · 버려지지 않을 확신</p>
+
+      <p class="para">아무 조건 없이 사랑받고, 내가 무너져도 곁에 있어 주는 사람. 약한 모습을 보여도 버려지지 않을 거라는 확신 — 그게 부서진 의존자의 정체예요. 당신이 ‘의존’이라는 말을 두려워하는 이유는, 그 안에 <b>‘나 한 사람을 온전히 붙들어 주는 사람이 있다’는 소망</b>이 있어서예요.</p>
+
+      <div class="dcard">
+        <span class="num">1</span>
+        <div><b>확신 — “떠나지 않을 거야?”</b><span>답장이 조금만 늦어도 밀려오는 불안은, 사랑이 부족해서가 아니라 <strong>‘언제든 나는 혼자 남겨질 수 있다’</strong>는 오래된 감각이 먼저 반응하기 때문이에요.</span></div>
+      </div>
+      <div class="dcard">
+        <span class="num">2</span>
+        <div><b>기대 — “내가 무너져도 괜찮을까”</b><span>누군가에게 기대는 일이 낯선 건, 한 번도 온전히 기대 본 적이 없어서예요. 기대는 일은 나약함이 아니라 서로를 연결하는 감각입니다.</span></div>
+      </div>
+      <div class="dcard">
+        <span class="num">3</span>
+        <div><b>존재 — “나를 먼저 봐 줘”</b><span>모두를 챙기면서 정작 나를 먼저 봐 줄 사람을 기다리고 있어요. 그 밑에 <strong>‘나는 누군가의 우선순위이고 싶다’</strong>는 바람이 숨어 있습니다.</span></div>
+      </div>
+
+      <h3 class="sub-head">의존성이 나오는 진짜 이유</h3>
+      <div class="layers" aria-label="의존성의 감정 층위">
+        <div class="layer top"><span class="l-tag">표면</span><span class="l-txt">불안 · 서운함 — “왜 연락이 없지?”</span></div>
+        <div class="layer-arrow" aria-hidden="true">▼</div>
+        <div class="layer"><span class="l-tag">그 밑</span><span class="l-txt">버림받을 두려움 · ‘나는 소중하지 않아’</span></div>
+        <div class="layer-arrow" aria-hidden="true">▼</div>
+        <div class="layer deep"><span class="l-tag">가장 깊은 곳</span><span class="l-txt">“아무 조건 없이 안아 주는 사람이 있고 싶다”</span></div>
+      </div>
+      <p class="para">의존성은 약함이 아니라, ‘혼자서는 버틸 수 없다’는 감각 위에 세워진 방어예요. 그 위에 얹힌 ‘나는 사랑받을 만해’라는 확신을 한 스푼 키우면, 붙잡으려는 손의 힘이 조금씩 풀립니다.</p>
+
+      <h3 class="sub-head">없애야 할 것이 아니라, 내가 쓰고 싶은 힘</h3>
+      <p class="para">기대고 싶은 마음의 원래 얼굴은 결핍이 아니라 <b>사랑을 받고 사랑하는 능력</b>이에요. 이 마음을 부정하는 데 쓰면 ‘강한 척하는 사람’이 되고, 내 편에서 쓰면 이런 힘이 됩니다.</p>
+      <div class="tag-row">
+        <span>섬세한 공감</span><span>깊은 애정</span><span>도움을 청하는 용기</span><span>진실한 친밀감</span>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="s03" class="chapter" aria-labelledby="t03">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 03</p>
+      <h2 id="t03" class="chap-title">내가 유독 싫어하는 사람</h2>
+      <p class="chap-sub">나를 가장 찌르는 3가지 인간 유형과, 그게 내 안의 그림자인 이유 (투사 해부)</p>
+
+      <p class="para">내가 유독 싫어하는 그 사람은 우연히 눈에 밟히는 게 아니에요. <b>내가 바라면서도 스스로 금지한 얼굴과 닮은 사람에게 눈이 가기 때문</b>이에요. 이걸 심리학에서는 투사(投影)라고 불러요.</p>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-no">01</span>
+          <div>
+            <p class="proj-eyebrow">유형 01 · 쿨한 독립</p>
+            <p class="proj-title">누구에게도 기대지 않고, 혼자 다 해내는 사람</p>
+          </div>
+        </div>
+        <p class="proj-row"><b>왜 찌르나</b>아무에게도 도움을 청하지 않고, 혼자서 척척 다 해내는 사람. 그 옆에 있으면 나는 왜 이렇게 힘들게 사는지 싶어져요.</p>
+        <p class="proj-row"><b>그게 내 그림자인 이유</b>당신은 그런 얼굴을 ‘부러울 게 없는 사람’이라고 생각했지만, 그 밑엔 ‘나도 저렇게 아무도 필요 없는 사람이면 편할 텐데’라는 소망이 숨어 있어요. 그건 독립이 아니라, 기대지 않으면 다치지 않는다는 방어를 부러워하는 마음이에요.</p>
+        <div class="mirror"><em>거울 질문</em>“저 사람처럼 혼자 서고 싶은 마음은, 사실 누구에게도 기대고 싶지 않을 만큼 지쳐 있다는 뜻은 아닐까?”</div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-no">02</span>
+          <div>
+            <p class="proj-eyebrow">유형 02 · 응석을 다 받아 주는 사람</p>
+            <p class="proj-title">응석을 부려도 다 받아 주고, 사랑을 독차지하는 사람</p>
+          </div>
+        </div>
+        <p class="proj-row"><b>왜 찌르나</b>“나 이거 못 해, 도와줘~” 하고 손만 내밀면 다들 달려가 도와주고, 사랑도 독차지하는 사람. 보기만 해도 ‘어떻게 저럴 수가 있지’ 싶어요.</p>
+        <p class="proj-row"><b>그게 내 그림자인 이유</b>그 사람이 얄미운 게 아니라, ‘나도 저렇게 응석을 부려 봐도 괜찮은 사람일까’ 하는 마음이 부지런히 올라와요. 당신은 스스로에게 ‘약한 모습을 보이면 안 된다’고 금해 온 거예요.</p>
+        <div class="mirror"><em>거울 질문</em>“저 사람이 자연스럽게 받고 있는 도움과 사랑, 나는 왜 요청하지 못할까?”</div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <span class="proj-no">03</span>
+          <div>
+            <p class="proj-eyebrow">유형 03 · 미련 없이 떠나는 사람</p>
+            <p class="proj-title">미련 없이 톡 털고, 신경 안 쓰고 떠나는 사람</p>
+          </div>
+        </div>
+        <p class="proj-row"><b>왜 찌르나</b>관계가 어그러져도 금방 털어 버리고 다른 곳에서 다시 잘 지내는 사람. ‘나는 왜 이렇게 오래 붙잡고 있을까’ 싶어 자신이 초라해집니다.</p>
+        <p class="proj-row"><b>그게 내 그림자인 이유</b>그 사람이 미운 게 아니라, ‘나도 마음 편하게 놓아 보내고 싶다’는 바람이 있어요. 미련 없이 떠나는 사람이 부러운 마음속에 ‘나를 붙잡아 줄 사람은 없을까’ 하는 두려움이 같이 들어 있어요.</p>
+        <div class="mirror"><em>거울 질문</em>“저 사람에게서 내가 부러워하는 건 그 사람의 쿨함일까 — 아니면 다시 시작할 수 있는 자신감일까?”</div>
+      </div>
+
+      <p class="pull">저 사람이 유독 얄밉다면, 그건 나도 저렇게 누군가에게 기대 보고 싶다는 마음을 내가 거절하고 있는 거예요.<small>투사 한 줄 정리 — 내가 이해하지 못하는 남을 향한 분노는, 대개 내 안에 밀어 넣어 둔 나와의 대화다.</small></p>
+    </section>
+
+    <!-- 04 -->
+    <section id="s04" class="chapter" aria-labelledby="t04">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 04</p>
+      <h2 id="t04" class="chap-title">관계별 그림자 폭발 패턴</h2>
+      <p class="chap-sub">의존성은 장면마다 다른 얼굴로 터진다 — 연인·가족 / 직장·팀플 / 친구·모임</p>
+
+      <div class="rel">
+        <div class="rel-head"><h3 class="rel-title">연인 · 가족</h3><span class="rel-tag">가장 불안해지는 자리</span></div>
+        <p class="rel-sub">가장 가까운 곳에서, 버려질 두려움이 제일 크다</p>
+        <dl class="rel-dl">
+          <div class="rel-row"><dt>터지는 장면</dt><dd>답장이 늦거나, 내가 모르는 일정이 생겼거나, 상대가 다른 사람 이야기를 길게 할 때</dd></div>
+          <div class="rel-row voice"><dt>겉으로</dt><dd>“바빴구나, 괜찮아” 하고 괜찮은 척하지만, 그날 밤 “나를 덜 사랑하나 봐” 하고 뒤척인다</dd></div>
+          <div class="rel-row need"><dt>안의 한마디</dt><dd>“네가 나를 놓아 버리지 않을 거야? 나는 여기 있는데.”</dd></div>
+          <div class="rel-row step"><dt>한 걸음</dt><dd>혼자 추측하기 전에 “답장이 늦으니까 나 불안했어”를 한 문장으로 직접 말하기</dd></div>
+        </dl>
+      </div>
+
+      <div class="rel">
+        <div class="rel-head"><h3 class="rel-title">직장 · 팀플</h3><span class="rel-tag">혼자 남겨지기 두려운 자리</span></div>
+        <p class="rel-sub">도움을 청하지 못해 더 지치는 곳</p>
+        <dl class="rel-dl">
+          <div class="rel-row"><dt>터지는 장면</dt><dd>내가 혼자 남아 일이 몰릴 때, 다른 사람들끼리 친해 보이고 나만 빠져 있는 것 같을 때</dd></div>
+          <div class="rel-row voice"><dt>겉으로</dt><dd>“네가 할게” 하고 다 맡아 놓고, 나중에 “아무도 모르겠지” 하고 조용히 지친다</dd></div>
+          <div class="rel-row need"><dt>안의 한마디</dt><dd>“내가 먼저 손 내밀면, 귀찮아할까 봐.”</dd></div>
+          <div class="rel-row step"><dt>한 걸음</dt><dd>혼자 다 하기 전에 “이거 좀 도와줄래?” 한 마디를 연습하기</dd></div>
+        </dl>
+      </div>
+
+      <div class="rel">
+        <div class="rel-head"><h3 class="rel-title">친구 · 모임</h3><span class="rel-tag">조용히 서운해지는 자리</span></div>
+        <p class="rel-sub">작은 신호 하나에 마음이 오래 흔들린다</p>
+        <dl class="rel-dl">
+          <div class="rel-row"><dt>터지는 장면</dt><dd>나만 모르는 모임이 있었다는 걸 알았을 때, 답장이 내게만 짧을 때, 누가 나보다 다른 사람을 더 챙기는 것 같을 때</dd></div>
+          <div class="rel-row voice"><dt>겉으로</dt><dd>“와~ 재밌겠다 ㅋㅋ” 하고 웃어 주지만, 그 뒤로 메시지를 잘 안 보내고 상대가 먼저 연락해 주길 기다린다</dd></div>
+          <div class="rel-row need"><dt>안의 한마디</dt><dd>“다들 나를 별로 안 챙기나 봐.”</dd></div>
+          <div class="rel-row step"><dt>한 걸음</dt><dd>거리를 두기 전에 “나 지금 좀 서운했어”라고 한 문장만 꺼내 보기</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="s05" class="chapter" aria-labelledby="t05">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 05</p>
+      <h2 id="t05" class="chap-title">일상에서 터지는 순간 &amp; 감정 신호</h2>
+      <p class="chap-sub">의존성은 큰 사건이 아니라, 작은 순간에 먼저 신호를 보낸다</p>
+
+      <h3 class="sub-head">터지는 3가지 순간</h3>
+      <div class="trigger-list">
+        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span>답장이 평소보다 늦을 때</div>
+        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span>힘든 일이 생겼는데 아무도 “무슨 일 있어?” 하고 물어봐 주지 않을 때</div>
+        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span>모두가 즐거워 보이는 단체 사진 속에 내가 없을 때</div>
+      </div>
+
+      <h3 class="sub-head">몸이 먼저 보내는 신호</h3>
+      <div class="signal-grid">
+        <div class="signal"><i></i><span>폰 알림이 울린 줄 알고 몇 번이고 다시 본다</span></div>
+        <div class="signal"><i></i><span>가슴이 조여오고 숨이 얕아진다</span></div>
+        <div class="signal"><i></i><span>상대의 메시지 문장을 몇 번이고 다시 읽으며 의미를 따진다</span></div>
+        <div class="signal"><i></i><span>“나는 괜찮아”가 먼저 입에서 나온다</span></div>
+        <div class="signal"><i></i><span>혼자 있는 시간이 갑자기 길고 텅 비게 느껴진다</span></div>
+        <div class="signal"><i></i><span>도움을 청하고 싶어도 ‘귀찮아할까’라는 생각이 먼저 든다</span></div>
+      </div>
+
+      <h3 class="sub-head">말투가 바뀌는 지점</h3>
+      <ul class="speech-diff">
+        <li><span class="from">“나 오늘 좀 힘들어”</span><span class="arrow">→</span><span class="to">“아니, 아무것도 아니야”</span></li>
+        <li><span class="from">“같이 있어 줘”</span><span class="arrow">→</span><span class="to">“바빠? 별일 아니야, 그냥 물어봤어”</span></li>
+        <li class="text-line">괜찮다고 말하고 나서 혼자서 몇 시간을 뒤척인다</li>
+        <li class="text-line">상대의 답장이 짧으면 “나를 미워하나?” 하고 대화를 먼저 접는다</li>
+      </ul>
+
+      <p class="pull">“난 정말 괜찮아… 그냥 아무도 물어봐 주지 않을 뿐이야.”<small>이 문장이 목구멍까지 올라오는 순간이, 부서진 의존자가 문 앞까지 온 순간이에요. 당신이 ‘괜찮아’라고 덮는 지점을 떠올려 보세요.</small></p>
+    </section>
+
+    <!-- 06 -->
+    <section id="s06" class="chapter" aria-labelledby="t06">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 06</p>
+      <h2 id="t06" class="chap-title">오늘 바로 쓰는 4가지 통합 처방</h2>
+      <p class="chap-sub">없애려 하지 말고, 이름을 붙이고, 한 걸음만 다르게</p>
+
+      <p class="para">의존성은 누르면 커지고, <b>이름을 붙이면 힘이 빠집니다.</b> 오늘 하루, 아래 4가지 중 해 볼 것을 직접 탭해서 체크해 보세요.</p>
+
+      <div class="rx-list">
+        <label class="rx" for="rx1">
+          <input class="rx-check" type="checkbox" id="rx1" data-rx="rx1">
+          <span class="rx-body">
+            <span class="rx-title"><span class="rx-step">01</span>‘나 힘들어’ 한 마디</span>
+            <span class="rx-desc">오늘은 누군가에게 <b>“나 오늘 좀 힘들어”</b> 한 마디만 꺼내 보세요. 약한 모습을 보여 주는 건 무너지는 게 아니라, 누가 나에게 다가올 수 있게 문을 여는 일이에요.</span>
+            <span class="rx-why">왜 통하나 — 도움을 청하는 연습은 관계를 부서뜨리지 않고, 오히려 서로에게 기댈 수 있는 문을 만들어요.</span>
+          </span>
+        </label>
+
+        <label class="rx" for="rx2">
+          <input class="rx-check" type="checkbox" id="rx2" data-rx="rx2">
+          <span class="rx-body">
+            <span class="rx-title"><span class="rx-step">02</span>답장 늦음에 ‘사실’만 확인하기</span>
+            <span class="rx-desc">불안이 올라오면 “싫어졌나?” 하고 추측하기 전에 <b>“지금 무슨 일이었어? 나는 잠깐 불안했어”</b>라고 사실과 감정을 나눠 말해 보세요.</span>
+            <span class="rx-why">왜 통하나 — 추측이 만든 공포와 실제 사실을 구분하면, 붙잡으려는 손의 힘이 조금 풀립니다.</span>
+          </span>
+        </label>
+
+        <label class="rx" for="rx3">
+          <input class="rx-check" type="checkbox" id="rx3" data-rx="rx3">
+          <span class="rx-body">
+            <span class="rx-title"><span class="rx-step">03</span>혼자만의 15분 만들기</span>
+            <span class="rx-desc">하루 중 <b>딱 15분만</b> 누구의 답장도 기다리지 않고, 나를 위해 쓰는 시간을 만들어 보세요.</span>
+            <span class="rx-why">왜 통하나 — 혼자 있는 시간이 ‘버려진 시간’이 아니라 ‘나를 채우는 시간’이 되는 경험이 쌓이면, 곁에 있는 사람을 붙잡지 않아도 안전해집니다.</span>
+          </span>
+        </label>
+
+        <label class="rx" for="rx4">
+          <input class="rx-check" type="checkbox" id="rx4" data-rx="rx4">
+          <span class="rx-body">
+            <span class="rx-title"><span class="rx-step">04</span>‘나를 먼저 봐 줘’를 말로 하기</span>
+            <span class="rx-desc">서운함을 삼키기 전에 <b>“나 오늘은 나를 좀 챙겨 줬으면 좋겠어”</b>라고 한 번 말해 보세요.</span>
+            <span class="rx-why">왜 통하나 — 상대가 알아채 주길 조용히 기다리는 대신 직접 말하면, 기대고 싶은 마음을 부정하지 않고도 관계를 지킬 수 있어요.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="rx-status">
+        <span class="rx-count" id="rxCount" aria-live="polite">오늘의 실천 <b>0</b> / 4</span>
+        <button class="rx-reset" id="rxReset" type="button">체크 초기화</button>
+      </div>
+      <p class="rx-done-note" id="rxDoneNote" aria-live="polite">오늘의 처방 4가지를 모두 골랐어요. 작은 실천이 의존성을 진실한 친밀감으로 바꿉니다.</p>
+      <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
+    </section>
+
+    <!-- 07 -->
+    <section id="s07" class="chapter" aria-labelledby="t07">
+      <p class="chap-kicker"><span class="dot"></span>CHAPTER 07</p>
+      <h2 id="t07" class="chap-title">한 줄 기록 노트</h2>
+      <p class="chap-sub">오늘의 의존을 한 문장으로 남겨 두는 자리</p>
+
+      <div class="note-card">
+        <label class="note-q" for="noteInput">오늘 내가 ‘괜찮아’라고 덮고 누군가의 답장을 기다렸던 순간은?</label>
+        <textarea id="noteInput" maxlength="200" rows="3"
+                  placeholder="예: 늦은 밤 친구의 답장이 없어서, 괜찮은 척하고 폰을 몇 번이나 다시 보았다."></textarea>
+        <div class="note-foot">
+          <span class="note-status" id="noteStatus" aria-live="polite">입력하면 자동 저장돼요</span>
+          <span class="note-count" id="noteCount">0 / 200</span>
+        </div>
+      </div>
+      <p class="note-privacy">이 노트는 이 브라우저 안에만 저장돼요. 서버로 보내지 않으니, 내가 볼 때만 편하게 써 보세요.</p>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p class="closing">혼자 버틸 필요 없어요. 기대고 싶은 마음을 인정하는 순간,<br>그 마음은 약함이 아니라 사랑을 나누는 힘이 됩니다.</p>
+
+    <p class="series-label">다음 시리즈</p>
+    <div class="series-item">
+      <div><span class="s-title">5호 · 나의 원형 찾기</span><span class="s-sub">8가지 원형으로 읽는 내 안의 얼굴</span></div>
+      <button type="button" disabled aria-disabled="true">준비 중</button>
+    </div>
+    <div class="series-item">
+      <div><span class="s-title">6호 · 개성화</span><span class="s-sub">그림자와 원형을 하나로 모으는 길</span></div>
+      <button type="button" disabled aria-disabled="true">준비 중</button>
+    </div>
+
+    <p class="disclaimer">본 리포트는 자기 이해를 돕기 위한 참고 자료이며 의학적 진단이나 치료를 대신하지 않습니다.</p>
+    <p class="para">마음경계 연구소 · 4호 내면의 그림자<br>부서진 의존자 심층 리포트</p>
+  </footer>
+</div>
+
+<!--
+  [운영 노트 — 화면에는 노출하지 않음]
+  · 이 페이지는 GitHub Pages 정적 HTML 리포트입니다. 열람 비밀번호는 화면 잠금용 최소 장치이며,
+    소스 보기로 우회하면 본문을 볼 수 있습니다. 구매자별 1회용 링크가 필요하면 서버 인증 구조로 전환합니다.
+  · 열람 비밀번호는 리틀리 상품 전달 메시지·열람 안내서와 동일하게 유지합니다.
+-->
+
+<script>
+(function () {
+  'use strict';
+
+  var DEMO_CODE = '4Q529THW';
+  var UNLOCK_KEY = 'shadow_dependent_report_v1_unlocked';
+  var CHECK_KEY = 'shadow_dependent_report_v1_checklist';
+  var NOTE_KEY = 'shadow_dependent_report_v1_note';
+
+  var lockScreen = document.getElementById('lockScreen');
+  var lockForm = document.getElementById('lockForm');
+  var pwInput = document.getElementById('pwInput');
+  var lockError = document.getElementById('lockError');
+  var report = document.getElementById('report');
+  var progressBar = document.getElementById('progressBar');
+  var chipNav = document.getElementById('chipNav');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+  /* ── 잠금 해제 ───────────────────────────── */
+  function unlock() {
+    lockScreen.hidden = true;
+    report.hidden = false;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      report.classList.add('ready');
+      updateProgress();
+    });
+    try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
+  }
+
+  function showLockError() {
+    lockError.textContent = '비밀번호를 다시 확인해 주세요';
+    lockError.classList.add('show');
+    pwInput.setAttribute('aria-invalid', 'true');
+    lockForm.classList.remove('shake');
+    void lockForm.offsetWidth; // 애니메이션 재시작
+    lockForm.classList.add('shake');
+  }
+
+  lockForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = (pwInput.value || '').trim().toUpperCase();
+    if (value === DEMO_CODE) {
+      lockError.classList.remove('show');
+      lockError.textContent = '';
+      pwInput.setAttribute('aria-invalid', 'false');
+      unlock();
+    } else {
+      showLockError();
+      pwInput.focus();
+      pwInput.select();
+    }
+  });
+
+  pwInput.addEventListener('input', function () {
+    if (lockError.classList.contains('show')) {
+      lockError.classList.remove('show');
+      pwInput.setAttribute('aria-invalid', 'false');
+    }
+  });
+
+  /* ── 읽음 진행률 + 목차 칩 ─────────────────── */
+  var chipTargets = chips.map(function (c) { return document.getElementById(c.dataset.target); });
+
+  function updateProgress() {
+    if (report.hidden) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    var pct = Math.round(ratio * 100);
+    progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    progressBar.setAttribute('aria-valuenow', String(pct));
+  }
+
+  var lastActive = null;
+  function updateActiveChip() {
+    if (report.hidden || !chips.length) return;
+    var probe = window.scrollY + 150;
+    var active = chipTargets[0];
+    for (var i = 0; i < chipTargets.length; i++) {
+      if (chipTargets[i] && chipTargets[i].offsetTop <= probe) active = chipTargets[i];
+    }
+    var doc = document.documentElement;
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) {
+      active = chipTargets[chipTargets.length - 1];
+    }
+    chips.forEach(function (c) {
+      var on = active && c.dataset.target === active.id;
+      c.classList.toggle('active', !!on);
+      if (on) c.setAttribute('aria-current', 'true');
+      else c.removeAttribute('aria-current');
+    });
+    if (active && lastActive !== active.id && chipNav.scrollWidth > chipNav.clientWidth + 4) {
+      lastActive = active.id;
+      var targetChip = chips.filter(function (c) { return c.dataset.target === active.id; })[0];
+      if (targetChip) {
+        var left = targetChip.offsetLeft - 16;
+        if (left < 0) left = 0;
+        chipNav.scrollTo({ left: left, behavior: 'smooth' });
+      }
+    }
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      updateProgress();
+      updateActiveChip();
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  document.querySelectorAll('[data-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.target);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ── 06. 통합 처방 체크리스트 ───────────────── */
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.rx-check'));
+  var rxCount = document.getElementById('rxCount');
+  var rxReset = document.getElementById('rxReset');
+  var rxDoneNote = document.getElementById('rxDoneNote');
+
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function loadChecks() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CHECK_KEY) || 'null');
+      if (raw && raw.date === todayStr() && Array.isArray(raw.done)) return raw.done;
+    } catch (e) {}
+    return [];
+  }
+
+  function saveChecks() {
+    var done = checks.filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.rx; });
+    try {
+      localStorage.setItem(CHECK_KEY, JSON.stringify({ date: todayStr(), done: done }));
+    } catch (e) {}
+  }
+
+  function refreshCheckUI() {
+    var n = 0;
+    checks.forEach(function (c) {
+      if (c.checked) n++;
+      var row = c.closest('.rx');
+      if (row) row.classList.toggle('done', c.checked);
+    });
+    rxCount.innerHTML = '오늘의 실천 <b>' + n + '</b> / ' + checks.length;
+    rxDoneNote.classList.toggle('show', checks.length > 0 && n === checks.length);
+  }
+
+  var savedChecks = loadChecks();
+  checks.forEach(function (c) {
+    c.checked = savedChecks.indexOf(c.dataset.rx) !== -1;
+    c.addEventListener('change', function () {
+      saveChecks();
+      refreshCheckUI();
+    });
+  });
+  refreshCheckUI();
+
+  rxReset.addEventListener('click', function () {
+    checks.forEach(function (c) { c.checked = false; });
+    saveChecks();
+    refreshCheckUI();
+  });
+
+  /* ── 07. 한 줄 기록 노트 ────────────────────── */
+  var noteInput = document.getElementById('noteInput');
+  var noteStatus = document.getElementById('noteStatus');
+  var noteCount = document.getElementById('noteCount');
+  var noteTimer = null;
+
+  function setNoteStatus(text, saved) {
+    noteStatus.textContent = text;
+    noteStatus.classList.toggle('saved', !!saved);
+  }
+
+  function storedNote() {
+    try { return localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  (function initNote() {
+    var initial = storedNote();
+    if (initial) {
+      noteInput.value = initial;
+      noteCount.textContent = initial.length + ' / 200';
+      setNoteStatus('저장됨 ✓', true);
+    } else {
+      noteCount.textContent = '0 / 200';
+    }
+  })();
+
+  noteInput.addEventListener('input', function () {
+    noteCount.textContent = noteInput.value.length + ' / 200';
+    setNoteStatus('저장 중…', false);
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () {
+      try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
+      setNoteStatus('저장됨 ✓', true);
+    }, 300);
+  });
+
+  noteInput.addEventListener('blur', function () {
+    clearTimeout(noteTimer);
+    try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
+    if (noteInput.value.length || storedNote()) setNoteStatus('저장됨 ✓', true);
+  });
+
+  /* ── 초기화 ───────────────────────────────── */
+  var alreadyUnlocked = false;
+  try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
+  if (alreadyUnlocked) {
+    unlock();
+  } else {
+    setTimeout(function () { pwInput.focus({ preventScroll: true }); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
