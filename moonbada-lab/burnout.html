@@ -471,6 +471,74 @@
     line-height: 1.55;
     color: var(--muted);
   }
+
+  /* 결과 공유 블록 */
+  .share-box {
+    margin-top: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .share-kicker {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .share-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .share-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .share-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--sage);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .share-btn:active { transform: scale(0.985); }
+  .share-toast {
+    display: none;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sage);
+  }
+  .share-toast.show { display: block; }
+  .share-toast.err { color: var(--terra); }
 </style>
 </head>
 <body>
@@ -556,6 +624,14 @@
     </p>
     <button class="btn-ghost hidden" id="btn-all-types" style="margin-top:10px;">👀 4가지 유형 다 보기</button>
     <div class="all-types hidden" id="all-types-list"></div>
+
+    <div class="share-box" id="share-box">
+      <span class="share-kicker">결과 공유하기</span>
+      <p class="share-title">이 결과를 친구에게도 보여 주세요</p>
+      <p class="share-preview" id="share-preview"></p>
+      <button class="share-btn" id="btn-share" type="button">📋 공유 문구 복사</button>
+      <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
+    </div>
 
     <div class="cta-stack">
       <a class="cta-link cta-primary" id="cta-soon" href="index.html#book2">📘 워크북 자세히 보기</a>
@@ -713,6 +789,12 @@ const LITE_TOC = () => [
   "2. 쉬어도 안 풀리는 이유와 숨은 오해",
   "3. 오늘 바로 꺼내는 3가지 미니 처방 & 체크"
 ];
+
+const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/burnout.html";
+let lastShareText = "";
+function buildShareText(t) {
+  return `🦦 마음경계 연구소 · 번아웃 유형 테스트\n나의 유형은 「${t.name}」\n${t.batSub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
+}
 
 let idx = 0;
 let answers = new Array(QUESTIONS.length).fill(0);
@@ -873,6 +955,9 @@ function showResult() {
     `<div class="mini-type-card"><strong>${TYPES[k].badge} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].batSub}</div></div>`
   ).join("");
 
+  lastShareText = buildShareText(t);
+  $("share-preview").textContent = lastShareText;
+
   show("view-result");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -890,6 +975,57 @@ $("lite-cta").addEventListener("click", () => {
     });
   }
 });
+
+// ── 결과 공유 (모바일 인앱 브라우저 포함 복사) ──
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.left = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+let shareToastTimer = null;
+async function copyShareText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) ok = legacyCopy(text);
+
+  const toast = $("share-toast");
+  toast.textContent = ok
+    ? "복사됐어요 ✓ 카톡·스레드에 붙여 넣어 보세요"
+    : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
+  toast.classList.toggle("err", !ok);
+  toast.classList.add("show");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => { toast.classList.remove("show"); }, 3200);
+
+  if (ok) {
+    const btn = $("btn-share");
+    const label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    btn.textContent = "✓ 복사됐어요";
+    setTimeout(() => { btn.textContent = label; }, 2200);
+  }
+  return ok;
+}
+
+$("btn-share").addEventListener("click", () => { copyShareText(lastShareText); });
 </script>
 </body>
 </html>

@@ -463,6 +463,90 @@
     line-height: 1.55;
     color: var(--muted);
   }
+
+  /* 결과 공유 블록 */
+  .share-box {
+    margin-top: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .share-kicker {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--sage);
+    background: var(--sage-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .share-title {
+    margin: 0;
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .share-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .share-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--sage);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .share-btn:active { transform: scale(0.985); }
+  .share-toast {
+    display: none;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--sage);
+  }
+  .share-toast.show { display: block; }
+  .share-toast.err { color: var(--terra); }
+
+  /* 안정형 결과에서 리포트 티저 숨김 (.lite-teaser 의 display:flex 보다 우선) */
+  .lite-teaser.hidden { display: none; }
+
+  /* 혼합 결과 안내 */
+  .mixed-note {
+    margin: -8px 0 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    word-break: keep-all;
+  }
 </style>
 </head>
 <body>
@@ -510,6 +594,7 @@
     <span class="pill" id="r-badge"></span>
     <h1 id="r-title"></h1>
     <p class="lead" id="r-desc"></p>
+    <p class="mixed-note hidden" id="r-mixed-note"></p>
 
     <div class="meter-box">
       <div class="meter-top">
@@ -550,6 +635,14 @@
     <button class="btn-ghost hidden" id="btn-all-types" style="margin-top:10px;">👀 4가지 유형 다 보기</button>
     <div class="all-types hidden" id="all-types-list"></div>
 
+    <div class="share-box" id="share-box">
+      <span class="share-kicker">결과 공유하기</span>
+      <p class="share-title">이 결과를 친구에게도 보여 주세요</p>
+      <p class="share-preview" id="share-preview"></p>
+      <button class="share-btn" id="btn-share" type="button">📋 공유 문구 복사</button>
+      <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
+    </div>
+
     <div class="cta-stack">
       <a class="cta-link cta-primary" id="cta-soon" href="index.html#book3">📓 워크북 자세히 보기</a>
       <a class="cta-link cta-secondary" href="index.html#tests">← 마음경계 연구소 다른 테스트 보기</a>
@@ -586,29 +679,116 @@
 </div>
 
 <script>
-// 12 questions (3 per type, interleaved)
+// 12 situational questions — 문항마다 4개 답지가 4유형에 정확히 1개씩, 보기 순서는 위치 편향 없이 섞음
 const QUESTIONS = [
-  { text: "남들이 봐도 잘한 결과인데, 내 기준 100점이 아니면 성취감이 잘 들지 않는다.", type: "director" },
-  { text: "내가 원해서보다 “남들이 실망할까 봐” 빈틈없이 해내려고 애쓴다.", type: "eyes" },
-  { text: "완벽하게 못 해낼 것 같은 일은 아예 시작을 미루다 마감 직전에 몰아서 한다.", type: "delay" },
-  { text: "큰 일은 잘 넘겨도 작은 말실수나 오타 하나가 밤새도록 머릿속에서 맴돈다.", type: "blame" },
-
-  { text: "과정의 애씀보다 최종 점수나 결과물 퀄리티로 내 가치를 평가하는 편이다.", type: "director" },
-  { text: "주변에서 칭찬을 해 줘도 ‘다음엔 더 잘해야 할 텐데’ 하며 부담이 먼저 온다.", type: "eyes" },
-  { text: "충분한 자료와 완벽한 컨디션이 갖춰질 때까지 첫 발을 떼기가 어렵다.", type: "delay" },
-  { text: "실수했을 때 ‘일부 실수’가 아니라 “내가 그렇지 뭐” 하며 나 전체를 깎아내린다.", type: "blame" },
-
-  { text: "“이 정도면 충분히 잘했다”고 스스로에게 통과 도장을 찍어 주는 게 어렵다.", type: "director" },
-  { text: "거절하거나 약한 모습을 보이면 내 평판이 깎일까 봐 속으로 계속 긴장한다.", type: "eyes" },
-  { text: "잘 해내지 못해 창피당할 바엔 아예 도전을 피하는 쪽을 택할 때가 있다.", type: "delay" },
-  { text: "친구가 똑같은 실수를 하면 따뜻하게 위로하면서, 유독 나에게는 가혹하게 굴곤 한다.", type: "blame" }
-];
-
-const CHOICES = [
-  { label: "전혀 아니다", score: 1 },
-  { label: "가끔 그렇다", score: 2 },
-  { label: "자주 그렇다", score: 3 },
-  { label: "거의 매일 그렇다", score: 4 }
+  {
+    q: "아침에 오늘 꼭 끝내야 할 큰 과제를 앞에 두고",
+    opts: [
+      { t: "이왕 할 거면 100점짜리로 해야지. 내 기준에 못 미칠 것 같으면 시작부터 시큰둥하다.", k: "director" },
+      { t: "이거 끝내고 누가 볼지부터 떠오른다. ‘쟤 이 정도밖에 못 하네’ 싶으면 어쩌지.", k: "eyes" },
+      { t: "어디서부터 손대야 할지 막막해서 일단 덮어 둔다. 결국 마감 직전 밤에 몰아서 한다.", k: "delay" },
+      { t: "‘나는 오늘도 못 끝내겠지…’ 시작도 전에 벌써 스스로를 탓하고 있다.", k: "blame" }
+    ]
+  },
+  {
+    q: "내가 낸 결과에 ‘완전 잘했어!’라는 칭찬을 들었을 때",
+    opts: [
+      { t: "좋아하니 다행이지만, 다음엔 더 잘해야 한다는 부담이 벌써 밀려온다.", k: "eyes" },
+      { t: "이번엔 운 좋았던 거지. 다음에 큰 걸 맡으면 망할까 봐 오히려 도망치고 싶다.", k: "delay" },
+      { t: "‘칭찬이 나를 잘못 본 거겠지.’ 그 말이 사실이 아닌 것 같아 민망하고 쑥스럽다.", k: "blame" },
+      { t: "고맙긴 한데… 내 기준엔 아직 아쉬운데. 칭찬보다 고칠 부분이 먼저 보인다.", k: "director" }
+    ]
+  },
+  {
+    q: "오랜 시간 공들인 결과가 내 생각보다 별로일 때",
+    opts: [
+      { t: "이걸 다시 손댈 생각에 벌써 지친다. 다음엔 아예 시도도 하지 말아야겠다고 생각한다.", k: "delay" },
+      { t: "‘역시 나는 하나도 제대로 하는 게 없어.’ 아쉬웠던 장면만 밤새 복기한다.", k: "blame" },
+      { t: "내 기준을 못 채웠다. 아쉬움보다 ‘다음엔 더 빡세게 해야지’ 하는 다짐이 먼저 든다.", k: "director" },
+      { t: "결과도 신경 쓰이지만, 다른 사람들이 이걸 보면 나를 어떻게 볼까 그게 더 신경 쓰인다.", k: "eyes" }
+    ]
+  },
+  {
+    q: "메일 오타나 말실수 같은 사소한 실수를 했을 때",
+    opts: [
+      { t: "큰일은 넘겨도 그 한 마디가 밤새 맴돈다. ‘내가 원래 그렇지 뭐’ 하고 나 전체를 깎는다.", k: "blame" },
+      { t: "완벽하게 하려고 했는데 이 정도 실수는 안 되지. 그 하나가 계속 찜찜하다.", k: "director" },
+      { t: "그걸 본 사람들이 나를 ‘덜렁대는 사람’으로 기억할까 봐 눈치 보인다.", k: "eyes" },
+      { t: "다음에 비슷한 자리에서 또 실수할까 봐, 아예 말을 아끼고 눈에 안 띄려고 한다.", k: "delay" }
+    ]
+  },
+  {
+    q: "밤 12시, 잠자리에 누워 오늘 하루가 스쳐 지나갈 때",
+    opts: [
+      { t: "오늘 해낸 것보다 아직 못 한 일이 떠오른다. ‘이 정도론 부족한데’ 하고 뒤척인다.", k: "director" },
+      { t: "오늘도 미뤘다… 내일은 시작해야 하는데, 내일도 못 할 것 같아 막막하다.", k: "delay" },
+      { t: "그때 그 말실수. 왜 그랬을까. ‘나 진짜 왜 이럴까’ 하고 몇 시간째 곱씹는다.", k: "blame" },
+      { t: "오늘 내가 한 말이 남들에게 어떻게 들렸을지, 그 장면만 계속 돈다.", k: "eyes" }
+    ]
+  },
+  {
+    q: "SNS에 사진이나 글을 올리려고 할 때",
+    opts: [
+      { t: "일단 보관함에 넣어 두고… 더 잘 나온 게 생기면 그때 올려야지, 하며 계속 미룬다.", k: "delay" },
+      { t: "‘이런 거 올려 봤자 아무도 안 볼 텐데.’ 민망할 것 같아 손이 잘 안 간다.", k: "blame" },
+      { t: "이거 올리면 사람들이 나를 어떻게 볼까. 반응이 없으면 어쩌지, 올리기까지 한참 걸린다.", k: "eyes" },
+      { t: "이 정도면 안 올리는 게 낫다. 내 눈에 만족할 때까지 다시 찍고 다시 쓴다.", k: "director" }
+    ]
+  },
+  {
+    q: "새로운 사람들 앞에서 자기소개를 해야 할 때",
+    opts: [
+      { t: "‘나 같은 사람이 앞에 나서면 분위기만 어색해지겠지.’ 시작도 전에 의욕이 꺾인다.", k: "blame" },
+      { t: "어색해 보이면 안 되는데… 사람들이 나를 어떻게 볼까 표정까지 신경 쓴다.", k: "eyes" },
+      { t: "할 말을 완벽하게 준비해야 해. 머릿속으로 몇 번이고 고쳐 쓰고 연습한다.", k: "director" },
+      { t: "이상하게 말해 망신당할 바엔 뒤에서 가만히 있는 게 낫겠다. 앞에 나서는 게 제일 무섭다.", k: "delay" }
+    ]
+  },
+  {
+    q: "하겠다고 마음먹은 운동·공부를 오늘도 못 했을 때",
+    opts: [
+      { t: "다들 하는 걸 보니 나만 뒤처지는 것 같아 초조하다. ‘저 사람들은 다 하는데’ 하고 조급해진다.", k: "eyes" },
+      { t: "시작했으면 제대로 해야 하는데, 엉성하게 할 거면 안 하는 게 낫지 하고 생각한다.", k: "director" },
+      { t: "준비물도 아직이고 시간도 애매하니까… 다음 주 월요일부터 제대로 시작해야지.", k: "delay" },
+      { t: "또 안 했다. ‘의지도 없는 내가 한심하다’ 하고 스스로를 탓한다.", k: "blame" }
+    ]
+  },
+  {
+    q: "회의에서 내가 모르는 걸 질문받았을 때",
+    opts: [
+      { t: "‘이것도 모른다고?’ 하는 눈치일까 봐 아는 척 웃어넘기고 얼른 화제를 돌린다.", k: "eyes" },
+      { t: "‘역시 나는 아는 게 없어.’ 아무도 신경 안 쓰는 순간인데 밤에 그 장면만 떠오른다.", k: "blame" },
+      { t: "창피해서 그 자리에서 질문받을까 봐, 다음 회의부터 눈에 안 띄게 조용히 있게 된다.", k: "delay" },
+      { t: "대충 넘기면 찜찜하니까, 끝나고 나서라도 완벽하게 찾아서 정리해 둔다.", k: "director" }
+    ]
+  },
+  {
+    q: "어렵게 잡은 면접이나 시험을 코앞에 두고, 준비가 부족해 보일 때",
+    opts: [
+      { t: "‘어차피 나는 되는 일이 없어.’ 시작도 전에 벌써 스스로를 포기한다.", k: "blame" },
+      { t: "지금 가 봐야 망할 것 같다. 차라리 다음 기회로 미루고 싶다. 망신당할 바엔 안 가는 쪽.", k: "delay" },
+      { t: "밤을 새워서라도 내 기준까지는 채우고 들어간다. 부족한 채로 가긴 싫다.", k: "director" },
+      { t: "떨어지면 사람들이 나를 어떻게 볼까. 그 생각에 표정부터 신경 쓰인다.", k: "eyes" }
+    ]
+  },
+  {
+    q: "메신저 답장을 쓰다가 ‘전송’ 버튼 앞에서",
+    opts: [
+      { t: "어떻게 답해야 잘 답한 걸까 고민만 쌓이다가, 결국 다음 날 ‘늦어서 미안’ 하고 보낸다.", k: "delay" },
+      { t: "문장이 내 마음에 안 든다. 한 번 더 읽고 또 고치고… ‘이게 최선은 아닌데’ 하며 붙잡는다.", k: "director" },
+      { t: "이 말투면 서운해할까, 오해할까. 상대 기분을 살피느라 10분째 고쳐 쓴다.", k: "eyes" },
+      { t: "보내고 나면 아까 그 말이 계속 마음에 걸린다. ‘나는 왜 그렇게 말했을까’ 후회한다.", k: "blame" }
+    ]
+  },
+  {
+    q: "내가 만든 결과물에 누가 피드백을 줬을 때",
+    opts: [
+      { t: "칭찬은 넘기고 ‘여기 아쉽다’는 한 마디부터 보인다. 고쳐서 다시 보여 주기 전엔 찜찜하다.", k: "director" },
+      { t: "이 피드백을 다른 사람들도 봤겠지… 나를 어떻게 평가할까 그 생각에 속이 불편하다.", k: "eyes" },
+      { t: "맞는 말인데, 듣자마자 ‘뭘 만져도 이 모양이지’ 하고 나 전체가 부족한 것처럼 느껴진다.", k: "blame" },
+      { t: "다시 손대야 한다는 말에 ‘또 망할까 봐’ 손이 안 간다. 다음에 다시 할 수 있을지 자신이 없다.", k: "delay" }
+    ]
+  }
 ];
 
 const TYPES = {
@@ -702,8 +882,14 @@ const LITE_TOC = () => [
   "3. 오늘 바로 꺼내는 3가지 미니 처방 & 체크"
 ];
 
+const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/perfectionism.html";
+let lastShareText = "";
+function buildShareText(t) {
+  return `🦦 마음경계 연구소 · 완벽주의 유형 테스트\n나의 유형은 「${t.name}」\n${t.sub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
+}
+
 let idx = 0;
-let answers = new Array(QUESTIONS.length).fill(0);
+let answers = new Array(QUESTIONS.length).fill(-1);
 const $ = (id) => document.getElementById(id);
 
 function show(view) {
@@ -717,31 +903,27 @@ function renderQ() {
   $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
   $("q-pct").textContent = `${pct}%`;
   $("q-fill").style.width = `${pct}%`;
-  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.q}`;
   $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
 
   const list = $("opt-list");
   list.innerHTML = "";
-  CHOICES.forEach(c => {
-    const on = answers[idx] === c.score;
+  q.opts.forEach((opt, j) => {
+    const on = answers[idx] === j;
     const b = document.createElement("button");
     b.type = "button";
     b.className = on ? "opt-btn selected" : "opt-btn";
     b.setAttribute("aria-pressed", on ? "true" : "false");
     const label = document.createElement("span");
     label.className = "opt-label";
-    label.textContent = c.label;
-    const score = document.createElement("span");
-    score.className = "opt-score";
-    score.textContent = c.score + "점";
+    label.textContent = opt.t;
     const check = document.createElement("span");
     check.className = "opt-check";
     check.setAttribute("aria-hidden", "true");
     check.textContent = "✓";
     b.appendChild(label);
-    b.appendChild(score);
     b.appendChild(check);
-    b.onclick = () => pickOption(b, c);
+    b.onclick = () => pickOption(b, j);
     list.appendChild(b);
   });
 }
@@ -751,12 +933,12 @@ let pickLock = false;
 let pickToken = 0;
 const PICK_DELAY = 220;
 
-function pickOption(btn, choice) {
+function pickOption(btn, choiceIndex) {
   if (pickLock) return;
   pickLock = true;
   const token = ++pickToken;
   btn.blur();
-  answers[idx] = choice.score;
+  answers[idx] = choiceIndex;
   const all = $("opt-list").querySelectorAll(".opt-btn");
   for (let i = 0; i < all.length; i++) {
     const on = all[i] === btn;
@@ -777,24 +959,29 @@ function pickOption(btn, choice) {
 }
 
 function showResult() {
+  // 답지 1개 = 해당 유형 1점 (유형당 0~12점, 네 유형 합계 12점)
   const sums = { director: 0, eyes: 0, delay: 0, blame: 0 };
-  QUESTIONS.forEach((q, i) => { sums[q.type] += answers[i]; });
+  QUESTIONS.forEach((q, i) => {
+    const pick = answers[i];
+    if (pick >= 0 && q.opts[pick]) sums[q.opts[pick].k] += 1;
+  });
 
   const order = ["director", "eyes", "delay", "blame"];
   const topKey = order.reduce((a, b) => sums[b] > sums[a] ? b : a, "director");
+  const topScore = sums[topKey];
+  const tied = order.filter(k => sums[k] === topScore);
+  const secondKey = tied.find(k => k !== topKey) || null;
 
-  // 유형당 3문항 × 1~4점 => 0~9점으로 환산했을 때 최고 유형이 25% 이하면 유형 대신 안정형 결과
-  const PER_TYPE = 3, MIN_SCORE = 1, MAX_SCORE = 4;
-  const netTop = Math.max(...order.map(k => sums[k] - PER_TYPE * MIN_SCORE));
-  const netMax = PER_TYPE * (MAX_SCORE - MIN_SCORE);
-  const maxPct = Math.round((netTop / netMax) * 100);
-  const isStable = netTop <= 0 || maxPct <= 25;
+  // 12문항 기준: 최다 유형이 25% 이하(3점 = 3·3·3·3 균형)면 안정형,
+  // 두 유형 이상이 나란히 최고점이면 혼합 결과로 안내한다.
+  const maxPct = Math.round((topScore / QUESTIONS.length) * 100);
+  const isStable = maxPct <= 25;
+  const isMixed = !isStable && tied.length >= 2;
   const t = isStable ? STABLE : TYPES[topKey];
   if (typeof gtag === "function") {
     gtag("event", "test_complete", { test_name: "perfectionism", result_type: isStable ? "stable" : topKey });
   }
-  const totalScore = answers.reduce((a, b) => a + b, 0);
-  const strictPct = Math.round((totalScore / 48) * 100);
+  const strictPct = maxPct;
 
   try {
     localStorage.setItem("mgb_result_perfectionism", JSON.stringify({
@@ -808,6 +995,13 @@ function showResult() {
   $("r-badge").textContent = t.badge;
   $("r-title").textContent = isStable ? `지금은 「${t.name}」` : `당신은 「${t.name}」`;
   $("r-desc").textContent = t.desc;
+  const mixedNote = $("r-mixed-note");
+  if (isMixed) {
+    mixedNote.textContent = `「${TYPES[secondKey].name}」도 똑같이 높게 나왔어요. 두 유형이 함께 나타난 혼합 결과예요 — 먼저 「${t.name}」부터 읽고, 「${TYPES[secondKey].name}」도 함께 살펴보세요.`;
+    mixedNote.classList.remove("hidden");
+  } else {
+    mixedNote.classList.add("hidden");
+  }
   $("r-strict-pct").textContent = `${strictPct}%`;
   const fill = $("r-strict-fill");
   fill.style.width = `${strictPct}%`;
@@ -819,7 +1013,7 @@ function showResult() {
   const axes = $("r-axes");
   axes.innerHTML = "";
   order.forEach(k => {
-    const pct = Math.round((sums[k] / 12) * 100);
+    const pct = Math.round((sums[k] / QUESTIONS.length) * 100);
     axes.innerHTML += `
       <div class="axis-row">
         <div class="axis-head"><span>${labels[k]}</span><span>${sums[k]} / 12점</span></div>
@@ -862,14 +1056,17 @@ function showResult() {
     `<div class="mini-type-card"><strong>${TYPES[k].badge} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].sub}</div></div>`
   ).join("");
 
+  lastShareText = buildShareText(t);
+  $("share-preview").textContent = lastShareText;
+
   show("view-result");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-$("btn-start").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; renderQ(); show("view-quiz"); };
+$("btn-start").onclick = () => { idx = 0; answers.fill(-1); pickLock = false; pickToken++; renderQ(); show("view-quiz"); };
 $("btn-start").addEventListener("click", () => { if (typeof gtag === "function") gtag("event", "test_start", { test_name: "perfectionism" }); });
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
-$("btn-retry").onclick = () => { idx = 0; answers.fill(0); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("btn-retry").onclick = () => { idx = 0; answers.fill(-1); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
 $("lite-cta").addEventListener("click", () => {
   if (typeof gtag === "function") {
@@ -879,6 +1076,59 @@ $("lite-cta").addEventListener("click", () => {
     });
   }
 });
+
+// ── 결과 공유 (모바일 인앱 브라우저 포함 복사) ──
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.left = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+let shareToastTimer = null;
+async function copyShareText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) ok = legacyCopy(text);
+
+  const toast = $("share-toast");
+  toast.textContent = ok
+    ? "복사됐어요 ✓ 카톡·스레드에 붙여 넣어 보세요"
+    : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
+  toast.classList.toggle("err", !ok);
+  toast.classList.add("show");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => { toast.classList.remove("show"); }, 3200);
+
+  if (ok) {
+    const btn = $("btn-share");
+    const label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    btn.textContent = "✓ 복사됐어요";
+    setTimeout(() => { btn.textContent = label; }, 2200);
+  }
+  return ok;
+}
+
+$("btn-share").addEventListener("click", () => { copyShareText(lastShareText); });
+
+window.__mgbPerfectionism = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareText };
 </script>
 </body>
 </html>
