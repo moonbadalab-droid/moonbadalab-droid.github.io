@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>5호 나의 원형 찾기 테스트 · 마음경계 연구소</title>
-<meta name="description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<meta name="description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 12문항, 약 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1216">
 <meta name="author" content="마음경계 연구소 · 문바다">
@@ -22,16 +22,16 @@
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="5호 · 나의 원형 찾기 테스트 | 마음경계 연구소">
-<meta property="og:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<meta property="og:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 12문항, 약 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
 <!-- 5호 전용 OG 썸네일 제작 전까지는 기존 브랜드 OG 이미지를 사용합니다. 제작 후 og-test-05-archetype.png 로 교체 -->
-<meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261222">
+<meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261222v2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="마음경계 연구소 나의 원형 찾기 테스트">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="5호 · 나의 원형 찾기 테스트 | 마음경계 연구소">
-<meta name="twitter:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 16문항 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
-<meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261222">
+<meta name="twitter:description" content="나를 움직이는 건 성격 하나가 아니라 두 얼굴의 원형이에요. 12문항, 약 2분이면 내 주 원형과 부 원형을 알 수 있어요.">
+<meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261222v2">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -575,6 +575,66 @@
   ::selection { background: rgba(95, 201, 154, 0.35); color: #ffffff; }
 
   .series-links .series-sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+
+  /* ── 결과 상단 큰 심볼 배지 (1호 스타일) ── */
+  .result-hero {
+    text-align: center;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .symbol-badge {
+    width: 88px; height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 50px; line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 6px var(--glow, rgba(95,201,154,0.16)), 0 0 30px var(--glow2, rgba(95,201,154,0.38));
+  }
+  .result-hero .pill { margin-bottom: 10px; }
+  .result-hero h1 { margin-bottom: 6px; }
+  .result-hero .combo-alias { margin: 0 0 8px; }
+  .result-hero .lead { margin: 10px 0 0; }
+  .hero-tag {
+    margin: 0 0 8px;
+    font-size: 14px; font-weight: 700; line-height: 1.55;
+    color: var(--c, var(--sage));
+    word-break: keep-all;
+  }
+
+  /* 5호 듀오 심볼 배지 (주 원형 48px + 부 원형 38px) */
+  .duo-badge {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 0 auto 14px;
+  }
+  .duo-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .duo-symbol {
+    border-radius: 50%;
+    display: grid; place-items: center;
+    line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 5px var(--glow, rgba(95,201,154,0.16)), 0 0 24px var(--glow2, rgba(95,201,154,0.34));
+  }
+  .duo-item.primary .duo-symbol { width: 86px; height: 86px; font-size: 48px; }
+  .duo-item.secondary .duo-symbol { width: 68px; height: 68px; font-size: 38px; }
+  .duo-role {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .duo-plus { font-size: 26px; font-weight: 700; color: var(--dim); margin-top: -18px; }
+  @media (max-width: 380px) {
+    .symbol-badge { width: 78px; height: 78px; font-size: 44px; }
+    .duo-item.primary .duo-symbol { width: 76px; height: 76px; font-size: 42px; }
+    .duo-item.secondary .duo-symbol { width: 60px; height: 60px; font-size: 34px; }
+  }
+
 </style>
 </head>
 <body>
@@ -590,13 +650,13 @@
 
   <!-- 첫 화면 (원형 이름 비노출) -->
   <section id="view-intro" class="card">
-    <span class="pill">2분 자가체크 · 16문항</span>
+    <span class="pill">2분 자가체크 · 12문항</span>
     <h1>내가 반복해서 쓰는 캐릭터,<br>어떤 원형으로 움직이고 있을까?</h1>
     <p class="lead">성격을 하나로 정의하지 않아요. 나를 움직이는 주 원형 하나, 그 옆을 채우는 부 원형 하나 — 두 얼굴의 조합으로 내 본캐를 찾아봐요.</p>
-    <p class="period-note">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="period-note">최근 한 달을 떠올리며, 그 상황에서 내가 가장 닮은 반응을 하나 골라 주세요.</p>
     <div class="intro-note">원형은 칼 융의 원형 이론에서 출발해 현대적으로 정리한 모델(캐롤 피어슨의 확장 모델 참고)을 바탕으로, 마음경계 연구소가 8원형 자기이해 도구로 다시 풀어 쓴 거예요.</div>
     <div class="meta-grid">
-      <div class="meta-box"><strong>16문항</strong><span>약 2분 소요</span></div>
+      <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
       <div class="meta-box"><strong>8원형 조합</strong><span>주 원형 + 부 원형</span></div>
       <div class="meta-box"><strong>맞춤 균형 처방</strong><span>오늘 5분 실행</span></div>
     </div>
@@ -608,12 +668,12 @@
   <section id="view-quiz" class="card hidden">
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="q-step">문항 1 / 16</span>
-        <span id="q-pct">6%</span>
+        <span id="q-step">문항 1 / 12</span>
+        <span id="q-pct">8%</span>
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:6%"></div></div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
-    <p class="quiz-guide">최근 한 달을 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="quiz-guide">최근 한 달을 떠올리며, 그 상황에서 내가 가장 닮은 반응을 하나 골라 주세요.</p>
     <div class="q-text" id="q-text"></div>
     <div class="opt-list" id="opt-list"></div>
     <div class="back-row">
@@ -623,10 +683,13 @@
 
   <!-- 결과 화면 -->
   <section id="view-result" class="card hidden">
-    <span class="pill" id="r-badge"></span>
-    <h1 id="r-title"></h1>
-    <p class="combo-alias" id="r-combo-alias"></p>
-    <p class="lead" id="r-lead"></p>
+    <div class="result-hero">
+      <div class="duo-badge" id="r-duo" aria-hidden="true"></div>
+      <span class="pill" id="r-badge"></span>
+      <h1 id="r-title"></h1>
+      <p class="combo-alias" id="r-combo-alias"></p>
+      <p class="lead" id="r-lead"></p>
+    </div>
 
     <div class="meter-box">
       <div class="meter-top">
@@ -703,35 +766,266 @@
 </div>
 
 <script>
-// 5호 · 나의 원형 찾기 — 16문항 (8원형 × 핵심 1 + 일상 1)
+// 5호 · 나의 원형 찾기 — 12문항 상황 선택형 (8원형 · 원형당 답지 노출 정확히 6회 · 합계 48)
 const QUESTIONS = [
-  { text: "어려운 일이 닥칠수록 ‘내가 해결해야지’ 하고 정면으로 부딪히는 편이다.", type: "hero", role: "core" },
-  { text: "가까운 사람이 힘들어하면 내 일을 미뤄서라도 먼저 챙기게 된다.", type: "caregiver", role: "core" },
-  { text: "새로운 곳·새로운 경험 없이 똑같은 일상이 반복되면 답답해진다.", type: "explorer", role: "core" },
-  { text: "무슨 일이든 ‘왜 그런지’ 이유를 이해하고 넘어가야 직성이 풀린다.", type: "sage", role: "core" },
-  { text: "머릿속에 떠오른 생각을 글이나 그림·물건·콘텐츠로 꺼내 놓고 싶다.", type: "creator", role: "core" },
-  { text: "어수선한 상황을 보면 계획을 세우고 구조를 잡아야 마음이 놓인다.", type: "ruler", role: "core" },
-  { text: "사람들 사이가 어색해지면 내가 나서서 분위기를 맞춰 보려 한다.", type: "harmonizer", role: "core" },
-  { text: "당연하게 여겨지는 규칙이나 분위기에 ‘왜 그래야 하지?’라는 생각이 먼저 든다.", type: "rebel", role: "core" },
-  { text: "떠오른 생각을 글·그림·요리·영상 같은 새로운 무언가로 만들어 보려고 시도했다.", type: "creator", role: "daily" },
-  { text: "익숙한 루틴을 깨고 새 장소·새 취미·새 방식 같은 새로운 시도를 해 봤다.", type: "explorer", role: "daily" },
-  { text: "내 방식대로 해야 직성이 풀려서, 시키는 대로 하는 게 답답했던 적이 많다.", type: "rebel", role: "daily" },
-  { text: "힘든 일이 있어도 다른 사람에게 약한 모습을 보이기보다 혼자 해내려고 했다.", type: "hero", role: "daily" },
-  { text: "할 일이 여러 개면 우선순위를 정하고 내 통제 안에 두려고 했다.", type: "ruler", role: "daily" },
-  { text: "모임이나 대화에서 내 의견보다 ‘다들 괜찮아?’를 먼저 물은 적이 많다.", type: "harmonizer", role: "daily" },
-  { text: "결정을 내리기 전에 자료를 찾아보거나 혼자 조용히 정리하는 시간을 가졌다.", type: "sage", role: "daily" },
-  { text: "주변 사람의 기분·상태를 살피고 먼저 챙기거나 도와줬다.", type: "caregiver", role: "daily" }
+  {
+    "q": "새 프로젝트나 낯선 일을 맡았을 때, 나의 첫 반응은?",
+    "opts": [
+      {
+        "t": "\"일단 시작해 보자\" 하고 가장 어려운 부분부터 내가 맡는다.",
+        "k": "hero"
+      },
+      {
+        "t": "자료부터 찾아보고, 왜 이 일이 필요한지 전체 구조를 이해한 뒤 움직인다.",
+        "k": "sage"
+      },
+      {
+        "t": "전에 안 해 본 방식으로 해 보고, 새로운 길을 먼저 찾아본다.",
+        "k": "explorer"
+      },
+      {
+        "t": "목표와 역할을 나누고, 일정표부터 짠다.",
+        "k": "ruler"
+      }
+    ]
+  },
+  {
+    "q": "팀이나 모임에서 의견이 갈렸을 때, 나는?",
+    "opts": [
+      {
+        "t": "\"왜 꼭 이 방식이어야 해?\" 하고 당연하게 여긴 전제부터 묻는다.",
+        "k": "rebel"
+      },
+      {
+        "t": "기준과 우선순위를 정해서 결론을 내리려 한다.",
+        "k": "ruler"
+      },
+      {
+        "t": "\"다들 좋은 말이야\" 하며 공통점부터 맞춰 분위기를 정리한다.",
+        "k": "harmonizer"
+      },
+      {
+        "t": "의견을 못 내고 있는 사람이 있나 살피고, 그 사람 이야기를 먼저 챙긴다.",
+        "k": "caregiver"
+      }
+    ]
+  },
+  {
+    "q": "가까운 사람이 힘들다고 연락이 왔을 때, 나는?",
+    "opts": [
+      {
+        "t": "바로 달려가서 밥 챙기고 옆에 있어 준다.",
+        "k": "caregiver"
+      },
+      {
+        "t": "\"내가 도와줄게\" 하고 해결책을 찾아 먼저 나선다.",
+        "k": "hero"
+      },
+      {
+        "t": "무슨 일인지 차분히 들어 보고, 상황을 정리해 준다.",
+        "k": "sage"
+      },
+      {
+        "t": "마음이 담긴 글·그림·선물 같은 걸 만들어 보낸다.",
+        "k": "creator"
+      }
+    ]
+  },
+  {
+    "q": "주말에 갑자기 하루가 비었을 때, 나는?",
+    "opts": [
+      {
+        "t": "미뤄 둔 만들기나 글쓰기, 콘텐츠를 꺼내 놓는다.",
+        "k": "creator"
+      },
+      {
+        "t": "평소 안 가 본 곳이나 안 해 본 일을 찾아 나간다.",
+        "k": "explorer"
+      },
+      {
+        "t": "주변에 연락해 함께 어울릴 약속을 잡는다.",
+        "k": "harmonizer"
+      },
+      {
+        "t": "혼자 조용히 책을 읽거나 생각을 정리한다.",
+        "k": "sage"
+      }
+    ]
+  },
+  {
+    "q": "회사나 학교에서 하기 싫은 일을 배정받았을 때, 나는?",
+    "opts": [
+      {
+        "t": "이 일을 새로운 배움의 기회로 바꿔, 전에 없던 방식으로 해 본다.",
+        "k": "explorer"
+      },
+      {
+        "t": "조건과 일정, 보상까지 협의해서 내 통제 안에 둔다.",
+        "k": "ruler"
+      },
+      {
+        "t": "\"왜 이걸 나한테?\" 하고 불합리한 부분을 정면으로 말한다.",
+        "k": "rebel"
+      },
+      {
+        "t": "\"어쩔 수 없지, 내가 하면 되지\" 하고 떠맡는다.",
+        "k": "caregiver"
+      }
+    ]
+  },
+  {
+    "q": "처음 보는 사람들이 많은 자리에서, 나는?",
+    "opts": [
+      {
+        "t": "먼저 자기소개를 하고 자리의 흐름을 이끈다.",
+        "k": "hero"
+      },
+      {
+        "t": "겉으로 맞추기보다 내 생각과 취향을 솔직하게 드러낸다.",
+        "k": "rebel"
+      },
+      {
+        "t": "말수가 적은 사람을 찾아가 기분을 살피고 챙긴다.",
+        "k": "caregiver"
+      },
+      {
+        "t": "먼저 말을 걸고 농담을 던져 어색한 분위기를 풀어 놓는다.",
+        "k": "harmonizer"
+      }
+    ]
+  },
+  {
+    "q": "고민이 생겼을 때, 나는?",
+    "opts": [
+      {
+        "t": "믿는 사람에게 털어놓고 함께 의논한다.",
+        "k": "harmonizer"
+      },
+      {
+        "t": "원인과 선택지를 정리해서 스스로 결론을 내린다.",
+        "k": "sage"
+      },
+      {
+        "t": "머릿속 생각을 글이나 그림으로 꺼내 정리해 본다.",
+        "k": "creator"
+      },
+      {
+        "t": "고민만 하기보다 일단 부딪혀 보며 해결한다.",
+        "k": "hero"
+      }
+    ]
+  },
+  {
+    "q": "무언가에 푹 빠져 좋아하게 됐을 때, 나는?",
+    "opts": [
+      {
+        "t": "남들이 뭐라 하든 내 취향을 당당히 밀고 나간다.",
+        "k": "rebel"
+      },
+      {
+        "t": "그 감정을 내 방식으로 새로 표현하고 싶어진다.",
+        "k": "creator"
+      },
+      {
+        "t": "왜 이게 좋은지 이유를 파고들어 분석해 본다.",
+        "k": "sage"
+      },
+      {
+        "t": "더 많은 작품과 세계를 찾아 새로운 쪽으로 파고든다.",
+        "k": "explorer"
+      }
+    ]
+  },
+  {
+    "q": "계획대로 일이 안 풀릴 때, 나는?",
+    "opts": [
+      {
+        "t": "지쳐 있는 사람들을 먼저 달래고 챙긴다.",
+        "k": "caregiver"
+      },
+      {
+        "t": "함께하는 사람들의 사기와 분위기부터 챙긴다.",
+        "k": "harmonizer"
+      },
+      {
+        "t": "일단 다시 부딪혀 보고 돌파구를 찾는다.",
+        "k": "hero"
+      },
+      {
+        "t": "계획을 다시 짜고 우선순위를 조정한다.",
+        "k": "ruler"
+      }
+    ]
+  },
+  {
+    "q": "누군가 내 방식을 비판하거나 지적할 때, 나는?",
+    "opts": [
+      {
+        "t": "맞는 말인지 한 발 물러서서 곱씹어 본다.",
+        "k": "sage"
+      },
+      {
+        "t": "관계가 상하지 않게 \"그렇게 느꼈구나\" 하며 부드럽게 받아 준다.",
+        "k": "harmonizer"
+      },
+      {
+        "t": "\"그렇게만 볼 건 아니지 않나?\" 하고 내 기준을 말한다.",
+        "k": "rebel"
+      },
+      {
+        "t": "인정하되, 더 잘해 보이겠다고 바로 행동으로 보여 준다.",
+        "k": "hero"
+      }
+    ]
+  },
+  {
+    "q": "누군가 내 도움이 필요할 때, 나는?",
+    "opts": [
+      {
+        "t": "함께 새로운 해결책이나 다른 길을 찾아 나선다.",
+        "k": "explorer"
+      },
+      {
+        "t": "내 일이 있어도 먼저 달려가 돕는다.",
+        "k": "caregiver"
+      },
+      {
+        "t": "필요한 자원과 역할을 정리해 체계적으로 돕는다.",
+        "k": "ruler"
+      },
+      {
+        "t": "내가 가진 재능과 아이디어로 도와줄 방법을 만든다.",
+        "k": "creator"
+      }
+    ]
+  },
+  {
+    "q": "지금 내 삶에서 가장 중요하게 여기는 것은?",
+    "opts": [
+      {
+        "t": "내 삶을 내 기준으로 안정적으로 꾸리는 것.",
+        "k": "ruler"
+      },
+      {
+        "t": "낯선 곳에도 가 보고 새로운 경험을 하는 것.",
+        "k": "explorer"
+      },
+      {
+        "t": "내가 만든 무언가를 세상에 남기는 것.",
+        "k": "creator"
+      },
+      {
+        "t": "남이 정한 틀에 갇히지 않고 내 목소리를 내는 것.",
+        "k": "rebel"
+      }
+    ]
+  }
 ];
 
-const CHOICES = [
-  { label: "전혀 아니다", score: 1 },
-  { label: "가끔 그렇다", score: 2 },
-  { label: "자주 그렇다", score: 3 },
-  { label: "거의 매일 그렇다", score: 4 }
-];
-
-// 8원형 키 · 표 순서(동점 시 표기 순서로만 사용 — 우열 아님)
+// 8원형 키 · 동점 시에는 이 표 순서를 우선순위로만 사용한다 (우열 아님)
 const ORDER = ["hero", "caregiver", "explorer", "sage", "creator", "ruler", "harmonizer", "rebel"];
+// 원형당 답지 노출 6회 (48 ÷ 8) — 원형별 선택 수는 0~6
+const SCORE_MAX = 6;
 
 const TYPES = {
   hero: {
@@ -896,21 +1190,6 @@ const TYPES = {
   }
 };
 
-// 탐색형 (최고 원점수 6점 이하 · 온도 33% 이하)
-const EXPLORE = {
-  name: "탐색형",
-  icon: "🌱",
-  badge: "🌱 탐색형 · 아직 켜지지 않은 원형",
-  color: "#58b395",
-  sub: "지금은 어떤 원형이 두드러지지 않아요",
-  desc: "16문항의 응답이 전반적으로 낮게 나왔어요. 이건 “원형이 없다”는 뜻이 아니에요. 원형은 고정된 성격이 아니라 지금 자주 쓰는 방식이라, 컨디션이나 시기에 따라 얼마든지 달라져요. 8원형 도감을 읽으며 “이건 나 같은데” 하고 걸리는 두 개를 골라 주 원형·부 원형으로 삼아 보세요.",
-  rx: "지금은 어느 쪽도 단정하지 않을게요. 8원형 중 끌리는 원형 2개를 골라, 그 원형의 빛과 5분 실행부터 시작해 보세요.",
-  routines: [
-    "8원형 도감에서 끌리는 원형 2개에 동그라미 치기",
-    "오늘 “나답다”고 느낀 순간 하나 기록하기"
-  ]
-};
-
 // 8×7 = 56조합 별칭표 (행 = 주 원형, 열 = 부 원형 · 대각선 없음)
 const COMBOS = {
   hero: {
@@ -991,58 +1270,33 @@ function comboAlias(a, b) {
   return (COMBOS[a] && COMBOS[a][b]) || null;
 }
 
-// 3-3 · 3-4 채점 로직
+// 채점: 원형별 선택 수(0~6, 합계 12) → 1위 주 원형 + 2위 부 원형 조합
 function scoreArchetype(ans) {
-  const core = {}, daily = {};
+  const counts = {};
+  ORDER.forEach(k => { counts[k] = 0; });
   QUESTIONS.forEach((q, i) => {
-    if (q.role === "core") core[q.type] = ans[i];
-    else daily[q.type] = ans[i];
+    const pick = ans[i];
+    if (pick >= 0 && q.opts[pick]) counts[q.opts[pick].k] += 1;
   });
 
-  // 원점수(3~12) 와 원형 온도(0~100%)
-  const S = {}, P = {};
-  ORDER.forEach(k => {
-    S[k] = core[k] * 2 + daily[k];
-    P[k] = Math.round(((S[k] - 3) / 9) * 100);
-  });
+  const percentages = {};
+  ORDER.forEach(k => { percentages[k] = Math.round((counts[k] / SCORE_MAX) * 100); });
 
-  // 정렬: 원점수 ↓ → 핵심 문항 ↓ → 표 순서(ORDER)
-  const rank = [...ORDER].sort((a, b) =>
-    S[b] - S[a] || core[b] - core[a] || ORDER.indexOf(a) - ORDER.indexOf(b)
-  );
+  // 동점 결정 규칙: 선택 수 ↓ → 8원형 기본 표 순서(ORDER)
+  const rank = [...ORDER].sort((a, b) => counts[b] - counts[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
+  const primary = rank[0];
+  const secondary = rank[1];
+  const topCount = counts[primary];
 
-  const maxS = S[rank[0]];
-  const isExplore = maxS <= 6; // 온도 33% 이하 → 탐색형
+  const multiTop = ORDER.filter(k => counts[k] === topCount).length >= 3;
+  const twinPrimary = !multiTop && counts[rank[0]] === counts[rank[1]];
+  const twinSecondary = !multiTop && !twinPrimary && counts[rank[1]] === counts[rank[2]];
 
-  let primary = null, secondary = null;
-  let twinPrimary = false, twinSecondary = false, multiTop = false;
-
-  if (!isExplore) {
-    primary = rank[0];
-    secondary = rank[1];
-
-    // 3개 이상이 최고점 완전 동점이면 상위 2개 조합 + 다중 동점 안내 (규칙 5·7)
-    multiTop = ORDER.filter(k => S[k] === S[rank[0]] && core[k] === core[rank[0]]).length >= 3;
-
-    // 1·2위 완전 동점 → 쌍둥이 주 원형 / 2·3위 완전 동점 → 쌍둥이 부 원형
-    const twinPrimaryRaw = S[rank[0]] === S[rank[1]] && core[rank[0]] === core[rank[1]];
-    const twinSecondaryRaw = S[rank[1]] === S[rank[2]] && core[rank[1]] === core[rank[2]];
-    twinPrimary = !multiTop && twinPrimaryRaw;
-    twinSecondary = !multiTop && !twinPrimary && twinSecondaryRaw;
-  }
-
-  return { core, daily, S, P, rank, maxS, isExplore, primary, secondary, twinPrimary, twinSecondary, multiTop };
+  return { counts, percentages, rank, primary, secondary, topCount, multiTop, twinPrimary, twinSecondary };
 }
 
 function buildArchetypeShareText(res) {
   const lastLine = "나를 움직이는 건 성격 하나가 아니라, 두 얼굴의 원형이에요.";
-  if (res.isExplore) {
-    return [
-      "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
-      "아직 내 주 원형은 탐색 중 🌱 8원형 중 끌리는 두 개를 골라 시작해 보려 해요.",
-      lastLine
-    ].join("\n");
-  }
   const A = TYPES[res.primary], B = TYPES[res.secondary];
   const combo = comboAlias(res.primary, res.secondary);
   if (res.twinPrimary) {
@@ -1062,9 +1316,15 @@ function buildArchetypeShareText(res) {
 }
 
 let idx = 0;
-let answers = new Array(QUESTIONS.length).fill(0);
+let answers = new Array(QUESTIONS.length).fill(-1);
 let lastResult = null;
 const $ = (id) => document.getElementById(id);
+
+function hexToRgba(hex, a) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
 
 function show(view) {
   ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
@@ -1076,31 +1336,27 @@ function renderQ() {
   $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
   $("q-pct").textContent = `${pct}%`;
   $("q-fill").style.width = `${pct}%`;
-  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.q}`;
   $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
 
   const list = $("opt-list");
   list.innerHTML = "";
-  CHOICES.forEach(c => {
-    const on = answers[idx] === c.score;
+  q.opts.forEach((opt, j) => {
+    const on = answers[idx] === j;
     const b = document.createElement("button");
     b.type = "button";
     b.className = on ? "opt-btn selected" : "opt-btn";
     b.setAttribute("aria-pressed", on ? "true" : "false");
     const label = document.createElement("span");
     label.className = "opt-label";
-    label.textContent = c.label;
-    const score = document.createElement("span");
-    score.className = "opt-score";
-    score.textContent = c.score + "점";
+    label.textContent = opt.t;
     const check = document.createElement("span");
     check.className = "opt-check";
     check.setAttribute("aria-hidden", "true");
     check.textContent = "✓";
     b.appendChild(label);
-    b.appendChild(score);
     b.appendChild(check);
-    b.onclick = () => pickOption(b, c);
+    b.onclick = () => pickOption(b, j);
     list.appendChild(b);
   });
 }
@@ -1109,12 +1365,12 @@ let pickLock = false;
 let pickToken = 0;
 const PICK_DELAY = 220;
 
-function pickOption(btn, choice) {
+function pickOption(btn, choiceIndex) {
   if (pickLock) return;
   pickLock = true;
   const token = ++pickToken;
   btn.blur();
-  answers[idx] = choice.score;
+  answers[idx] = choiceIndex;
   const all = $("opt-list").querySelectorAll(".opt-btn");
   for (let i = 0; i < all.length; i++) {
     const on = all[i] === btn;
@@ -1154,25 +1410,25 @@ function warnBoxHTML(t) {
 function showResult() {
   const res = scoreArchetype(answers);
   lastResult = res;
-  const { S, P, rank, isExplore } = res;
+  const S = res.counts, P = res.percentages, rank = res.rank;
 
   if (typeof gtag === "function") {
     gtag("event", "test_complete", {
       test_name: "archetype",
-      result_type: isExplore ? "explore" : res.primary,
-      secondary: isExplore ? null : res.secondary,
+      result_type: res.primary,
+      secondary: res.secondary,
       twin: res.twinPrimary
     });
   }
 
   try {
     localStorage.setItem("mgb_result_archetype", JSON.stringify({
-      primary: isExplore ? null : res.primary,
-      secondary: isExplore ? null : res.secondary,
+      primary: res.primary,
+      secondary: res.secondary,
       twinPrimary: res.twinPrimary,
       twinSecondary: res.twinSecondary,
+      counts: S,
       temperatures: P,
-      explore: isExplore,
       at: new Date().toISOString()
     }));
   } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
@@ -1186,109 +1442,86 @@ function showResult() {
   $("wake-box").innerHTML = "";
   $("dup-note").classList.add("hidden");
   $("dup-note").textContent = "";
-  $("explore-note").classList.add("hidden");
-  $("btn-all-types").classList.add("hidden");
-  $("all-types-list").classList.add("hidden");
   $("sell-box").classList.remove("hidden");
+
+  const A = TYPES[res.primary], B = TYPES[res.secondary];
+  const combo = comboAlias(res.primary, res.secondary);
+
+  // 결과 상단 듀오 심볼 배지 (주 원형 48px + 부 원형 38px)
+  $("r-duo").innerHTML = `
+    <div class="duo-item primary" style="--c:${A.color};--glow:${hexToRgba(A.color, 0.16)};--glow2:${hexToRgba(A.color, 0.42)}">
+      <div class="duo-symbol">${A.icon}</div>
+      <span class="duo-role">주 원형</span>
+    </div>
+    <span class="duo-plus" aria-hidden="true">+</span>
+    <div class="duo-item secondary" style="--c:${B.color};--glow:${hexToRgba(B.color, 0.14)};--glow2:${hexToRgba(B.color, 0.36)}">
+      <div class="duo-symbol">${B.icon}</div>
+      <span class="duo-role">부 원형</span>
+    </div>`;
 
   let badge, title, aliasLine, lead, descText, meterLabel, meterPct, meterColor, meterSub;
   let routineLabel = "오늘 5분 실행";
   let routineItems = [];
   let rxHtml;
-  let shareText;
 
-  if (isExplore) {
-    badge = EXPLORE.badge;
-    title = `지금은 「${EXPLORE.name}」`;
-    aliasLine = "— 8원형 중 끌리는 두 개를 골라 봐요";
-    lead = "지금은 어떤 원형도 뚜렷하게 두드러지지 않아요. 이건 원형이 없다는 뜻이 아니에요.";
-    descText = EXPLORE.desc;
-    meterLabel = "가장 높은 원형 온도";
-    meterPct = P[rank[0]];
-    meterColor = EXPLORE.color;
-    meterSub = "탐색형 — 최고 원형 온도 33% 이하";
-    rxHtml = `<p>${EXPLORE.rx}</p>`;
-    routineItems = EXPLORE.routines;
+  if (res.twinPrimary) {
+    badge = `🧭 쌍둥이 주 원형 · ${A.alias} + ${B.alias}`;
+    title = `당신의 원형은 「${A.alias} × ${B.alias}」 — 쌍둥이 주 원형`;
+    aliasLine = `— ${combo}`;
+    lead = `${A.sub} — 그 힘이 ${B.sub}만큼 똑같이 커요`;
+    descText = `${A.desc} ${B.desc}`;
+    meterLabel = "쌍둥이 주 원형 온도";
+    meterPct = P[res.primary];
+    meterColor = A.color;
+    meterSub = `12문항 중 ${S[res.primary]}개 선택 · ${A.alias} · ${B.alias}`;
+    $("dup-note").classList.remove("hidden");
+    $("dup-note").textContent = "두 원형이 같은 횟수로 나왔어요. 점수 차이는 없어요.";
 
-    $("explore-note").classList.remove("hidden");
-    $("btn-all-types").classList.remove("hidden");
-    $("all-types-list").innerHTML = ORDER.map(k => {
-      const tt = TYPES[k];
-      return `<div class="mini-type-card">
-        <strong>${tt.badge}</strong>
-        <div class="mini-type-sub">${tt.alias} — ${tt.sub}
-        <span class="mini-tags">빛: ${tt.lightKeys.join(" · ")} / 과해지면: ${tt.trapKeys.join(" · ")}</span></div>
-      </div>`;
-    }).join("");
-    shareText = buildArchetypeShareText(res);
+    lightWrap.innerHTML = lightBoxHTML(A) + lightBoxHTML(B);
+    warnWrap.innerHTML = warnBoxHTML(A) + warnBoxHTML(B);
+    rxHtml = `<p>${A.rx}</p><p>${B.rx}</p>`;
+    routineLabel = `오늘 5분 실행 · ${A.alias} + ${B.alias}`;
+    routineItems = [...A.routines, ...B.routines];
+
+    const next = TYPES[rank[2]];
+    $("wake-box").classList.remove("hidden");
+    $("wake-box").innerHTML = `<b>🌱 부 원형 깨우기</b>부 원형은 다음 순위 원형 <b>${next.alias}</b>예요 — ${next.routines[0]}`;
   } else {
-    const A = TYPES[res.primary], B = TYPES[res.secondary];
-    const combo = comboAlias(res.primary, res.secondary);
+    badge = `🧭 ${A.alias} × ${B.alias}`;
+    title = `당신의 원형은 「${A.alias} × ${B.alias}」`;
+    aliasLine = `— ${combo}`;
+    lead = `${A.sub} 그 곁에 ${B.sub}`;
+    descText = A.desc;
+    meterLabel = "주 원형 온도";
+    meterPct = P[res.primary];
+    meterColor = A.color;
+    meterSub = `12문항 중 ${S[res.primary]}개 선택 · ${A.alias}`;
 
-    if (res.twinPrimary) {
-      badge = `🧭 쌍둥이 주 원형 · ${A.alias} + ${B.alias}`;
-      title = `당신의 원형은 「${A.alias} × ${B.alias}」 — 쌍둥이 주 원형`;
-      aliasLine = `— ${combo}`;
-      lead = `${A.sub} — 그 힘이 ${B.sub}만큼 똑같이 커요`;
-      descText = `${A.desc} ${B.desc}`;
-      meterLabel = "쌍둥이 주 원형 온도";
-      meterPct = P[res.primary];
-      meterColor = A.color;
-      meterSub = `원점수 ${S[res.primary]} / 12 · ${A.alias} · ${B.alias}`;
-      $("dup-note").classList.remove("hidden");
-      $("dup-note").textContent = "두 원형이 같은 점수로 나왔어요. 점수 차이는 없어요.";
+    lightWrap.innerHTML = lightBoxHTML(A);
+    warnWrap.innerHTML = warnBoxHTML(A);
+    rxHtml = `<p>${A.rx}</p>`;
+    routineLabel = `오늘 5분 실행 · ${A.alias}`;
+    routineItems = A.routines;
 
-      lightWrap.innerHTML = lightBoxHTML(A) + lightBoxHTML(B);
-      warnWrap.innerHTML = warnBoxHTML(A) + warnBoxHTML(B);
-      rxHtml = `<p>${A.rx}</p><p>${B.rx}</p>`;
-      routineLabel = `오늘 5분 실행 · ${A.alias} + ${B.alias}`;
-      routineItems = [...A.routines, ...B.routines];
+    $("wake-box").classList.remove("hidden");
+    $("wake-box").innerHTML = `<b>🌱 부 원형 ${B.alias} 깨우기</b>${B.routines[0]}`;
 
-      const next = TYPES[rank[2]];
-      $("wake-box").classList.remove("hidden");
-      $("wake-box").innerHTML = `<b>🌱 부 원형 깨우기</b>부 원형은 다음 순위 원형 <b>${next.alias}</b>예요 — ${next.routines[0]}`;
-    } else {
-      badge = `🧭 ${A.alias} × ${B.alias}`;
-      title = `당신의 원형은 「${A.alias} × ${B.alias}」`;
-      aliasLine = `— ${combo}`;
-      lead = `${A.sub} 그 곁에 ${B.sub}`;
-      descText = A.desc;
-      meterLabel = "주 원형 온도";
-      meterPct = P[res.primary];
-      meterColor = A.color;
-      meterSub = `원점수 ${S[res.primary]} / 12 · ${A.alias}`;
-
-      lightWrap.innerHTML = lightBoxHTML(A);
-      warnWrap.innerHTML = warnBoxHTML(A);
-      rxHtml = `<p>${A.rx}</p>`;
-      routineLabel = `오늘 5분 실행 · ${A.alias}`;
-      routineItems = A.routines;
-
-      $("wake-box").classList.remove("hidden");
-      $("wake-box").innerHTML = `<b>🌱 부 원형 ${B.alias} 깨우기</b>${B.routines[0]}`;
-
-      const notes = [];
-      if (res.twinSecondary) {
-        const C = TYPES[rank[2]];
-        notes.push(`부 원형 후보가 둘이에요: ${B.alias} · ${C.alias} — 부 원형 후보 둘 다 함께 강해요`);
-      }
-      if (res.multiTop) notes.push("여러 원형이 나란히 높게 나왔어요 — 주 원형부터 읽어 보세요");
-      if (notes.length) {
-        $("dup-note").classList.remove("hidden");
-        $("dup-note").textContent = notes.join(" ");
-      }
+    const notes = [];
+    if (res.twinSecondary) {
+      const C = TYPES[rank[2]];
+      notes.push(`부 원형 후보가 둘이에요: ${B.alias} · ${C.alias} — 부 원형 후보 둘 다 함께 강해요`);
     }
-    shareText = buildArchetypeShareText(res);
+    if (res.multiTop) notes.push("여러 원형이 나란히 높게 나왔어요 — 주 원형부터 읽어 보세요");
+    if (notes.length) {
+      $("dup-note").classList.remove("hidden");
+      $("dup-note").textContent = notes.join(" ");
+    }
   }
 
   $("r-badge").textContent = badge;
-  if (isExplore) {
-    $("r-title").textContent = title;
-  } else if (res.twinPrimary) {
-    const A = TYPES[res.primary], B = TYPES[res.secondary];
+  if (res.twinPrimary) {
     $("r-title").innerHTML = `당신의 원형은 「<span class="nb">${A.alias} ×</span> <span class="nb">${B.alias}」</span> — 쌍둥이 주 원형`;
   } else {
-    const A = TYPES[res.primary], B = TYPES[res.secondary];
     $("r-title").innerHTML = `당신의 원형은 「<span class="nb">${A.alias} ×</span> <span class="nb">${B.alias}」</span>`;
   }
   $("r-combo-alias").textContent = aliasLine;
@@ -1301,31 +1534,29 @@ function showResult() {
   fill.style.background = meterColor;
   $("r-meter-sub").textContent = meterSub;
 
-  // 8원형 온도 바 (순위순 · 주·부 원형 강조)
+  // 8원형 선택 수 막대 (순위순 · 주·부 원형 강조)
   const axes = $("r-axes");
   axes.innerHTML = "";
   rank.forEach(k => {
     const tt = TYPES[k];
     let cls = "axis-row";
     let badgeHtml = "";
-    if (!isExplore) {
-      if (res.twinPrimary && (k === res.primary || k === res.secondary)) {
-        cls += " is-top";
-        badgeHtml = `<span class="axis-badge">쌍둥이 주</span>`;
-      } else if (k === res.primary) {
-        cls += " is-top";
-        badgeHtml = `<span class="axis-badge">주</span>`;
-      } else if (k === res.secondary) {
-        cls += " is-sub";
-        badgeHtml = `<span class="axis-badge sub">부</span>`;
-      } else if (res.twinSecondary && k === rank[2]) {
-        cls += " is-sub";
-        badgeHtml = `<span class="axis-badge sub">부 후보</span>`;
-      }
+    if (res.twinPrimary && (k === res.primary || k === res.secondary)) {
+      cls += " is-top";
+      badgeHtml = `<span class="axis-badge">쌍둥이 주</span>`;
+    } else if (k === res.primary) {
+      cls += " is-top";
+      badgeHtml = `<span class="axis-badge">주</span>`;
+    } else if (k === res.secondary) {
+      cls += " is-sub";
+      badgeHtml = `<span class="axis-badge sub">부</span>`;
+    } else if (res.twinSecondary && k === rank[2]) {
+      cls += " is-sub";
+      badgeHtml = `<span class="axis-badge sub">부 후보</span>`;
     }
     axes.insertAdjacentHTML("beforeend", `
       <div class="${cls}">
-        <div class="axis-head"><span>${tt.icon} ${tt.alias}${badgeHtml}</span><span>${S[k]} / 12점 · ${P[k]}%</span></div>
+        <div class="axis-head"><span>${tt.icon} ${tt.alias}${badgeHtml}</span><span>${S[k]} / 6 · ${P[k]}%</span></div>
         <div class="axis-track"><div class="axis-fill" style="width:${P[k]}%;background:${tt.color};"></div></div>
       </div>`);
   });
@@ -1340,7 +1571,7 @@ function showResult() {
     ul.appendChild(li);
   });
 
-  $("r-share-text").textContent = shareText;
+  $("r-share-text").textContent = buildArchetypeShareText(res);
   $("btn-copy").textContent = "공유 문구 복사";
   $("copy-status").textContent = "";
 
@@ -1383,7 +1614,7 @@ async function copyShareText() {
 
 $("btn-start").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   renderQ();
@@ -1394,17 +1625,16 @@ $("btn-start").onclick = () => {
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   show("view-intro");
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
-$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
 $("btn-copy").onclick = copyShareText;
 
 // 검증용 노출 (화면 동작에는 영향 없음)
-window.__mgbArchetype = { QUESTIONS, TYPES, EXPLORE, COMBOS, ORDER, scoreArchetype, comboAlias, buildArchetypeShareText, copyShareText };
+window.__mgbArchetype = { QUESTIONS, TYPES, COMBOS, ORDER, SCORE_MAX, scoreArchetype, comboAlias, buildArchetypeShareText, copyShareText };
 </script>
 </body>
 </html>

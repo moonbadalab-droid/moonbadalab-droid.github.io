@@ -683,6 +683,66 @@
   ::selection { background: rgba(95, 201, 154, 0.35); color: #ffffff; }
 
   .series-links .series-sub { color: var(--muted); font-weight: 500; font-size: 13px; }
+
+  /* ── 결과 상단 큰 심볼 배지 (1호 스타일) ── */
+  .result-hero {
+    text-align: center;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .symbol-badge {
+    width: 88px; height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 50px; line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 6px var(--glow, rgba(95,201,154,0.16)), 0 0 30px var(--glow2, rgba(95,201,154,0.38));
+  }
+  .result-hero .pill { margin-bottom: 10px; }
+  .result-hero h1 { margin-bottom: 6px; }
+  .result-hero .combo-alias { margin: 0 0 8px; }
+  .result-hero .lead { margin: 10px 0 0; }
+  .hero-tag {
+    margin: 0 0 8px;
+    font-size: 14px; font-weight: 700; line-height: 1.55;
+    color: var(--c, var(--sage));
+    word-break: keep-all;
+  }
+
+  /* 5호 듀오 심볼 배지 (주 원형 48px + 부 원형 38px) */
+  .duo-badge {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 0 auto 14px;
+  }
+  .duo-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .duo-symbol {
+    border-radius: 50%;
+    display: grid; place-items: center;
+    line-height: 1;
+    background:
+      radial-gradient(circle at 35% 28%, var(--glow, rgba(95,201,154,0.16)), transparent 62%),
+      var(--surface-2);
+    border: 2px solid var(--c, var(--sage));
+    box-shadow: 0 0 0 5px var(--glow, rgba(95,201,154,0.16)), 0 0 24px var(--glow2, rgba(95,201,154,0.34));
+  }
+  .duo-item.primary .duo-symbol { width: 86px; height: 86px; font-size: 48px; }
+  .duo-item.secondary .duo-symbol { width: 68px; height: 68px; font-size: 38px; }
+  .duo-role {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .duo-plus { font-size: 26px; font-weight: 700; color: var(--dim); margin-top: -18px; }
+  @media (max-width: 380px) {
+    .symbol-badge { width: 78px; height: 78px; font-size: 44px; }
+    .duo-item.primary .duo-symbol { width: 76px; height: 76px; font-size: 42px; }
+    .duo-item.secondary .duo-symbol { width: 60px; height: 60px; font-size: 34px; }
+  }
+
 </style>
 </head>
 <body>
@@ -701,7 +761,7 @@
     <span class="pill">2분 자가체크 · 12문항</span>
     <h1>남들이 바라는 나 말고,<br>진짜 내 삶은 어디쯤 와 있을까?</h1>
     <p class="lead">성격을 하나로 정의하는 대신, ‘진짜 나로 되어 가는 길’ 위에서 지금 내가 어디쯤 와 있는지 봐요. 칼 융의 개성화 이론에서 출발해 마음경계 연구소가 일상 언어로 풀어 쓴 4단계 여정 안내예요.</p>
-    <p class="period-note">최근 2주를 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="period-note">최근 2주를 떠올리며, 그 상황에서 내가 가장 비슷하게 반응할 모습을 하나 골라 주세요.</p>
     <div class="intro-note">개성화(Individuation)는 칼 융이 말한 ‘자기 자신이 되어 가는 평생의 과정’이에요. 이 테스트는 그 이론에서 출발해, 지금 내가 서 있는 자리와 다음 한 걸음을 일상 언어로 비춰 주는 자기이해 도구예요.</div>
     <p class="trio-line">🌀 칼 융 3부작 완결편 — 4호 「내면의 그림자」 · 5호 「나의 원형」에서 이어집니다.</p>
     <div class="meta-grid">
@@ -722,7 +782,7 @@
       </div>
       <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
-    <p class="quiz-guide">최근 2주를 떠올리며, 나에게 얼마나 가까운지 골라 주세요.</p>
+    <p class="quiz-guide">최근 2주를 떠올리며, 그 상황에서 내가 가장 비슷하게 반응할 모습을 하나 골라 주세요.</p>
     <div class="q-text" id="q-text"></div>
     <div class="opt-list" id="opt-list"></div>
     <div class="back-row">
@@ -732,10 +792,13 @@
 
   <!-- 결과 화면 -->
   <section id="view-result" class="card hidden">
-    <span class="pill" id="r-badge"></span>
-    <h1 id="r-title"></h1>
-    <p class="combo-alias" id="r-alias"></p>
-    <p class="lead" id="r-lead"></p>
+    <div class="result-hero">
+      <div class="symbol-badge" id="r-symbol" style="--c:#9BA8BC;--glow:rgba(155,168,188,0.16);--glow2:rgba(155,168,188,0.42);" aria-hidden="true">🌫️</div>
+      <span class="pill" id="r-badge"></span>
+      <h1 id="r-title"></h1>
+      <p class="combo-alias" id="r-alias"></p>
+      <p class="lead" id="r-lead"></p>
+    </div>
 
     <div class="meter-box">
       <div class="meter-top">
@@ -827,27 +890,260 @@
 </div>
 
 <script>
-// 6호 · 나의 개성화 여정 — 12문항 (4단계 × 3문항: 핵심 1 + 일상 2)
+// 6호 · 나의 개성화 여정 — 12문항 상황 선택형 (4단계 × 12문항 · 답지 순서 고정 셔플)
 const QUESTIONS = [
-  { text: "요즘 하루는 내가 원해서라기보다, 해야 할 일과 남의 기대를 따라 움직인다.", stage: "before", role: "core" },
-  { text: "요즘 ‘이게 정말 내가 원하던 삶인가’ 하는 의문이 자주 든다.", stage: "crack", role: "core" },
-  { text: "불편한 감정이나 약한 모습도 ‘이것도 내 일부’라고 보려고 한다.", stage: "face", role: "core" },
-  { text: "남의 기준보다 ‘내가 정한 기준’으로 하루의 선택을 골라 가고 있다.", stage: "integrate", role: "core" },
-  { text: "‘내가 진짜 원하는 게 뭘까’ 물어보면, 한참 생각해도 잘 모르겠다.", stage: "before", role: "daily" },
-  { text: "내 장점과 약점을 둘 다 ‘내 편’으로 받아들이고, 상황에 맞게 골라 쓴다.", stage: "integrate", role: "daily" },
-  { text: "화가 나거나 서운할 때, 그 감정이 어디서 왔는지 들여다보려고 한다.", stage: "face", role: "daily" },
-  { text: "지금 사는 방식이 ‘내가 고른 것’인지 ‘어쩌다 이렇게 된 것’인지 깊이 따져 본 적이 없다.", stage: "before", role: "daily" },
-  { text: "남이 원하는 나와 내가 원하는 나가 다를 때, 식혀서 내 말로 표현한다.", stage: "integrate", role: "daily" },
-  { text: "쌓인 피로나 권태가 ‘이대로 계속 가면 안 되겠다’는 신호처럼 느껴진다.", stage: "crack", role: "daily" },
-  { text: "남에게서 유독 거슬리는 점이 있으면, ‘혹시 나와도 닮은 건 아닐까’ 하고 돌아본다.", stage: "face", role: "daily" },
-  { text: "사람들에게 보여 주는 나와, 혼자 있을 때의 나 사이에 틈이 생겼다고 느낀다.", stage: "crack", role: "daily" }
-];
-
-const CHOICES = [
-  { label: "전혀 아니다", score: 1 },
-  { label: "가끔 그렇다", score: 2 },
-  { label: "자주 그렇다", score: 3 },
-  { label: "거의 매일 그렇다", score: 4 }
+  {
+    "q": "월요일 아침, 이번 주 할 일을 떠올릴 때 나는?",
+    "opts": [
+      {
+        "t": "해야 하는 일 목록을 보며, 그대로 따라가면 된다고 생각한다.",
+        "k": "before"
+      },
+      {
+        "t": "\"내가 이걸 왜 해야 하지?\" 하고 불편한 마음을 하나씩 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "문득 \"이렇게 살아서 뭐 하지\" 하는 공허함이 스친다.",
+        "k": "crack"
+      },
+      {
+        "t": "이번 주에 내가 꼭 지키고 싶은 기준을 하나 정해 둔다.",
+        "k": "integrate"
+      }
+    ]
+  },
+  {
+    "q": "누군가 부탁을 해서 거절하기 어려운 순간, 나는?",
+    "opts": [
+      {
+        "t": "\"이번 주는 어려워, 다음 주는 가능해\" 하고 내 기준으로 말한다.",
+        "k": "integrate"
+      },
+      {
+        "t": "답하고 나서 \"또 내가 참았네\" 하는 짜증이 속에서 올라온다.",
+        "k": "crack"
+      },
+      {
+        "t": "왜 거절이 어려웠는지, 내가 무엇이 두려웠는지 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "거절하면 오해받을 것 같아서 일단 \"알겠어\"라고 답한다.",
+        "k": "before"
+      }
+    ]
+  },
+  {
+    "q": "하루가 끝나고 침대에 누웠을 때, 나는?",
+    "opts": [
+      {
+        "t": "이유 없이 마음이 허전하고, 하루가 나를 지나간 느낌이 든다.",
+        "k": "crack"
+      },
+      {
+        "t": "내일 할 일을 떠올리다 그대로 잠든다.",
+        "k": "before"
+      },
+      {
+        "t": "오늘 내가 '내 기준으로' 고른 일 하나를 떠올리며 스스로를 다독인다.",
+        "k": "integrate"
+      },
+      {
+        "t": "오늘 가장 마음에 걸렸던 순간 하나를 떠올려 감정에 이름을 붙여 본다.",
+        "k": "face"
+      }
+    ]
+  },
+  {
+    "q": "SNS에서 다른 사람의 화려한 일상을 볼 때, 나는?",
+    "opts": [
+      {
+        "t": "\"남들이 사는 삶과 내 삶이 너무 다른데\" 하는 허무함이 든다.",
+        "k": "crack"
+      },
+      {
+        "t": "남의 기준과 비교하기보다 지금 내가 원하는 것에 초점을 맞춘다.",
+        "k": "integrate"
+      },
+      {
+        "t": "\"나도 저렇게 해야 하는데\" 하며 부러움과 조급함에 휩싸인다.",
+        "k": "before"
+      },
+      {
+        "t": "저 사람이 부럽다는 감정이, 사실 내가 바라는 게 뭔지 알려 준다고 본다.",
+        "k": "face"
+      }
+    ]
+  },
+  {
+    "q": "가까운 사람이 나에게 서운함을 표현할 때, 나는?",
+    "opts": [
+      {
+        "t": "상대 말 중 나를 찌르는 부분이 무엇인지 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "맞춰 주고 나서 \"왜 항상 내가\" 하는 억울함이 남는다.",
+        "k": "crack"
+      },
+      {
+        "t": "일단 \"미안해\"라고 말하고, 그 사람이 원하는 대로 맞춰 준다.",
+        "k": "before"
+      },
+      {
+        "t": "미안한 건 인정하되, 내가 낼 수 있는 선은 내 말로 분명히 말한다.",
+        "k": "integrate"
+      }
+    ]
+  },
+  {
+    "q": "내가 싫어하는 사람의 행동이 눈에 거슬릴 때, 나는?",
+    "opts": [
+      {
+        "t": "그 사람 때문에 하루 종일 기분이 가라앉는다.",
+        "k": "crack"
+      },
+      {
+        "t": "\"저 사람은 왜 저럴까\" 하고 그냥 멀리한다.",
+        "k": "before"
+      },
+      {
+        "t": "내가 싫은 게 무엇인지 알아차리고, 그 기준대로 내 태도를 고른다.",
+        "k": "integrate"
+      },
+      {
+        "t": "\"혹시 나도 저런 면이 있을까\" 하고 내 안을 돌아본다.",
+        "k": "face"
+      }
+    ]
+  },
+  {
+    "q": "중요한 선택을 앞두고, 나는?",
+    "opts": [
+      {
+        "t": "선택지마다 내가 무엇을 두려워하고 바라는지 적어 본다.",
+        "k": "face"
+      },
+      {
+        "t": "내가 정한 기준을 세우고, 그 기준에 맞게 고른다.",
+        "k": "integrate"
+      },
+      {
+        "t": "\"이게 정말 내가 원하는 선택인가\" 하는 의문이 꼬리를 문다.",
+        "k": "crack"
+      },
+      {
+        "t": "남들이 좋다고 하는 기준이나 부모님·친구의 의견을 따른다.",
+        "k": "before"
+      }
+    ]
+  },
+  {
+    "q": "이유 없이 짜증이 나거나 지칠 때, 나는?",
+    "opts": [
+      {
+        "t": "화난 감정 밑에 숨어 있는 서운함과 두려움을 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "쌓인 피로가 \"이대로 가면 안 되겠다\"는 신호처럼 느껴진다.",
+        "k": "crack"
+      },
+      {
+        "t": "지금 내게 필요한 휴식과 말을 구체적으로 챙긴다.",
+        "k": "integrate"
+      },
+      {
+        "t": "\"요즘 원래 이렇지\" 하며 대수롭지 않게 넘긴다.",
+        "k": "before"
+      }
+    ]
+  },
+  {
+    "q": "칭찬을 받았는데 속으로는 '이 정도로는 부족한데' 싶을 때, 나는?",
+    "opts": [
+      {
+        "t": "\"고마워, 나도 이번엔 좀 수고했어\" 하고 내 몫을 인정한다.",
+        "k": "integrate"
+      },
+      {
+        "t": "칭찬을 받아들이기 어려운 내 안의 기준을 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "\"칭찬해 주니 기분은 좋다\" 하고 그대로 받아들인다.",
+        "k": "before"
+      },
+      {
+        "t": "\"난 칭찬받을 만큼 한 게 없는데\" 하는 어색함이 든다.",
+        "k": "crack"
+      }
+    ]
+  },
+  {
+    "q": "누가 내 결정에 반대하거나 다른 길을 권할 때, 나는?",
+    "opts": [
+      {
+        "t": "의견은 듣되, 최종 선택은 내 기준으로 결정한다.",
+        "k": "integrate"
+      },
+      {
+        "t": "\"그 사람 말이 맞을 수도 있지\" 하며 내 생각을 접는다.",
+        "k": "before"
+      },
+      {
+        "t": "반대 의견에 화가 나는지 불안한지, 내 감정을 먼저 살핀다.",
+        "k": "face"
+      },
+      {
+        "t": "내가 왜 흔들리는지, 무엇이 불안한지 계속 신경 쓰인다.",
+        "k": "crack"
+      }
+    ]
+  },
+  {
+    "q": "오래된 습관(미루기, 참기, 과식 등)이 반복되는 걸 알아차렸을 때, 나는?",
+    "opts": [
+      {
+        "t": "\"원래 내가 이런 사람이야\" 하며 그냥 받아들인다.",
+        "k": "before"
+      },
+      {
+        "t": "그 행동 뒤에 숨은 마음(불안, 위로가 필요함 등)을 들여다본다.",
+        "k": "face"
+      },
+      {
+        "t": "\"왜 자꾸 똑같은 패턴일까\" 하고 나 자신에게 짜증이 난다.",
+        "k": "crack"
+      },
+      {
+        "t": "같은 상황에서 작게 다른 선택을 하나 해 본다.",
+        "k": "integrate"
+      }
+    ]
+  },
+  {
+    "q": "1년 뒤의 나를 상상할 때, 나는?",
+    "opts": [
+      {
+        "t": "\"그때쯤이면 누가 시키는 대로 하고 있겠지\" 하고 막연하다.",
+        "k": "before"
+      },
+      {
+        "t": "내가 원하는 방향으로 이번 달에 할 수 있는 작은 한 걸음을 정한다.",
+        "k": "integrate"
+      },
+      {
+        "t": "내가 정말 바라는 삶이 무엇인지 종이에 하나씩 적어 본다.",
+        "k": "face"
+      },
+      {
+        "t": "\"지금 이대로 1년이 지나도 괜찮을까\" 하는 불안이 든다.",
+        "k": "crack"
+      }
+    ]
+  }
 ];
 
 // 4단계 키 · 여정 순서(=표 순서)
@@ -931,29 +1227,35 @@ const STAGES = {
   }
 };
 
-// 인접 단계 문턱 문구
+// 단계 문턱 문구 (동점 시 인접·비인접 단계 쌍 모두 대응)
 const THRESHOLDS = {
   "before|crack": "남의 지도 위를 걷다가, 처음으로 ‘이게 아닌데’ 하는 소리를 들은 자리예요.",
   "crack|face": "가면에 난 금을 외면하지 않고 들여다보기 시작한 자리예요.",
-  "face|integrate": "마주 본 것을 이제 하루의 선택으로 옮겨 보는 자리예요."
+  "face|integrate": "마주 본 것을 이제 하루의 선택으로 옮겨 보는 자리예요.",
+  "before|face": "남의 지도 위를 걷다가, 처음으로 ‘내가 뭘 원하는지’ 들여다보기 시작한 자리예요.",
+  "before|integrate": "아직 질문이 시작되기 전이지만, 이미 내 기준으로 고르는 힘이 조금씩 자라고 있는 자리예요.",
+  "crack|integrate": "가면에 난 금을 지나, 이제 내 기준으로 하루를 골라 보는 자리예요."
 };
 
-// 채점 로직 (§3-3 · 12문항: 단계별 3~12점 · (S-3)/9 → 0~100%)
+// 채점: 단계별 선택 수(0~12, 합계 12) → 최고 득점 단계가 현재 여정 단계
 function computeResult(ans) {
-  const S = {}, P = {};
-  ORDER.forEach(k => { S[k] = 0; });
-  QUESTIONS.forEach((q, i) => { S[q.stage] += ans[i]; });
-  ORDER.forEach(k => { P[k] = Math.round(((S[k] - 3) / 9) * 100); });
+  const counts = {};
+  ORDER.forEach(k => { counts[k] = 0; });
+  QUESTIONS.forEach((q, i) => {
+    const pick = ans[i];
+    if (pick >= 0 && q.opts[pick]) counts[q.opts[pick].k] += 1;
+  });
 
-  const rank = [...ORDER].sort((a, b) => S[b] - S[a] || LATER[b] - LATER[a]);
-  const maxS = S[rank[0]];
-  const lowSignal = maxS <= 6;
-  const stage = lowSignal ? "before" : rank[0];
-  const topCount = ORDER.filter(k => S[k] === maxS).length;
-  const multiTop = !lowSignal && topCount >= 3;
-  const nearTop = !lowSignal && Math.abs(S[rank[0]] - S[rank[1]]) <= 1;
+  const percentages = {};
+  ORDER.forEach(k => { percentages[k] = Math.round((counts[k] / QUESTIONS.length) * 100); });
 
-  return { S, P, rank, maxS, lowSignal, stage, multiTop, nearTop };
+  // 정렬: 선택 수 ↓ → 동점이면 더 뒤 단계(LATER) 우선
+  const rank = [...ORDER].sort((a, b) => counts[b] - counts[a] || LATER[b] - LATER[a]);
+  const stage = rank[0];
+  const topCount = counts[stage];
+  const tied = ORDER.filter(k => counts[k] === topCount); // 단계 순서대로 정렬됨
+
+  return { counts, percentages, rank, stage, topCount, tied };
 }
 
 function buildShareText(res) {
@@ -967,17 +1269,14 @@ function buildShareText(res) {
 }
 
 function buildDupNote(res) {
-  if (res.lowSignal) return "아직 어떤 단계의 신호도 크게 켜지지 않았어요 — 여정의 문 앞(각성 전)으로 읽어요.";
-  if (res.multiTop) return `여러 단계가 나란히 높게 나왔어요 — ${STAGES[res.stage].name}부터 읽어 보세요.`;
-  if (res.nearTop) {
-    const a = res.rank[0], b = res.rank[1];
-    const pair = [a, b].sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y)).join("|");
-    const names = `「${STAGES[a].name}」과 「${STAGES[b].name}」이 나란히 높게 나왔어요`;
-    const line = THRESHOLDS[pair];
-    if (line) return `${names} — ${line}`;
-    return `${names} — ${STAGES[res.stage].name}부터 읽어 보세요.`;
+  if (res.tied.length < 2) return "";
+  if (res.tied.length === 2) {
+    const [a, b] = res.tied;
+    const line = THRESHOLDS[`${a}|${b}`] || "";
+    return `「${STAGES[a].name}」과 「${STAGES[b].name}」이 ${res.topCount}개씩 나란히 높게 나왔어요. ${line ? line + " " : ""}더 뒤 단계인 「${STAGES[b].name}」부터 읽어 보세요.`.trim();
   }
-  return "";
+  const names = res.tied.map(k => `「${STAGES[k].name}」`).join(" · ");
+  return `${names}이 ${res.topCount}개씩 나란히 높게 나왔어요 — 동점일 때는 더 뒤 단계인 「${STAGES[res.stage].name}」부터 읽어 보세요.`;
 }
 
 // 4단계 레이더 차트 (위: 각성 전 → 오른쪽: 균열 → 아래: 대면 → 왼쪽: 통합)
@@ -1020,9 +1319,15 @@ function renderRadar(P, activeKey) {
 }
 
 let idx = 0;
-let answers = new Array(QUESTIONS.length).fill(0);
+let answers = new Array(QUESTIONS.length).fill(-1);
 let lastResult = null;
 const $ = (id) => document.getElementById(id);
+
+function hexToRgba(hex, a) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
 
 function show(view) {
   ["view-intro", "view-quiz", "view-result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
@@ -1035,31 +1340,27 @@ function renderQ() {
   $("q-step").textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
   $("q-pct").textContent = `${pct}%`;
   $("q-fill").style.width = `${pct}%`;
-  $("q-text").textContent = `Q${idx + 1}. ${q.text}`;
+  $("q-text").textContent = `Q${idx + 1}. ${q.q}`;
   $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
 
   const list = $("opt-list");
   list.innerHTML = "";
-  CHOICES.forEach(c => {
-    const on = answers[idx] === c.score;
+  q.opts.forEach((opt, j) => {
+    const on = answers[idx] === j;
     const b = document.createElement("button");
     b.type = "button";
     b.className = on ? "opt-btn selected" : "opt-btn";
     b.setAttribute("aria-pressed", on ? "true" : "false");
     const label = document.createElement("span");
     label.className = "opt-label";
-    label.textContent = c.label;
-    const score = document.createElement("span");
-    score.className = "opt-score";
-    score.textContent = c.score + "점";
+    label.textContent = opt.t;
     const check = document.createElement("span");
     check.className = "opt-check";
     check.setAttribute("aria-hidden", "true");
     check.textContent = "✓";
     b.appendChild(label);
-    b.appendChild(score);
     b.appendChild(check);
-    b.onclick = () => pickOption(b, c);
+    b.onclick = () => pickOption(b, j);
     list.appendChild(b);
   });
 }
@@ -1068,12 +1369,12 @@ let pickLock = false;
 let pickToken = 0;
 const PICK_DELAY = 220;
 
-function pickOption(btn, choice) {
+function pickOption(btn, choiceIndex) {
   if (pickLock) return;
   pickLock = true;
   const token = ++pickToken;
   btn.blur();
-  answers[idx] = choice.score;
+  answers[idx] = choiceIndex;
   const all = $("opt-list").querySelectorAll(".opt-btn");
   for (let i = 0; i < all.length; i++) {
     const on = all[i] === btn;
@@ -1096,29 +1397,36 @@ function pickOption(btn, choice) {
 function showResult(res, opts) {
   const o = opts || {};
   lastResult = res;
-  const { S, P, rank, stage, lowSignal } = res;
+  const S = res.counts, P = res.percentages, rank = res.rank, stage = res.stage;
   const t = STAGES[stage];
 
   if (!o.fromRestore && typeof gtag === "function") {
     gtag("event", "test_complete", {
       test_name: "individuation",
       result_type: stage,
-      low_signal: lowSignal
+      tied: res.tied.length >= 2
     });
   }
 
   const at = o.restoreAt || new Date().toISOString();
   try {
     localStorage.setItem(LS_KEY, JSON.stringify({
+      v: 2,
       stage: stage,
       stageName: t.name,
-      lowSignal: lowSignal,
-      scores: S,
+      counts: S,
       percents: P,
       answers: answers.slice(),
       at: at
     }));
   } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+
+  // 결과 상단 큰 심볼 배지 (단계 컬러 글로우)
+  const sym = $("r-symbol");
+  sym.textContent = t.icon;
+  sym.style.setProperty("--c", t.color);
+  sym.style.setProperty("--glow", hexToRgba(t.color, 0.16));
+  sym.style.setProperty("--glow2", hexToRgba(t.color, 0.42));
 
   $("r-badge").textContent = t.badge;
   $("r-title").textContent = `지금은 「${t.name}」 — ${t.alias}`;
@@ -1126,23 +1434,15 @@ function showResult(res, opts) {
   $("r-lead").textContent = t.lead;
 
   const fill = $("r-fill");
-  if (lowSignal) {
-    $("r-meter-label").textContent = "가장 높은 단계 온도";
-    $("r-pct").textContent = `${P[rank[0]]}%`;
-    fill.style.width = `${P[rank[0]]}%`;
-    fill.style.background = t.color;
-    $("r-meter-sub").textContent = `원점수 ${res.maxS} / 12 · 최고 단계 온도 33% 이하`;
-  } else {
-    $("r-meter-label").textContent = "개성화 온도";
-    $("r-pct").textContent = `${P[stage]}%`;
-    fill.style.width = `${P[stage]}%`;
-    fill.style.background = t.color;
-    $("r-meter-sub").textContent = `원점수 ${S[stage]} / 12 · ${t.name} ${t.alias}`;
-  }
+  $("r-meter-label").textContent = "개성화 온도";
+  $("r-pct").textContent = `${P[stage]}%`;
+  fill.style.width = `${P[stage]}%`;
+  fill.style.background = t.color;
+  $("r-meter-sub").textContent = `12문항 중 ${res.topCount}개 선택 · ${t.name} ${t.alias}`;
 
   renderRadar(P, stage);
 
-  // 4단계 막대 (순위순 · 지금 단계 강조)
+  // 4단계 선택 수 막대 (순위순 · 지금 단계 강조)
   const axes = $("r-axes");
   axes.innerHTML = "";
   rank.forEach(k => {
@@ -1150,7 +1450,7 @@ function showResult(res, opts) {
     const on = k === stage;
     axes.insertAdjacentHTML("beforeend", `
       <div class="axis-row${on ? " is-top" : ""}">
-        <div class="axis-head"><span>${tt.icon} ${tt.name}${on ? '<span class="axis-badge">지금 단계</span>' : ''}</span><span>${S[k]} / 12점 · ${P[k]}%</span></div>
+        <div class="axis-head"><span>${tt.icon} ${tt.name}${on ? '<span class="axis-badge">지금 단계</span>' : ''}</span><span>${S[k]} / 12 · ${P[k]}%</span></div>
         <div class="axis-track"><div class="axis-fill" style="width:${P[k]}%;background:${tt.color};"></div></div>
       </div>`);
   });
@@ -1223,8 +1523,9 @@ async function copyShareText() {
 function restoreSaved() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { saved = null; }
-  if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return false;
-  if (!saved.answers.every(v => Number.isInteger(v) && v >= 1 && v <= 4)) return false;
+  if (!saved || saved.v !== 2) return false;
+  if (!Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return false;
+  if (!saved.answers.every(v => Number.isInteger(v) && v >= 0 && v < 4)) return false;
   answers = saved.answers.slice();
   idx = QUESTIONS.length - 1;
   pickLock = false;
@@ -1235,7 +1536,7 @@ function restoreSaved() {
 
 $("btn-start").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   renderQ();
@@ -1246,7 +1547,7 @@ $("btn-start").onclick = () => {
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
 $("btn-retry").onclick = () => {
   idx = 0;
-  answers.fill(0);
+  answers.fill(-1);
   pickLock = false;
   pickToken++;
   try { localStorage.removeItem(LS_KEY); } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
