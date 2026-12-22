@@ -766,18 +766,6 @@
     line-height: 1.4;
     color: var(--text);
   }
-  .share-preview {
-    margin: 0;
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 13px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-dim);
-  }
   .share-btn {
     width: 100%;
     border: 0;
@@ -1070,14 +1058,6 @@
     </p>
 
     <div class="all-types hidden" id="all-types-list"></div>
-
-    <div class="share-box" id="share-box">
-      <span class="share-kicker">결과 공유하기</span>
-      <p class="share-title">이 결과를 친구에게도 보여 주세요</p>
-      <p class="share-preview" id="share-preview"></p>
-      <button class="share-btn" id="btn-share" type="button">📋 공유 문구 복사</button>
-      <p class="share-toast" id="share-toast" role="status" aria-live="polite"></p>
-    </div>
   </section>
 
   <!-- 판매처 안내 카드 -->
@@ -1275,14 +1255,9 @@
 
   // ── 결과 공유 ──
   const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/boundary.html";
-  let currentShareKey = "sponge";
   function buildShareText(key) {
     const t = key === "stable" ? STABLE : TYPES[key];
     return `🦦 마음경계 연구소 · 관계 경계선 유형 테스트\n나의 유형은 「${t.name}」\n${t.sub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
-  }
-  function updateSharePreview() {
-    const p = document.getElementById("share-preview");
-    if (p) p.textContent = buildShareText(currentShareKey);
   }
 
   const elIntro = document.getElementById("screen-intro");
@@ -1380,8 +1355,6 @@
     document.getElementById("res-sub").textContent = t.sub;
     document.getElementById("res-why").textContent = t.why;
     document.getElementById("res-script").textContent = t.script;
-    currentShareKey = key;
-    updateSharePreview();
     document.getElementById("lbl-why").textContent = key === "stable" ? "🌿 지금의 균형, 이렇게 지키면 좋아요" : "🧠 왜 자꾸 지칠까요?";
     document.getElementById("lbl-script").textContent = key === "stable" ? "💬 이 균형을 지키는 한 마디" : "💬 오늘 바로 써먹는 한 마디";
 
@@ -1615,19 +1588,17 @@
     const accent = info.color;
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#f8f5ee";
-    ctx.fillRect(0, 0, W, H);
-    let g = ctx.createRadialGradient(540, 278, 0, 540, 278, 860);
-    g.addColorStop(0, cardRgba(accent, 0.14));
-    g.addColorStop(0.46, cardRgba(accent, 0.05));
-    g.addColorStop(1, "rgba(248, 245, 238, 0)");
-    ctx.fillStyle = g;
+    // 플랫 단색 — 배경 #F8F5EE · 카드 #FFFFFF · 얇은 1px 테두리 #E7E3D9
+    ctx.fillStyle = "#F8F5EE";
     ctx.fillRect(0, 0, W, H);
 
-    // 얇은 프레임
-    ctx.strokeStyle = "rgba(24, 24, 27, 0.10)";
-    ctx.lineWidth = 2;
+    // 흰 카드 + 얇은 1px 테두리
+    ctx.fillStyle = "#FFFFFF";
     cardRoundRect(ctx, 40, 40, W - 80, H - 80, 44);
+    ctx.fill();
+    ctx.strokeStyle = "#E7E3D9";
+    ctx.lineWidth = 1;
+    cardRoundRect(ctx, 40.5, 40.5, W - 81, H - 81, 44);
     ctx.stroke();
 
     // ① 상단 캡션 (가운데)
@@ -1637,14 +1608,9 @@
     ctx.fillStyle = accent;
     ctx.fillText(CARD_CAPTION, 540, 110);
 
-    // ② 원형 심볼 배지
+    // ② 원형 심볼 배지 (그라데이션 없이 플랫)
     const cySym = 278, ringR = 100;
-    g = ctx.createRadialGradient(540, cySym, ringR * 0.25, 540, cySym, ringR * 1.75);
-    g.addColorStop(0, cardRgba(accent, 0.18));
-    g.addColorStop(1, cardRgba(accent, 0));
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(540, cySym, ringR * 1.75, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#F8F5EE";
     ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = cardRgba(accent, 0.55);
     ctx.lineWidth = 2.5;
@@ -1907,39 +1873,6 @@
     return ok;
   }
 
-  let shareToastTimer = null;
-  async function copyShareText(text) {
-    let ok = false;
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (e) { ok = false; }
-    if (!ok) ok = legacyCopy(text);
-
-    const toast = document.getElementById("share-toast");
-    toast.textContent = ok
-      ? "복사됐어요 ✓ 카톡·스레드에 붙여 넣어 보세요"
-      : "복사가 안 됐어요. 위 문구를 길게 눌러 복사해 주세요";
-    toast.classList.toggle("err", !ok);
-    toast.classList.add("show");
-    clearTimeout(shareToastTimer);
-    shareToastTimer = setTimeout(() => { toast.classList.remove("show"); }, 3200);
-
-    if (ok) {
-      const btn = document.getElementById("btn-share");
-      const label = btn.dataset.label || btn.textContent;
-      btn.dataset.label = label;
-      btn.textContent = "✓ 복사됐어요";
-      setTimeout(() => { btn.textContent = label; }, 2200);
-    }
-    return ok;
-  }
-
-  document.getElementById("btn-share").addEventListener("click", () => {
-    copyShareText(buildShareText(currentShareKey));
-  });
 </script>
 </body>
 </html>
