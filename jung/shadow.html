@@ -246,19 +246,6 @@
 
   .cta-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-bottom: 6px; }
 
-  .mini-type-card {
-    background: var(--surface-2); border-radius: 14px;
-    padding: 12px 14px; font-size: 13px;
-  }
-  .mini-type-card strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .mini-type-sub { font-size: 12px; color: var(--muted); }
-  .all-types { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .stable-note {
-    margin: 14px 4px 0; text-align: center;
-    font-size: 12.5px; line-height: 1.65; color: var(--muted);
-    word-break: keep-all;
-  }
-  .stable-note b { color: var(--sage); }
   .cta-link {
     display: block; text-align: center; text-decoration: none;
     border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800;
@@ -329,10 +316,6 @@
   .sell-box { background: var(--surface); border: 1px dashed var(--line); }
   .sell-box b { font-size: 17px; }
   .sell-box p { font-size: 15.5px; }
-  .mini-type-card { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; font-size: 15px; }
-  .mini-type-card strong { font-size: 16.5px; }
-  .mini-type-sub { font-size: 14px; }
-  .stable-note { text-align: left; font-size: 14.5px; }
   .cta-link { font-size: 16.5px; padding: 16px; }
   .cta-secondary { background: var(--surface); }
   .page-foot { align-items: flex-start; text-align: left; }
@@ -364,22 +347,9 @@
   .axis-head > span:first-child { min-width: 0; }
   .axis-head > span:last-child { flex-shrink: 0; }
   .axis-row.is-top .axis-head span:first-child { color: var(--sage); font-weight: 800; }
-  .combo-box {
-    background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: 14px; padding: 14px 16px; margin: 0 0 14px;
-    font-size: 15px; line-height: 1.65;
-  }
-  .combo-box b { display: block; font-size: 13.5px; color: var(--terra); margin-bottom: 4px; }
-  .combo-box strong { display: block; font-size: 16.5px; margin-bottom: 3px; line-height: 1.55; word-break: keep-all; }
-  .combo-box span { color: var(--muted); font-size: 14px; }
   .desc-text {
     margin: 0 0 16px;
     font-size: 16.5px; line-height: 1.72; color: var(--ink);
-    word-break: keep-all;
-  }
-  .dup-note {
-    margin: 0 0 12px;
-    font-size: 14.5px; line-height: 1.62; color: var(--muted);
     word-break: keep-all;
   }
   .share-box {
@@ -387,7 +357,6 @@
     border-radius: 16px; padding: 16px; margin: 16px 0;
   }
   .share-box > b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; margin-bottom: 10px; }
-  .share-hint { font-size: 11.5px; font-weight: 600; color: var(--dim); }
   .share-card-img {
     display: block; width: 100%; height: auto;
     border-radius: 12px; border: 1px solid var(--line);
@@ -465,7 +434,7 @@
   .brand { color: var(--sage); border-bottom-color: var(--line); }
   .brand span.sub { color: var(--muted); }
   .pill, .sell-box .sell-badge { background: var(--terra-soft); color: var(--terra); }
-  .lead, .quiz-guide, .dup-note, .foot-note, .theory-note, .mini-tags, .author-role, .author-line { color: var(--muted); }
+  .lead, .quiz-guide, .foot-note, .theory-note, .mini-tags, .author-role, .author-line { color: var(--muted); }
   .period-note, .trio-line, .next-step, .author-kicker, .combo-alias { color: var(--sage); }
   .intro-note { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
   .meta-box { background: var(--surface); border-color: var(--line); }
@@ -502,12 +471,6 @@
   .author-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
   .author-name { color: var(--ink); }
   .author-chips span { background: var(--sage-soft); color: var(--sage); }
-  .combo-box { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
-  .combo-box b { color: var(--terra); }
-  .combo-box span { color: var(--muted); }
-  .mini-type-card { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  .mini-type-sub { color: var(--muted); }
-  .stable-note b { color: var(--sage); }
   .desc-text { color: var(--ink); }
   .axis-badge { background: var(--sage-fill); color: #ffffff; }
   .axis-badge.sub { background: #566173; color: #ffffff; }
@@ -983,22 +946,7 @@
       <!-- 🎭 겉으로 쓰는 가면 → 🕳️ 무의식에 억눌린 진짜 욕망 카드까지 또렷하게 공개 -->
       <div class="psy-list free-mask" id="r-mask"></div>
       <div class="psy-list free-desire" id="r-desire"></div>
-
-      <!-- 혼합 그림자 안내 (혼합 결과일 때만 표시) -->
-      <div class="combo-box hidden" id="combo-box">
-        <b>🎭 혼합 그림자 읽기</b>
-        <strong id="combo-title"></strong>
-        <span id="combo-scene"></span>
-      </div>
-      <p class="dup-note hidden" id="mixed-note"></p>
-      <p class="dup-note hidden" id="multi-note">여러 그림자가 나란히 높게 나왔어요 — 주 유형부터 읽어 보세요</p>
-
-      <!-- 균형 잡힌 관찰자일 때만 표시 -->
-      <p class="stable-note hidden" id="stable-note">
-        지금은 한쪽으로 치우치지 않고 네 그림자가 고르게 깨어 있어요. 아래 <b>4가지 그림자 유형 다 보기</b>에서 각 얼굴도 함께 살펴보세요.
-      </p>
-      <button class="btn-ghost hidden" id="btn-all-types" type="button" style="margin-top:10px;">👀 4가지 그림자 유형 다 보기</button>
-      <div class="all-types hidden" id="all-types-list"></div>
+      <!-- 항상 4유형 중 1위 단일 유형만 노출 -->
     </div>
 
     <!-- ② 중단 · 블러 잠금 구간 : 챕터 03~07은 제목만 또렷하게, 본문은 blur(5.5px) + 🔒 -->
@@ -1012,7 +960,7 @@
     </div>
 
     <div class="share-box">
-      <b>📸 내 결과 카드 <span class="share-hint">4:5 · 1080×1350</span></b>
+      <b>📸 내 결과 카드</b>
       <img class="share-card-img" id="r-card-preview" width="1080" height="1350" alt="내 그림자 결과 카드" decoding="async">
       <button class="btn-copy" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
       <button class="btn-link-copy" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
@@ -1310,51 +1258,6 @@ const TYPES = {
  }
 };
 
-// 네 그림자가 고르게 분산된 '균형 잡힌 관찰자 · 통합에 가까운 상태'
-const BALANCED = {
- "name": "균형 잡힌 관찰자",
- "icon": "⚖️",
- "badge": "⚖️ 균형 잡힌 관찰자 · 통합에 가까운 상태",
- "color": "#5FC99A",
- "short": "통합에 가까운 상태",
- "tag": "네 얼굴이 고르게 깨어 있어, 어느 한쪽이 나를 끌고 가지 않는 상태",
- "lead": "열 문항에서 네 그림자가 2~3개씩 고르게 나왔어요. 지금은 특정 얼굴이 유독 치솟기보다, 안에서 비슷한 크기로 자리하고 있어요.",
- "mask": "어느 한쪽으로도 치우치지 않는 차분한 관찰자",
- "desire": "네 그림자의 목소리를 모두 들으면서, 그때그때 필요한 얼굴을 골라 쓰고 싶은 마음",
- "projection": "유독 싫은 사람이 있다면, 그 사람에게서 내 안의 어느 얼굴이 비춰지는지 한 번쯤 들여다보면 좋아요.",
- "leak": "바쁘거나 지칠 때 한쪽 그림자가 슬쩍 커져서, 평소답지 않게 화가 나거나 급히 누군가에게 기대고 싶어질 수 있어요.",
- "hint": "오늘은 지금 가장 자주 나오는 얼굴 하나만 골라, \"요즘 나는 이 얼굴이 자주 나와\"라고 조용히 이름 붙여 보세요."
-};
-
-// 자주 함께 나오는 혼합 그림자 6조합 (키는 ORDER 순서로 정렬)
-const MIXED_COMBOS = {
- "tyrant+envy": {
-  "reading": "「겉으론 쿨한 승부사, 속엔 폭군과 뱀이 함께」",
-  "scene": "남이 나보다 앞서면 불타오르고, 내 말이 안 먹히면 차가워지는 상태"
- },
- "tyrant+selfish": {
-  "reading": "「내가 위에 있어야 직성이 풀리는」",
-  "scene": "누르려는 욕망과 나만 챙기려는 계산이 한 몸처럼 움직이는 상태"
- },
- "tyrant+dependent": {
-  "reading": "「강하게 굴다가 혼자 남으면 무너지는」",
-  "scene": "화로 밀어내 놓고, 그 사람이 떠날까 봐 불안해지는 상태"
- },
- "envy+selfish": {
-  "reading": "「남이랑 비교하느라 내 것도 못 누리는」",
-  "scene": "부러움과 자기중심이 번갈아 올라와 속이 바쁜 상태"
- },
- "envy+dependent": {
-  "reading": "「남이 잘되면 작아지고, 누가 붙들어 주길 바라는」",
-  "scene": "타인의 성공에 위축되고, 누가 '괜찮아' 해 주길 기다리는 상태"
- },
- "selfish+dependent": {
-  "reading": "「기대고 싶으면서도 내 몫은 먼저 챙기는」",
-  "reading_note": "",
-  "scene": "'나를 먼저 봐 줘'와 '내 것부터'가 같이 올라오는 상태"
- }
-};
-
 const LS_KEY = "mgb_result_shadow";
 
 // 리틀리 4호 그림자 심층 웹 리포트 직결 URL (유형별)
@@ -1520,57 +1423,53 @@ function renderLockChapters(key) {
 }
 
 
-function comboKey(a, b) {
-  return ORDER.indexOf(a) <= ORDER.indexOf(b) ? `${a}+${b}` : `${b}+${a}`;
-}
-
-// 채점: 유형별 선택 수(0~10, 합계 10) → 최고 득점 유형이 메인 그림자
+// 채점: 유형별 선택 수(0~10, 합계 10) → 항상 4유형 중 딱 1유형으로 확정 (혼합·균형 결과 없음)
+// 동점 시: ① 선택 문항 순서 가중치 합(sum(questionIndex + 1)) 최대 → ② 가장 마지막에 선택한 문항이 더 뒤인 후보 → ③ 고정 순서(ORDER)
 function scoreShadow(ans) {
   const counts = { tyrant: 0, envy: 0, selfish: 0, dependent: 0 };
+  const weights = { tyrant: 0, envy: 0, selfish: 0, dependent: 0 };
+  const lastPick = { tyrant: -1, envy: -1, selfish: -1, dependent: -1 };
   QUESTIONS.forEach((q, i) => {
     const pick = ans[i];
-    if (pick >= 0 && q.opts[pick]) counts[q.opts[pick].k] += 1;
+    if (pick >= 0 && q.opts[pick]) {
+      const k = q.opts[pick].k;
+      counts[k] += 1;
+      weights[k] += i + 1;   // 문항 순서 가중치(1~10) — 뒤쪽 핵심 문항을 고를수록 높다
+      lastPick[k] = i;       // 가장 뒤에서 선택된 문항 위치 (2차 안전장치)
+    }
   });
 
   const percentages = {};
   ORDER.forEach(k => { percentages[k] = Math.round((counts[k] / QUESTIONS.length) * 100); });
 
-  // 정렬: 선택 수 ↓ → 표 순서(동점 시 우선순위로만 사용)
-  const sorted = [...ORDER].sort((a, b) => counts[b] - counts[a] || ORDER.indexOf(a) - ORDER.indexOf(b));
-  const topKey = sorted[0];
+  // 정렬: 선택 수 ↓ → 순서 가중치 합 ↓ → 마지막 선택 문항 위치 ↓ → 고정 순서(ORDER)
+  const sorted = [...ORDER].sort((a, b) =>
+    counts[b] - counts[a] ||
+    weights[b] - weights[a] ||
+    lastPick[b] - lastPick[a] ||
+    ORDER.indexOf(a) - ORDER.indexOf(b));
+  const topKey = sorted[0];          // 항상 단일 1위 유형
   const topCount = counts[topKey];
   const topPct = percentages[topKey];
   const minCount = Math.min(...ORDER.map(k => counts[k]));
-  const tied = ORDER.filter(k => counts[k] === topCount);
+  const tiedCandidates = ORDER.filter(k => counts[k] === topCount);  // 기본 점수 동점 후보
+  const tieBroken = tiedCandidates.length > 1;
 
-  // 10문항은 4등분이 딱 나뉘지 않음 — 최다·최소 차이가 1 이하(네 유형이 2~3개씩)면 '균형 잡힌 관찰자'
-  const isBalanced = topCount - minCount <= 1;
-  const isMixed = !isBalanced && tied.length >= 2;
-  const mixedSecondary = isMixed ? tied.find(k => k !== topKey) : null;
-  const multi = !isBalanced && tied.length >= 3;
-
-  return { counts, percentages, sorted, topKey, topCount, topPct, minCount, tied, isBalanced, isMixed, mixedSecondary, multi };
+  return {
+    counts, percentages, sorted, topKey, topCount, topPct, minCount,
+    weights, lastPick, topWeight: weights[topKey],
+    tied: [topKey], tieBroken, tiedCandidates,
+    isBalanced: false, isMixed: false, mixedSecondary: null, multi: false
+  };
 }
 
 const SHARE_URL = "https://moonbadalab-droid.github.io/jung/shadow.html";
 function buildShareText(res) {
   const lastLine = "내가 유독 싫어하는 그 사람은, 사실 내 무의식에 숨어 있던 나였어요.";
-  if (res.isBalanced) {
-    return [
-      "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
-      `나의 그림자 유형은 「${BALANCED.name}」 — ${BALANCED.short}`,
-      lastLine,
-      "",
-      `나도 해 보기 👉 ${SHARE_URL}`
-    ].join("\n");
-  }
   const t = TYPES[res.topKey];
-  const label = res.isMixed
-    ? `「${t.name} + ${TYPES[res.mixedSecondary].name}」 — 혼합 그림자`
-    : `「${t.name}」 — ${t.traits}`;
   return [
     "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
-    `나의 그림자 유형은 ${label}`,
+    `나의 그림자 유형은 「${t.name}」 — ${t.traits}`,
     t.tag,
     lastLine,
     "",
@@ -1662,14 +1561,14 @@ function showResult(opts) {
   opts = opts || {};
   const res = scoreShadow(answers);
   lastResult = res;
-  const t = res.isBalanced ? BALANCED : TYPES[res.topKey];
+  const t = TYPES[res.topKey];
 
   if (!opts.fromRestore) {
     if (typeof gtag === "function") {
       gtag("event", "test_complete", {
         test_name: "shadow",
-        result_type: res.isBalanced ? "balanced" : res.topKey,
-        mixed: res.isMixed
+        result_type: res.topKey,
+        tie_broken: res.tieBroken
       });
     }
     try {
@@ -1677,15 +1576,13 @@ function showResult(opts) {
         version: "v3",
         name: t.name,
         icon: t.icon,
-        key: res.isBalanced ? "balanced" : res.topKey,
-        stable: res.isBalanced,
-        balanced: res.isBalanced,
-        mixed: res.isMixed,
-        secondary: res.isMixed ? TYPES[res.mixedSecondary].name : null,
+        key: res.topKey,
         counts: res.counts,
+        weights: res.weights,
         answers: answers.slice(),
         topCount: res.topCount,
         tied: res.tied,
+        tieBroken: res.tieBroken,
         at: new Date().toISOString()
       }));
     } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
@@ -1698,14 +1595,8 @@ function showResult(opts) {
   sym.style.setProperty("--glow", hexToRgba(t.color, 0.16));
   sym.style.setProperty("--glow2", hexToRgba(t.color, 0.42));
 
-  $("r-badge").textContent = res.isBalanced
-    ? BALANCED.badge
-    : (res.isMixed
-        ? `🎭 혼합 그림자 · ${t.name} + ${TYPES[res.mixedSecondary].name}`
-        : t.badge);
-  $("r-title").innerHTML = res.isBalanced
-    ? `당신 안의 그림자는 「<span class="nb">${BALANCED.name}</span>」`
-    : `당신 안의 그림자는 「<span class="nb">${t.name}</span>」`;
+  $("r-badge").textContent = t.badge;
+  $("r-title").innerHTML = `당신 안의 그림자는 「<span class="nb">${t.name}</span>」`;
   $("r-tag").textContent = t.tag;
   $("r-tag").style.color = t.color;
   $("r-lead").textContent = t.lead;
@@ -1714,16 +1605,14 @@ function showResult(opts) {
   const fill = $("r-fill");
   fill.style.width = `${res.topPct}%`;
   fill.style.background = t.color;
-  $("r-meter-label").textContent = res.isBalanced ? "네 그림자 중 가장 큰 비중" : "가장 뜨거운 그림자 강도";
-  $("r-meter-sub").textContent = res.isBalanced
-    ? "10문항 중 네 그림자가 2~3개씩 고르게 나왔어요"
-    : `10문항 중 ${res.topCount}개 선택 · ${t.name}`;
+  $("r-meter-label").textContent = "가장 뜨거운 그림자 강도";
+  $("r-meter-sub").textContent = `10문항 중 ${res.topCount}개 선택 · ${t.name}`;
 
   const axes = $("r-axes");
   axes.innerHTML = "";
   res.sorted.forEach(k => {
     const tt = TYPES[k];
-    const isTop = !res.isBalanced && res.tied.includes(k);
+    const isTop = k === res.topKey;
     axes.insertAdjacentHTML("beforeend", `
       <div class="axis-row${isTop ? " is-top" : ""}">
         <div class="axis-head"><span>${tt.icon} ${tt.name}</span><span>${res.counts[k]} / 10 · ${res.percentages[k]}%</span></div>
@@ -1735,54 +1624,15 @@ function showResult(opts) {
   $("r-mask").innerHTML = psyBoxHTML("is-mask", "🎭 겉으로 쓰는 가면", t.mask);
   $("r-desire").innerHTML = psyBoxHTML("is-desire", "🕳️ 무의식에 억눌린 진짜 욕망", t.desire);
 
-  // 혼합 그림자 표시
-  const comboBox = $("combo-box");
-  if (res.isMixed) {
-    const combo = MIXED_COMBOS[comboKey(res.topKey, res.mixedSecondary)] || {
-      reading: `${t.name} + ${TYPES[res.mixedSecondary].name}`,
-      scene: "두 그림자가 함께 켜진 상태"
-    };
-    comboBox.classList.remove("hidden");
-    $("combo-title").textContent = combo.reading;
-    $("combo-scene").textContent = `속마음 풍경 · ${combo.scene}`;
-    const mn = $("mixed-note");
-    mn.classList.remove("hidden");
-    mn.textContent = `「${TYPES[res.mixedSecondary].name}」도 나란히 높게 나왔어요. 두 그림자는 한 몸을 쓰는 경우가 많아요 — 먼저 「${t.name}」부터 읽고, 나머지 한쪽도 함께 살펴보세요.`;
-  } else {
-    comboBox.classList.add("hidden");
-    $("mixed-note").classList.add("hidden");
-  }
-  $("multi-note").classList.toggle("hidden", !res.multi);
-
-  // 잠금 구간 · CTA — 일반 4유형(및 혼합): 해당 유형 실제 챕터 03~07 + 리틀리 상품 직결
-  // 균형 잡힌 관찰자: 잠금 구간·CTA 숨기고 4가지 그림자 유형 안내 표시
-  const lockZone = $("lockZone");
+  // 잠금 구간 · CTA — 항상 1위 단일 유형의 실제 챕터 03~07 + 리틀리 상품 직결
+  renderLockChapters(res.topKey);
   const ctaBox = $("ctaBox");
   const cta = $("btn-report-2");
-  const stableNote = $("stable-note");
-  const btnAllTypes = $("btn-all-types");
-  const allTypesList = $("all-types-list");
-
-  if (res.isBalanced) {
-    renderLockChapters(null); // lockZone 비우고 숨김
-    ctaBox.classList.add("hidden");
-    stableNote.classList.remove("hidden");
-    btnAllTypes.classList.remove("hidden");
-    allTypesList.classList.add("hidden");
-    allTypesList.innerHTML = ORDER.map(k =>
-      `<div class="mini-type-card"><strong>${TYPES[k].icon} ${TYPES[k].name}</strong><div class="mini-type-sub">${TYPES[k].traits} · ${TYPES[k].lead}</div></div>`
-    ).join("");
-  } else {
-    renderLockChapters(res.topKey);
-    const url = REPORT_URLS[res.topKey] || "https://litt.ly/moonbada_lab";
-    cta.setAttribute("href", url);
-    cta.setAttribute("target", "_blank");
-    cta.setAttribute("rel", "noopener");
-    ctaBox.classList.remove("hidden");
-    stableNote.classList.add("hidden");
-    btnAllTypes.classList.add("hidden");
-    allTypesList.classList.add("hidden");
-  }
+  const url = REPORT_URLS[res.topKey] || "https://litt.ly/moonbada_lab";
+  cta.setAttribute("href", url);
+  cta.setAttribute("target", "_blank");
+  cta.setAttribute("rel", "noopener");
+  ctaBox.classList.remove("hidden");
 
   $("copy-status").textContent = "";
   const saveBtn = $("btn-save-card");
@@ -1802,39 +1652,16 @@ const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoj
 let cardState = null;
 
 function cardKeyOf(res) {
-  if (res.isBalanced) return "balanced";
-  return res.isMixed ? `${res.topKey}-${res.mixedSecondary}` : res.topKey;
+  return res.topKey;
 }
 
 function cardInfoOf(res) {
-  if (res.isBalanced) {
-    return {
-      icons: [BALANCED.icon],
-      title: `「${BALANCED.name}」`,
-      tag: BALANCED.tag,
-      chips: ["균형", "관찰자", "통합"],
-      pill: `${BALANCED.icon} ${BALANCED.short}`,
-      color: BALANCED.color
-    };
-  }
   const t = TYPES[res.topKey];
-  if (res.isMixed) {
-    const t2 = TYPES[res.mixedSecondary];
-    return {
-      icons: [t.icon, t2.icon],
-      title: `「${t.name} + ${t2.name}」`,
-      tag: t.tag,
-      chips: [...t.traits.split(" · "), ...t2.traits.split(" · ")],
-      pill: "🎭 혼합 그림자",
-      color: t.color
-    };
-  }
   return {
     icons: [t.icon],
     title: `「${t.name}」`,
     tag: t.tag,
     chips: t.traits.split(" · "),
-    pill: null,
     color: t.color
   };
 }
@@ -1923,45 +1750,37 @@ function drawResultCard(canvas, res) {
   ctx.fillStyle = "rgba(214, 180, 108, 0.45)";
   ctx.fillRect(518, 116, 44, 2);
 
-  // ② 중앙 심볼 — 큰 컬러 이모지 + 유형 컬러 링
-  const iconN = info.icons.length;
-  const cySym = iconN > 1 ? 232 : 240;
-  const ringR = iconN > 1 ? 104 : 100;
+  // ② 중앙 심볼 — 큰 컬러 이모지 + 유형 컬러 링 (항상 단일 유형)
+  const cySym = 240;
+  const ringR = 100;
   g = ctx.createRadialGradient(540, cySym, ringR * 0.25, 540, cySym, ringR * 1.75);
   g.addColorStop(0, cardRgba(accent, 0.26));
   g.addColorStop(1, cardRgba(accent, 0));
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(540, cySym, ringR * 1.75, 0, Math.PI * 2); ctx.fill();
+
+  // 원형 배지 내부 — 살짝 밝은 다크 rgba(255,255,255,0.06) + 깔끔한 링
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+  ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = cardRgba(accent, 0.44);
   ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.stroke();
 
+  // 큰 중앙 이모지 — iOS Safari 의 Apple Color Emoji(예: 🧊)도 선명하게 그려지도록 상태를 명시 초기화
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+  ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  if (iconN > 1) {
-    ctx.font = `86px ${CARD_FONT_EMOJI}`;
-    info.icons.forEach((ic, i) => ctx.fillText(ic, 540 + (i === 0 ? -56 : 56), cySym + 5));
-  } else {
-    ctx.font = `120px ${CARD_FONT_EMOJI}`;
-    ctx.fillText(info.icons[0], 540, cySym + 8);
-  }
+  ctx.font = `120px ${CARD_FONT_EMOJI}`;
+  ctx.fillText(info.icons[0], 540, cySym + 8);
   ctx.textBaseline = "alphabetic";
 
-  // ③ 혼합·균형 배지 pill
-  if (info.pill) {
-    ctx.font = `700 27px ${CARD_FONT_UI}`;
-    const pw = Math.ceil(ctx.measureText(info.pill).width) + 54;
-    const ph = 46, py = 354;
-    ctx.fillStyle = cardRgba(accent, 0.15);
-    cardRoundRect(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.fill();
-    ctx.strokeStyle = cardRgba(accent, 0.5);
-    ctx.lineWidth = 2;
-    cardRoundRect(ctx, 540 - pw / 2, py, pw, ph, ph / 2); ctx.stroke();
-    ctx.fillStyle = accent;
-    ctx.textBaseline = "middle";
-    ctx.fillText(info.pill, 540, py + ph / 2 + 1);
-    ctx.textBaseline = "alphabetic";
-  }
-
+  // ③ 배지 pill 없음 — 항상 단일 유형 카드
   // ④ 유형명
   const titleSize = cardFitFont(ctx, info.title, 800, CARD_FONT_SERIF, 92, 46, 900);
   ctx.font = `800 ${titleSize}px ${CARD_FONT_SERIF}`;
@@ -2021,7 +1840,7 @@ function drawResultCard(canvas, res) {
   res.sorted.forEach((k, i) => {
     const tt = TYPES[k];
     const rowY = rowsTop + i * 98;
-    const isTop = !res.isBalanced && res.tied.includes(k);
+    const isTop = k === res.topKey;
     ctx.textAlign = "left";
     ctx.font = `700 32px ${CARD_FONT_UI}, ${CARD_FONT_EMOJI}`;
     ctx.fillStyle = isTop ? "#ECE9E2" : "#A7AEBB";
@@ -2080,7 +1899,7 @@ function drawResultCard(canvas, res) {
     chips: info.chips,
     chipsCy,
     rowsTop,
-    pill: info.pill
+    pill: null
   };
 }
 
@@ -2284,9 +2103,7 @@ $("btn-save-card").onclick = saveResultCard;
 $("btn-copy-link").onclick = copyTestLink;
 
 // 검증용 노출 (화면 동작에는 영향 없음)
-window.__mgbShadow = { QUESTIONS, TYPES, BALANCED, MIXED_COMBOS, ORDER, LS_KEY, REPORT_URLS, LB_CHAPTERS, scoreShadow, buildShareText, copyShareText, cardKeyOf, cardInfoOf, drawResultCard, prepareResultCard, saveResultCard, copyTestLink, copyTextFallback };
-
-$("btn-all-types").onclick = () => { $("all-types-list").classList.toggle("hidden"); };
+window.__mgbShadow = { QUESTIONS, TYPES, ORDER, LS_KEY, REPORT_URLS, LB_CHAPTERS, scoreShadow, buildShareText, copyShareText, cardKeyOf, cardInfoOf, drawResultCard, prepareResultCard, saveResultCard, copyTestLink, copyTextFallback };
 
 // 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
 if (!restoreSaved()) show("view-intro");
