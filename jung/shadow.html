@@ -530,6 +530,7 @@
     border: 1px solid var(--line);
     box-shadow: none;
   }
+  .symbol-badge img { width: 1.08em; height: 1.08em; display: block; }
   .result-hero .pill { margin-bottom: 10px; }
   .result-hero h1 { margin-bottom: 6px; }
   .result-hero .combo-alias { margin: 0 0 8px; }
@@ -1593,7 +1594,11 @@ function showResult(opts) {
 
   // 결과 상단 큰 심볼 배지
   const sym = $("r-symbol");
-  sym.textContent = t.icon;
+  if (t.icon === "🔥") {
+    sym.innerHTML = '<img src="assets/flame-color.png" alt="">';
+  } else {
+    sym.textContent = t.icon;
+  }
   sym.style.setProperty("--c", t.color);
   sym.style.setProperty("--glow", hexToRgba(t.color, 0.16));
   sym.style.setProperty("--glow2", hexToRgba(t.color, 0.42));
