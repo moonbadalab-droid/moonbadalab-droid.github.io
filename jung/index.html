@@ -279,16 +279,16 @@
   .final .hero-btns { margin-top: 20px; }
   .aux { margin-top: 18px; text-align: center; }
   .aux a {
-    display: inline-block; padding: 8px 4px; border: 0; border-radius: 0;
-    background: none; color: var(--muted);
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 16px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--muted);
     font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em;
     line-height: 1.4; white-space: nowrap;
-    text-decoration: underline; text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    text-decoration-color: rgba(167, 174, 187, 0.38);
-    transition: color .15s ease, text-decoration-color .15s ease;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
   }
-  @media (hover: hover) { .aux a:hover { color: var(--ink); text-decoration-color: currentColor; } }
+  @media (hover: hover) { .aux a:hover { background: #232a34; border-color: #3A4452; color: var(--ink); } }
 
   footer.page-foot { padding: 34px 0 26px; text-align: center; }
   footer.page-foot p { font-size: 13px; color: var(--dim); line-height: 1.75; }
@@ -459,7 +459,7 @@
   </div>
 
   <div class="aux">
-    <a href="../moonbada-lab/">마음경계 연구소 다른 테스트 보기</a>
+    <a href="../moonbada-lab/">마음경계 연구소 다른 테스트 보기 →</a>
   </div>
 
   <footer class="page-foot">
