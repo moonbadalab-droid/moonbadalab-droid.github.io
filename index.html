@@ -1,8 +1,829 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<!-- 기존 링크 유지용: 사이트 본체는 moonbada-lab/ 폴더로 이동 -->
-<meta http-equiv="refresh" content="0; url=moonbada-lab/index.html">
-<link rel="canonical" href="moonbada-lab/index.html">
-<script>location.replace("moonbada-lab/index.html" + location.search + location.hash)</script>
-<title>마음경계 연구소</title></head>
-<body><a href="moonbada-lab/index.html">마음경계 연구소로 이동</a></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마음경계 연구소 · 내 마음을 읽는 심리 테스트</title>
+<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 6종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
+<link rel="canonical" href="https://moonbadalab-droid.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음경계 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마음경계 연구소 · 내 마음을 읽는 심리 테스트">
+<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 6종과 그림 심리검사(HTP). 내 마음을 읽는 심리 테스트 모음.">
+<meta property="og:url" content="https://moonbadalab-droid.github.io/">
+<meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090D16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  /* ══════════════════════════════════════════════════════════════
+     마음경계 연구소 — 메인 홈 (SLEEK PREMIUM DARK)
+     딥 옵시디언-네이비 · 오로라 글로우 · 네온 thin-line SVG · 글래스 카드
+     ══════════════════════════════════════════════════════════════ */
+  :root {
+    color-scheme: dark;
+    --bg: #090D16;
+    --ink: #F5F8FC;
+    --text: #D6DDEA;
+    --dim: rgba(196, 207, 224, 0.64);
+    --faint: rgba(148, 163, 184, 0.52);
+    --mint: #4ADEB0;
+    --mint2: #6EE7B7;
+    --lav: #A78BFA;
+    --nav-h: 56px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  h1, h3, p { margin: 0; }
+  button { font-family: inherit; }
+  ::selection { background: rgba(74, 222, 176, 0.28); color: #FFFFFF; }
+  :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 8px; }
+
+  /* ── 배경: 딥 옵시디언-네이비 + 오로라 ─────────────────────── */
+  .bg {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .bg-base {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(90% 520px at 50% 0%, rgba(30, 46, 74, 0.55) 0%, rgba(30, 46, 74, 0) 70%),
+      linear-gradient(180deg, #0B101B 0%, #0C111D 42%, #090D16 100%);
+  }
+  .bg i { position: absolute; display: block; border-radius: 50%; }
+  .bg .g1 {
+    left: -130px; top: -70px; width: 380px; height: 420px;
+    background: radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.34) 0%, rgba(45, 212, 191, 0) 68%);
+    filter: blur(46px);
+  }
+  .bg .g2 {
+    right: -150px; top: -80px; width: 430px; height: 470px;
+    background: radial-gradient(circle at 50% 50%, rgba(139, 105, 255, 0.36) 0%, rgba(139, 105, 255, 0) 68%);
+    filter: blur(50px);
+  }
+  .bg .g3 {
+    left: 34%; top: 110px; width: 300px; height: 300px;
+    background: radial-gradient(circle at 50% 50%, rgba(245, 205, 130, 0.13) 0%, rgba(245, 205, 130, 0) 70%);
+    filter: blur(44px);
+  }
+  .bg .g4 {
+    left: -140px; top: 640px; width: 420px; height: 480px;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.10) 0%, rgba(56, 189, 248, 0) 70%);
+    filter: blur(50px);
+  }
+  .bg .g5 {
+    right: -160px; top: 760px; width: 440px; height: 520px;
+    background: radial-gradient(circle at 50% 50%, rgba(74, 222, 176, 0.10) 0%, rgba(74, 222, 176, 0) 70%);
+    filter: blur(52px);
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ── 상단 스티키 내비 (56px) ─────────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 60;
+    height: var(--nav-h);
+    background: rgba(8, 12, 20, 0.68);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .nav-in {
+    max-width: 1120px; height: var(--nav-h); margin: 0 auto; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .brand img {
+    width: 26px; height: 26px; object-fit: contain; flex: none;
+    filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.30));
+  }
+  .brand span { white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 22px; height: var(--nav-h); flex: none; }
+  .nav-links a {
+    position: relative; height: var(--nav-h); display: inline-flex; align-items: center;
+    font-size: 13px; font-weight: 600; color: rgba(214, 224, 240, 0.68); letter-spacing: -0.01em;
+    white-space: nowrap; transition: color .15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a.is-active { color: var(--ink); font-weight: 700; }
+  .nav-links a.is-active::after {
+    content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%);
+    width: calc(100% + 2px); height: 2px; border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, #3FD8AB 0%, #8FE3C4 100%);
+    box-shadow: 0 0 10px rgba(74, 222, 176, 0.8), 0 0 3px rgba(74, 222, 176, 0.9);
+  }
+
+  /* ── 컴팩트 히어로 ───────────────────────────────────────── */
+  .hero { position: relative; padding: 24px 18px 15px; text-align: center; }
+  .hero .eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12px; font-weight: 600; letter-spacing: -0.005em;
+    color: rgba(205, 216, 232, 0.84); line-height: 1.4;
+  }
+  .eyebrow > svg {
+    width: 14px; height: 14px; flex: none;
+    color: #F8D083; filter: drop-shadow(0 0 6px rgba(248, 208, 131, 0.6));
+  }
+  .hero h1 {
+    margin-top: 9px; font-size: 27px; line-height: 1.25; font-weight: 800;
+    letter-spacing: -0.04em; color: var(--ink); white-space: nowrap;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(96deg, #3FD8AB 0%, #4ADEB0 36%, #6EE7B7 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(74, 222, 176, 0.30));
+  }
+  .spark { position: absolute; pointer-events: none; }
+  .spark svg { display: block; width: 100%; height: 100%; }
+  .sp1 { left: 21px; top: 22px; width: 15px; height: 15px; color: #5EEAD4; filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); }
+  .sp2 { right: 27px; top: 38px; width: 11px; height: 11px; color: #BBA8FF; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9)); }
+  .sp3 { right: 88px; top: 16px; width: 6px; height: 6px; color: #E2E8F0; opacity: 0.6; }
+  .sp4 { left: 56px; bottom: 26px; width: 7px; height: 7px; color: #7DD3FC; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.8)); opacity: 0.75; }
+
+  /* ── 필터 탭 바 ──────────────────────────────────────────── */
+  .tabs-wrap { padding: 0 18px 12px; }
+  .tabs {
+    display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(21, 28, 42, 0.72) 0%, rgba(13, 18, 29, 0.74) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 26px -20px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .tab {
+    flex: 1 1 0; min-width: 0; height: 32px; padding: 0 2px; border: 0; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    background: transparent; color: rgba(203, 213, 228, 0.62);
+    font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer; line-height: 1;
+    transition: color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .tab .cnt { font-size: 11px; font-weight: 700; opacity: 0.85; }
+  .tab:hover { color: #E8EEF8; }
+  .tab.is-on {
+    color: #F8FAFC;
+    background: linear-gradient(180deg, rgba(52, 63, 84, 0.92) 0%, rgba(34, 43, 60, 0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.10), 0 8px 16px -10px rgba(0, 0, 0, 0.9);
+  }
+
+  /* ── 테스트 카드 그리드 ─────────────────────────────────── */
+  .grid {
+    max-width: 1120px; margin: 0 auto; padding: 0 18px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
+  }
+  .card {
+    --a: #6EE7B7; --a-rgb: 110, 231, 183; --a-ink: #7BE8BF;
+    --arrow: #5EEAD4; --arrow-rgb: 94, 234, 212;
+    --aurora: rgba(52, 211, 153, 0.20);
+    --rim1: rgba(110, 231, 183, 0.42); --rim2: rgba(52, 211, 153, 0.20);
+    --glow: rgba(94, 234, 212, 0.38); --neon: rgba(110, 231, 200, 0.55);
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column; min-height: 180px;
+    padding: 13px 13px 12px; border-radius: 16px;
+    background:
+      radial-gradient(150px 140px at 100% 100%, var(--aurora) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.84) 0%, rgba(15, 20, 32, 0.88) 60%, rgba(12, 17, 27, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 22px 38px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px -14px var(--glow);
+    color: var(--text); text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    animation: arise .34s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(140deg, var(--rim1) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0.02) 64%, var(--rim2) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  @keyframes arise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 42px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 32px -12px var(--glow);
+    }
+    .card:hover .c-arrow { transform: translateX(3px); }
+  }
+  .card[hidden] { display: none; }
+
+  /* 시그니처 컬러 — 1호 피치/시안 · 2호 민트 · 3호 라벤더 */
+  .c1 {
+    --a: #F0A98F; --a-rgb: 240, 169, 143; --a-ink: #F3B69F;
+    --arrow: #67E8F9; --arrow-rgb: 103, 232, 249;
+    --aurora: rgba(56, 189, 248, 0.20);
+    --rim1: rgba(125, 211, 252, 0.40); --rim2: rgba(167, 139, 250, 0.24);
+    --glow: rgba(103, 232, 249, 0.32); --neon: rgba(125, 211, 252, 0.55);
+  }
+  .c2 {
+    --a: #6EE7B7; --a-rgb: 110, 231, 183; --a-ink: #7BE8BF;
+    --arrow: #5EEAD4; --arrow-rgb: 94, 234, 212;
+    --aurora: rgba(52, 211, 153, 0.20);
+    --rim1: rgba(110, 231, 183, 0.42); --rim2: rgba(52, 211, 153, 0.20);
+    --glow: rgba(94, 234, 212, 0.36); --neon: rgba(94, 234, 190, 0.55);
+  }
+  .c3 {
+    --a: #A78BFA; --a-rgb: 167, 139, 250; --a-ink: #BBA8FA;
+    --arrow: #A78BFA; --arrow-rgb: 167, 139, 250;
+    --aurora: rgba(139, 92, 246, 0.22);
+    --rim1: rgba(167, 139, 250, 0.46); --rim2: rgba(139, 92, 246, 0.22);
+    --glow: rgba(167, 139, 250, 0.38); --neon: rgba(180, 152, 255, 0.55);
+  }
+  /* 4~6호 — 골드 · 스카이 · 에메랄드 */
+  .c4 {
+    --a: #F5C45C; --a-rgb: 245, 196, 92; --a-ink: #F6C86A;
+    --fill1: #F9D77E; --fill2: #E7B048; --fill-ink: #241805;
+    --arrow: #F5C45C; --arrow-rgb: 245, 196, 92;
+    --aurora: rgba(232, 170, 60, 0.20);
+    --rim1: rgba(246, 200, 100, 0.44); --rim2: rgba(232, 170, 60, 0.18);
+    --glow: rgba(245, 196, 92, 0.34); --neon: rgba(250, 206, 110, 0.52);
+  }
+  .c5 {
+    --a: #7CC4FA; --a-rgb: 124, 196, 250; --a-ink: #93CEFF;
+    --fill1: #93D5FD; --fill2: #5E9FF2; --fill-ink: #08182E;
+    --arrow: #7CC4FA; --arrow-rgb: 124, 196, 250;
+    --aurora: rgba(80, 150, 240, 0.20);
+    --rim1: rgba(124, 196, 250, 0.42); --rim2: rgba(245, 200, 110, 0.24);
+    --glow: rgba(124, 196, 250, 0.34); --neon: rgba(130, 198, 250, 0.52);
+  }
+  .c6 {
+    --a: #5EEAD4; --a-rgb: 94, 234, 212; --a-ink: #74ECD9;
+    --fill1: #7FF0DD; --fill2: #34C9A4; --fill-ink: #04211C;
+    --arrow: #5EEAD4; --arrow-rgb: 94, 234, 212;
+    --aurora: rgba(52, 211, 153, 0.20);
+    --rim1: rgba(110, 231, 190, 0.42); --rim2: rgba(45, 212, 191, 0.20);
+    --glow: rgba(74, 222, 170, 0.36); --neon: rgba(94, 234, 212, 0.52);
+  }
+
+  .c-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .chips { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .chip {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: 999px; border: 1px solid rgba(var(--a-rgb), 0.36);
+    background: rgba(var(--a-rgb), 0.10);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.005em; color: var(--a-ink);
+    white-space: nowrap; line-height: 1;
+  }
+  .chip.fill {
+    border-color: transparent; color: var(--fill-ink, #0B1220);
+    background: linear-gradient(180deg, var(--fill1) 0%, var(--fill2) 100%);
+    box-shadow: 0 0 14px -4px rgba(var(--a-rgb), 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.01em;
+  }
+  .ico {
+    width: 36px; height: 36px; flex: none; margin: -2px -2px 0 0; display: block; overflow: visible;
+    filter: drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 12px rgba(0, 0, 0, 0));
+  }
+  .c-title { margin-top: 10px; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); }
+  .c-desc { margin-top: 3px; font-size: 11.5px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--dim); }
+  .c-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .c-meta { font-size: 11px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); white-space: nowrap; line-height: 1.3; }
+  .c-arrow {
+    width: 17px; height: 17px; flex: none; color: var(--arrow);
+    filter: drop-shadow(0 0 5px rgba(var(--arrow-rgb), 0.7));
+    transition: transform .18s ease;
+  }
+
+  /* HTP 그림 심리검사 — 모바일 풀폭 / 데스크톱 2칸 스팬 */
+  .htp {
+    --a: #7FE8D8; --a-rgb: 127, 232, 216; --a-ink: #8AEADA;
+    --arrow: #6EE7D2; --arrow-rgb: 110, 231, 210;
+    --aurora: rgba(45, 212, 191, 0.17);
+    --rim1: rgba(110, 231, 200, 0.36); --rim2: rgba(167, 139, 250, 0.24);
+    --glow: rgba(90, 220, 200, 0.28); --neon: rgba(110, 231, 210, 0.45);
+    grid-column: 1 / -1; min-height: 0;
+    flex-direction: row; align-items: center; gap: 10px;
+    padding: 13px 13px 12px 9px;
+  }
+  .htp-art {
+    width: 98px; height: 88px; flex: none; display: block; overflow: visible;
+    filter: drop-shadow(0 0 5px rgba(110, 231, 183, 0.32)) drop-shadow(0 0 12px rgba(167, 139, 250, 0.30));
+  }
+  .htp-body { flex: 1; min-width: 0; }
+  .htp-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .soon {
+    display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px;
+    border-radius: 999px; border: 1px solid rgba(245, 196, 92, 0.40); background: rgba(245, 196, 92, 0.10);
+    font-size: 10.5px; font-weight: 800; color: #F6C868; white-space: nowrap; line-height: 1;
+  }
+  .soon i { width: 5px; height: 5px; border-radius: 50%; background: #F5C45C; box-shadow: 0 0 6px rgba(245, 196, 92, 0.95); }
+  .htp .c-title { margin-top: 7px; }
+  .htp .c-desc { margin-top: 2px; }
+  .htp-foot { margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* ── 스토어 배너 (민트→바이올렛 1px 그라데이션 테두리 글로우) ── */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .store-sec { margin-top: 16px; }
+  .store-frame {
+    padding: 1px; border-radius: 18px;
+    background: linear-gradient(98deg, #6EE7B7 0%, #7DD3FC 32%, #A78BFA 68%, #C4B5FD 100%);
+    box-shadow: 0 0 30px -10px rgba(124, 108, 246, 0.55), 0 0 26px -12px rgba(110, 231, 183, 0.5), 0 20px 40px -26px rgba(0, 0, 0, 0.95);
+  }
+  .store-band {
+    display: flex; align-items: center; gap: 10px; padding: 14px 13px 14px 16px; border-radius: 17px;
+    background:
+      radial-gradient(120% 170% at 0% 0%, rgba(45, 212, 191, 0.15) 0%, rgba(45, 212, 191, 0) 46%),
+      radial-gradient(120% 160% at 100% 100%, rgba(139, 92, 246, 0.20) 0%, rgba(139, 92, 246, 0) 52%),
+      linear-gradient(160deg, #131B2A 0%, #0E1420 100%);
+    transition: filter .18s ease;
+  }
+  @media (hover: hover) {
+    .store-frame:hover { filter: brightness(1.08); }
+    .store-frame:hover .store-go svg { transform: translateX(3px); }
+  }
+  .store-text { flex: 1; min-width: 0; }
+  .store-title {
+    display: block; font-size: 13px; font-weight: 700; line-height: 1.52;
+    letter-spacing: -0.025em; color: #F2F6FB;
+  }
+  .store-title b { font-weight: 800; color: #FFFFFF; }
+  .store-title em { font-style: normal; font-weight: 800; color: #5EEAD4; letter-spacing: -0.01em; }
+  .br-m { display: inline; }
+  .store-go {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    height: 36px; padding: 0 14px; border-radius: 999px;
+    background: linear-gradient(95deg, #5EEAD4 0%, #7FE3C8 34%, #A78BFA 100%);
+    color: #0B1220; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    box-shadow: 0 0 20px -4px rgba(110, 231, 183, 0.55), 0 0 20px -6px rgba(167, 139, 250, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .store-go svg { width: 14px; height: 14px; flex: none; transition: transform .18s ease; }
+
+  /* ── 만든 사람 미니 바 ──────────────────────────────────── */
+  .maker-sec { margin-top: 10px; }
+  .maker-in {
+    display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center;
+    column-gap: 11px; row-gap: 4px; padding: 12px 13px; border-radius: 16px;
+    background: linear-gradient(158deg, rgba(24, 31, 46, 0.80) 0%, rgba(14, 19, 30, 0.84) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 30px -24px rgba(0, 0, 0, 0.9);
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  @media (hover: hover) {
+    .maker-in:hover { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 26px -14px rgba(124, 140, 255, 0.55); }
+  }
+  .maker-avatar {
+    grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%; padding: 1.5px; flex: none;
+    background: linear-gradient(140deg, #5EEAD4 0%, #7DD3FC 42%, #A78BFA 100%);
+    box-shadow: 0 0 16px -4px rgba(94, 234, 212, 0.55), 0 0 18px -6px rgba(167, 139, 250, 0.65);
+  }
+  .maker-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0E1420; }
+  .maker-name { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
+  .maker-name b { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.3; }
+  .maker-name i { font-style: normal; font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+  .maker-th {
+    grid-column: 3; grid-row: 1; justify-self: end;
+    display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 10px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 10.5px; font-weight: 600; letter-spacing: -0.005em; color: rgba(214, 226, 242, 0.82); white-space: nowrap;
+  }
+  .maker-th svg { width: 10px; height: 10px; flex: none; }
+  .maker-cred {
+    grid-column: 2 / 4; grid-row: 2; min-width: 0;
+    font-size: 10px; font-weight: 600; letter-spacing: -0.015em; color: rgba(178, 190, 210, 0.62);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ── 푸터 ───────────────────────────────────────────────── */
+  footer { padding: 16px 18px 24px; text-align: center; }
+  footer span { font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--faint); }
+
+  section[id], .tabs-wrap[id] { scroll-margin-top: 68px; }
+
+  /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
+  @media (min-width: 720px) {
+    .nav-in { padding: 0 32px; }
+    .brand { font-size: 16px; gap: 9px; }
+    .brand img { width: 28px; height: 28px; }
+    .nav-links { gap: 30px; }
+    .nav-links a { font-size: 13.5px; }
+
+    .hero { padding: 38px 32px 20px; }
+    .hero .eyebrow { font-size: 13px; gap: 7px; }
+    .eyebrow > svg { width: 15px; height: 15px; }
+    .hero h1 { margin-top: 10px; font-size: 42px; letter-spacing: -0.045em; }
+    .bg .g1 { left: calc(50% - 590px); top: -120px; }
+    .bg .g2 { right: calc(50% - 590px); top: -130px; }
+    .bg .g3 { top: 180px; }
+    .sp1 { left: calc(50% - 332px); top: 36px; width: 18px; height: 18px; }
+    .sp2 { right: calc(50% - 330px); top: 56px; width: 13px; height: 13px; }
+    .sp3 { right: calc(50% - 280px); top: 26px; width: 7px; height: 7px; }
+    .sp4 { left: calc(50% - 286px); bottom: 30px; width: 8px; height: 8px; }
+
+    .tabs-wrap { padding: 0 32px 18px; text-align: center; }
+    .tabs { display: inline-flex; padding: 4px; }
+    .tab { flex: none; height: 34px; padding: 0 20px; font-size: 12.5px; }
+    .tab .cnt { font-size: 11.5px; }
+
+    .grid { padding: 0 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { min-height: 198px; padding: 17px 17px 15px; border-radius: 18px; }
+    .chip, .soon { height: 23px; padding: 0 9px; font-size: 11px; }
+    .ico { width: 42px; height: 42px; margin: -3px -3px 0 0; }
+    .c-title { margin-top: 13px; font-size: 19px; }
+    .c-desc { margin-top: 4px; font-size: 12.5px; }
+    .c-foot { padding-top: 12px; }
+    .c-meta { font-size: 12px; }
+    .c-arrow { width: 18px; height: 18px; }
+
+    .htp { grid-column: span 3; padding: 18px 20px; gap: 16px; border-radius: 18px; }
+    .htp-art { width: 132px; height: 112px; }
+    .htp-head { gap: 6px; }
+    .htp .c-title { margin-top: 8px; font-size: 20px; }
+    .htp .c-desc { margin-top: 3px; font-size: 13px; }
+    .htp-foot { margin-top: 11px; }
+
+    .wrap { padding: 0 32px; }
+    .store-sec { margin-top: 22px; }
+    .store-frame { border-radius: 20px; }
+    .store-band { padding: 17px 20px 17px 22px; gap: 16px; border-radius: 19px; }
+    .store-title { font-size: 14.5px; }
+    .br-m { display: none; }
+    .store-go { height: 40px; padding: 0 18px; font-size: 13px; gap: 5px; }
+    .store-go svg { width: 15px; height: 15px; }
+
+    .maker-sec { margin-top: 12px; }
+    .maker-in { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 18px; }
+    .maker-avatar { width: 44px; height: 44px; }
+    .maker-name { order: 1; flex: none; }
+    .maker-name b { font-size: 15px; }
+    .maker-name i { font-size: 12.5px; }
+    .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 12px; overflow: visible; text-overflow: clip; }
+    .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 11.5px; }
+
+    footer { padding: 20px 32px 28px; }
+    footer span { font-size: 12px; }
+  }
+  @media (min-width: 1020px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .card { min-height: 204px; }
+    .htp { grid-column: span 2; }
+  }
+  @media (max-width: 359px) {
+    .hero h1 { font-size: 25px; }
+    .tab { font-size: 11px; }
+    .maker-cred { white-space: normal; overflow: visible; line-height: 1.4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 공통 심볼 (별 스파클) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.2C12.9 7.5 16.5 11.1 21.8 12 16.5 12.9 12.9 16.5 12 21.8 11.1 16.5 7.5 12.9 2.2 12 7.5 11.1 11.1 7.5 12 2.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow-r" viewBox="0 0 20 20">
+      <path d="M3.5 10H16M11 4.8L16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow-ur" viewBox="0 0 12 12">
+      <path d="M3.2 8.8L8.8 3.2M4.2 3.2H8.8V7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-base"></div>
+  <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i>
+</div>
+
+<div class="page">
+
+  <!-- 상단 스티키 내비 -->
+  <nav class="nav" aria-label="주요 메뉴">
+    <div class="nav-in">
+      <a class="brand" href="#top" aria-label="마음경계 연구소 홈">
+        <img src="moonbada-lab/assets/otter.png" alt="" width="26" height="26">
+        <span>마음경계 연구소</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tests" class="is-active" aria-current="page">테스트</a>
+        <a href="#store">스토어</a>
+        <a href="#author">소개</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 컴팩트 히어로 -->
+  <header class="hero" id="top">
+    <span class="spark sp1" aria-hidden="true"><svg><use href="#sparkle"/></svg></span>
+    <span class="spark sp2" aria-hidden="true"><svg><use href="#sparkle"/></svg></span>
+    <span class="spark sp3" aria-hidden="true"><svg><use href="#sparkle"/></svg></span>
+    <span class="spark sp4" aria-hidden="true"><svg><use href="#sparkle"/></svg></span>
+    <p class="eyebrow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
+      <span>상담심리 기반 2분 자기이해 · 그림 심리검사</span>
+    </p>
+    <h1>내 마음을 읽는 <em>심리 테스트</em></h1>
+  </header>
+
+  <!-- 필터 탭 바 -->
+  <div class="tabs-wrap" id="tests">
+    <div class="tabs" role="tablist" aria-label="테스트 카테고리">
+      <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(7)</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="daily">1~3호</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="jung">4~6호</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="htp">그림검사</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="grid" id="test-grid" aria-label="심리 테스트 목록">
+
+      <!-- 1호 관계 경계선 -->
+      <a class="card c1" href="/moonbada-lab/boundary.html" data-cat="daily">
+        <div class="c-top">
+          <div class="chips"><span class="chip">1호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="8" y1="8" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7DD3FC"/><stop offset=".55" stop-color="#93C5FD"/><stop offset="1" stop-color="#A78BFA"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.86 22.72A10.5 10.5 0 0 1 29.87 16.41"/>
+              <path d="M26.4 13.9L29.9 16.4L30.9 12.2"/>
+              <path d="M30.14 17.28A10.5 10.5 0 0 1 10.91 25.25"/>
+              <path d="M14.79 27.17L10.91 25.25L10.63 29.57"/>
+            </g>
+            <circle cx="20" cy="20" r="1.7" fill="url(#g1)"/>
+          </svg>
+        </div>
+        <h3 class="c-title">관계 경계선</h3>
+        <p class="c-desc">좋은 사람에게 새는 에너지</p>
+        <div class="c-foot">
+          <span class="c-meta">8문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 2호 번아웃 배터리 -->
+      <a class="card c2" href="/moonbada-lab/burnout.html" data-cat="daily">
+        <div class="c-top">
+          <div class="chips"><span class="chip">2호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="5" y1="11" x2="33" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#6EE7B7"/>
+              </linearGradient>
+            </defs>
+            <rect x="5" y="11" width="25" height="18" rx="5" stroke="url(#g2)" stroke-width="2" fill="rgba(52,211,153,0.08)"/>
+            <path d="M33 17.2V22.8" stroke="url(#g2)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="9" y="15" width="3.6" height="10" rx="1.4" fill="url(#g2)"/>
+            <rect x="14.4" y="15" width="3.6" height="10" rx="1.4" fill="url(#g2)"/>
+            <rect x="19.8" y="15" width="3.6" height="10" rx="1.4" fill="url(#g2)"/>
+          </svg>
+        </div>
+        <h3 class="c-title">번아웃 배터리</h3>
+        <p class="c-desc">쉬어도 자꾸 닳는 마음의 배터리</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 3호 완벽주의·자기비판 -->
+      <a class="card c3" href="/moonbada-lab/perfectionism.html" data-cat="daily">
+        <div class="c-top">
+          <div class="chips"><span class="chip">3호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g3" x1="11" y1="5" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#DDD2FF"/><stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#g3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="20" cy="16.5" rx="9" ry="11"/>
+              <path d="M15.6 14.6C16.1 12 18.2 10.2 20.8 9.8" opacity=".85"/>
+              <path d="M20 27.6V32.2"/>
+              <path d="M15.2 32.4H24.8"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="c-title">완벽주의·자기비판</h3>
+        <p class="c-desc">나에게만 유독 엄격한 잣대</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 4호 그림자 -->
+      <a class="card c4" href="/jung/shadow.html" data-cat="jung">
+        <div class="c-top">
+          <div class="chips"><span class="chip">4호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g4" x1="8" y1="8" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FDE68A"/><stop offset=".55" stop-color="#F6C453"/><stop offset="1" stop-color="#E09A2E"/>
+              </linearGradient>
+              <mask id="m4">
+                <rect width="40" height="40" fill="#fff"/>
+                <circle cx="26.4" cy="17.4" r="9.2" fill="#000"/>
+              </mask>
+            </defs>
+            <g mask="url(#m4)">
+              <circle cx="18.2" cy="20.8" r="11.2" fill="url(#g4)"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="c-title">그림자</h3>
+        <p class="c-desc">가면 뒤에 숨은 어두운 나</p>
+        <div class="c-foot">
+          <span class="c-meta">10문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 5호 원형 찾기 -->
+      <a class="card c5" href="/jung/archetype.html" data-cat="jung">
+        <div class="c-top">
+          <div class="chips"><span class="chip">5호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g5a" x1="4" y1="10" x2="24" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+              <linearGradient id="g5b" x1="18" y1="8" x2="36" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#E8A93B"/>
+              </linearGradient>
+            </defs>
+            <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="15.6" r="5.6" stroke="url(#g5a)"/>
+              <path d="M4.4 32.6C4.4 27.5 8.8 24.2 14 24.2C19.2 24.2 23.6 27.5 23.6 32.6" stroke="url(#g5a)"/>
+              <circle cx="26" cy="15.6" r="5.6" stroke="url(#g5b)"/>
+              <path d="M16.4 32.6C16.4 27.5 20.8 24.2 26 24.2C31.2 24.2 35.6 27.5 35.6 32.6" stroke="url(#g5b)"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="c-title">원형 찾기</h3>
+        <p class="c-desc">나를 움직이는 두 얼굴의 원형</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 6호 개성화 여정 -->
+      <a class="card c6" href="/jung/individuation.html" data-cat="jung">
+        <div class="c-top">
+          <div class="chips"><span class="chip">6호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g6" x1="6" y1="32" x2="34" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#5EEAD4"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#g6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 31.5H21.5A4.4 4.4 0 0 1 21.5 22.7H17.5A4.4 4.4 0 0 0 17.5 13.9H29.5"/>
+              <circle cx="9" cy="31.5" r="2.1" fill="rgba(52,211,153,0.22)"/>
+            </g>
+            <path d="M30.8 9.5C31.3 12.2 32.6 13.4 35.2 13.9C32.6 14.4 31.3 15.6 30.8 18.3C30.3 15.6 29 14.4 26.4 13.9C29 13.4 30.3 12.2 30.8 9.5Z" fill="url(#g6)"/>
+          </svg>
+        </div>
+        <h3 class="c-title">개성화 여정</h3>
+        <p class="c-desc">진짜 나로 가는 길 위의 나</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- HTP 그림 심리검사 -->
+      <article class="card htp" data-cat="htp">
+        <svg class="htp-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ghtp" x1="12" y1="18" x2="108" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6EE7B7"/><stop offset=".48" stop-color="#7DD3FC"/><stop offset="1" stop-color="#B79CFF"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#ghtp)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- ground -->
+            <path d="M4 82H116" opacity=".8"/>
+            <!-- house -->
+            <path d="M10 46L34 23L58 46"/>
+            <path d="M16 46V82H52V46"/>
+            <path d="M29 82V66H39V82"/>
+            <circle cx="34" cy="38.5" r="4.2"/>
+            <!-- person -->
+            <circle cx="64" cy="51" r="5"/>
+            <path d="M64 56V68"/>
+            <path d="M64 60L57 66M64 60L71 66"/>
+            <path d="M64 68L58 82M64 68L70 82"/>
+            <!-- tree -->
+            <path d="M98 82V53"/>
+            <path d="M98 68L91 61M98 62L104 56"/>
+            <path d="M98 53.5C92.8 53.5 88.6 50 87.4 45.4C83.4 44 80.6 40.2 80.6 35.8C80.6 30 85.4 25.2 91.2 25.2C92.4 25.2 93.6 25.5 94.7 25.9C96.9 21.6 101.2 18.8 106.1 18.8C112.8 18.8 117.9 23.8 118.3 30.2C118.3 30.5 118.3 30.8 118.3 31.1C118.3 36.2 115.2 40.9 110.8 42.8C109.4 49.1 104.2 53.5 98 53.5Z"/>
+            <path d="M91.5 33.5C93.2 30.2 96.4 28.4 100 28.7" opacity=".8"/>
+          </g>
+        </svg>
+        <div class="htp-body">
+          <div class="htp-head">
+            <span class="chip">그림검사</span>
+            <span class="soon"><i aria-hidden="true"></i>오픈 예정</span>
+          </div>
+          <h3 class="c-title">HTP 그림 심리검사</h3>
+          <p class="c-desc">집·나무·사람으로 읽는 마음</p>
+          <div class="htp-foot">
+            <span class="c-meta">그림 4장 · 맛보기 해설</span>
+            <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 스토어 배너 -->
+    <section class="store-sec" id="store" aria-label="스토어">
+      <div class="wrap">
+        <div class="store-frame">
+          <a class="store-band" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">
+            <span class="store-text">
+              <span class="store-title">심층 웹 리포트 <b>28종</b> <em>(1,500원)</em> ·<br class="br-m"> 워크북 3권 <em>(5,900원~)</em></span>
+            </span>
+            <span class="store-go">스토어 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 만든 사람 미니 바 -->
+    <section class="maker-sec" id="author" aria-label="만든 사람">
+      <div class="wrap">
+        <a class="maker-in" href="https://www.threads.com/@moonbada_lab" target="_blank" rel="noopener" aria-label="만든 사람 문바다 · Threads @moonbada_lab">
+          <span class="maker-avatar"><img src="moonbada-lab/assets/otter-author.png" alt="수달 소장님" width="42" height="42"></span>
+          <span class="maker-name"><b>문바다</b><i>· 상담심리 석사</i></span>
+          <span class="maker-th">@moonbada_lab <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow-ur"/></svg></span>
+          <span class="maker-cred">전문상담교사 2급 · 청소년상담사 2급 · 임상심리사 2급</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 마음경계 연구소</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  /* 카테고리 탭 필터 — 실제 클릭 동작 */
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#test-grid .card'));
+
+    function applyFilter(key) {
+      cards.forEach(function (card) {
+        var show = key === 'all' || card.getAttribute('data-cat') === key;
+        var wasHidden = card.hidden;
+        card.hidden = !show;
+        if (show && wasHidden) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+        }
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        applyFilter(tab.getAttribute('data-filter'));
+      });
+    });
+  })();
+</script>
+</body>
+</html>
