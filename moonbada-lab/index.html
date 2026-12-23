@@ -563,15 +563,30 @@
   }
 
   /* 배경 깊이감 [B-light안 · 세이지 & 틸 오로라 밝고 은은한 버전]: 딥 세이지(좌상) + 소프트 라벤더/블루(우중) + 웜 골드(좌하) + 옅은 틸(우하) — 농도 절반 */
-  /* 맨 위 레이어: 최상단은 맑은 순백(#FFFFFF)으로 열리고 아래로 내려갈수록 오로라 색감이 부드럽게 드러나는 화이트 페이드 */
   body::before {
     background:
-      linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.72) 16%, rgba(255, 255, 255, 0) 45%),
       radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.15), rgba(30, 128, 116, 0) 66%),
       radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.13), rgba(136, 148, 226, 0) 68%),
       radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.14), rgba(226, 174, 82, 0) 68%),
       radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.08), rgba(42, 158, 150, 0) 70%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+  }
+  /* 상단 화이트 페이드 [문서 기준 absolute]: '익혀 보세요.'(.hero-lead) 하단까지 완전 순백(#FFFFFF),
+     그 아래 버튼·카드 영역부터 --fade-len(240px) 구간에 걸쳐 B-light 오로라가 사르르 드러남.
+     fixed가 아니라 문서 기준이라 스크롤을 내려도 화면 상단을 계속 하얗게 덮지 않음.
+     --fade-start 는 .hero-lead 하단 실측값으로 JS가 보정함(아래 스크립트) — 432px는 390px 폭 기본값 */
+  :root { --fade-start: 432px; --fade-len: 240px; }
+  body::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: calc(var(--fade-start) + var(--fade-len));
+    pointer-events: none; z-index: 0;
+    background: linear-gradient(180deg,
+      #FFFFFF 0,
+      #FFFFFF var(--fade-start),
+      rgba(255, 255, 255, 0.86) calc(var(--fade-start) + var(--fade-len) * 0.25),
+      rgba(255, 255, 255, 0.62) calc(var(--fade-start) + var(--fade-len) * 0.50),
+      rgba(255, 255, 255, 0.32) calc(var(--fade-start) + var(--fade-len) * 0.75),
+      rgba(255, 255, 255, 0) calc(var(--fade-start) + var(--fade-len)));
   }
 
   .nav-cta { box-shadow: 0 3px 8px rgba(17, 82, 56, 0.22); }
@@ -950,7 +965,7 @@
         <span class="price-was">9,900원</span>
         <span class="off">40% 할인</span>
       </div>
-      <button class="btn btn-buy" type="button" data-buy="b1" data-title="3단계 마음경계 세우기 워크북">🛍️ 구매하기</button>
+      <button class="btn btn-buy" type="button" data-buy="b1" data-title="3단계 마음경계 세우기 워크북">구매하기</button>
       <p class="buy-note" id="note-b1" aria-live="polite" hidden></p>
     </article>
 
@@ -977,7 +992,7 @@
         <span class="price-was">9,900원</span>
         <span class="off">40% 할인</span>
       </div>
-      <button class="btn btn-buy" type="button" data-buy="b2" data-title="3단계 번아웃 리셋 워크북">🛍️ 구매하기</button>
+      <button class="btn btn-buy" type="button" data-buy="b2" data-title="3단계 번아웃 리셋 워크북">구매하기</button>
       <p class="buy-note" id="note-b2" aria-live="polite" hidden></p>
     </article>
 
@@ -1004,7 +1019,7 @@
         <span class="price-was">9,900원</span>
         <span class="off">40% 할인</span>
       </div>
-      <button class="btn btn-buy" type="button" data-buy="b3" data-title="3단계 완벽주의 내려놓기 워크북">🛍️ 구매하기</button>
+      <button class="btn btn-buy" type="button" data-buy="b3" data-title="3단계 완벽주의 내려놓기 워크북">구매하기</button>
       <p class="buy-note" id="note-b3" aria-live="polite" hidden></p>
     </article>
 
@@ -1038,7 +1053,7 @@
         <span class="price-was">29,700원</span>
         <span class="off">53% 할인</span>
       </div>
-      <button class="btn btn-buy" type="button" data-buy="set" data-title="3단계 마음경계 3종 합본 워크북">🛍️ 구매하기</button>
+      <button class="btn btn-buy" type="button" data-buy="set" data-title="3단계 마음경계 3종 합본 워크북">구매하기</button>
       <p class="buy-note" id="note-set" aria-live="polite" hidden></p>
     </article>
 
@@ -1297,6 +1312,19 @@
       };
       window.addEventListener("scroll", toggleCta, { passive: true });
       toggleCta();
+    }
+
+    // 상단 화이트 페이드 시작점을 '익혀 보세요.'(.hero-lead) 하단 실측값에 맞춰 문서 기준으로 내림
+    var heroLead = document.querySelector(".hero-lead");
+    if (heroLead) {
+      var syncHeroFade = function () {
+        var y = Math.round(heroLead.getBoundingClientRect().bottom + window.scrollY);
+        if (y > 0) document.documentElement.style.setProperty("--fade-start", y + "px");
+      };
+      syncHeroFade();
+      window.addEventListener("resize", syncHeroFade);
+      window.addEventListener("load", syncHeroFade);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeroFade);
     }
 
     // 모바일·인앱 브라우저에서 다른 페이지 → #workbooks / #book1~3 진입 시 위치 재보정

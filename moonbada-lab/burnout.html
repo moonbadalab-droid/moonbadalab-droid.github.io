@@ -6,7 +6,7 @@
 <title>2호 내 마음 배터리 테스트 · 마음경계 연구소</title>
 <meta name="description" content="쉬어도 왜 이렇게 지칠까? 12문항 2분이면 내 배터리가 닳는 방식과 오늘 당장 해 볼 5분 회복 루틴을 알려 드려요.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8f5ee">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
@@ -44,7 +44,7 @@
   /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (판매 사이트와 동일 톤) */
   :root {
     color-scheme: light;
-    --bg: #f8f5ee;
+    --bg: #EEF3F1;
     --surface: #ffffff;
     --surface-2: #f1ede4;
     --ink: #18181b;
@@ -347,7 +347,7 @@
      2026-12-13 개편 — 더 밝은 미색 · 내부 순백 · 큰 글씨 · 좌측 정렬
      ══════════════════════════════════════════════════ */
   :root {
-    --bg: #f8f5ee;
+    --bg: #EEF3F1;
     --surface-2: #f1ede4;   /* 진행 바·트랙 등 옅은 면에만 */
     --line: #e7e3d9;
     --muted: #3f3f46;
@@ -2049,6 +2049,37 @@ window.__mgbBurnout = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareText };
   }
   .clp-title { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: #ffffff; word-break: keep-all; }
   .clp-sub { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.72); word-break: keep-all; }
+
+  /* ══════════════════════════════════════════════════
+     허브(moonbada-lab/index.html)와 동일한 배경 —
+     바탕 #EEF3F1 + B-light 오로라 글로우 4겹 + 상단 화이트 페이드
+     ══════════════════════════════════════════════════ */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.15), rgba(30, 128, 116, 0) 66%),
+      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.13), rgba(136, 148, 226, 0) 68%),
+      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.14), rgba(226, 174, 82, 0) 68%),
+      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.08), rgba(42, 158, 150, 0) 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+  }
+  /* 상단 화이트 페이드 [문서 기준 absolute]: 인트로 문구(.lead) 하단까지 완전 순백(#FFFFFF),
+     그 아래 버튼·카드 영역부터 --fade-len(240px) 구간에 걸쳐 오로라가 사르르 드러남.
+     --fade-start 는 .lead 하단 실측값으로 JS가 보정함 — 415px는 390px 폭 기본값 */
+  :root { --fade-start: 415px; --fade-len: 240px; }
+  body::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: calc(var(--fade-start) + var(--fade-len));
+    pointer-events: none; z-index: 0;
+    background: linear-gradient(180deg,
+      #FFFFFF 0,
+      #FFFFFF var(--fade-start),
+      rgba(255, 255, 255, 0.86) calc(var(--fade-start) + var(--fade-len) * 0.25),
+      rgba(255, 255, 255, 0.62) calc(var(--fade-start) + var(--fade-len) * 0.50),
+      rgba(255, 255, 255, 0.32) calc(var(--fade-start) + var(--fade-len) * 0.75),
+      rgba(255, 255, 255, 0) calc(var(--fade-start) + var(--fade-len)));
+  }
+  .wrap { position: relative; z-index: 1; }
 </style>
 <div id="card-longpress-modal" role="dialog" aria-modal="true" aria-labelledby="clp-title" aria-hidden="true">
   <div class="clp-inner">
@@ -2058,5 +2089,22 @@ window.__mgbBurnout = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareText };
     <p class="clp-sub">우측 상단 ··· → Safari/외부 브라우저로 열면 바로 내려받기도 돼요</p>
   </div>
 </div>
+
+<script>
+  /* 상단 화이트 페이드 시작점: 인트로 문구(.lead) 하단 실측값에 맞춰 문서 기준으로 내림 */
+  (function () {
+    var lead = document.querySelector("#screen-intro .lead, #view-intro .lead");
+    if (!lead) return;
+    function syncFade() {
+      if (!lead.offsetParent) return; /* 퀴즈·결과 화면 표시 중에는 건드리지 않음 */
+      var y = Math.round(lead.getBoundingClientRect().bottom + window.scrollY);
+      if (y > 0) document.documentElement.style.setProperty("--fade-start", y + "px");
+    }
+    syncFade();
+    window.addEventListener("resize", syncFade);
+    window.addEventListener("load", syncFade);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncFade);
+  })();
+</script>
 </body>
 </html>
