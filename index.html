@@ -126,13 +126,9 @@
   .hero { position: relative; padding: 22px 18px 15px; text-align: center; }
   .hero-brand {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    margin-bottom: 13px;
+    margin-bottom: 44px;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
     color: var(--ink);
-  }
-  .hero-brand img {
-    width: 28px; height: 28px; object-fit: contain; flex: none;
-    filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.30));
   }
   .hero-brand span { white-space: nowrap; }
   .hero .eyebrow {
@@ -425,7 +421,7 @@
   /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
   @media (min-width: 720px) {
     .hero { padding: 34px 32px 20px; }
-    .hero-brand { gap: 9px; margin-bottom: 15px; font-size: 16px; }
+    .hero-brand { gap: 9px; margin-bottom: 52px; font-size: 16px; }
     .hero .eyebrow { font-size: 13px; gap: 7px; }
     .eyebrow > svg { width: 15px; height: 15px; }
     .hero h1 { margin-top: 10px; font-size: 42px; letter-spacing: -0.045em; }
@@ -642,7 +638,6 @@
   <!-- 컴팩트 히어로 -->
   <header class="hero" id="top">
     <a class="hero-brand" href="#top" aria-label="마음경계 연구소 홈">
-      <img src="moonbada-lab/assets/otter.png" alt="" width="28" height="28">
       <span>마음경계 연구소</span>
     </a>
     <span class="spark sp1" aria-hidden="true"><svg><use href="#sparkle"/></svg></span>
