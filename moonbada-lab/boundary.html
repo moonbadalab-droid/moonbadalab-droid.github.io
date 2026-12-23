@@ -816,17 +816,26 @@
     color: var(--text);
   }
   .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
     border: 0;
-    border-radius: 14px;
-    background: var(--sage);
+    border-radius: 15px;
+    background-color: var(--sage);
+    background-image: none;
     color: #ffffff;
     font-family: inherit;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 15px 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.1s ease;
+    transition: transform 0.12s ease;
   }
   .share-btn:active { transform: scale(0.985); }
   .share-toast {
@@ -972,11 +981,52 @@
   }
   .cta-box .lite-cta {
     margin-top: 4px;
-    font-size: 16px;
-    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 15px;
+    background-color: var(--accent);
+    background-image: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
   }
-  .cta-box .lite-cta[data-type="coaster"] { font-size: 14.5px; letter-spacing: -0.02em; }
+  /* 웹 리포트 예시 보기 — 결제 버튼 바로 아래 · 순백 플랫 보조 버튼 */
+  .cta-sample {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background-color: #ffffff;
+    background-image: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .cta-sample:active { transform: scale(0.985); border-color: var(--accent); }
+  @media (hover: hover) {
+    .cta-sample:hover { border-color: var(--accent); color: var(--accent); }
+  }
   .cta-note {
     margin: 2px 0 0;
     text-align: center;
@@ -997,22 +1047,34 @@
   }
   .result-card-preview:not([src]) { display: none; }
   .share-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
+    border-radius: 15px;
+    background-color: #ffffff;
+    background-image: none;
     color: var(--text);
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    padding: 13px 16px;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.15s, transform 0.1s;
-    word-break: keep-all;
+    transition: border-color 0.15s, transform 0.12s;
   }
   .share-link-btn:active { transform: scale(0.985); border-color: var(--accent); }
   @media (hover: hover) {
     .share-link-btn:hover { border-color: var(--accent); color: var(--accent); }
+  }
+
+  @media (max-width: 340px) {
+    .cta-box .lite-cta, .cta-sample, .share-btn, .share-link-btn { font-size: 13.5px; letter-spacing: -0.03em; }
   }
 
   /* ── 다시 하기 — 결과 카드 박스 밖 · ↺ 아이콘 텍스트 링크형(밑줄 없음) ── */
@@ -1112,6 +1174,7 @@
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
       <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,900원</a>
+      <a class="cta-sample" id="btn-sample" href="./reports/boundary-sample.html">웹 리포트 예시 보기</a>
       <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
 
@@ -1446,7 +1509,7 @@
     const ctaBox = document.getElementById("cta");
     const ctaBtn = document.getElementById("lite-cta");
     if (lite) {
-      ctaBtn.textContent = `🔓 ${lite.shortName} 웹 리포트 열기 · 1,900원`;
+      ctaBtn.textContent = "🔓 심층 리포트 열기 · 1,900원";
       ctaBtn.href = lite.url;
       ctaBtn.dataset.type = key;
       document.getElementById("cta-sub").textContent = CTA_SUB[key] || "";
