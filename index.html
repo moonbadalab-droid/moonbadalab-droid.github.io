@@ -126,14 +126,14 @@
   .hero { position: relative; padding: 12px 18px 31px; text-align: center; }
   .hero-brand {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.2;
     color: rgba(236, 242, 248, 0.78);
   }
   .hero-brand span { white-space: nowrap; }
   .hero-divider {
-    width: min(240px, 68%); height: 1px; margin: 0 auto 22px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14) 50%, transparent);
+    width: min(92%, 1120px); height: 1px; margin: 0 auto 26px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 18%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.22) 82%, transparent 100%);
   }
   .hero .eyebrow {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -425,7 +425,7 @@
   /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
   @media (min-width: 720px) {
     .hero { padding: 18px 32px 36px; }
-    .hero-brand { gap: 9px; margin-bottom: 12px; font-size: 13px; }
+    .hero-brand { gap: 9px; margin-bottom: 8px; font-size: 13px; }
     .hero .eyebrow { font-size: 13px; gap: 7px; }
     .eyebrow > svg { width: 15px; height: 15px; }
     .hero h1 { margin-top: 10px; font-size: 42px; letter-spacing: -0.045em; }
