@@ -198,6 +198,49 @@
     color: var(--text-dim);
   }
 
+  /* 기반 심리 이론 안내 (시작 화면) */
+  .theory-box {
+    margin-top: 16px;
+    padding: 13px 15px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: left;
+    word-break: keep-all;
+  }
+
+  .theory-box .theory-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--sage);
+  }
+
+  .theory-box .theory-names {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .theory-box .theory-summary {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .theory-box .theory-foot {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    opacity: 0.78;
+  }
+
   .btn {
     appearance: none;
     width: 100%;
@@ -1016,6 +1059,13 @@
       <div class="meta-box"><strong>맞춤 가이드</strong><span>거절·대화 멘트</span></div>
     </div>
     <button class="btn btn-primary" id="btn-start" type="button">내 경계선 유형 보기 →</button>
+    <!-- 기반 심리 이론 -->
+    <div class="theory-box" aria-label="기반 심리 이론">
+      <span class="theory-label">기반 심리 이론</span>
+      <p class="theory-names">보웬의 자아분화 이론 · 미누친의 구조적 경계선 이론 · 성인 애착이론</p>
+      <p class="theory-summary">내 감정과 타인의 감정을 구분하고 건강한 거리를 다루는 패턴을 살펴보는 자기이해 테스트예요.</p>
+      <p class="theory-foot">의학적 진단이 아닌 자기이해 참고용이에요.</p>
+    </div>
   </section>
 
   <!-- Quiz -->

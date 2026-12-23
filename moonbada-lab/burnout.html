@@ -145,6 +145,44 @@
     font-size: 11.5px;
     color: var(--muted);
   }
+  /* 기반 심리 이론 안내 (시작 화면) */
+  .theory-box {
+    margin-top: 16px;
+    padding: 13px 15px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: left;
+    word-break: keep-all;
+  }
+  .theory-box .theory-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--sage);
+  }
+  .theory-box .theory-names {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .theory-box .theory-summary {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .theory-box .theory-foot {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    opacity: 0.78;
+  }
   .btn-main {
     width: 100%; border: 0; border-radius: 16px;
     background: var(--sage); color: #ffffff;
@@ -715,6 +753,13 @@
       <div class="meta-box"><strong>맞춤 가이드</strong><span>5분 회복 루틴</span></div>
     </div>
     <button class="btn-main" id="btn-start">내 배터리 점검하기 →</button>
+    <!-- 기반 심리 이론 -->
+    <div class="theory-box" aria-label="기반 심리 이론">
+      <span class="theory-label">기반 심리 이론</span>
+      <p class="theory-names">마슬라크의 번아웃 3요소 이론 · 스트레스 회복 모델</p>
+      <p class="theory-summary">정서적 소진·냉소·효능감 저하와 에너지가 새는 방식을 짚어 보는 자기이해 테스트예요.</p>
+      <p class="theory-foot">의학적 진단이 아닌 자기이해 참고용이에요.</p>
+    </div>
   </section>
 
   <!-- Quiz -->
