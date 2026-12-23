@@ -1173,7 +1173,7 @@ function drawResultCard(canvas, key) {
   // ⑥-b 9호 해독제 대화 멘트 1줄 박스
   let antidoteBox = null;
   if (IS_HORSEMEN && info.antidote) {
-    const boxX = L, boxY = 786, boxW = CW, boxH = 98, boxR = 16;
+    const boxX = L, boxY = 782, boxW = CW, boxH = 100, boxR = 16;
     cardRoundRect(ctx, boxX, boxY, boxW, boxH, boxR);
     ctx.fillStyle = cardRgba(accent, 0.07);
     ctx.fill();
@@ -1184,10 +1184,10 @@ function drawResultCard(canvas, key) {
     ctx.textAlign = "left";
     ctx.fillStyle = accent;
     ctx.font = `800 22px ${CARD_FONT_UI}`;
-    ctx.fillText("🕊️ 해독제 대화 멘트", boxX + 20, 818);
+    ctx.fillText("🕊️ 해독제 대화 멘트", boxX + 20, 812);
 
     const msgMax = boxW - 40;
-    let msgSize = 27;
+    let msgSize = 26;
     let msgLines = [];
     while (msgSize >= 18) {
       ctx.font = `700 ${msgSize}px ${CARD_FONT_UI}`;
@@ -1198,9 +1198,9 @@ function drawResultCard(canvas, key) {
     if (msgLines.length > 2) msgLines = msgLines.slice(0, 2);
     ctx.font = `700 ${msgSize}px ${CARD_FONT_UI}`;
     ctx.fillStyle = INK;
-    const msgBase = 851;
+    const msgBase = msgLines.length <= 1 ? 848 : 842;
     msgLines.forEach((ln, i) => ctx.fillText(ln, boxX + 20, msgBase + i * 29));
-    antidoteBox = { x: boxX, y: boxY, w: boxW, h: boxH, labelY: 818, msgBase: msgBase, size: msgSize, lines: msgLines };
+    antidoteBox = { x: boxX, y: boxY, w: boxW, h: boxH, labelY: 812, msgBase: msgBase, size: msgSize, lines: msgLines };
   }
 
   // ⑦ 점선 절취선
