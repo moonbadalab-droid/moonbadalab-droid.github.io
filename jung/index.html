@@ -151,15 +151,23 @@
   .hero-btns { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 0; max-width: 460px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: 13px; padding: 15px 20px;
-    font-family: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
-    cursor: pointer; text-align: center; transition: transform .12s ease, filter .12s ease, border-color .15s ease;
+    height: 54px; padding: 0 16px; border: 0; border-radius: 15px; box-sizing: border-box;
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.4; white-space: nowrap; text-decoration: none;
+    cursor: pointer; text-align: center;
+    transition: transform .12s ease, filter .12s ease, border-color .15s ease, background .15s ease;
   }
   .btn:active { transform: scale(0.985); }
-  .btn-primary { background: var(--sage-fill); color: #ffffff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid #3A4656; }
-  .btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+  .btn-primary {
+    background: linear-gradient(180deg, #3c7d63 0%, #275845 100%);
+    color: #ffffff; border: 0; box-shadow: none;
+  }
+  @media (hover: hover) { .btn-primary:hover { filter: brightness(1.05); } }
+  .btn-ghost {
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); font-weight: 700; letter-spacing: -0.01em;
+  }
+  @media (hover: hover) { .btn-ghost:hover { background: #3A4452; border-color: #3A4452; } }
   .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chip {
     font-size: 13px; font-weight: 600; color: var(--muted);
@@ -205,12 +213,14 @@
   .meta { display: block; margin-top: 13px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .card-cta {
     display: flex; align-items: center; justify-content: center;
-    margin-top: 15px; padding: 13px 18px; border-radius: 13px;
-    background: var(--c); color: #10130F;
-    font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
+    margin-top: 15px; height: 54px; padding: 0 12px; border: 0; border-radius: 15px;
+    background: linear-gradient(180deg, #3c7d63 0%, #275845 100%);
+    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.4; white-space: nowrap;
     transition: filter .15s ease;
   }
-  .test-card:hover .card-cta { filter: brightness(1.06); }
+  @media (hover: hover) { .test-card:hover .card-cta { filter: brightness(1.05); } }
   .test-note { margin: 16px 2px 0; font-size: 13px; line-height: 1.65; color: var(--dim); text-align: center; }
 
   /* ── 이어지는 순서 ───────────────────────── */
@@ -264,11 +274,14 @@
   .final .hero-btns { margin-top: 20px; }
   .aux { margin-top: 18px; text-align: center; }
   .aux a {
-    display: inline-block; font-size: 14px; font-weight: 700;
-    color: var(--muted); padding: 11px 16px;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 54px; padding: 0 20px; border-radius: 15px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.4; white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease;
   }
-  .aux a:hover { color: var(--sage); border-color: var(--sage); }
+  @media (hover: hover) { .aux a:hover { background: #3A4452; border-color: #3A4452; } }
 
   footer.page-foot { padding: 34px 0 26px; text-align: center; }
   footer.page-foot p { font-size: 13px; color: var(--dim); line-height: 1.75; }
@@ -284,6 +297,10 @@
     .test-card { padding: 20px 18px 18px; }
     .card-title { font-size: 21px; }
     .hook { font-size: 16px; }
+  }
+
+  @media (max-width: 340px) {
+    .btn, .card-cta, .aux a { font-size: 13.5px; letter-spacing: -0.03em; }
   }
 
   @media (prefers-reduced-motion: reduce) {

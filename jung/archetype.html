@@ -145,12 +145,20 @@
     color: var(--muted);
   }
   .btn-main {
-    width: 100%; border: 0; border-radius: 16px;
-    background: var(--sage); color: #ffffff;
-    font-size: 17px; font-weight: 800; padding: 14px 18px;
-    cursor: pointer; transition: transform 0.12s ease;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; padding: 0 12px;
+    border: 0; border-radius: 15px; box-sizing: border-box;
+    background: linear-gradient(180deg, #3c7d63 0%, #275845 100%);
+    color: #FFFFFF;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.4; white-space: nowrap;
+    cursor: pointer; word-break: keep-all;
+    transition: transform 0.12s ease, filter 0.12s ease;
   }
   .btn-main:active { transform: scale(0.985); }
+  @media (hover: hover) { .btn-main:hover { filter: brightness(1.05); } }
+  .btn-main:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
   .progress-wrap { margin-bottom: 18px; }
   .progress-meta {
     display: flex; justify-content: space-between;
@@ -265,14 +273,17 @@
     margin-top: 20px; padding-bottom: 8px;
   }
   .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13px; font-weight: 700; color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 54px; padding: 0 20px; box-sizing: border-box;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4;
+    color: var(--ink); white-space: nowrap;
     text-decoration: none;
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: 999px; padding: 11px 18px;
-    box-shadow: var(--shadow);
+    border-radius: 15px;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
-  .back-link:active { border-color: var(--sage); }
+  .back-link:active { transform: scale(0.985); }
+  @media (hover: hover) { .back-link:hover { background: #3A4452; border-color: #3A4452; } }
   .foot-note {
     margin: 0; font-size: 11px; line-height: 1.65;
     color: var(--muted); word-break: keep-all;
@@ -299,7 +310,6 @@
   .meta-box { background: var(--surface); border: 1px solid var(--line); padding: 14px 8px; }
   .meta-box strong { font-size: 15px; line-height: 1.3; word-break: keep-all; }
   .meta-box span { font-size: 12px; }
-  .btn-main { font-size: 17.5px; padding: 14px 18px; }
   .progress-meta { font-size: 13.5px; }
   .q-text { font-size: 24px; line-height: 1.4; word-break: keep-all; }
   .opt-btn { font-size: 17px; line-height: 1.5; padding: 16px 17px; word-break: keep-all; }
@@ -319,7 +329,6 @@
   .cta-link { font-size: 16.5px; padding: 16px; }
   .cta-secondary { background: var(--surface); }
   .page-foot { align-items: flex-start; text-align: left; }
-  .back-link { font-size: 14.5px; }
   .foot-note { font-size: 12.5px; }
 
   /* ── 4호 추가 요소 ── */
@@ -392,10 +401,10 @@
     font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
     line-height: 1.4; text-align: center; text-decoration: none;
     cursor: pointer; word-break: keep-all; white-space: nowrap;
-    transition: border-color 0.15s ease, transform 0.12s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
   .btn-link-copy:active { transform: scale(0.985); }
-  @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); border-color: #3A4452; } }
+  @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); background: #3A4452; border-color: #3A4452; } }
   .btn-link-copy:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
   .copy-status {
     min-height: 19px; margin: 8px 0 0;
@@ -459,9 +468,9 @@
   .meta-box span { color: var(--muted); }
   .disclaimer-box { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
   .disclaimer-box b { color: var(--ink); }
-  .btn-main { background: var(--sage-fill); color: #ffffff; }
+  .btn-main { background: linear-gradient(180deg, #3c7d63 0%, #275845 100%); color: #ffffff; }
   .btn-copy { background: linear-gradient(180deg, #3c7d63 0%, #275845 100%); color: #FFFFFF; }
-  .btn-main:hover { filter: brightness(1.08); }
+  .btn-main:hover { filter: brightness(1.05); }
   .progress-bar, .meter-track, .axis-track { background: var(--surface-2); border: 1px solid var(--line); }
   .progress-fill { background: var(--sage-fill); }
   .opt-btn { background: var(--surface); border-color: #354150; color: var(--ink); }
@@ -484,7 +493,7 @@
   .cta-link.cta-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
   .btn-ghost { color: var(--muted); }
   .back-link { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: none; }
-  .back-link:hover { border-color: var(--sage); }
+  .back-link:hover { background: #3A4452; border-color: #3A4452; }
   .author-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
   .author-name { color: var(--ink); }
   .author-chips span { background: var(--sage-soft); color: var(--sage); }
@@ -674,12 +683,12 @@
     font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
     line-height: 1.4; text-align: center; text-decoration: none;
     cursor: pointer; word-break: keep-all; white-space: nowrap;
-    transition: border-color 0.15s ease, transform 0.12s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
   .cta-sample:active { transform: scale(0.985); }
-  @media (hover: hover) { .cta-sample:hover { border-color: #3A4452; } }
+  @media (hover: hover) { .cta-sample:hover { background: #3A4452; border-color: #3A4452; } }
   .cta-sample:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
-  @media (max-width: 340px) { .cta-report, .cta-sample, .btn-copy, .btn-link-copy { font-size: 13.5px; letter-spacing: -0.03em; } }
+  @media (max-width: 340px) { .cta-report, .cta-sample, .btn-copy, .btn-link-copy, .btn-main, .back-link { font-size: 13.5px; letter-spacing: -0.03em; } }
   .trust-line {
     margin: 10px 2px 0;
     font-size: 11.5px; line-height: 1.6; font-weight: 500;
