@@ -79,7 +79,7 @@
     background: linear-gradient(135deg, #07131A 0%, #0D2A2F 22%, #11152C 45%, #241336 68%, #0E1F2A 85%, #1E1A2E 100%);
     background-size: 300% 300%;
     background-position: 50% 50%;
-    animation: meshFlow 10s ease-in-out infinite alternate;
+    animation: meshFlow 6s ease-in-out infinite alternate;
   }
   @keyframes meshFlow {
     0%   { background-position: 0% 20%; }
@@ -113,13 +113,13 @@
     filter: blur(52px);
   }
 
-  /* ── 오로라 드리프트 & 호흡 (GPU transform/opacity 전용 · 8~12s) ── */
+  /* ── 오로라 드리프트 & 호흡 (GPU transform/opacity 전용 · 6~8s) ── */
   .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5 { will-change: transform, opacity; }
-  .bg .g1 { animation: aurora1 8.5s ease-in-out infinite alternate; animation-delay: -1.6s; }
-  .bg .g2 { animation: aurora2 10s ease-in-out infinite alternate; animation-delay: -6.2s; }
-  .bg .g3 { animation: aurora3 12s ease-in-out infinite alternate; animation-delay: -4.5s; }
-  .bg .g4 { animation: aurora4 9s ease-in-out infinite alternate; animation-delay: -2.4s; }
-  .bg .g5 { animation: aurora5 11s ease-in-out infinite alternate; animation-delay: -7.8s; }
+  .bg .g1 { animation: aurora1 6s ease-in-out infinite alternate; animation-delay: -1.6s; }
+  .bg .g2 { animation: aurora2 7s ease-in-out infinite alternate; animation-delay: -6.2s; }
+  .bg .g3 { animation: aurora3 8s ease-in-out infinite alternate; animation-delay: -4.5s; }
+  .bg .g4 { animation: aurora4 6.5s ease-in-out infinite alternate; animation-delay: -2.4s; }
+  .bg .g5 { animation: aurora5 7.5s ease-in-out infinite alternate; animation-delay: -7.8s; }
   @keyframes aurora1 {
     0%   { transform: translate3d(-74px, -48px, 0) scale(0.90); opacity: 0.50; }
     100% { transform: translate3d(78px, 56px, 0) scale(1.18); opacity: 0.82; }
