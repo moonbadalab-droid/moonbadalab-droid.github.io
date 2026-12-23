@@ -100,6 +100,39 @@
     filter: blur(52px);
   }
 
+  /* ── 오로라 드리프트 & 호흡 (GPU transform/opacity 전용 · 16~26s) ── */
+  .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5 { will-change: transform, opacity; }
+  .bg .g1 { animation: aurora1 19s ease-in-out infinite alternate; animation-delay: -4s; }
+  .bg .g2 { animation: aurora2 23s ease-in-out infinite alternate; animation-delay: -9s; }
+  .bg .g3 { animation: aurora3 26s ease-in-out infinite alternate; animation-delay: -13s; }
+  .bg .g4 { animation: aurora4 17s ease-in-out infinite alternate; animation-delay: -6s; }
+  .bg .g5 { animation: aurora5 21s ease-in-out infinite alternate; animation-delay: -11s; }
+  @keyframes aurora1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.88; }
+    50%  { transform: translate3d(34px, 22px, 0) scale(1.07); opacity: 1; }
+    100% { transform: translate3d(-20px, 44px, 0) scale(0.95); opacity: 0.86; }
+  }
+  @keyframes aurora2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.90; }
+    50%  { transform: translate3d(-38px, 28px, 0) scale(1.08); opacity: 1; }
+    100% { transform: translate3d(22px, 52px, 0) scale(0.94); opacity: 0.85; }
+  }
+  @keyframes aurora3 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.80; }
+    50%  { transform: translate3d(30px, -24px, 0) scale(1.12); opacity: 1; }
+    100% { transform: translate3d(-28px, 30px, 0) scale(0.92); opacity: 0.82; }
+  }
+  @keyframes aurora4 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
+    50%  { transform: translate3d(44px, -26px, 0) scale(1.06); opacity: 1; }
+    100% { transform: translate3d(-18px, -48px, 0) scale(0.94); opacity: 0.84; }
+  }
+  @keyframes aurora5 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.84; }
+    50%  { transform: translate3d(-36px, -30px, 0) scale(1.09); opacity: 1; }
+    100% { transform: translate3d(26px, -52px, 0) scale(0.93); opacity: 0.80; }
+  }
+
   /* ── 밤하늘 별빛 레이어 (배경 전용 · pointer-events:none) ──── */
   .starfield { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .bg i.st {
@@ -119,8 +152,13 @@
     width: var(--sz, 10px); height: var(--sz, 10px);
     color: var(--col, #5EEAD4); opacity: var(--op, 0.8);
     filter: drop-shadow(0 0 6px var(--col, #5EEAD4));
-    animation: twinkle var(--dur, 6s) ease-in-out infinite;
+    animation: twinkle var(--dur, 6s) ease-in-out infinite, sparkScale calc(var(--dur, 6s) * 2.4) ease-in-out infinite;
     animation-delay: var(--dl, 0s);
+    will-change: transform, opacity;
+  }
+  @keyframes sparkScale {
+    0%, 100% { transform: scale(0.94); }
+    50% { transform: scale(1.10); }
   }
   .bg-spark svg { display: block; width: 100%; height: 100%; }
 
@@ -159,11 +197,15 @@
     color: transparent; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 18px rgba(74, 222, 176, 0.30));
   }
-  .spark { position: absolute; pointer-events: none; }
+  .spark { position: absolute; pointer-events: none; will-change: transform, opacity; animation: heroSpark var(--sd, 7s) ease-in-out infinite; animation-delay: var(--sdl, 0s); }
   .spark svg { display: block; width: 100%; height: 100%; }
-  .sp1 { left: 21px; top: 22px; width: 15px; height: 15px; color: #5EEAD4; filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); }
-  .sp2 { right: 27px; top: 38px; width: 11px; height: 11px; color: #BBA8FF; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9)); }
-  .sp4 { left: 56px; bottom: 26px; width: 7px; height: 7px; color: #7DD3FC; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.8)); opacity: 0.75; }
+  @keyframes heroSpark {
+    0%, 100% { transform: scale(0.92); opacity: var(--sop, 1); }
+    50% { transform: scale(1.12); opacity: calc(var(--sop, 1) * 0.62); }
+  }
+  .sp1 { left: 21px; top: 22px; width: 15px; height: 15px; color: #5EEAD4; filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); --sd: 6.8s; --sdl: -1.2s; --sop: 1; }
+  .sp2 { right: 27px; top: 38px; width: 11px; height: 11px; color: #BBA8FF; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9)); --sd: 8.4s; --sdl: -3.4s; --sop: 0.92; }
+  .sp4 { left: 56px; bottom: 26px; width: 7px; height: 7px; color: #7DD3FC; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.8)); opacity: 0.75; --sd: 7.6s; --sdl: -5.0s; --sop: 0.75; }
 
   /* ── 필터 탭 바 ──────────────────────────────────────────── */
   .tabs-wrap { padding: 0 18px 12px; }
@@ -569,7 +611,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .card, .bg i.st, .bg-spark { animation: none; }
+    .card, .bg i, .bg-spark, .spark { animation: none !important; }
+    .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5, .bg-spark, .spark { will-change: auto; }
     * { transition: none !important; }
   }
 </style>
