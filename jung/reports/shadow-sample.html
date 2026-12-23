@@ -875,7 +875,7 @@
       <h2 class="cta-title">잠긴 CHAPTER 03~07,<br>결제 즉시 바로 펼쳐져요</h2>
       <p class="cta-desc">투사 해부 · 관계별 폭발 패턴 · 감정 신호 · 3가지 통합 처방 · 기록 노트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
       <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/ziI7I9R" target="_blank" rel="noopener">🔓 전체 리포트 열기 · 1,900원</a>
-      <a class="cta-sub" href="https://moonbadalab-droid.github.io/jung/shadow.html">🌑 내 그림자 2분 테스트하기</a>
+      <a class="cta-sub" id="btn-back-result" href="https://moonbadalab-droid.github.io/jung/shadow.html">← 내 결과 화면으로 돌아가기</a>
       <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01~02)을 그대로 담은 무료 샘플이에요.</p>
     </section>
   </main>
@@ -956,6 +956,27 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  /* ── '내 결과 화면으로 돌아가기' ──
+     같은 사이트(/jung/ · moonbada-lab)에서 넘어왔으면 바로 뒤로,
+     SNS 등 외부에서 직접 열었으면 기본 href(/jung/shadow.html)로 이동 */
+  var backBtn = document.getElementById('btn-back-result');
+  if (backBtn) {
+    backBtn.addEventListener('click', function (e) {
+      var fromSameSite = false;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          fromSameSite = ref.origin === location.origin &&
+            (ref.pathname.indexOf('/jung/') === 0 || ref.pathname.indexOf('/moonbada-lab') === 0);
+        }
+      } catch (err) { fromSameSite = false; }
+      if (fromSameSite && window.history.length > 1) {
+        e.preventDefault();
+        window.history.back();
+      }
+    });
+  }
 
   /* ── 초기화 ───────────────────────────────── */
   updateProgress();
