@@ -361,21 +361,43 @@
     margin: 0 0 12px;
   }
   .share-card-img:not([src]) { display: none; }
+  /* #btn-report-2(.cta-report)와 동일한 꾸밈 형식 — 색상만 그린 세로 그라데이션 유지 */
   .btn-copy {
-    width: 100%; border: 0; border-radius: 12px;
-    background: linear-gradient(180deg, #3c7d63 0%, #275845 100%); color: #ffffff;
-    font-size: 15.5px; font-weight: 800; line-height: 1.4; padding: 13px 14px;
-    cursor: pointer; transition: transform 0.1s ease;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; padding: 0 12px;
+    border: 1px solid transparent; border-radius: 15px;
+    background: linear-gradient(180deg, #3c7d63 0%, #275845 100%);
+    color: #FFFFFF;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.4; white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition: transform 0.12s ease, filter 0.12s ease;
+    word-break: keep-all;
   }
-  .btn-copy:active { transform: scale(0.99); }
+  .btn-copy { text-align: center; text-decoration: none; box-sizing: border-box; }
+  .btn-copy:active { transform: scale(0.985); }
+  @media (hover: hover) { .btn-copy:hover { filter: brightness(1.05); } }
+  .btn-copy:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
+  /* .cta-sample과 동일한 다크 플랫 보조 버튼 꾸밈 형식 */
   .btn-link-copy {
-    width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px;
-    background: var(--surface); color: var(--ink);
-    font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4;
-    padding: 12px 14px; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; box-sizing: border-box;
+    margin: 9px 0 0; padding: 0 12px;
+    border-radius: 15px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.4; text-align: center; text-decoration: none;
+    cursor: pointer; word-break: keep-all; white-space: nowrap;
+    transition: border-color 0.15s ease, transform 0.12s ease;
   }
-  .btn-link-copy:active { transform: scale(0.99); }
+  .btn-link-copy:active { transform: scale(0.985); }
   @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); border-color: #3A4452; } }
+  .btn-link-copy:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
   .copy-status {
     min-height: 19px; margin: 8px 0 0;
     font-size: 12.5px; font-weight: 700; color: var(--sage);
@@ -440,7 +462,7 @@
   .disclaimer-box b { color: var(--ink); }
   .btn-main { background: var(--sage-fill); color: #ffffff; }
   .btn-copy { background: linear-gradient(180deg, #3c7d63 0%, #275845 100%); color: #FFFFFF; }
-  .btn-main:hover, .btn-copy:hover { filter: brightness(1.08); }
+  .btn-main:hover { filter: brightness(1.08); }
   .progress-bar, .meter-track, .axis-track { background: var(--surface-2); border: 1px solid var(--line); }
   .progress-fill { background: var(--sage-fill); }
   .opt-btn { background: var(--surface); border-color: #354150; color: var(--ink); }
@@ -660,7 +682,7 @@
   .cta-sample:active { transform: scale(0.985); }
   @media (hover: hover) { .cta-sample:hover { border-color: #3A4452; } }
   .cta-sample:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
-  @media (max-width: 340px) { .cta-report, .cta-sample { font-size: 13.5px; letter-spacing: -0.03em; } }
+  @media (max-width: 340px) { .cta-report, .cta-sample, .btn-copy, .btn-link-copy { font-size: 13.5px; letter-spacing: -0.03em; } }
   .trust-line {
     margin: 10px 2px 0;
     font-size: 11.5px; line-height: 1.6; font-weight: 500;
