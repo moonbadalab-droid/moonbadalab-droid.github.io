@@ -1550,6 +1550,39 @@ function legacyCopy(text) {
     }
   }
 
+  // 인앱 브라우저(스레드·인스타·카톡·네이버·라인 등)는 <a download>·navigator.share(files)가 막혀 있어
+  // 결과 카드를 '꾹 눌러 저장'하는 전체 화면 모달로 안내한다.
+  function isInAppBrowser() {
+    try {
+      const ua = navigator.userAgent || "";
+      if (/Instagram|FBAN|FBAV|Threads|Barcelona|KAKAOTALK|NAVER|Line\/|daumapps/i.test(ua)) return true;
+      if (/iPhone|iPad|iPod/i.test(ua) && !/Safari/i.test(ua)) return true;
+      if (/Android/i.test(ua) && /;\s*wv\)/i.test(ua)) return true;
+    } catch (e) { /* 무시 */ }
+    return false;
+  }
+
+  function openCardLongPressModal() {
+    const modal = document.getElementById("card-longpress-modal");
+    if (!modal) return;
+    const img = modal.querySelector(".clp-img");
+    let src = "";
+    try { if (cardState && cardState.canvas) src = cardState.canvas.toDataURL("image/png"); } catch (e) { src = ""; }
+    if (!src && cardState && cardState.url) src = cardState.url;
+    if (img) img.src = src;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCardLongPressModal() {
+    const modal = document.getElementById("card-longpress-modal");
+    if (!modal) return;
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
   async function saveResultCard() {
     const status = document.getElementById("copy-status");
     const btn = document.getElementById("btn-save-card");
@@ -1559,6 +1592,14 @@ function legacyCopy(text) {
     if (!state.blob) {
       status.textContent = "이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요";
       status.classList.add("show");
+      return;
+    }
+    // 인앱 브라우저에서는 공유·다운로드가 막혀 있으니 바로 '꾹 눌러 저장' 모달로 안내
+    if (isInAppBrowser()) {
+      status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
+      status.classList.remove("err");
+      status.classList.add("show");
+      openCardLongPressModal();
       return;
     }
     const file = new File([state.blob], state.fileName, { type: "image/png" });
@@ -1581,6 +1622,7 @@ function legacyCopy(text) {
     }
     if (shared) return;
     try {
+      if (!("download" in document.createElement("a"))) throw new Error("download unsupported");
       const a = document.createElement("a");
       a.href = state.url;
       a.download = state.fileName;
@@ -1596,8 +1638,10 @@ function legacyCopy(text) {
         setTimeout(() => { btn.textContent = "결과 카드 이미지 저장"; }, 2000);
       }
     } catch (e) {
-      status.textContent = "저장이 안 되면 카드를 길게 눌러 이미지를 저장해 주세요";
+      status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
+      status.classList.remove("err");
       status.classList.add("show");
+      openCardLongPressModal();
     }
   }
 
@@ -1627,6 +1671,19 @@ function legacyCopy(text) {
   }
 
   document.getElementById("btn-save-card").addEventListener("click", saveResultCard);
+  // 꾹 눌러 저장 모달 — 닫기 버튼·배경 탭으로 닫기 (모달 DOM 이 스크립트 뒤에 있어 DOMContentLoaded 뒤에 바인딩)
+  (function initCardLongPressModal() {
+    const bind = () => {
+      const modal = document.getElementById("card-longpress-modal");
+      if (!modal || modal.__clpBound) return;
+      modal.__clpBound = true;
+      modal.addEventListener("click", (ev) => {
+        if (ev.target === modal || (ev.target.closest && ev.target.closest(".clp-close"))) closeCardLongPressModal();
+      });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+    else bind();
+  })();
   document.getElementById("btn-copy-link").addEventListener("click", copyTestLink);
   window.__perfectionismLive = {
     SHARE_URL: SHARE_URL, CARD_W: CARD_W, CARD_H: CARD_H,
@@ -1636,5 +1693,44 @@ function legacyCopy(text) {
 
 window.__mgbPerfectionism = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareText };
 </script>
+<!-- 결과 카드 '꾹 눌러 저장' 전체 화면 모달 (스레드·인스타·카톡 등 인앱 브라우저 대응) -->
+<style>
+  #card-longpress-modal {
+    position: fixed; inset: 0; z-index: 99999;
+    display: none; align-items: center; justify-content: center;
+    padding: 18px 16px; box-sizing: border-box;
+    background: rgba(9, 10, 12, 0.92);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  #card-longpress-modal.show { display: flex; }
+  .clp-inner {
+    position: relative; width: 100%; max-width: 420px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center; color: #ffffff;
+  }
+  .clp-close {
+    position: fixed; top: 14px; right: 14px; z-index: 100000;
+    width: 42px; height: 42px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%;
+    background: rgba(18, 20, 24, 0.78); color: #ffffff;
+    font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .clp-img {
+    display: block; width: auto; max-width: 100%; max-height: 60vh;
+    border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    -webkit-touch-callout: default; user-select: none; -webkit-user-select: none;
+  }
+  .clp-title { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: #ffffff; word-break: keep-all; }
+  .clp-sub { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.72); word-break: keep-all; }
+</style>
+<div id="card-longpress-modal" role="dialog" aria-modal="true" aria-labelledby="clp-title" aria-hidden="true">
+  <div class="clp-inner">
+    <button class="clp-close" type="button" aria-label="닫기">✕</button>
+    <img class="clp-img" alt="결과 카드 이미지 — 길게 눌러 저장" decoding="async">
+    <p class="clp-title" id="clp-title">이미지를 꾹 눌러 사진 앱에 저장하세요</p>
+    <p class="clp-sub">우측 상단 ··· → Safari/외부 브라우저로 열면 바로 내려받기도 돼요</p>
+  </div>
+</div>
 </body>
 </html>
