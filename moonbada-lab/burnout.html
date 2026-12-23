@@ -1572,6 +1572,98 @@ function legacyCopy(text) {
   //  (상단 메타 · 대형 타이틀 + 보조 유형명 · 이모지 스탬프 · 포인트 훅 · 사각 태그 3
   //   · 2줄 설명 · 점선 절취선 · 5열 표 / 하단 메타 라인 없음)
   // ══════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════
+  //  결과카드 바깥 배경 프레임 — 유형별 시그니처 컬러 메쉬 그라데이션 (B안 · 2026-12-23 확정)
+  //  유형: heat · leak · numb · low (+ stable)
+  //  티켓 안쪽(순백 #FFFFFF)과 레이아웃·폰트·표·노치는 그대로 두고,
+  //  drawResultCard 맨 처음의 바깥 배경 채움만 유형별 메쉬 그라데이션으로 교체한다.
+  //  (대각선 4색 베이스 + 반대 대각선 메쉬 + 코너 하이라이트 글로우 + 상단 광택)
+  // ══════════════════════════════════════════════════════
+  const CARD_BG_MESH = {
+    heat: {
+      base: ["#8E1414", "#DB3A28", "#F28032", "#3E0A0A"],
+      mesh: ["rgba(200,30,30,0.34)", "rgba(200,30,30,0)", "rgba(255,190,90,0)", "rgba(255,190,90,0.26)"],
+      glowA: ["rgba(255,150,80,0.60)", "rgba(230,80,40,0.22)", "rgba(230,80,40,0)"],
+      glowB: ["rgba(255,80,60,0.42)", "rgba(255,80,60,0)"],
+      sheen: ["rgba(255,238,215,0.26)", "rgba(255,238,215,0)"]
+    },
+    leak: {
+      base: ["#8A5A06", "#E2B220", "#EB8C1E", "#3B2402"],
+      mesh: ["rgba(200,120,10,0.36)", "rgba(200,120,10,0)", "rgba(255,225,130,0)", "rgba(255,225,130,0.28)"],
+      glowA: ["rgba(255,215,100,0.60)", "rgba(230,165,30,0.22)", "rgba(230,165,30,0)"],
+      glowB: ["rgba(255,150,40,0.42)", "rgba(255,150,40,0)"],
+      sheen: ["rgba(255,246,215,0.28)", "rgba(255,246,215,0)"]
+    },
+    numb: {
+      base: ["#0A4E40", "#1B9370", "#2FA88E", "#052A24"],
+      mesh: ["rgba(20,140,100,0.36)", "rgba(20,140,100,0)", "rgba(150,240,210,0)", "rgba(150,240,210,0.24)"],
+      glowA: ["rgba(110,225,190,0.58)", "rgba(40,160,125,0.22)", "rgba(40,160,125,0)"],
+      glowB: ["rgba(40,170,140,0.42)", "rgba(40,170,140,0)"],
+      sheen: ["rgba(225,252,242,0.26)", "rgba(225,252,242,0)"]
+    },
+    low: {
+      base: ["#173F6E", "#3B82BE", "#4E6AD8", "#0B2038"],
+      mesh: ["rgba(60,80,190,0.32)", "rgba(60,80,190,0)", "rgba(160,220,250,0)", "rgba(160,220,250,0.24)"],
+      glowA: ["rgba(130,200,245,0.58)", "rgba(60,140,200,0.22)", "rgba(60,140,200,0)"],
+      glowB: ["rgba(80,140,235,0.42)", "rgba(80,140,235,0)"],
+      sheen: ["rgba(228,244,255,0.26)", "rgba(228,244,255,0)"]
+    },
+    stable: {
+      base: ["#0C4A36", "#228C60", "#4FA884", "#05241A"],
+      mesh: ["rgba(100,200,150,0.34)", "rgba(100,200,150,0)", "rgba(190,245,215,0)", "rgba(190,245,215,0.24)"],
+      glowA: ["rgba(150,235,190,0.58)", "rgba(60,170,120,0.22)", "rgba(60,170,120,0)"],
+      glowB: ["rgba(70,190,150,0.42)", "rgba(70,190,150,0)"],
+      sheen: ["rgba(232,252,240,0.26)", "rgba(232,252,240,0)"]
+    }
+  };
+
+  function drawTicketBgFrame(ctx, W, H, key) {
+    const p = CARD_BG_MESH[key] || CARD_BG_MESH.heat;
+    ctx.save();
+
+    // 대각선 4색 베이스
+    const base = ctx.createLinearGradient(0, 0, W, H);
+    base.addColorStop(0, p.base[0]);
+    base.addColorStop(0.34, p.base[1]);
+    base.addColorStop(0.68, p.base[2]);
+    base.addColorStop(1, p.base[3]);
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, W, H);
+
+    // 반대 대각선 메쉬 레이어 — 좌하단 · 우상단
+    const mesh = ctx.createLinearGradient(0, H, W, 0);
+    mesh.addColorStop(0, p.mesh[0]);
+    mesh.addColorStop(0.4, p.mesh[1]);
+    mesh.addColorStop(0.7, p.mesh[2]);
+    mesh.addColorStop(1, p.mesh[3]);
+    ctx.fillStyle = mesh;
+    ctx.fillRect(0, 0, W, H);
+
+    // 좌상단 — 밝은 하이라이트 글로우
+    let g = ctx.createRadialGradient(W * 0.2, H * 0.08, 0, W * 0.2, H * 0.08, W * 0.6);
+    g.addColorStop(0, p.glowA[0]);
+    g.addColorStop(0.5, p.glowA[1]);
+    g.addColorStop(1, p.glowA[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 우측 중단 — 시그니처 컬러 글로우
+    g = ctx.createRadialGradient(W * 0.92, H * 0.55, 0, W * 0.92, H * 0.55, W * 0.5);
+    g.addColorStop(0, p.glowB[0]);
+    g.addColorStop(1, p.glowB[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 상단 — 살짝 밝은 광택
+    g = ctx.createRadialGradient(W * 0.78, H * 0.02, 0, W * 0.78, H * 0.02, W * 0.46);
+    g.addColorStop(0, p.sheen[0]);
+    g.addColorStop(1, p.sheen[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.restore();
+  }
+
   function drawResultCard(canvas, key) {
     const W = CARD_W, H = CARD_H;
     const ctx = canvas.getContext("2d");
@@ -1595,8 +1687,7 @@ function legacyCopy(text) {
     const dividerY = tbTop - 1;                      // 899
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, W, H);
+    drawTicketBgFrame(ctx, W, H, key);
 
     // 티켓 바탕 (노치까지 파인 연속 외곽)
     cardTicketPath(ctx, dividerY);
