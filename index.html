@@ -372,8 +372,7 @@
   /* ── 만든 사람 미니 바 ──────────────────────────────────── */
   .maker-sec { margin-top: 10px; }
   .maker-in {
-    display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center;
-    column-gap: 11px; row-gap: 4px; padding: 12px 13px; border-radius: 16px;
+    padding: 12px 13px; border-radius: 16px;
     background: linear-gradient(158deg, rgba(24, 31, 46, 0.80) 0%, rgba(14, 19, 30, 0.84) 100%);
     border: 1px solid rgba(255, 255, 255, 0.07);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 30px -24px rgba(0, 0, 0, 0.9);
@@ -381,6 +380,19 @@
   }
   @media (hover: hover) {
     .maker-in:hover { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 26px -14px rgba(124, 140, 255, 0.55); }
+  }
+  .maker-top {
+    display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center;
+    column-gap: 11px; row-gap: 4px;
+  }
+  .maker-intro {
+    margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 11.5px; font-weight: 500; line-height: 1.58; letter-spacing: -0.015em;
+    color: rgba(216, 226, 240, 0.82);
+  }
+  .maker-note {
+    margin-top: 3px; font-size: 10.5px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em;
+    color: rgba(168, 183, 205, 0.64);
   }
   .maker-avatar {
     grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%; padding: 1.5px; flex: none;
@@ -456,13 +468,15 @@
     .store-go svg { width: 15px; height: 15px; }
 
     .maker-sec { margin-top: 12px; }
-    .maker-in { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 18px; }
+    .maker-in { padding: 13px 18px; border-radius: 18px; }
+    .maker-top { display: flex; align-items: center; gap: 12px; }
     .maker-avatar { width: 44px; height: 44px; }
     .maker-name { order: 1; flex: none; }
     .maker-name b { font-size: 15px; }
-    .maker-name i { font-size: 12.5px; }
     .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 12px; overflow: visible; text-overflow: clip; }
     .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 11.5px; }
+    .maker-intro { margin-top: 11px; padding-top: 10px; font-size: 12.5px; }
+    .maker-note { margin-top: 2px; font-size: 11.5px; }
 
     footer { padding: 20px 32px 28px; }
     footer span { font-size: 12px; }
@@ -663,7 +677,7 @@
     <section class="grid" id="test-grid" aria-label="심리 테스트 목록">
 
       <!-- 1호 관계 경계선 -->
-      <a class="card c1" href="/moonbada-lab/boundary.html" data-cat="daily">
+      <a class="card c1" href="/moonbada-lab/" data-cat="daily">
         <div class="c-top">
           <div class="chips"><span class="chip">1호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -690,7 +704,7 @@
       </a>
 
       <!-- 2호 번아웃 배터리 -->
-      <a class="card c2" href="/moonbada-lab/burnout.html" data-cat="daily">
+      <a class="card c2" href="/moonbada-lab/" data-cat="daily">
         <div class="c-top">
           <div class="chips"><span class="chip">2호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -715,7 +729,7 @@
       </a>
 
       <!-- 3호 완벽주의·자기비판 -->
-      <a class="card c3" href="/moonbada-lab/perfectionism.html" data-cat="daily">
+      <a class="card c3" href="/moonbada-lab/" data-cat="daily">
         <div class="c-top">
           <div class="chips"><span class="chip">3호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -741,7 +755,7 @@
       </a>
 
       <!-- 4호 그림자 -->
-      <a class="card c4" href="/jung/shadow.html" data-cat="jung">
+      <a class="card c4" href="/jung/" data-cat="jung">
         <div class="c-top">
           <div class="chips"><span class="chip">4호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -768,7 +782,7 @@
       </a>
 
       <!-- 5호 원형 찾기 -->
-      <a class="card c5" href="/jung/archetype.html" data-cat="jung">
+      <a class="card c5" href="/jung/" data-cat="jung">
         <div class="c-top">
           <div class="chips"><span class="chip">5호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -797,7 +811,7 @@
       </a>
 
       <!-- 6호 개성화 여정 -->
-      <a class="card c6" href="/jung/individuation.html" data-cat="jung">
+      <a class="card c6" href="/jung/" data-cat="jung">
         <div class="c-top">
           <div class="chips"><span class="chip">6호</span></div>
           <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -886,12 +900,16 @@
     <!-- 만든 사람 미니 바 -->
     <section class="maker-sec" id="author" aria-label="만든 사람">
       <div class="wrap">
-        <a class="maker-in" href="https://www.threads.com/@moonbada_lab" target="_blank" rel="noopener" aria-label="만든 사람 문바다 · Threads @moonbada_lab">
-          <span class="maker-avatar"><img src="moonbada-lab/assets/otter-author.png" alt="수달 소장님" width="42" height="42"></span>
-          <span class="maker-name"><b>문바다</b><i>· 상담심리 석사</i></span>
-          <span class="maker-th">@moonbada_lab <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow-ur"/></svg></span>
-          <span class="maker-cred">전문상담교사 2급 · 청소년상담사 2급 · 임상심리사 2급</span>
-        </a>
+        <div class="maker-in">
+          <a class="maker-top" href="https://www.threads.com/@moonbada_lab" target="_blank" rel="noopener" aria-label="만든 사람 문바다 · Threads @moonbada_lab">
+            <span class="maker-avatar"><img src="moonbada-lab/assets/otter-author.png" alt="수달 소장님" width="42" height="42"></span>
+            <span class="maker-name"><b>문바다</b></span>
+            <span class="maker-th">@moonbada_lab <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow-ur"/></svg></span>
+            <span class="maker-cred">전문상담교사 2급 · 청소년상담사 2급 · 임상심리사 2급</span>
+          </a>
+          <p class="maker-intro">일상의 마음을 조금 더 가볍게 이해할 수 있도록 직접 설계한 자기 탐구 테스트예요.</p>
+          <p class="maker-note">의학적 진단·치료를 대신하는 검사는 아니며, 나를 알아가는 참고 도구로 활용해 주세요.</p>
+        </div>
       </div>
     </section>
 
