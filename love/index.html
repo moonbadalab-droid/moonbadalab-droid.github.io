@@ -79,7 +79,6 @@
 
   /* ── 히어로 ─────────────────────────────── */
   .hero { padding: 14px 4px 0; text-align: center; }
-  .hero-divider { width: 76%; height: 1px; margin: 10px auto 22px; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 6px;
     height: 30px; padding: 0 12px; border-radius: 999px;
@@ -168,7 +167,6 @@
   .spark.s2 { right: 28px; top: 152px; width: 9px; height: 9px; color: #7E56BC; opacity: .85;
     filter: drop-shadow(0 0 5px rgba(126,86,188,.45)); }
 
-  .hero-divider { background: linear-gradient(90deg, transparent 0%, rgba(190,88,124,.32) 18%, rgba(190,88,124,.56) 50%, rgba(190,88,124,.32) 82%, transparent 100%); }
   .eyebrow { background: rgba(255,255,255,.88); border: 1px solid rgba(204,106,140,.42); color: #A93668;
     box-shadow: 0 8px 16px -12px rgba(150,50,90,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .eyebrow svg { color: #D9497C; filter: drop-shadow(0 0 5px rgba(217,73,124,.45)); }
@@ -184,21 +182,23 @@
     box-shadow: 0 24px 40px -22px rgba(116,40,76,.48), 0 6px 16px -10px rgba(126,50,86,.26),
       0 0 0 1px rgba(196,120,150,.16), inset 0 1px 0 rgba(255,255,255,1);
   }
-  .chip { background: linear-gradient(180deg, #FFAFCD 0%, #FF8FB8 100%); color: #FFFFFF; border: 0;
-    box-shadow: 0 6px 12px -8px rgba(190,60,110,.60), inset 0 1px 0 rgba(255,255,255,.45); }
+  .chip { background: linear-gradient(180deg, #8B6BA8 0%, #624680 100%); color: #FFFFFF; border: 0;
+    box-shadow: 0 6px 12px -8px rgba(98,70,128,.50), inset 0 1px 0 rgba(255,255,255,.45); }
   .chip.chip-7 { background: linear-gradient(180deg, #5CA69A 0%, #3B7C73 100%);
     box-shadow: 0 6px 12px -8px rgba(59,124,115,.50), inset 0 1px 0 rgba(255,255,255,.45); }
-  .chip.chip-8 { background: linear-gradient(180deg, #E28AA9 0%, #C46083 100%);
-    box-shadow: 0 6px 12px -8px rgba(196,96,131,.48), inset 0 1px 0 rgba(255,255,255,.45); }
+  .chip.chip-8 { background: linear-gradient(180deg, #F279A6 0%, #D64B80 100%);
+    box-shadow: 0 6px 12px -8px rgba(214,75,128,.48), inset 0 1px 0 rgba(255,255,255,.45); }
+  .chip.chip-9 { background: linear-gradient(180deg, #8B6BA8 0%, #624680 100%);
+    box-shadow: 0 6px 12px -8px rgba(98,70,128,.50), inset 0 1px 0 rgba(255,255,255,.45); }
   .ico { filter: saturate(.92) drop-shadow(0 2px 4px rgba(150,70,100,.20)); opacity: .92; }
   .c-title { color: #23141C; }
   .c-desc { color: #3A2630; }
   .c-foot { border-top: 1px solid rgba(200,112,146,.30); }
   .c-meta { color: #5A434E; }
 
-  .card-cta { color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 14px 26px -14px var(--cta-sh, rgba(196,96,131,.32)); }
+  .card-cta { color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 14px 26px -14px var(--cta-sh, rgba(214,75,128,.34)); }
   .cta-7 { background: linear-gradient(180deg, #5CA69A 0%, #3B7C73 100%); --cta-sh: rgba(59,124,115,.38); }
-  .cta-8 { background: linear-gradient(180deg, #E28AA9 0%, #C46083 100%); --cta-sh: rgba(196,96,131,.32); }
+  .cta-8 { background: linear-gradient(180deg, #F279A6 0%, #D64B80 100%); --cta-sh: rgba(214,75,128,.34); }
   .cta-9 { background: linear-gradient(180deg, #8B6BA8 0%, #624680 100%); --cta-sh: rgba(98,70,128,.38); }
 
   .more { background: rgba(255,255,255,.88); border: 1px solid rgba(196,96,132,.48); color: #A93668;
@@ -238,7 +238,6 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-divider" aria-hidden="true"></div>
     <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg><span>연애 심리 3부작 · 7~9호</span></p>
     <h1>사랑할 때 드러나는<br><em>내 마음의 패턴</em></h1>
     <p class="lead">솔로도, 연애 중도 — 가까워지고, 사랑하고, 싸우는 순간의 나를 읽어요.</p>
@@ -282,7 +281,7 @@
 
     <article class="card c9">
       <div class="c-top">
-        <span class="chip">9호</span>
+        <span class="chip chip-9">9호</span>
         <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <defs><linearGradient id="ig9" x1="9" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#6E4F8C"/><stop offset="1" stop-color="#4B3363"/></linearGradient></defs>
