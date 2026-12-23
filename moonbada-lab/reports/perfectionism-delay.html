@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#ECF2F0">
 <meta name="robots" content="noindex, nofollow">
 <title>⏳ 미루기형 · 3호 완벽주의 · 자기비판 심층 리포트 | 마음경계 연구소</title>
 <meta name="description" content="3호 완벽주의 · 자기비판 심층 리포트 — ⏳ 미루기형 (실패 회피 · 완벽한 초안). 못 해낼까 봐 두려워서, 출발선 앞에서 멈춰 선 사람의 패턴과 이유, 오늘 바로 쓰는 미니 처방, 체크리스트, 한 줄 기록 노트까지.">
@@ -59,7 +59,7 @@
   }
   /* ══════════════════════════════════════════════════
      허브·테스트 3종과 동일한 배경 (2026-12-23) —
-     바탕 #ECF2F0 + 세이지&틸 오로라 글로우 4겹 (B-light 대비 1.5배) + 상단 화이트 페이드
+     바탕 #ECF2F0 + 세이지&틸 오로라 글로우 4겹 (B-light 대비 1.5배) · 상단 화이트 페이드 없음 (y=0부터 오로라 노출)
      ══════════════════════════════════════════════════ */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
@@ -70,22 +70,7 @@
       radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.125), rgba(42, 158, 150, 0) 70%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
   }
-  /* 상단 화이트 페이드 [문서 기준 absolute]: 리포트 상단 히어로 하단까지 완전 순백(#FFFFFF),
-     그 아래부터 --fade-len(240px) 구간에 걸쳐 세이지&틸 오로라가 사르르 드러남.
-     --fade-start 는 히어로 하단 실측값으로 JS가 보정함 — 600px는 390px 폭 기본값 */
-  :root { --fade-start: 600px; --fade-len: 240px; }
-  body::after {
-    content: ""; position: absolute; top: 0; left: 0; right: 0;
-    height: calc(var(--fade-start) + var(--fade-len));
-    pointer-events: none; z-index: 0;
-    background: linear-gradient(180deg,
-      #FFFFFF 0,
-      #FFFFFF var(--fade-start),
-      rgba(255, 255, 255, 0.86) calc(var(--fade-start) + var(--fade-len) * 0.25),
-      rgba(255, 255, 255, 0.62) calc(var(--fade-start) + var(--fade-len) * 0.50),
-      rgba(255, 255, 255, 0.32) calc(var(--fade-start) + var(--fade-len) * 0.75),
-      rgba(255, 255, 255, 0) calc(var(--fade-start) + var(--fade-len)));
-  }
+  /* 상단 화이트 페이드 없음 (2026-12-23) — y=0부터 세이지·틸 오로라가 그대로 보임 */
   .serif { font-family: var(--serif); letter-spacing: -0.02em; }
   p { margin: 0; }
   button { font-family: var(--sans); }
@@ -243,8 +228,15 @@
 
   .wrap { max-width: 430px; margin: 0 auto; padding: 0 18px; }
 
-  /* 히어로 */
-  .hero { padding: 28px 2px 6px; }
+  /* 히어로 — 둥근 순백 카드 박스 (2026-12-23): 폭·둥글기(20px)·좌우 여백(20px)을 목차·CH 카드와 일치 */
+  .hero {
+    margin: 10px 0 0;
+    padding: 20px 20px 18px;
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(20, 58, 52, 0.06);
+  }
   .hero-badge {
     display: inline-block; margin: 0 0 16px;
     padding: 5px 11px; border-radius: 999px;
@@ -1165,33 +1157,6 @@
     setTimeout(function () { pwInput.focus({ preventScroll: true }); }, 250);
   }
 })();
-</script>
-<script>
-  /* 상단 화이트 페이드 시작점: 리포트 상단(히어로) 하단 실측값에 맞춰 문서 기준으로 내림 */
-  (function () {
-    var report = document.getElementById("report");
-    var hero = document.querySelector(".hero");
-    var lockCard = document.querySelector(".lock-card");
-    if (!hero) return;
-    function syncFade() {
-      var el = (report && report.hidden) ? lockCard : hero;
-      if (!el || !el.offsetParent) return;
-      var y = Math.round(el.getBoundingClientRect().bottom + window.scrollY);
-      var maxY = document.documentElement.scrollHeight - 240;
-      if (maxY > 0 && y > maxY) y = maxY; /* 잠금 화면에서 불필요한 스크롤이 생기지 않도록 */
-      if (y > 0) document.documentElement.style.setProperty("--fade-start", y + "px");
-    }
-    syncFade();
-    window.addEventListener("resize", syncFade);
-    window.addEventListener("load", syncFade);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncFade);
-    if (report && window.MutationObserver) {
-      new MutationObserver(function () {
-        requestAnimationFrame(syncFade);
-        setTimeout(syncFade, 600); /* .report.ready 전환(0.5s) 후 transform 해제 반영 */
-      }).observe(report, { attributes: true, attributeFilter: ["hidden"] });
-    }
-  })();
 </script>
 </body>
 </html>
