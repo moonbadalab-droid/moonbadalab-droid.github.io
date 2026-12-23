@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8f5ee">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <title>🔥 과열형 · 2호 번아웃 · 내 마음 배터리 심층 리포트 | 마음경계 연구소</title>
 <meta name="description" content="2호 번아웃 · 내 마음 배터리 심층 리포트 — 🔥 과열형 (과각성 · 휴식 죄책감). 쉬는 순간에도 “뒤처지면 어쩌지”가 먼저 켜져, 충전을 스스로 가로막는 사람의 패턴과 이유, 오늘 바로 쓰는 미니 처방, 체크리스트, 한 줄 기록 노트까지.">
@@ -20,7 +20,7 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f8f5ee;
+    --bg: #EEF3F1;
     --card: #ffffff;
     --card-2: #fffdf9;
     --card-inset: #fbf8f2;
@@ -57,13 +57,34 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+  /* ══════════════════════════════════════════════════
+     허브·테스트 3종과 동일한 배경 (2026-12-23) —
+     바탕 #EEF3F1 + B-light 오로라 글로우 4겹 + 상단 화이트 페이드
+     ══════════════════════════════════════════════════ */
   body::before {
-    content: "";
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-      radial-gradient(70% 38% at 50% -8%, rgba(var(--accent-rgb), 0.13), transparent 64%),
-      radial-gradient(52% 30% at 100% 12%, rgba(var(--accent-rgb), 0.06), transparent 70%),
-      radial-gradient(60% 36% at 0% 84%, rgba(31, 111, 84, 0.04), transparent 72%);
+      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.15), rgba(30, 128, 116, 0) 66%),
+      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.13), rgba(136, 148, 226, 0) 68%),
+      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.14), rgba(226, 174, 82, 0) 68%),
+      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.08), rgba(42, 158, 150, 0) 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+  }
+  /* 상단 화이트 페이드 [문서 기준 absolute]: 리포트 상단 히어로 하단까지 완전 순백(#FFFFFF),
+     그 아래부터 --fade-len(240px) 구간에 걸쳐 B-light 오로라가 사르르 드러남.
+     --fade-start 는 히어로 하단 실측값으로 JS가 보정함 — 600px는 390px 폭 기본값 */
+  :root { --fade-start: 600px; --fade-len: 240px; }
+  body::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: calc(var(--fade-start) + var(--fade-len));
+    pointer-events: none; z-index: 0;
+    background: linear-gradient(180deg,
+      #FFFFFF 0,
+      #FFFFFF var(--fade-start),
+      rgba(255, 255, 255, 0.86) calc(var(--fade-start) + var(--fade-len) * 0.25),
+      rgba(255, 255, 255, 0.62) calc(var(--fade-start) + var(--fade-len) * 0.50),
+      rgba(255, 255, 255, 0.32) calc(var(--fade-start) + var(--fade-len) * 0.75),
+      rgba(255, 255, 255, 0) calc(var(--fade-start) + var(--fade-len)));
   }
   .serif { font-family: var(--serif); letter-spacing: -0.02em; }
   p { margin: 0; }
@@ -145,9 +166,9 @@
   .lock-error.show { opacity: 1; visibility: visible; transform: none; }
   .lock-btn {
     margin-top: 6px; width: 100%; height: 54px;
-    border: 0; border-radius: 14px; cursor: pointer;
-    background: var(--accent);
-    color: #ffffff; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em;
+    border: 0; border-radius: 15px; cursor: pointer;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
     box-shadow: 0 12px 26px rgba(var(--accent-rgb), 0.22);
     transition: transform 0.12s ease, filter 0.2s ease;
   }
@@ -189,7 +210,7 @@
 
   .topbar {
     position: sticky; top: 0; z-index: 90;
-    background: rgba(248, 245, 238, 0.92);
+    background: rgba(255, 255, 255, 0.92);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line-soft);
@@ -1148,6 +1169,33 @@
     setTimeout(function () { pwInput.focus({ preventScroll: true }); }, 250);
   }
 })();
+</script>
+<script>
+  /* 상단 화이트 페이드 시작점: 리포트 상단(히어로) 하단 실측값에 맞춰 문서 기준으로 내림 */
+  (function () {
+    var report = document.getElementById("report");
+    var hero = document.querySelector(".hero");
+    var lockCard = document.querySelector(".lock-card");
+    if (!hero) return;
+    function syncFade() {
+      var el = (report && report.hidden) ? lockCard : hero;
+      if (!el || !el.offsetParent) return;
+      var y = Math.round(el.getBoundingClientRect().bottom + window.scrollY);
+      var maxY = document.documentElement.scrollHeight - 240;
+      if (maxY > 0 && y > maxY) y = maxY; /* 잠금 화면에서 불필요한 스크롤이 생기지 않도록 */
+      if (y > 0) document.documentElement.style.setProperty("--fade-start", y + "px");
+    }
+    syncFade();
+    window.addEventListener("resize", syncFade);
+    window.addEventListener("load", syncFade);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncFade);
+    if (report && window.MutationObserver) {
+      new MutationObserver(function () {
+        requestAnimationFrame(syncFade);
+        setTimeout(syncFade, 600); /* .report.ready 전환(0.5s) 후 transform 해제 반영 */
+      }).observe(report, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  })();
 </script>
 </body>
 </html>
