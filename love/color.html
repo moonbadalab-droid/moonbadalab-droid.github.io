@@ -6,7 +6,7 @@
 <title>8호 사랑의 색채 테스트 · 마음경계 연구소</title>
 <meta name="description" content="나는 어떤 색으로 사랑하는 사람일까요? 12문항 2분이면 내 사랑의 색(에로스·루두스·스토르게·프라그마·마니아·아가페)을 알 수 있어요.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFF5F8">
+<meta name="theme-color" content="#EEDEE5">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
@@ -38,16 +38,16 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #FFF5F8;
-    --ink: #3E2430;
-    --body: #6A4A57;
-    --muted: #8E6375;
-    --faint: #A37E90;
-    --line: rgba(255,150,186,.28);
-    --line-soft: rgba(255,150,186,.18);
-    --glass-border: rgba(255,255,255,.95);
-    --card-bg: radial-gradient(140px 120px at 100% 0%, rgba(255,196,220,.42) 0%, rgba(255,196,220,0) 70%), linear-gradient(160deg, rgba(255,255,255,.90) 0%, rgba(255,250,252,.74) 100%);
-    --card-shadow: 0 18px 36px -24px rgba(255,118,164,.45), 0 0 0 1px rgba(255,170,198,.20), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -18px 30px -22px rgba(255,190,214,.35);
+    --bg: #EEDEE5;
+    --ink: #23141C;
+    --body: #3A2630;
+    --muted: #5A434E;
+    --faint: #5A434E;
+    --line: rgba(196,112,146,.30);
+    --line-soft: rgba(196,112,146,.18);
+    --glass-border: rgba(255,255,255,.96);
+    --card-bg: linear-gradient(170deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 100%);
+    --card-shadow: 0 24px 40px -22px rgba(116,40,76,.48), 0 6px 16px -10px rgba(126,50,86,.26), 0 0 0 1px rgba(196,120,150,.16), inset 0 1px 0 rgba(255,255,255,1);
     --sig1: #BE3455;
     --sig2: #881D3A;
     --sig-ink: #881D3A;
@@ -63,7 +63,7 @@
     color: var(--body);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     font-size: 17px; line-height: 1.55;
-    background: linear-gradient(180deg, #FFF9FB 0%, #FFF5F8 48%, #FFF0F5 100%);
+    background: linear-gradient(180deg, #F1E3E9 0%, #EEDEE5 48%, #E7D5DD 100%);
     background-attachment: fixed;
     word-break: keep-all; overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased; overflow-x: hidden;
@@ -71,11 +71,11 @@
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-      radial-gradient(380px 420px at -8% -4%, rgba(255,178,206,.62), rgba(255,178,206,0) 68%),
-      radial-gradient(420px 450px at 108% 2%, rgba(255,208,190,.58), rgba(255,208,190,0) 68%),
-      radial-gradient(340px 360px at 106% 42%, rgba(224,196,255,.50), rgba(224,196,255,0) 70%),
-      radial-gradient(380px 440px at -10% 62%, rgba(255,190,214,.45), rgba(255,190,214,0) 70%),
-      radial-gradient(300px 300px at 42% 28%, rgba(255,255,255,.72), rgba(255,255,255,0) 70%);
+      radial-gradient(380px 420px at -8% -4%, rgba(218,128,158,.36), rgba(218,128,158,0) 68%),
+      radial-gradient(420px 450px at 108% 2%, rgba(232,168,146,.26), rgba(232,168,146,0) 68%),
+      radial-gradient(340px 360px at 106% 42%, rgba(166,130,192,.30), rgba(166,130,192,0) 70%),
+      radial-gradient(380px 440px at -10% 62%, rgba(218,128,158,.29), rgba(218,128,158,0) 70%),
+      radial-gradient(300px 300px at 42% 28%, rgba(255,246,249,.45), rgba(255,246,249,0) 70%);
     filter: blur(26px);
   }
   .wrap {
@@ -85,8 +85,10 @@
     display: flex; flex-direction: column;
   }
   .hidden { display: none !important; }
-  ::selection { background: rgba(233,120,160,.26); }
+  ::selection { background: rgba(196,96,132,.28); }
   :focus-visible { outline: 2px solid var(--sig-ink); outline-offset: 2px; border-radius: 8px; }
+  /* 장식·유형 이모지 — 채도를 낮춰 차분한 더스티 톤으로 */
+  .em { display: inline-block; filter: saturate(.68); opacity: .88; font-style: normal; }
 
   /* 상단 */
   .top-nav { margin-bottom: 10px; }
@@ -208,9 +210,10 @@
     width: 74px; height: 74px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 40px; margin-bottom: 12px;
-    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.96), rgba(255,214,228,.85) 70%, rgba(255,186,212,.62));
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.98), rgba(242,224,232,.88) 70%, rgba(224,190,208,.62));
     border: 1.5px solid #fff;
     box-shadow: 0 10px 22px -14px var(--sig-shadow), inset 0 1px 0 #fff;
+    filter: saturate(.68); opacity: .9;
   }
   .signal-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
   .signal-chips span {
@@ -228,18 +231,18 @@
     border-radius: 18px; padding: 15px 16px; margin: 14px 0 18px;
   }
   .meter-top { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
-  .meter-track { height: 11px; background: rgba(255,236,242,.9); border: 1px solid var(--line-soft); border-radius: 999px; overflow: hidden; }
+  .meter-track { height: 11px; background: rgba(242,226,233,.95); border: 1px solid var(--line-soft); border-radius: 999px; overflow: hidden; }
   .meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sig1), var(--sig2)); transition: width .4s ease; }
   .meter-sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 7px; }
   .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 16px; }
   .axis-row { font-size: 14px; }
   .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 700; color: var(--ink); }
   .axis-head span:last-child { color: var(--muted); font-weight: 600; font-size: 13px; }
-  .axis-track { height: 8px; background: rgba(255,236,242,.9); border-radius: 999px; overflow: hidden; }
+  .axis-track { height: 8px; background: rgba(242,226,233,.95); border-radius: 999px; overflow: hidden; }
   .axis-fill { height: 100%; border-radius: 999px; }
   .desc-text { margin: 0 0 16px; font-size: 16.5px; line-height: 1.72; color: var(--body); word-break: keep-all; }
   .rx-box {
-    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,244,248,.8));
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(246,236,241,.86));
     border: 1px solid var(--line); border-left: 4px solid var(--sig2);
     border-radius: 16px; padding: 15px 16px; margin-bottom: 16px;
     font-size: 16px; line-height: 1.68; color: var(--ink); word-break: keep-all;
@@ -303,7 +306,7 @@
   .lite-cta { margin-top: 4px; border: 0; background: linear-gradient(180deg, var(--sig1) 0%, var(--sig2) 100%); color: #fff; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 6px 14px var(--sig-shadow), inset 0 1px 0 rgba(255,255,255,.28); }
   .lite-cta:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .lite-cta:hover { filter: brightness(1.05); } }
-  .cta-sample { border: 1px solid #F0D0DD; background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+  .cta-sample { border: 1px solid rgba(196,112,146,.36); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
   .cta-sample:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .cta-sample:hover { filter: brightness(1.02); } }
   .cta-note { margin: 2px 0 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
@@ -320,7 +323,7 @@
   .share-btn { border: 0; background: linear-gradient(180deg, var(--sig1) 0%, var(--sig2) 100%); color: #fff; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 6px 14px var(--sig-shadow), inset 0 1px 0 rgba(255,255,255,.28); }
   .share-btn:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .share-btn:hover { filter: brightness(1.05); } }
-  .share-link-btn { border: 1px solid #F0D0DD; background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+  .share-link-btn { border: 1px solid rgba(196,112,146,.36); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
   .share-link-btn:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .share-link-btn:hover { filter: brightness(1.02); } }
   .share-toast { display: none; margin: 0; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--sig-ink); }
@@ -347,7 +350,7 @@
   .retry-link {
     appearance: none; background: none; border: 0; padding: 4px 8px;
     font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: -.01em;
-    color: #7A5A68; text-decoration: none; cursor: pointer;
+    color: #5A434E; text-decoration: none; cursor: pointer;
     transition: color .15s ease, opacity .15s ease;
   }
   .retry-link:active { opacity: .55; }
@@ -375,8 +378,8 @@
   .aux a {
     display: inline-flex; align-items: center; justify-content: center;
     height: 38px; padding: 0 16px; border-radius: 999px;
-    background: rgba(255,255,255,.78); border: 1px solid rgba(255,140,180,.42);
-    color: #D45081; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
+    background: rgba(255,255,255,.88); border: 1px solid rgba(196,96,132,.48);
+    color: #A93668; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
     line-height: 1.4; white-space: nowrap; text-decoration: none;
     transition: filter .15s ease;
   }
@@ -435,7 +438,7 @@
   </nav>
 
   <div class="brand">
-    <span class="brand-pill"><span class="dot"></span> 🦦 마음경계 연구소 · 8호</span>
+    <span class="brand-pill"><span class="dot"></span> <span class="em">🦦</span> 마음경계 연구소 · 8호</span>
     <span class="sub">저자 문바다</span>
   </div>
 
@@ -493,7 +496,7 @@
     <p class="desc-text" id="r-desc"></p>
 
     <div class="rx-box">
-      <b>🦦 수달 소장님의 다정한 처방</b>
+      <b><span class="em">🦦</span> 수달 소장님의 다정한 처방</b>
       <span id="r-rx"></span>
     </div>
 
@@ -503,17 +506,17 @@
     <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
 
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
-      <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
+      <p class="cta-box-head"><span class="em">🔒</span> 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
       <button class="lite-cta" id="lite-cta" type="button">웹 리포트 열기 · 1,500원 · 6챕터</button>
       <button class="cta-sample" id="btn-sample" type="button">웹 리포트 예시 보기</button>
       <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
 
     <div class="share-box" id="share-card" aria-label="내 결과 카드">
-      <span class="share-kicker">📸 내 결과 카드</span>
+      <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
       <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
       <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
-      <button class="share-link-btn" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
+      <button class="share-link-btn" id="btn-copy-link" type="button"><span class="em">🔗</span> 테스트 링크 복사</button>
       <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
     </div>
 
@@ -745,8 +748,10 @@ function showResult() {
   } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
 
   // ① 배지 · 제목 · 리드 · 신호 칩
-  $("r-icon").textContent = t.icon || "🕊️";
-  $("r-badge").textContent = t.badge || `${t.icon} ${t.name}${t.sub ? " · " + t.sub : ""}`;
+  const rIcon = t.icon || "🕊️";
+  $("r-icon").textContent = rIcon;
+  const rBadgeRest = t.badge ? t.badge.replace(rIcon, "").trim() : `${t.name}${t.sub ? " · " + t.sub : ""}`;
+  $("r-badge").innerHTML = `<span class="em">${rIcon}</span> ${rBadgeRest}`;
   $("r-title").textContent = `${CFG.titleVerb} 「${t.name}」`;
   $("r-lead").textContent = t.lead;
   $("r-signals").innerHTML = (t.signals || []).map(s => `<span>${s}</span>`).join("");
@@ -819,7 +824,7 @@ function showResult() {
   // ⑩ 전체 유형 미니카드
   $("all-types-list").innerHTML = ORDER.map(k => {
     const tt = TYPES[k];
-    return `<div class="mini-type-card"><strong>${tt.icon} ${tt.name}${tt.sub ? " · " + tt.sub : ""}</strong><div class="mini-type-sub">${tt.lead}</div></div>`;
+    return `<div class="mini-type-card"><strong><span class="em">${tt.icon}</span> ${tt.name}${tt.sub ? " · " + tt.sub : ""}</strong><div class="mini-type-sub">${tt.lead}</div></div>`;
   }).join("");
 
   show("view-result");
@@ -836,7 +841,7 @@ function renderLockZone(key) {
       <header class="lb-head">
         <div class="lb-headrow">
           <p class="lb-kicker"><i></i>CHAPTER ${ch.no}</p>
-          <span class="lb-lockchip">🔒 잠김</span>
+          <span class="lb-lockchip"><span class="em">🔒</span> 잠김</span>
         </div>
         <h2 class="lb-title">${ch.title}</h2>
       </header>
@@ -1464,8 +1469,8 @@ async function copyTestLink() {
     status.classList.remove("err");
     status.classList.add("show");
     if (btn) {
-      btn.textContent = "🔗 링크 복사됨 ✓";
-      setTimeout(() => { btn.textContent = "🔗 테스트 링크 복사"; }, 1800);
+      btn.innerHTML = '<span class="em">🔗</span> 링크 복사됨 ✓';
+      setTimeout(() => { btn.innerHTML = '<span class="em">🔗</span> 테스트 링크 복사'; }, 1800);
     }
   } else {
     status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;
