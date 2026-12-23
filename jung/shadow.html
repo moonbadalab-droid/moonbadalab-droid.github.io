@@ -370,12 +370,12 @@
   .btn-copy:active { transform: scale(0.99); }
   .btn-link-copy {
     width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px;
-    background: transparent; color: var(--muted);
+    background: var(--surface); color: var(--ink);
     font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4;
-    padding: 12px 14px; cursor: pointer; transition: transform 0.1s ease;
+    padding: 12px 14px; cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease;
   }
   .btn-link-copy:active { transform: scale(0.99); }
-  @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); border-color: var(--sage-line); } }
+  @media (hover: hover) { .btn-link-copy:hover { color: var(--ink); border-color: #3A4452; } }
   .copy-status {
     min-height: 19px; margin: 8px 0 0;
     font-size: 12.5px; font-weight: 700; color: var(--sage);
