@@ -561,7 +561,7 @@
   .row-2 { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
 
   /* ── 블러 잠금 챕터 01~05 — 순백·1px 테두리·24px 라운드 ── */
-  .lock-zone { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+  .lock-zone { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
   .lock-zone.hidden { display: none !important; }
   .lb-chapter {
     background: var(--surface);
@@ -1288,6 +1288,14 @@ function legacyCopy(text) {
   const CARD_ZERO = {heat: 0, leak: 0, numb: 0, low: 0};
   const CARD_TYPE_NAMES = {heat: "과열형", leak: "누전형", numb: "무감각형", low: "저전력형"};
   const CARD_CHIPS = {heat: ["과각성", "잠들기 전 반추", "휴식 죄책감"], leak: ["관계 감정노동", "눈치 보기", "거절 못 함"], numb: ["감정 차단", "무덤덤", "성취감 저하"], low: ["정서적 소진", "겉모습은 멀쩡", "퇴근 후 방전"], stable: ["충전 양호", "균형", "회복"]};
+  // 키워드 칩 아래 · 막대 그래프 위에 넣는 2줄 짧은 핵심 설명
+  const CARD_TYPE_DESCS = {
+    heat: ["몸은 누웠는데 머릿속 알람이 계속 울리는 타입.", "쉬는 중에도 '뒤처지면 어쩌지'가 회복을 막아요."],
+    leak: ["일보다 남의 기분을 챙기느라 배터리가 새는 타입.", "거절 못 한 부탁과 눈치 보기에 다 소모돼요."],
+    numb: ["더 다치지 않으려고 마음 스위치를 내린 타입.", "짜증도 기대도 잘 안 올라오는 보호막 상태예요."],
+    low: ["해야 할 일은 해내지만 끝나면 방전되는 타입.", "씻고 밥 먹는 기본 에너지마저 뚝 끊겨요."],
+    stable: ["지금은 번아웃 신호가 거의 보이지 않아요.", "에너지가 안정적으로 유지되고 있는 상태예요."]
+  };
   let cardState = null;
 
   function cardRgba(hex, a) {
@@ -1340,13 +1348,13 @@ function legacyCopy(text) {
       return {
         key: "stable", icon: "🔋", title: `「${STABLE.name}」`,
         tag: "지금은 에너지가 안정적으로 유지되고 있어요",
-        chips: CARD_CHIPS.stable, color: "#1f6f54"
+        chips: CARD_CHIPS.stable, desc: CARD_TYPE_DESCS.stable, color: "#1f6f54"
       };
     }
     const t = TYPES[key];
     return {
       key: key, icon: CARD_TYPE_ICONS[key], title: `「${t.name}」`, tag: CARD_TYPE_TAGS[key],
-      chips: CARD_CHIPS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
+      chips: CARD_CHIPS[key] || [], desc: CARD_TYPE_DESCS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
     };
   }
 
@@ -1442,13 +1450,27 @@ function legacyCopy(text) {
     });
     ctx.textBaseline = "alphabetic";
 
+    // ⑥-2 짧은 핵심 설명 (키워드 칩 아래 · 막대 그래프 위)
+    const descLines = info.desc || [];
+    let descBottom = chipsCy + chipH / 2;
+    if (descLines.length) {
+      const descSize = 31, descLH = 46;
+      const descFirstBaseline = chipsCy + chipH / 2 + 36 + descSize;
+      ctx.textAlign = "center";
+      ctx.font = `500 ${descSize}px ${CARD_FONT_UI}`;
+      ctx.fillStyle = "#3f3f46";
+      descLines.forEach((ln, i) => ctx.fillText(ln, 540, descFirstBaseline + i * descLH));
+      descBottom = descFirstBaseline + (descLines.length - 1) * descLH + 10;
+    }
+
     // ⑦ 4가지 배터리 유형 강도 (하단 URL·중복 푸터 없음)
     const counts = lastScores || CARD_ZERO;
     const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     const total = QUESTIONS.length;
-    const ROW_STEP = 106;
-    let rowsTop = 870;
+    const ROW_STEP = 82;
+    let rowsTop = 950;
     if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+    if (descBottom + 48 > rowsTop) rowsTop = descBottom + 48;
     ctx.textAlign = "left";
     ctx.font = `600 26px ${CARD_FONT_UI}`;
     ctx.fillStyle = "#6b6b73";
@@ -1482,7 +1504,8 @@ function legacyCopy(text) {
     return {
       key: key, title: info.title, caption: CARD_CAPTION,
       titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
-      chips: info.chips, chipsCy: chipsCy, rowsTop: rowsTop, rowStep: ROW_STEP
+      chips: info.chips, chipsCy: chipsCy, desc: descLines, descBottom: descBottom,
+      rowsTop: rowsTop, rowStep: ROW_STEP
     };
   }
 
@@ -1525,7 +1548,8 @@ function legacyCopy(text) {
         document.fonts.load("800 92px Hahmlet", info.title + "과열형누전형무감각형저전력형"),
         document.fonts.load("600 40px Pretendard", info.tag),
         document.fonts.load("700 32px Pretendard", "4가지 배터리 유형 강도 " + info.chips.join(" ")),
-        document.fonts.load("600 26px Pretendard", "4가지 배터리 유형 강도")
+        document.fonts.load("600 26px Pretendard", "4가지 배터리 유형 강도"),
+        document.fonts.load("500 31px Pretendard", (info.desc || []).join(" "))
       ];
       Promise.all(loads.map(p => p.catch(() => null)))
         .then(() => (document.fonts.ready ? document.fonts.ready : null))

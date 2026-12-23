@@ -555,7 +555,7 @@
   .row-2 { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
 
   /* ── 블러 잠금 챕터 01~05 — 순백·1px 테두리·24px 라운드 ── */
-  .lock-zone { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+  .lock-zone { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
   .lock-zone.hidden { display: none !important; }
   .lb-chapter {
     background: var(--surface);
@@ -1278,6 +1278,14 @@ function legacyCopy(text) {
   const CARD_ZERO = {director: 0, eyes: 0, delay: 0, blame: 0};
   const CARD_TYPE_NAMES = {director: "감독관형", eyes: "눈치형", delay: "미루기형", blame: "자책형"};
   const CARD_CHIPS = {director: ["자기지향 기준", "통과 도장 없음", "결과물 채점"], eyes: ["사회부과 기준", "시선 계산", "선제 완벽"], delay: ["실패 회피", "조건 대기", "완벽한 초안"], blame: ["자기비판", "반추", "한 장면 줌인"], stable: ["자기친절", "균형", "유연"]};
+  // 키워드 칩 아래 · 막대 그래프 위에 넣는 2줄 짧은 핵심 설명
+  const CARD_TYPE_DESCS = {
+    director: ["90점을 받아도 남은 10점만 보이는 타입.", "성실하고 책임감이 강하지만, 스스로에게는 늘 엄격해요."],
+    eyes: ["남 눈에 어떻게 보일지를 먼저 계산하는 타입.", "칭찬을 받아도 다음 기대가 먼저 떠올라요."],
+    delay: ["시작하기 전에 완벽한 준비를 기다리는 타입.", "게을러서가 아니라 잘하고 싶어서 멈춰 있어요."],
+    blame: ["작은 실수 하나를 밤새 되감는 타입.", "남에겐 다정한데 나에게만은 가혹해요."],
+    stable: ["지금은 스스로를 몰아세우는 신호가 거의 없는 상태.", "건강한 기준과 균형을 잘 지키고 있어요."]
+  };
   let cardState = null;
 
   function cardRgba(hex, a) {
@@ -1330,13 +1338,13 @@ function legacyCopy(text) {
       return {
         key: "stable", icon: "🕊️", title: `「${STABLE.name}」`,
         tag: "지금은 스스로를 몰아세우는 신호가 거의 없어요",
-        chips: CARD_CHIPS.stable, color: "#1f6f54"
+        chips: CARD_CHIPS.stable, desc: CARD_TYPE_DESCS.stable, color: "#1f6f54"
       };
     }
     const t = TYPES[key];
     return {
       key: key, icon: CARD_TYPE_ICONS[key], title: `「${t.name}」`, tag: CARD_TYPE_TAGS[key],
-      chips: CARD_CHIPS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
+      chips: CARD_CHIPS[key] || [], desc: CARD_TYPE_DESCS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
     };
   }
 
@@ -1432,13 +1440,27 @@ function legacyCopy(text) {
     });
     ctx.textBaseline = "alphabetic";
 
+    // ⑥-2 짧은 핵심 설명 (키워드 칩 아래 · 막대 그래프 위)
+    const descLines = info.desc || [];
+    let descBottom = chipsCy + chipH / 2;
+    if (descLines.length) {
+      const descSize = 31, descLH = 46;
+      const descFirstBaseline = chipsCy + chipH / 2 + 36 + descSize;
+      ctx.textAlign = "center";
+      ctx.font = `500 ${descSize}px ${CARD_FONT_UI}`;
+      ctx.fillStyle = "#3f3f46";
+      descLines.forEach((ln, i) => ctx.fillText(ln, 540, descFirstBaseline + i * descLH));
+      descBottom = descFirstBaseline + (descLines.length - 1) * descLH + 10;
+    }
+
     // ⑦ 4가지 완벽주의 유형 강도 (하단 URL·중복 푸터 없음)
     const counts = lastScores || CARD_ZERO;
     const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     const total = QUESTIONS.length;
-    const ROW_STEP = 106;
-    let rowsTop = 870;
+    const ROW_STEP = 82;
+    let rowsTop = 950;
     if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+    if (descBottom + 48 > rowsTop) rowsTop = descBottom + 48;
     ctx.textAlign = "left";
     ctx.font = `600 26px ${CARD_FONT_UI}`;
     ctx.fillStyle = "#6b6b73";
@@ -1472,7 +1494,8 @@ function legacyCopy(text) {
     return {
       key: key, title: info.title, caption: CARD_CAPTION,
       titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
-      chips: info.chips, chipsCy: chipsCy, rowsTop: rowsTop, rowStep: ROW_STEP
+      chips: info.chips, chipsCy: chipsCy, desc: descLines, descBottom: descBottom,
+      rowsTop: rowsTop, rowStep: ROW_STEP
     };
   }
 
@@ -1515,7 +1538,8 @@ function legacyCopy(text) {
         document.fonts.load("800 92px Hahmlet", info.title + "감독관형눈치형미루기형자책형"),
         document.fonts.load("600 40px Pretendard", info.tag),
         document.fonts.load("700 32px Pretendard", "4가지 완벽주의 유형 강도 " + info.chips.join(" ")),
-        document.fonts.load("600 26px Pretendard", "4가지 완벽주의 유형 강도")
+        document.fonts.load("600 26px Pretendard", "4가지 완벽주의 유형 강도"),
+        document.fonts.load("500 31px Pretendard", (info.desc || []).join(" "))
       ];
       Promise.all(loads.map(p => p.catch(() => null)))
         .then(() => (document.fonts.ready ? document.fonts.ready : null))

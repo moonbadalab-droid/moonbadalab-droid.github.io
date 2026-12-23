@@ -1262,6 +1262,14 @@ const TYPES = {
  }
 };
 
+// 키워드 칩 아래 · 막대 그래프 위에 넣는 2줄 짧은 핵심 설명 (다크 카드용 밝은 회색)
+const CARD_SHADOW_DESCS = {
+  tyrant: ["겉으론 차분하고 이성적인 척하는 타입.", "속에선 통제하고 위에 서고 싶은 마음이 끓어요."],
+  envy: ["겉으론 축하하고 쿨한 척하는 타입.", "타인의 성공을 견디기 힘든 열등감이 숨어요."],
+  selfish: ["겉으론 배려하는 척하지만 속은 다른 타입.", "나만 우선이고 싶은 차가운 계산이 숨어 있어요."],
+  dependent: ["겉으론 혼자도 괜찮은 척하는 타입.", "속에선 아무 조건 없이 안아 주길 바라요."]
+};
+
 const LS_KEY = "mgb_result_shadow";
 
 // 리틀리 4호 그림자 심층 웹 리포트 직결 URL (유형별)
@@ -1670,6 +1678,7 @@ function cardInfoOf(res) {
     title: `「${t.name}」`,
     tag: t.tag,
     chips: t.traits.split(" · "),
+    desc: CARD_SHADOW_DESCS[res.topKey] || [],
     color: t.color
   };
 }
@@ -1802,14 +1811,15 @@ function drawResultCard(canvas, res) {
     ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
     tagLines = cardWrapText(ctx, info.tag, 880);
   }
-  const tagLineH = Math.round(tagSize * 1.5);
+  const tagLineH = Math.round(tagSize * (tagLines.length > 1 ? 1.32 : 1.5));
   const tagFirstBaseline = 570 + tagSize;
   ctx.fillStyle = accent;
   tagLines.forEach((ln, i) => ctx.fillText(ln, 540, tagFirstBaseline + i * tagLineH));
   const tagBottom = tagFirstBaseline + (tagLines.length - 1) * tagLineH + Math.round(tagSize * 0.3);
 
-  // ⑥ 핵심 키워드 칩
-  let chipsCy = Math.min(tagBottom + 50, 782);
+  // ⑥ 핵심 키워드 칩 (카피가 2줄이면 위 간격을 좁게)
+  const chipsGap = tagLines.length > 1 ? 36 : 50;
+  let chipsCy = Math.min(tagBottom + chipsGap, 782);
   let chipFs = 28, chipPad = 22, chipGap = 14;
   const chipH = 50;
   let chipWidths = [], chipTotal = 0;
@@ -1834,10 +1844,25 @@ function drawResultCard(canvas, res) {
   });
   ctx.textBaseline = "alphabetic";
 
+  // ⑥-2 짧은 핵심 설명 (키워드 칩 아래 · 막대 그래프 위) — 다크 배경 위 밝은 회색
+  const descLines = info.desc || [];
+  let descBottom = chipsCy + chipH / 2;
+  if (descLines.length) {
+    const descSize = 31, descLH = 46;
+    const descGap = tagLines.length > 1 ? 28 : 36;
+    const descFirstBaseline = chipsCy + chipH / 2 + descGap + descSize;
+    ctx.textAlign = "center";
+    ctx.font = `500 ${descSize}px ${CARD_FONT_UI}`;
+    ctx.fillStyle = "#d4d0c8";
+    descLines.forEach((ln, i) => ctx.fillText(ln, 540, descFirstBaseline + i * descLH));
+    descBottom = descFirstBaseline + (descLines.length - 1) * descLH + 10;
+  }
+
   // ⑦ 4가지 그림자 점수 막대 — 하단 여백이 상단과 균형 맞도록 배치 (하단 링크·구분선 없음)
-  const ROW_STEP = 106;
-  let rowsTop = 870;
+  const ROW_STEP = 82;
+  let rowsTop = 950;
   if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+  if (descBottom + 48 > rowsTop) rowsTop = descBottom + 48;
   ctx.textAlign = "left";
   ctx.font = `600 26px ${CARD_FONT_UI}`;
   ctx.fillStyle = "rgba(167, 174, 187, 0.92)";
@@ -1876,6 +1901,8 @@ function drawResultCard(canvas, res) {
     tagLines: tagLines.length,
     chips: info.chips,
     chipsCy,
+    desc: descLines,
+    descBottom,
     rowsTop,
     rowStep: ROW_STEP,
     contentBottom: rowsTop + 3 * ROW_STEP + 58,
@@ -1934,6 +1961,7 @@ function prepareResultCard(res) {
       document.fonts.load("800 40px Hahmlet", info.title + "숨겨진폭군"),
       document.fonts.load("600 40px Pretendard", info.tag),
       document.fonts.load("700 32px Pretendard", "4가지 그림자 강도 " + info.chips.join(" ")),
+      document.fonts.load("500 31px Pretendard", (info.desc || []).join(" ")),
       document.fonts.load("500 24px Pretendard", "나도 테스트해 보기 " + CARD_HOST)
     ];
     Promise.all(loads.map(p => p.catch(() => null)))
