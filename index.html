@@ -100,37 +100,32 @@
     filter: blur(52px);
   }
 
-  /* ── 오로라 드리프트 & 호흡 (GPU transform/opacity 전용 · 16~26s) ── */
+  /* ── 오로라 드리프트 & 호흡 (GPU transform/opacity 전용 · 8~12s) ── */
   .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5 { will-change: transform, opacity; }
-  .bg .g1 { animation: aurora1 19s ease-in-out infinite alternate; animation-delay: -4s; }
-  .bg .g2 { animation: aurora2 23s ease-in-out infinite alternate; animation-delay: -9s; }
-  .bg .g3 { animation: aurora3 26s ease-in-out infinite alternate; animation-delay: -13s; }
-  .bg .g4 { animation: aurora4 17s ease-in-out infinite alternate; animation-delay: -6s; }
-  .bg .g5 { animation: aurora5 21s ease-in-out infinite alternate; animation-delay: -11s; }
+  .bg .g1 { animation: aurora1 8.5s ease-in-out infinite alternate; animation-delay: -1.6s; }
+  .bg .g2 { animation: aurora2 10s ease-in-out infinite alternate; animation-delay: -6.2s; }
+  .bg .g3 { animation: aurora3 12s ease-in-out infinite alternate; animation-delay: -4.5s; }
+  .bg .g4 { animation: aurora4 9s ease-in-out infinite alternate; animation-delay: -2.4s; }
+  .bg .g5 { animation: aurora5 11s ease-in-out infinite alternate; animation-delay: -7.8s; }
   @keyframes aurora1 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.88; }
-    50%  { transform: translate3d(34px, 22px, 0) scale(1.07); opacity: 1; }
-    100% { transform: translate3d(-20px, 44px, 0) scale(0.95); opacity: 0.86; }
+    0%   { transform: translate3d(-74px, -48px, 0) scale(0.90); opacity: 0.62; }
+    100% { transform: translate3d(78px, 56px, 0) scale(1.18); opacity: 1; }
   }
   @keyframes aurora2 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.90; }
-    50%  { transform: translate3d(-38px, 28px, 0) scale(1.08); opacity: 1; }
-    100% { transform: translate3d(22px, 52px, 0) scale(0.94); opacity: 0.85; }
+    0%   { transform: translate3d(82px, -62px, 0) scale(1.18); opacity: 1; }
+    100% { transform: translate3d(-78px, 64px, 0) scale(0.90); opacity: 0.62; }
   }
   @keyframes aurora3 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.80; }
-    50%  { transform: translate3d(30px, -24px, 0) scale(1.12); opacity: 1; }
-    100% { transform: translate3d(-28px, 30px, 0) scale(0.92); opacity: 0.82; }
+    0%   { transform: translate3d(-68px, 65px, 0) scale(0.90); opacity: 0.62; }
+    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 1; }
   }
   @keyframes aurora4 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
-    50%  { transform: translate3d(44px, -26px, 0) scale(1.06); opacity: 1; }
-    100% { transform: translate3d(-18px, -48px, 0) scale(0.94); opacity: 0.84; }
+    0%   { transform: translate3d(84px, 60px, 0) scale(1.18); opacity: 1; }
+    100% { transform: translate3d(-80px, -56px, 0) scale(0.90); opacity: 0.62; }
   }
   @keyframes aurora5 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.84; }
-    50%  { transform: translate3d(-36px, -30px, 0) scale(1.09); opacity: 1; }
-    100% { transform: translate3d(26px, -52px, 0) scale(0.93); opacity: 0.80; }
+    0%   { transform: translate3d(-82px, 62px, 0) scale(0.90); opacity: 0.62; }
+    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 1; }
   }
 
   /* ── 밤하늘 별빛 레이어 (배경 전용 · pointer-events:none) ──── */
@@ -140,25 +135,25 @@
     width: var(--sz, 1px); height: var(--sz, 1px);
     background: var(--col, #EAF2FF); opacity: var(--op, 0.4);
     box-shadow: 0 0 calc(var(--sz, 1px) * 2.4) var(--col, #EAF2FF);
-    animation: twinkle var(--dur, 5s) ease-in-out infinite;
+    animation: twinkle var(--dur, 3.6s) ease-in-out infinite;
     animation-delay: var(--dl, 0s);
   }
   @keyframes twinkle {
-    0%, 100% { opacity: var(--op, 0.4); }
-    50% { opacity: calc(var(--op, 0.4) * 0.4); }
+    0%, 100% { opacity: calc(var(--op, 0.4) * 1.55); }
+    50% { opacity: calc(var(--op, 0.4) * 0.18); }
   }
   .bg-spark {
     position: absolute; display: block; pointer-events: none;
     width: var(--sz, 10px); height: var(--sz, 10px);
     color: var(--col, #5EEAD4); opacity: var(--op, 0.8);
     filter: drop-shadow(0 0 6px var(--col, #5EEAD4));
-    animation: twinkle var(--dur, 6s) ease-in-out infinite, sparkScale calc(var(--dur, 6s) * 2.4) ease-in-out infinite;
+    animation: sparkPulse var(--dur, 4.5s) ease-in-out infinite;
     animation-delay: var(--dl, 0s);
     will-change: transform, opacity;
   }
-  @keyframes sparkScale {
-    0%, 100% { transform: scale(0.94); }
-    50% { transform: scale(1.10); }
+  @keyframes sparkPulse {
+    0%, 100% { transform: scale(0.82); opacity: 0.35; }
+    50% { transform: scale(1.25); opacity: 1; }
   }
   .bg-spark svg { display: block; width: 100%; height: 100%; }
 
@@ -197,15 +192,15 @@
     color: transparent; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 18px rgba(74, 222, 176, 0.30));
   }
-  .spark { position: absolute; pointer-events: none; will-change: transform, opacity; animation: heroSpark var(--sd, 7s) ease-in-out infinite; animation-delay: var(--sdl, 0s); }
+  .spark { position: absolute; pointer-events: none; will-change: transform, opacity; animation: heroSpark var(--sd, 4.5s) ease-in-out infinite; animation-delay: var(--sdl, 0s); }
   .spark svg { display: block; width: 100%; height: 100%; }
   @keyframes heroSpark {
-    0%, 100% { transform: scale(0.92); opacity: var(--sop, 1); }
-    50% { transform: scale(1.12); opacity: calc(var(--sop, 1) * 0.62); }
+    0%, 100% { transform: scale(0.82); opacity: 0.35; }
+    50% { transform: scale(1.25); opacity: 1; }
   }
-  .sp1 { left: 21px; top: 22px; width: 15px; height: 15px; color: #5EEAD4; filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); --sd: 6.8s; --sdl: -1.2s; --sop: 1; }
-  .sp2 { right: 27px; top: 38px; width: 11px; height: 11px; color: #BBA8FF; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9)); --sd: 8.4s; --sdl: -3.4s; --sop: 0.92; }
-  .sp4 { left: 56px; bottom: 26px; width: 7px; height: 7px; color: #7DD3FC; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.8)); opacity: 0.75; --sd: 7.6s; --sdl: -5.0s; --sop: 0.75; }
+  .sp1 { left: 21px; top: 22px; width: 15px; height: 15px; color: #5EEAD4; filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.9)); --sd: 4.4s; --sdl: -1.2s; }
+  .sp2 { right: 27px; top: 38px; width: 11px; height: 11px; color: #BBA8FF; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9)); --sd: 5.4s; --sdl: -3.4s; }
+  .sp4 { left: 56px; bottom: 26px; width: 7px; height: 7px; color: #7DD3FC; filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.8)); opacity: 0.75; --sd: 3.6s; --sdl: -5.0s; }
 
   /* ── 필터 탭 바 ──────────────────────────────────────────── */
   .tabs-wrap { padding: 0 18px 12px; }
@@ -640,50 +635,50 @@
   <div class="bg-base"></div>
   <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i>
   <div class="starfield">
-        <i class="st" style="left:43.71%;top:90.32%;--sz:1px;--op:0.24;--col:#8FF0D5;--dur:6.3s;--dl:-1.0s"></i>
-        <i class="st" style="left:2.12%;top:20.83%;--sz:1px;--op:0.30;--col:#A8DCFF;--dur:6.9s;--dl:-3.4s"></i>
-        <i class="st" style="left:1.63%;top:96.58%;--sz:2px;--op:0.38;--col:#EAF2FF;--dur:5.9s;--dl:-2.6s"></i>
-        <i class="st" style="left:20.58%;top:18.94%;--sz:1px;--op:0.35;--col:#EAF2FF;--dur:7.5s;--dl:-6.6s"></i>
-        <i class="st" style="left:77.29%;top:56.56%;--sz:1px;--op:0.27;--col:#8FF0D5;--dur:4.5s;--dl:-5.6s"></i>
-        <i class="st" style="left:48.45%;top:72.42%;--sz:1.5px;--op:0.29;--col:#EAF2FF;--dur:7.4s;--dl:-4.1s"></i>
-        <i class="st" style="left:45.13%;top:81.93%;--sz:1.5px;--op:0.34;--col:#EAF2FF;--dur:6.0s;--dl:-1.9s"></i>
-        <i class="st" style="left:95.72%;top:81.96%;--sz:1.5px;--op:0.30;--col:#A8DCFF;--dur:4.4s;--dl:-5.0s"></i>
-        <i class="st" style="left:53.90%;top:5.35%;--sz:2px;--op:0.39;--col:#8FF0D5;--dur:4.1s;--dl:-5.2s"></i>
-        <i class="st" style="left:77.50%;top:23.22%;--sz:1px;--op:0.42;--col:#A8DCFF;--dur:4.2s;--dl:-3.8s"></i>
-        <i class="st" style="left:69.34%;top:61.41%;--sz:1px;--op:0.41;--col:#A8DCFF;--dur:4.0s;--dl:-5.3s"></i>
-        <i class="st" style="left:96.16%;top:1.64%;--sz:1px;--op:0.20;--col:#8FF0D5;--dur:4.5s;--dl:-5.4s"></i>
-        <i class="st" style="left:14.35%;top:95.70%;--sz:1px;--op:0.29;--col:#EAF2FF;--dur:7.5s;--dl:-4.9s"></i>
-        <i class="st" style="left:32.63%;top:3.77%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:6.5s;--dl:-0.6s"></i>
-        <i class="st" style="left:31.24%;top:51.58%;--sz:1.5px;--op:0.25;--col:#EAF2FF;--dur:6.7s;--dl:-5.2s"></i>
-        <i class="st" style="left:26.78%;top:85.47%;--sz:1.5px;--op:0.41;--col:#C4B5FD;--dur:3.8s;--dl:-6.0s"></i>
-        <i class="st" style="left:97.68%;top:38.97%;--sz:1px;--op:0.28;--col:#EAF2FF;--dur:6.9s;--dl:-4.7s"></i>
-        <i class="st" style="left:28.86%;top:36.26%;--sz:2px;--op:0.43;--col:#8FF0D5;--dur:6.7s;--dl:-1.6s"></i>
-        <i class="st" style="left:98.25%;top:62.28%;--sz:1px;--op:0.26;--col:#EAF2FF;--dur:5.6s;--dl:-2.9s"></i>
-        <i class="st" style="left:78.59%;top:39.80%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:4.4s;--dl:-5.3s"></i>
-        <i class="st" style="left:22.21%;top:63.96%;--sz:2px;--op:0.29;--col:#C4B5FD;--dur:6.0s;--dl:-4.1s"></i>
-        <i class="st" style="left:71.02%;top:81.54%;--sz:1px;--op:0.31;--col:#EAF2FF;--dur:4.4s;--dl:-6.3s"></i>
-        <i class="st" style="left:55.71%;top:21.26%;--sz:2px;--op:0.42;--col:#A8DCFF;--dur:6.7s;--dl:-4.0s"></i>
-        <i class="st" style="left:84.67%;top:78.61%;--sz:1.5px;--op:0.24;--col:#EAF2FF;--dur:5.6s;--dl:-2.3s"></i>
-        <i class="st" style="left:59.77%;top:93.33%;--sz:1px;--op:0.34;--col:#8FF0D5;--dur:6.9s;--dl:-2.0s"></i>
-        <i class="st" style="left:19.10%;top:39.72%;--sz:2px;--op:0.21;--col:#EAF2FF;--dur:7.1s;--dl:-4.9s"></i>
-        <i class="st" style="left:53.60%;top:47.33%;--sz:1.5px;--op:0.44;--col:#EAF2FF;--dur:3.8s;--dl:-2.0s"></i>
-        <i class="st" style="left:34.11%;top:22.91%;--sz:2px;--op:0.36;--col:#8FF0D5;--dur:6.2s;--dl:-5.0s"></i>
-        <i class="st" style="left:84.39%;top:11.40%;--sz:1px;--op:0.34;--col:#EAF2FF;--dur:4.0s;--dl:-5.3s"></i>
-        <i class="st" style="left:71.59%;top:2.55%;--sz:2px;--op:0.20;--col:#A8DCFF;--dur:4.9s;--dl:-4.9s"></i>
-        <i class="st" style="left:2.15%;top:6.05%;--sz:1px;--op:0.20;--col:#8FF0D5;--dur:4.5s;--dl:-3.9s"></i>
-        <i class="st" style="left:45.14%;top:37.69%;--sz:1px;--op:0.25;--col:#FDE7A6;--dur:6.6s;--dl:-3.8s"></i>
-        <i class="st" style="left:4.10%;top:56.66%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:6.0s;--dl:-1.9s"></i>
-        <i class="st" style="left:4.84%;top:13.36%;--sz:1.5px;--op:0.44;--col:#FDE7A6;--dur:5.0s;--dl:-6.1s"></i>
-        <i class="st" style="left:1.27%;top:70.06%;--sz:1.5px;--op:0.43;--col:#EAF2FF;--dur:5.0s;--dl:-0.2s"></i>
-        <i class="st" style="left:3.09%;top:85.22%;--sz:2px;--op:0.30;--col:#A8DCFF;--dur:7.3s;--dl:-4.0s"></i>
-        <i class="st" style="left:0.98%;top:39.44%;--sz:2px;--op:0.42;--col:#EAF2FF;--dur:3.7s;--dl:-6.9s"></i>
-        <i class="st" style="left:97.18%;top:21.89%;--sz:1px;--op:0.25;--col:#8FF0D5;--dur:5.1s;--dl:-6.6s"></i>
-        <i class="st" style="left:97.06%;top:54.64%;--sz:1.5px;--op:0.25;--col:#A8DCFF;--dur:4.5s;--dl:-4.0s"></i>
-        <i class="st" style="left:95.97%;top:76.53%;--sz:2px;--op:0.34;--col:#EAF2FF;--dur:6.2s;--dl:-4.1s"></i>
+        <i class="st" style="left:43.71%;top:90.32%;--sz:1px;--op:0.24;--col:#8FF0D5;--dur:4.1s;--dl:-1.0s"></i>
+        <i class="st" style="left:2.12%;top:20.83%;--sz:1px;--op:0.30;--col:#A8DCFF;--dur:4.4s;--dl:-3.4s"></i>
+        <i class="st" style="left:1.63%;top:96.58%;--sz:2px;--op:0.38;--col:#EAF2FF;--dur:3.8s;--dl:-2.6s"></i>
+        <i class="st" style="left:20.58%;top:18.94%;--sz:1px;--op:0.35;--col:#EAF2FF;--dur:4.8s;--dl:-6.6s"></i>
+        <i class="st" style="left:77.29%;top:56.56%;--sz:1px;--op:0.27;--col:#8FF0D5;--dur:3.0s;--dl:-5.6s"></i>
+        <i class="st" style="left:48.45%;top:72.42%;--sz:1.5px;--op:0.29;--col:#EAF2FF;--dur:4.7s;--dl:-4.1s"></i>
+        <i class="st" style="left:45.13%;top:81.93%;--sz:1.5px;--op:0.34;--col:#EAF2FF;--dur:3.9s;--dl:-1.9s"></i>
+        <i class="st" style="left:95.72%;top:81.96%;--sz:1.5px;--op:0.30;--col:#A8DCFF;--dur:2.9s;--dl:-5.0s"></i>
+        <i class="st" style="left:53.90%;top:5.35%;--sz:2px;--op:0.39;--col:#8FF0D5;--dur:2.7s;--dl:-5.2s"></i>
+        <i class="st" style="left:77.50%;top:23.22%;--sz:1px;--op:0.42;--col:#A8DCFF;--dur:2.8s;--dl:-3.8s"></i>
+        <i class="st" style="left:69.34%;top:61.41%;--sz:1px;--op:0.41;--col:#A8DCFF;--dur:2.7s;--dl:-5.3s"></i>
+        <i class="st" style="left:96.16%;top:1.64%;--sz:1px;--op:0.20;--col:#8FF0D5;--dur:3.0s;--dl:-5.4s"></i>
+        <i class="st" style="left:14.35%;top:95.70%;--sz:1px;--op:0.29;--col:#EAF2FF;--dur:4.8s;--dl:-4.9s"></i>
+        <i class="st" style="left:32.63%;top:3.77%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:4.2s;--dl:-0.6s"></i>
+        <i class="st" style="left:31.24%;top:51.58%;--sz:1.5px;--op:0.25;--col:#EAF2FF;--dur:4.3s;--dl:-5.2s"></i>
+        <i class="st" style="left:26.78%;top:85.47%;--sz:1.5px;--op:0.41;--col:#C4B5FD;--dur:2.6s;--dl:-6.0s"></i>
+        <i class="st" style="left:97.68%;top:38.97%;--sz:1px;--op:0.28;--col:#EAF2FF;--dur:4.4s;--dl:-4.7s"></i>
+        <i class="st" style="left:28.86%;top:36.26%;--sz:2px;--op:0.43;--col:#8FF0D5;--dur:4.3s;--dl:-1.6s"></i>
+        <i class="st" style="left:98.25%;top:62.28%;--sz:1px;--op:0.26;--col:#EAF2FF;--dur:3.6s;--dl:-2.9s"></i>
+        <i class="st" style="left:78.59%;top:39.80%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:2.9s;--dl:-5.3s"></i>
+        <i class="st" style="left:22.21%;top:63.96%;--sz:2px;--op:0.29;--col:#C4B5FD;--dur:3.9s;--dl:-4.1s"></i>
+        <i class="st" style="left:71.02%;top:81.54%;--sz:1px;--op:0.31;--col:#EAF2FF;--dur:2.9s;--dl:-6.3s"></i>
+        <i class="st" style="left:55.71%;top:21.26%;--sz:2px;--op:0.42;--col:#A8DCFF;--dur:4.3s;--dl:-4.0s"></i>
+        <i class="st" style="left:84.67%;top:78.61%;--sz:1.5px;--op:0.24;--col:#EAF2FF;--dur:3.6s;--dl:-2.3s"></i>
+        <i class="st" style="left:59.77%;top:93.33%;--sz:1px;--op:0.34;--col:#8FF0D5;--dur:4.4s;--dl:-2.0s"></i>
+        <i class="st" style="left:19.10%;top:39.72%;--sz:2px;--op:0.21;--col:#EAF2FF;--dur:4.6s;--dl:-4.9s"></i>
+        <i class="st" style="left:53.60%;top:47.33%;--sz:1.5px;--op:0.44;--col:#EAF2FF;--dur:2.6s;--dl:-2.0s"></i>
+        <i class="st" style="left:34.11%;top:22.91%;--sz:2px;--op:0.36;--col:#8FF0D5;--dur:4.0s;--dl:-5.0s"></i>
+        <i class="st" style="left:84.39%;top:11.40%;--sz:1px;--op:0.34;--col:#EAF2FF;--dur:2.7s;--dl:-5.3s"></i>
+        <i class="st" style="left:71.59%;top:2.55%;--sz:2px;--op:0.20;--col:#A8DCFF;--dur:3.2s;--dl:-4.9s"></i>
+        <i class="st" style="left:2.15%;top:6.05%;--sz:1px;--op:0.20;--col:#8FF0D5;--dur:3.0s;--dl:-3.9s"></i>
+        <i class="st" style="left:45.14%;top:37.69%;--sz:1px;--op:0.25;--col:#FDE7A6;--dur:4.3s;--dl:-3.8s"></i>
+        <i class="st" style="left:4.10%;top:56.66%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:3.9s;--dl:-1.9s"></i>
+        <i class="st" style="left:4.84%;top:13.36%;--sz:1.5px;--op:0.44;--col:#FDE7A6;--dur:3.3s;--dl:-6.1s"></i>
+        <i class="st" style="left:1.27%;top:70.06%;--sz:1.5px;--op:0.43;--col:#EAF2FF;--dur:3.3s;--dl:-0.2s"></i>
+        <i class="st" style="left:3.09%;top:85.22%;--sz:2px;--op:0.30;--col:#A8DCFF;--dur:4.7s;--dl:-4.0s"></i>
+        <i class="st" style="left:0.98%;top:39.44%;--sz:2px;--op:0.42;--col:#EAF2FF;--dur:2.5s;--dl:-6.9s"></i>
+        <i class="st" style="left:97.18%;top:21.89%;--sz:1px;--op:0.25;--col:#8FF0D5;--dur:3.3s;--dl:-6.6s"></i>
+        <i class="st" style="left:97.06%;top:54.64%;--sz:1.5px;--op:0.25;--col:#A8DCFF;--dur:3.0s;--dl:-4.0s"></i>
+        <i class="st" style="left:95.97%;top:76.53%;--sz:2px;--op:0.34;--col:#EAF2FF;--dur:4.0s;--dl:-4.1s"></i>
   </div>
-      <span class="bg-spark" style="left:1.2%;top:56.0%;--sz:11px;--col:#5EEAD4;--op:0.45;--dl:-1.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
-      <span class="bg-spark" style="left:95.8%;top:44.0%;--sz:10px;--col:#C4B5FD;--op:0.45;--dl:-3.4s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
-      <span class="bg-spark" style="left:92.0%;top:96.0%;--sz:12px;--col:#F8D083;--op:0.45;--dl:-5.0s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:1.2%;top:56.0%;--sz:11px;--col:#5EEAD4;--op:0.45;--dur:3.7s;--dl:-1.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:95.8%;top:44.0%;--sz:10px;--col:#C4B5FD;--op:0.45;--dur:4.6s;--dl:-3.4s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:92.0%;top:96.0%;--sz:12px;--col:#F8D083;--op:0.45;--dur:5.3s;--dl:-5.0s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
 </div>
 
 <div class="page">
