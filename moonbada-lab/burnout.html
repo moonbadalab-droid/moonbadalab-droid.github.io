@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800;900&display=swap">
 
 <style>
   /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (판매 사이트와 동일 톤) */
@@ -1318,11 +1318,13 @@ function legacyCopy(text) {
 
 
   // ══════════════════════════════════════════════════════
-  //  4:5 결과 카드 (1080×1350) — 6호 개성화 카드 레이아웃 · 1호 밝은 크림 톤
-  //  (상단 캡션 · 원형 심볼 · 「유형명」 · 한 줄 훅 · 키워드 칩 3 · 4가지 유형 강도)
+  //  4:5 결과 카드 (1080×1350) — C안 미니멀 티켓/진단서형
+  //  (상단 메타 · 대형 타이틀 · 이모지 스탬프 · 포인트 훅 · 사각 태그 3 · 2줄 설명
+  //   · 점선 절취선 · 5열 표 / 하단 메타 라인 없음)
   // ══════════════════════════════════════════════════════
   const CARD_W = 1080, CARD_H = 1350;
   const CARD_CAPTION = "마음경계 연구소 · 2호 내 마음 배터리 테스트";
+  const CARD_TOP_RIGHT = "마음 배터리 테스트";
   const CARD_FONT_UI = "'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
   const CARD_FONT_SERIF = "'Hahmlet', 'Noto Serif KR', Georgia, serif";
   const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif";
@@ -1387,169 +1389,298 @@ function legacyCopy(text) {
     return size;
   }
 
+  function cardTicketPath(ctx, notchY) {
+    // 티켓 외곽을 하나의 연속 Path로 — 좌우 펀치 노치는 안쪽으로 뚫린 반원 (직선이 노치를 가로지르지 않음)
+    const X0 = 34, Y0 = 34, X1 = 1046, Y1 = 1316, R = 12, NR = 22;
+    ctx.beginPath();
+    ctx.moveTo(X0 + R, Y0);
+    ctx.lineTo(X1 - R, Y0);
+    ctx.arcTo(X1, Y0, X1, Y0 + R, R);
+    ctx.lineTo(X1, notchY - NR);
+    ctx.arc(X1, notchY, NR, -Math.PI / 2, Math.PI / 2, true);
+    ctx.lineTo(X1, Y1 - R);
+    ctx.arcTo(X1, Y1, X1 - R, Y1, R);
+    ctx.lineTo(X0 + R, Y1);
+    ctx.arcTo(X0, Y1, X0, Y1 - R, R);
+    ctx.lineTo(X0, notchY + NR);
+    ctx.arc(X0, notchY, NR, Math.PI / 2, -Math.PI / 2, true);
+    ctx.lineTo(X0, Y0 + R);
+    ctx.arcTo(X0, Y0, X0 + R, Y0, R);
+    ctx.closePath();
+  }
+
   function cardInfoOf(key) {
     if (key === "stable") {
       return {
-        key: "stable", icon: "🔋", title: `「${STABLE.name}」`,
+        key: "stable", icon: "🔋", title: STABLE.name, sub: "",
         tag: "지금은 에너지가 안정적으로 유지되고 있어요",
         chips: CARD_CHIPS.stable, desc: CARD_TYPE_DESCS.stable, color: "#1f6f54"
       };
     }
     const t = TYPES[key];
     return {
-      key: key, icon: CARD_TYPE_ICONS[key], title: `「${t.name}」`, tag: CARD_TYPE_TAGS[key],
+      key: key, icon: CARD_TYPE_ICONS[key], title: t.name, sub: "",
+      tag: CARD_TYPE_TAGS[key],
       chips: CARD_CHIPS[key] || [], desc: CARD_TYPE_DESCS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
     };
   }
 
+  // ══════════════════════════════════════════════════════
+  //  결과 카드 C안 — 미니멀 티켓/진단서형 (1080×1350)
+  //  (상단 메타 · 대형 타이틀 + 보조 유형명 · 이모지 스탬프 · 포인트 훅 · 사각 태그 3
+  //   · 2줄 설명 · 점선 절취선 · 5열 표 / 하단 메타 라인 없음)
+  // ══════════════════════════════════════════════════════
   function drawResultCard(canvas, key) {
     const W = CARD_W, H = CARD_H;
     const ctx = canvas.getContext("2d");
     const info = cardInfoOf(key);
     const accent = info.color;
 
+    const BG = "#e9e5dd", PAPER = "#f6f4ef", INK = "#1d1c1a";
+    const MUTED = "#847b6b", SUBTXT = "#5d5546", BODY = "#3c372e";
+    const THEADC = "#8a8274", IDXC = "#9a9283", DIMNAME = "#6d6658", DIMNUM = "#7d7668";
+    const SUBNAME_COLOR = "#6e6a64";
+    const TRACK = "#e2ded4";
+    const X0 = 34, Y0 = 34, X1 = 1046, Y1 = 1316;
+    const L = 96, R = 984, CW = 888;
+
+    // 하단 표(4행)를 카드 하단에 고정 — 맨 아래 메타 라인 없음
+    const ROW_H = 76, ROW_N = 4;
+    const lastRowBottom = 1273;
+    const rowsTop = lastRowBottom - ROW_H * ROW_N;   // 969
+    const theadTop = rowsTop - 2 - 11 - 28;          // 928
+    const tbTop = theadTop - 28;                     // 900
+    const dividerY = tbTop - 1;                      // 899
+
     ctx.clearRect(0, 0, W, H);
-    // 플랫 순백(#FFFFFF) 카드 + 얇은 1px 테두리(#E7E3D9)
-    ctx.fillStyle = "#FFFFFF";
+    ctx.fillStyle = BG;
     ctx.fillRect(0, 0, W, H);
 
-    // 얇은 1px 프레임
-    ctx.strokeStyle = "#E7E3D9";
-    ctx.lineWidth = 1;
-    cardRoundRect(ctx, 40.5, 40.5, W - 81, H - 81, 44);
-    ctx.stroke();
+    // 티켓 바탕 (노치까지 파인 연속 외곽)
+    cardTicketPath(ctx, dividerY);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
 
-    // ① 상단 캡션 (가운데)
-    ctx.textAlign = "center";
+    ctx.save();
+    cardTicketPath(ctx, dividerY);
+    ctx.clip();
+
+    const lsOk = "letterSpacing" in ctx;
+    const setLS = (v) => { if (lsOk) ctx.letterSpacing = v; };
+
+    // ① 상단 메타 라인 — MIND BOUNDARY LAB / CARD_TOP_RIGHT
     ctx.textBaseline = "alphabetic";
-    ctx.font = `700 28px ${CARD_FONT_UI}`;
-    ctx.fillStyle = accent;
-    ctx.fillText(CARD_CAPTION, 540, 110);
+    ctx.fillStyle = INK;
+    ctx.font = `800 25px ${CARD_FONT_UI}`;
+    setLS("5px");
+    ctx.textAlign = "left";
+    ctx.fillText("MIND BOUNDARY LAB", L, 107);
+    ctx.font = `700 27px ${CARD_FONT_UI}`;
+    setLS("2px");
+    ctx.textAlign = "right";
+    ctx.fillText(CARD_TOP_RIGHT, R, 107);
+    setLS("0px");
+    ctx.fillRect(L, 126, CW, 2);
 
-    // ② 원형 심볼 배지 (그라데이션 없이 플랫 순백)
-    const cySym = 278, ringR = 100;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = cardRgba(accent, 0.55);
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(540, cySym, ringR, 0, Math.PI * 2); ctx.stroke();
+    // ② 대형 타이틀 + 보조 유형명(괄호 없음 · 세미볼드 600) — 키커 삭제로 위쪽 정돈
+    //    v5: 상단 실선 아래 여백을 넉넉히 보이도록 타이틀·보조명·스탬프를 +24px 하향
+    ctx.textAlign = "left";
+    const titleSize = cardFitFont(ctx, info.title, 900, CARD_FONT_SERIF, 150, 60, 604);
+    ctx.font = `900 ${titleSize}px ${CARD_FONT_SERIF}`;
+    setLS(`${Math.round(-titleSize * 0.02)}px`);
+    ctx.fillStyle = INK;
+    ctx.fillText(info.title, L, 219 + Math.round(titleSize * 0.807));
+    setLS("0px");
 
-    // ③ 큰 컬러 이모지
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+    let subSize = 0;
+    if (info.sub) {
+      subSize = 50;
+      ctx.font = `600 ${subSize}px ${CARD_FONT_SERIF}`;
+      setLS("1px");
+      ctx.fillStyle = SUBNAME_COLOR;
+      // 타이틀과의 세로 여백 유지 (타이틀과 함께 +24px 하향)
+      ctx.fillText(info.sub, L, 386 + Math.round(subSize * 0.807));
+      setLS("0px");
+    }
+
+    // ③ 우측 원형 스탬프 (이중 테두리 + 컬러 이모지 — TYPE 배지 없음)
+    const stCx = 855, stCy = 302, stR = 119;
+    ctx.save();
+    ctx.translate(stCx, stCy);
+    ctx.rotate(-7 * Math.PI / 180);
+    ctx.beginPath();
+    ctx.arc(0, 0, stR, 0, Math.PI * 2);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, stR - 11.5, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(31,28,23,0.55)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+    ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `120px ${CARD_FONT_EMOJI}`;
-    ctx.fillText(info.icon, 540, cySym + 8);
+    ctx.font = `122px ${CARD_FONT_EMOJI}`;
+    ctx.fillStyle = INK;
+    ctx.fillText(info.icon, stCx, stCy - 2);
+    ctx.restore();
     ctx.textBaseline = "alphabetic";
 
-    // ④ 큰 제목 「유형명」
-    const titleSize = cardFitFont(ctx, info.title, 800, CARD_FONT_SERIF, 92, 46, 900);
-    ctx.font = `800 ${titleSize}px ${CARD_FONT_SERIF}`;
-    ctx.fillStyle = "#18181b";
-    ctx.fillText(info.title, 540, 514);
-
-    // ⑤ 한 줄 훅 (유형별 색)
-    let tagSize = 40;
-    ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
-    let tagLines = cardWrapText(ctx, info.tag, 880);
-    while (tagLines.length > 2 && tagSize > 28) {
-      tagSize -= 2;
-      ctx.font = `600 ${tagSize}px ${CARD_FONT_UI}`;
-      tagLines = cardWrapText(ctx, info.tag, 880);
+    // ④ 훅 문장 — 세로 바 없이 글자 자체를 유형 포인트 컬러로 (좌측 기준선 L)
+    //    v5: 타이틀 하향에 맞춰 아래 블록(훅·태그·설명)도 +12px만 살짝 내려 균형 조정
+    const hookCy = info.sub ? 532 : 496;
+    ctx.textAlign = "left";
+    let hookSize = 40;
+    while (hookSize > 28) {
+      ctx.font = `700 ${hookSize}px ${CARD_FONT_UI}`;
+      if (ctx.measureText(info.tag).width <= CW) break;
+      hookSize -= 2;
     }
-    const tagLineH = Math.round(tagSize * 1.5);
-    const tagFirstBaseline = 570 + tagSize;
     ctx.fillStyle = accent;
-    tagLines.forEach((ln, i) => ctx.fillText(ln, 540, tagFirstBaseline + i * tagLineH));
-    const tagBottom = tagFirstBaseline + (tagLines.length - 1) * tagLineH + Math.round(tagSize * 0.3);
+    ctx.fillText(info.tag, L, hookCy + Math.round(hookSize * 0.36));
 
-    // ⑥ 키워드 칩 3개
-    let chipsCy = Math.min(tagBottom + 50, 782);
-    let chipFs = 28, chipPad = 22, chipGap = 14;
-    const chipH = 50;
-    let chipWidths = [], chipTotal = 0;
-    while (true) {
-      ctx.font = `700 ${chipFs}px ${CARD_FONT_UI}`;
-      chipWidths = info.chips.map(c => Math.ceil(ctx.measureText(c).width) + chipPad * 2);
-      chipTotal = chipWidths.reduce((a, b) => a + b, 0) + chipGap * (info.chips.length - 1);
-      if (chipTotal <= 900 || chipFs <= 20) break;
-      chipFs -= 2; chipPad -= 1; chipGap -= 1;
-    }
-    let chipX = 540 - chipTotal / 2;
+    // ⑤ 사각 태그 3개 (첫 태그만 잉크 반전)
+    const tagTop = 584, tagH = 48, tagFs = 28, tagPadX = 16, tagGap = 12;
+    ctx.font = `600 ${tagFs}px ${CARD_FONT_UI}`;
+    const tagBase = tagTop + 34;
+    let tx = L;
     info.chips.forEach((c, i) => {
-      ctx.fillStyle = cardRgba(accent, 0.10);
-      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.fill();
-      ctx.strokeStyle = cardRgba(accent, 0.42);
-      ctx.lineWidth = 1.5;
-      cardRoundRect(ctx, chipX, chipsCy - chipH / 2, chipWidths[i], chipH, chipH / 2); ctx.stroke();
-      ctx.fillStyle = "#18181b";
-      ctx.textBaseline = "middle";
-      ctx.fillText(c, chipX + chipWidths[i] / 2, chipsCy + 1);
-      chipX += chipWidths[i] + chipGap;
+      const tw = Math.ceil(ctx.measureText(c).width) + tagPadX * 2;
+      if (i === 0) {
+        ctx.fillStyle = INK;
+        ctx.fillRect(tx, tagTop, tw, tagH);
+        ctx.fillStyle = PAPER;
+      } else {
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(tx + 0.75, tagTop + 0.75, tw - 1.5, tagH - 1.5);
+        ctx.fillStyle = INK;
+      }
+      ctx.textAlign = "left";
+      ctx.fillText(c, tx + tagPadX, tagBase);
+      tx += tw + tagGap;
     });
-    ctx.textBaseline = "alphabetic";
 
-    // ⑥-2 짧은 핵심 설명 (키워드 칩 아래 · 막대 그래프 위)
+    // ⑥ 2줄 핵심 설명
     const descLines = info.desc || [];
-    let descBottom = chipsCy + chipH / 2;
-    if (descLines.length) {
-      const descSize = 31, descLH = 46;
-      const descFirstBaseline = chipsCy + chipH / 2 + 36 + descSize;
-      ctx.textAlign = "center";
-      ctx.font = `500 ${descSize}px ${CARD_FONT_UI}`;
-      ctx.fillStyle = "#3f3f46";
-      descLines.forEach((ln, i) => ctx.fillText(ln, 540, descFirstBaseline + i * descLH));
-      descBottom = descFirstBaseline + (descLines.length - 1) * descLH + 10;
+    let descSize = 35;
+    ctx.font = `400 ${descSize}px ${CARD_FONT_UI}`;
+    while (descSize > 26 && descLines.some(ln => ctx.measureText(ln).width > CW)) {
+      descSize -= 1;
+      ctx.font = `400 ${descSize}px ${CARD_FONT_UI}`;
     }
+    const descLH = Math.round(descSize * 1.55);
+    // 사각 태그 아래 여백 +20px (태그 하단 632 → 설명 첫 줄 상단 689)
+    const descFirstBase = 689 + Math.round(descSize * 0.807);
+    ctx.fillStyle = BODY;
+    ctx.textAlign = "left";
+    descLines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, L, descFirstBase + i * descLH));
+    const descBottom = descFirstBase + (Math.max(1, descLines.length) - 1) * descLH + 8;
 
-    // ⑦ 4가지 배터리 유형 강도 (하단 URL·중복 푸터 없음)
+    // ⑦ 점선 절취선
+    ctx.save();
+    ctx.strokeStyle = "rgba(31,28,23,0.42)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 4]);
+    ctx.beginPath();
+    ctx.moveTo(X0, dividerY);
+    ctx.lineTo(X1, dividerY);
+    ctx.stroke();
+    ctx.restore();
+
+    // ⑧ 하단 표 (칼각 5열: NO / 유형 / 분포 / 점수 / 비율)
+    const COL_NO_L = L;
+    const COL_NAME_L = 166;
+    const COL_TRACK_L = 448, COL_TRACK_W = 282;
+    const COL_SCORE_R = 854;
+    const COL_PCT_R = 984;
+
+    ctx.fillStyle = THEADC;
+    ctx.font = `700 23px ${CARD_FONT_UI}`;
+    setLS("1.5px");
+    ctx.textAlign = "left";
+    ctx.fillText("NO", COL_NO_L, 950);
+    ctx.fillText("유형", COL_NAME_L, 950);
+    ctx.fillText("분포", COL_TRACK_L, 950);
+    ctx.textAlign = "right";
+    ctx.fillText("점수", COL_SCORE_R, 950);
+    ctx.fillText("비율", COL_PCT_R, 950);
+    setLS("0px");
+    ctx.fillStyle = INK;
+    ctx.fillRect(L, rowsTop - 2, CW, 2);
+
     const counts = lastScores || CARD_ZERO;
     const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     const total = QUESTIONS.length;
-    const ROW_STEP = 82;
-    let rowsTop = 950;
-    if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
-    if (descBottom + 48 > rowsTop) rowsTop = descBottom + 48;
-    ctx.textAlign = "left";
-    ctx.font = `600 26px ${CARD_FONT_UI}`;
-    ctx.fillStyle = "#6b6b73";
-    ctx.fillText("4가지 배터리 유형 강도", 84, rowsTop - 26);
 
-    const barX = 84, barW = W - 168, barH = 14;
     orderKeys.forEach((k, i) => {
-      const tt = TYPES[k];
-      const rowY = rowsTop + i * ROW_STEP;
-      const isTop = k === key;
+      const tIcon = CARD_TYPE_ICONS[k];
+      const rowTop = rowsTop + i * ROW_H;
+      const cy = rowTop + 38;
+      const isTop = (k === key);
       const pct = Math.round((counts[k] / total) * 100);
+
       ctx.textAlign = "left";
-      ctx.font = `700 32px ${CARD_FONT_UI}, ${CARD_FONT_EMOJI}`;
-      ctx.fillStyle = isTop ? "#18181b" : "#52525b";
-      ctx.fillText(`${CARD_TYPE_ICONS[k]} ${CARD_TYPE_NAMES[k]}`, barX, rowY + 30);
-      ctx.textAlign = "right";
-      ctx.font = `600 27px ${CARD_FONT_UI}`;
-      ctx.fillStyle = isTop ? CARD_TYPE_COLORS[k] : "#6b6b73";
-      ctx.fillText(`${counts[k]} / ${total} · ${pct}%`, W - 84, rowY + 30);
-      ctx.fillStyle = "#efeae0";
-      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.fill();
-      ctx.strokeStyle = "#e0dacd";
-      ctx.lineWidth = 1.5;
-      cardRoundRect(ctx, barX, rowY + 44, barW, barH, barH / 2); ctx.stroke();
+      ctx.font = `600 26px ${CARD_FONT_UI}`;
+      ctx.fillStyle = IDXC;
+      ctx.fillText(String(i + 1).padStart(2, "0"), COL_NO_L, cy + 9);
+
+      ctx.font = `28px ${CARD_FONT_EMOJI}`;
+      const ew = ctx.measureText(tIcon).width;
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = INK;
+      ctx.fillText(tIcon, COL_NAME_L, cy + 1);
+      ctx.textBaseline = "alphabetic";
+      ctx.font = `${isTop ? 800 : 700} 34px ${CARD_FONT_UI}`;
+      ctx.fillStyle = isTop ? INK : DIMNAME;
+      ctx.fillText(CARD_TYPE_NAMES[k], COL_NAME_L + ew + 10, cy + 12);
+
+      const trY = cy - 6, trH = 12;
+      ctx.save();
+      cardRoundRect(ctx, COL_TRACK_L, trY, COL_TRACK_W, trH, trH / 2);
+      ctx.clip();
+      ctx.fillStyle = TRACK;
+      ctx.fillRect(COL_TRACK_L, trY, COL_TRACK_W, trH);
       if (pct > 0) {
-        ctx.fillStyle = CARD_TYPE_COLORS[k];
-        cardRoundRect(ctx, barX, rowY + 44, Math.max(barH, barW * pct / 100), barH, barH / 2); ctx.fill();
+        ctx.fillStyle = isTop ? accent : cardRgba(CARD_TYPE_COLORS[k] || accent, 0.35);
+        ctx.fillRect(COL_TRACK_L, trY, COL_TRACK_W * pct / 100, trH);
       }
+      ctx.fillStyle = PAPER;
+      for (let t = 1; t < 8; t++) {
+        ctx.fillRect(Math.round(COL_TRACK_L + COL_TRACK_W * t / 8) - 1, trY, 2, trH);
+      }
+      ctx.restore();
+
+      ctx.textAlign = "right";
+      ctx.font = `${isTop ? 700 : 500} 28px ${CARD_FONT_UI}`;
+      ctx.fillStyle = isTop ? INK : DIMNUM;
+      ctx.fillText(`${counts[k]} / ${total}`, COL_SCORE_R, cy + 9);
+
+      ctx.font = `${isTop ? 800 : 600} 30px ${CARD_FONT_UI}`;
+      ctx.fillStyle = isTop ? accent : DIMNUM;
+      ctx.fillText(`${pct}%`, COL_PCT_R, cy + 10);
+
+      ctx.fillStyle = "rgba(29,28,26,0.16)";
+      ctx.fillRect(L, rowTop + ROW_H - 1, CW, 1);
     });
 
+    ctx.restore();
+
+    // ⑨ 티켓 테두리 (노치까지 이어지는 하나의 연속 외곽선)
+    cardTicketPath(ctx, dividerY);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
     return {
-      key: key, title: info.title, caption: CARD_CAPTION,
-      titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
-      chips: info.chips, chipsCy: chipsCy, desc: descLines, descBottom: descBottom,
-      rowsTop: rowsTop, rowStep: ROW_STEP
+      key: key, title: info.title, sub: info.sub, caption: CARD_CAPTION,
+      titleSize: titleSize, subSize: subSize, tagSize: hookSize, tagLines: 1, descSize: descSize,
+      chips: info.chips, chipsCy: tagTop + tagH / 2, desc: descLines, descBottom: descBottom,
+      rowsTop: rowsTop, rowStep: ROW_H, dividerY: dividerY, contentBottom: lastRowBottom
     };
   }
 
@@ -1589,11 +1720,13 @@ function legacyCopy(text) {
     };
     if (document.fonts && document.fonts.load) {
       const loads = [
-        document.fonts.load("800 92px Hahmlet", info.title + "과열형누전형무감각형저전력형"),
-        document.fonts.load("600 40px Pretendard", info.tag),
-        document.fonts.load("700 32px Pretendard", "4가지 배터리 유형 강도 " + info.chips.join(" ")),
-        document.fonts.load("600 26px Pretendard", "4가지 배터리 유형 강도"),
-        document.fonts.load("500 31px Pretendard", (info.desc || []).join(" "))
+        document.fonts.load("900 150px Hahmlet", info.title + "과열형누전형무감각형저전력형완충 · 안정 상태"),
+        document.fonts.load("800 25px Pretendard", "MIND BOUNDARY LAB"),
+        document.fonts.load("700 27px Pretendard", CARD_TOP_RIGHT + " " + info.chips.join(" ")),
+        document.fonts.load("700 40px Pretendard", info.tag),
+        document.fonts.load("400 35px Pretendard", (info.desc || []).join(" ")),
+        document.fonts.load("700 23px Pretendard", "NO 유형 분포 점수 비율"),
+        document.fonts.load("600 34px Pretendard", "과열형누전형무감각형저전력형 8 / 8 01 02 03 04")
       ];
       Promise.all(loads.map(p => p.catch(() => null)))
         .then(() => (document.fonts.ready ? document.fonts.ready : null))
