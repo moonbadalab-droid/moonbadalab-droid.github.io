@@ -149,6 +149,8 @@
   }
   .hero-lead b { color: var(--ink); font-weight: 700; }
   .hero-btns { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 0; max-width: 460px; }
+  /* [최상단 버튼] 고정 규격: height 62px · border-radius 13px · font-size 18px (≤340px 16px) */
+  .hero .hero-btns .btn { height: 62px; border-radius: 13px; font-size: 18px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     height: 58px; padding: 0 16px; border: 0; border-radius: 13px; box-sizing: border-box;
@@ -304,6 +306,7 @@
 
   @media (max-width: 340px) {
     .btn, .card-cta, .aux a { font-size: 15.5px; letter-spacing: -0.03em; }
+    .hero .hero-btns .btn { font-size: 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
