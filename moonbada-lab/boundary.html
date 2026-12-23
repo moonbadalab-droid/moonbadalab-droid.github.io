@@ -228,9 +228,14 @@
 
   .theory-box .theory-summary {
     margin: 0;
-    font-size: 12.5px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.68;
     color: var(--text-dim);
+  }
+
+  .theory-box .theory-summary b {
+    font-weight: 700;
+    color: var(--text);
   }
 
   .theory-box .theory-foot {
@@ -1059,11 +1064,9 @@
       <div class="meta-box"><strong>맞춤 가이드</strong><span>거절·대화 멘트</span></div>
     </div>
     <button class="btn btn-primary" id="btn-start" type="button">내 경계선 유형 보기 →</button>
-    <!-- 기반 심리 이론 -->
-    <div class="theory-box" aria-label="기반 심리 이론">
-      <span class="theory-label">기반 심리 이론</span>
-      <p class="theory-names">보웬의 자아분화 이론 · 미누친의 구조적 경계선 이론 · 성인 애착이론</p>
-      <p class="theory-summary">내 감정과 타인의 감정을 구분하고 건강한 거리를 다루는 패턴을 살펴보는 자기이해 테스트예요.</p>
+    <!-- 자기 탐구 도구 안내 -->
+    <div class="theory-box" aria-label="자기 탐구 도구 안내">
+      <p class="theory-summary">이 테스트는 보웬의 자아분화·미누친의 경계선 이론과 성인 애착이론에서 출발해 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 사람을 하나의 유형으로 단정하거나 관계를 재단하는 데 쓰지 않아요. 유형은 '좋은 사람·나쁜 사람'을 가르는 기준이 아니라, 지금 내 마음이 어디서 지치는지 비추는 거울이에요. 결과는 지금의 내 거리를 살펴보는 참고로만 써 주세요.</p>
     </div>
   </section>
 
@@ -1697,7 +1700,7 @@
     const info = cardInfoOf(key);
     const accent = info.color;
 
-    const BG = "#e9e5dd", PAPER = "#f6f4ef", INK = "#1d1c1a";
+    const BG = "#e9e5dd", PAPER = "#ffffff", INK = "#1d1c1a";
     const MUTED = "#847b6b", SUBTXT = "#5d5546", BODY = "#3c372e";
     const THEADC = "#8a8274", IDXC = "#9a9283", DIMNAME = "#6d6658", DIMNUM = "#7d7668";
     const SUBNAME_COLOR = "#6e6a64";

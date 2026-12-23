@@ -172,9 +172,13 @@
   }
   .theory-box .theory-summary {
     margin: 0;
-    font-size: 12.5px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.68;
     color: var(--muted);
+  }
+  .theory-box .theory-summary b {
+    font-weight: 700;
+    color: var(--ink);
   }
   .theory-box .theory-foot {
     margin: 4px 0 0;
@@ -753,11 +757,9 @@
       <div class="meta-box"><strong>맞춤 가이드</strong><span>5분 회복 루틴</span></div>
     </div>
     <button class="btn-main" id="btn-start">내 배터리 점검하기 →</button>
-    <!-- 기반 심리 이론 -->
-    <div class="theory-box" aria-label="기반 심리 이론">
-      <span class="theory-label">기반 심리 이론</span>
-      <p class="theory-names">마슬라크의 번아웃 3요소 이론 · 스트레스 회복 모델</p>
-      <p class="theory-summary">정서적 소진·냉소·효능감 저하와 에너지가 새는 방식을 짚어 보는 자기이해 테스트예요.</p>
+    <!-- 자기 탐구 도구 안내 -->
+    <div class="theory-box" aria-label="자기 탐구 도구 안내">
+      <p class="theory-summary">이 테스트는 마슬라크의 번아웃 3요소 이론과 스트레스 회복 모델에서 출발해 일상 언어로 풀어 쓴 <b>자기 탐구 도구</b>예요. 지금의 지침을 성향이나 능력 부족으로 단정하는 데 쓰지 않아요. 유형은 잘 버티는 사람을 가르는 점수가 아니라, 내 에너지가 어디서 새는지 비추는 거울이에요. 결과는 지금의 내 회복 속도를 돌보는 참고로만 써 주세요.</p>
     </div>
   </section>
 
@@ -1436,7 +1438,7 @@ function legacyCopy(text) {
     const info = cardInfoOf(key);
     const accent = info.color;
 
-    const BG = "#e9e5dd", PAPER = "#f6f4ef", INK = "#1d1c1a";
+    const BG = "#e9e5dd", PAPER = "#ffffff", INK = "#1d1c1a";
     const MUTED = "#847b6b", SUBTXT = "#5d5546", BODY = "#3c372e";
     const THEADC = "#8a8274", IDXC = "#9a9283", DIMNAME = "#6d6658", DIMNUM = "#7d7668";
     const SUBNAME_COLOR = "#6e6a64";
