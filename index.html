@@ -97,6 +97,30 @@
     filter: blur(52px);
   }
 
+  /* ── 밤하늘 별빛 레이어 (배경 전용 · pointer-events:none) ──── */
+  .starfield { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .bg i.st {
+    position: absolute; display: block; border-radius: 50%;
+    width: var(--sz, 1px); height: var(--sz, 1px);
+    background: var(--col, #EAF2FF); opacity: var(--op, 0.4);
+    box-shadow: 0 0 calc(var(--sz, 1px) * 2.4) var(--col, #EAF2FF);
+    animation: twinkle var(--dur, 5s) ease-in-out infinite;
+    animation-delay: var(--dl, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: var(--op, 0.4); }
+    50% { opacity: calc(var(--op, 0.4) * 0.4); }
+  }
+  .bg-spark {
+    position: absolute; display: block; pointer-events: none;
+    width: var(--sz, 10px); height: var(--sz, 10px);
+    color: var(--col, #5EEAD4); opacity: var(--op, 0.8);
+    filter: drop-shadow(0 0 6px var(--col, #5EEAD4));
+    animation: twinkle var(--dur, 6s) ease-in-out infinite;
+    animation-delay: var(--dl, 0s);
+  }
+  .bg-spark svg { display: block; width: 100%; height: 100%; }
+
   .page { position: relative; z-index: 1; }
 
   /* ── 상단 스티키 내비 (56px) ─────────────────────────────── */
@@ -487,9 +511,82 @@
     .tab { font-size: 11px; }
     .maker-cred { white-space: normal; overflow: visible; line-height: 1.4; }
   }
+  /* 데스크톱 전용 요소 — 모바일(390px) 컴팩트 레이아웃은 그대로 유지 */
+  .stats { display: none; }
+  .htp-side { display: none; }
+
+  /* ── 데스크톱 (>=1024px) 밀도감 업 ───────────────────────── */
+  @media (min-width: 1024px) {
+    .nav-in { max-width: 1160px; padding: 0 36px; }
+    .grid { max-width: 1160px; padding: 0 36px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .wrap { max-width: 1160px; padding: 0 36px; }
+    .tabs-wrap { padding: 0 36px 20px; }
+
+    /* 좌우 오로라 글로우 — 1280~1440px 양옆 여백까지 은은하게 확장 */
+    .bg .g1 { left: calc(50% - 745px); top: -140px; width: 520px; height: 560px; }
+    .bg .g2 { right: calc(50% - 745px); top: -150px; width: 560px; height: 600px; }
+    .bg .g3 { left: 33%; top: 150px; width: 400px; height: 400px; }
+    .bg .g4 { left: calc(50% - 790px); top: 280px; width: 580px; height: 660px; }
+    .bg .g5 { right: calc(50% - 790px); top: 340px; width: 600px; height: 700px; }
+
+    .hero { padding: 42px 36px 20px; }
+    .hero h1 { font-size: 46px; }
+
+    /* 글래스 미니 통계 바 */
+    .stats {
+      display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
+      gap: 0 30px; width: fit-content; max-width: 100%;
+      margin: 2px auto 20px; padding: 10px 30px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(24, 32, 48, 0.60) 0%, rgba(13, 19, 31, 0.66) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 32px -24px rgba(0, 0, 0, 0.9), 0 0 30px -18px rgba(110, 231, 183, 0.5);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      font-size: 12.5px; font-weight: 600; letter-spacing: -0.015em;
+      color: rgba(206, 217, 234, 0.82); white-space: nowrap;
+    }
+    .stats .stat { display: inline-flex; align-items: center; gap: 7px; }
+    .stats .stat + .stat { position: relative; }
+    .stats .stat + .stat::before {
+      content: ""; position: absolute; left: -16px; top: 50%; width: 3px; height: 3px;
+      transform: translateY(-50%); border-radius: 50%; background: rgba(148, 163, 184, 0.45);
+    }
+    .stats .stat i { width: 5px; height: 5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 8px rgba(94, 234, 212, 0.9); flex: none; }
+    .stats .stat b { font-weight: 800; color: #7BE8BF; letter-spacing: -0.01em; }
+
+    /* 카드 볼륨 업 */
+    .card { min-height: 232px; padding: 20px 20px 18px; border-radius: 20px; }
+    .chip, .soon { height: 25px; padding: 0 10px; font-size: 11.5px; }
+    .ico { width: 46px; height: 46px; margin: -4px -4px 0 0; }
+    .c-title { margin-top: 15px; font-size: 21px; }
+    .c-desc { margin-top: 5px; font-size: 13.5px; }
+    .c-foot { padding-top: 14px; }
+    .c-meta { font-size: 12.5px; }
+    .c-arrow { width: 20px; height: 20px; }
+
+    .htp { grid-column: span 2; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
+    .htp-art { width: 136px; height: 116px; }
+    .htp-head { gap: 6px; }
+    .htp .c-title { margin-top: 9px; font-size: 21px; }
+    .htp .c-desc { margin-top: 4px; font-size: 13.5px; }
+    .htp-foot { margin-top: 12px; }
+    .htp-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
+    .htp-tag {
+      display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid rgba(127, 232, 216, 0.30); background: rgba(127, 232, 216, 0.08);
+      font-size: 10.5px; font-weight: 800; color: #9AEDE0; white-space: nowrap; letter-spacing: -0.01em;
+    }
+    .htp-tag.alt { border-color: rgba(167, 139, 250, 0.32); background: rgba(167, 139, 250, 0.09); color: #C4B5FD; }
+    .htp-tag i { width: 5px; height: 5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 7px rgba(94, 234, 212, 0.9); flex: none; }
+    .htp-tag.alt i { background: #A78BFA; box-shadow: 0 0 7px rgba(167, 139, 250, 0.9); }
+
+    .store-sec { margin-top: 20px; }
+    .maker-sec { margin-top: 14px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .card { animation: none; }
+    .card, .bg i.st, .bg-spark { animation: none; }
     * { transition: none !important; }
   }
 </style>
@@ -514,6 +611,102 @@
 <div class="bg" aria-hidden="true">
   <div class="bg-base"></div>
   <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i>
+  <div class="starfield">
+        <i class="st" style="left:43.71%;top:90.32%;--sz:1px;--op:0.3;--col:#8FF0D5;--dur:6.3s;--dl:-1.0s"></i>
+        <i class="st" style="left:17.08%;top:67.95%;--sz:2px;--op:0.38;--col:#A8DCFF;--dur:7.3s;--dl:-5.9s"></i>
+        <i class="st" style="left:2.12%;top:20.83%;--sz:1px;--op:0.37;--col:#A8DCFF;--dur:6.9s;--dl:-3.4s"></i>
+        <i class="st" style="left:1.63%;top:96.58%;--sz:2px;--op:0.47;--col:#EAF2FF;--dur:5.9s;--dl:-2.6s"></i>
+        <i class="st" style="left:20.58%;top:18.94%;--sz:1px;--op:0.44;--col:#EAF2FF;--dur:7.5s;--dl:-6.6s"></i>
+        <i class="st" style="left:34.57%;top:32.04%;--sz:1px;--op:0.27;--col:#EAF2FF;--dur:6.4s;--dl:-5.0s"></i>
+        <i class="st" style="left:77.29%;top:56.56%;--sz:1px;--op:0.34;--col:#8FF0D5;--dur:4.5s;--dl:-5.6s"></i>
+        <i class="st" style="left:48.45%;top:72.42%;--sz:1.5px;--op:0.36;--col:#EAF2FF;--dur:7.4s;--dl:-4.1s"></i>
+        <i class="st" style="left:45.13%;top:81.93%;--sz:1.5px;--op:0.43;--col:#EAF2FF;--dur:6.0s;--dl:-1.9s"></i>
+        <i class="st" style="left:66.16%;top:27.27%;--sz:1px;--op:0.31;--col:#8FF0D5;--dur:5.9s;--dl:-2.2s"></i>
+        <i class="st" style="left:46.29%;top:52.12%;--sz:1px;--op:0.36;--col:#EAF2FF;--dur:4.6s;--dl:-2.0s"></i>
+        <i class="st" style="left:95.72%;top:81.96%;--sz:1.5px;--op:0.38;--col:#A8DCFF;--dur:4.4s;--dl:-5.0s"></i>
+        <i class="st" style="left:89.85%;top:54.42%;--sz:1px;--op:0.32;--col:#EAF2FF;--dur:4.8s;--dl:-3.0s"></i>
+        <i class="st" style="left:56.93%;top:29.98%;--sz:1px;--op:0.32;--col:#A8DCFF;--dur:4.4s;--dl:-0.3s"></i>
+        <i class="st" style="left:51.84%;top:80.33%;--sz:1px;--op:0.26;--col:#EAF2FF;--dur:4.6s;--dl:-6.7s"></i>
+        <i class="st" style="left:10.99%;top:87.17%;--sz:1px;--op:0.48;--col:#EAF2FF;--dur:6.9s;--dl:-4.7s"></i>
+        <i class="st" style="left:53.90%;top:5.35%;--sz:2px;--op:0.49;--col:#8FF0D5;--dur:4.1s;--dl:-5.2s"></i>
+        <i class="st" style="left:89.60%;top:23.32%;--sz:1px;--op:0.47;--col:#EAF2FF;--dur:4.0s;--dl:-0.4s"></i>
+        <i class="st" style="left:54.22%;top:10.65%;--sz:1px;--op:0.27;--col:#EAF2FF;--dur:5.7s;--dl:-0.4s"></i>
+        <i class="st" style="left:77.50%;top:23.22%;--sz:1px;--op:0.52;--col:#A8DCFF;--dur:4.2s;--dl:-3.8s"></i>
+        <i class="st" style="left:69.34%;top:61.41%;--sz:1px;--op:0.51;--col:#A8DCFF;--dur:4.0s;--dl:-5.3s"></i>
+        <i class="st" style="left:96.16%;top:1.64%;--sz:1px;--op:0.25;--col:#8FF0D5;--dur:4.5s;--dl:-5.4s"></i>
+        <i class="st" style="left:14.35%;top:95.70%;--sz:1px;--op:0.36;--col:#EAF2FF;--dur:7.5s;--dl:-4.9s"></i>
+        <i class="st" style="left:59.67%;top:73.15%;--sz:1.5px;--op:0.35;--col:#EAF2FF;--dur:4.8s;--dl:-6.6s"></i>
+        <i class="st" style="left:32.63%;top:3.77%;--sz:1px;--op:0.46;--col:#EAF2FF;--dur:6.5s;--dl:-0.6s"></i>
+        <i class="st" style="left:31.24%;top:51.58%;--sz:1.5px;--op:0.31;--col:#EAF2FF;--dur:6.7s;--dl:-5.2s"></i>
+        <i class="st" style="left:26.78%;top:85.47%;--sz:1.5px;--op:0.51;--col:#C4B5FD;--dur:3.8s;--dl:-6.0s"></i>
+        <i class="st" style="left:17.81%;top:43.94%;--sz:1px;--op:0.33;--col:#EAF2FF;--dur:7.0s;--dl:-7.0s"></i>
+        <i class="st" style="left:31.66%;top:11.53%;--sz:1.5px;--op:0.46;--col:#EAF2FF;--dur:6.3s;--dl:-3.4s"></i>
+        <i class="st" style="left:97.38%;top:27.96%;--sz:2px;--op:0.32;--col:#A8DCFF;--dur:4.6s;--dl:-4.3s"></i>
+        <i class="st" style="left:97.68%;top:38.97%;--sz:1px;--op:0.35;--col:#EAF2FF;--dur:6.9s;--dl:-4.7s"></i>
+        <i class="st" style="left:28.86%;top:36.26%;--sz:2px;--op:0.54;--col:#8FF0D5;--dur:6.7s;--dl:-1.6s"></i>
+        <i class="st" style="left:98.25%;top:62.28%;--sz:1px;--op:0.33;--col:#EAF2FF;--dur:5.6s;--dl:-2.9s"></i>
+        <i class="st" style="left:8.24%;top:64.14%;--sz:2px;--op:0.5;--col:#EAF2FF;--dur:7.5s;--dl:-0.7s"></i>
+        <i class="st" style="left:27.87%;top:76.97%;--sz:1px;--op:0.37;--col:#EAF2FF;--dur:7.0s;--dl:-4.4s"></i>
+        <i class="st" style="left:78.59%;top:39.80%;--sz:1px;--op:0.46;--col:#EAF2FF;--dur:4.4s;--dl:-5.3s"></i>
+        <i class="st" style="left:22.21%;top:63.96%;--sz:2px;--op:0.36;--col:#C4B5FD;--dur:6.0s;--dl:-4.1s"></i>
+        <i class="st" style="left:71.02%;top:81.54%;--sz:1px;--op:0.39;--col:#EAF2FF;--dur:4.4s;--dl:-6.3s"></i>
+        <i class="st" style="left:55.71%;top:21.26%;--sz:2px;--op:0.52;--col:#A8DCFF;--dur:6.7s;--dl:-4.0s"></i>
+        <i class="st" style="left:84.67%;top:78.61%;--sz:1.5px;--op:0.3;--col:#EAF2FF;--dur:5.6s;--dl:-2.3s"></i>
+        <i class="st" style="left:59.77%;top:93.33%;--sz:1px;--op:0.43;--col:#8FF0D5;--dur:6.9s;--dl:-2.0s"></i>
+        <i class="st" style="left:19.10%;top:39.72%;--sz:2px;--op:0.26;--col:#EAF2FF;--dur:7.1s;--dl:-4.9s"></i>
+        <i class="st" style="left:53.60%;top:47.33%;--sz:1.5px;--op:0.55;--col:#EAF2FF;--dur:3.8s;--dl:-2.0s"></i>
+        <i class="st" style="left:14.10%;top:52.01%;--sz:1px;--op:0.44;--col:#A8DCFF;--dur:4.9s;--dl:-5.4s"></i>
+        <i class="st" style="left:34.11%;top:22.91%;--sz:2px;--op:0.45;--col:#8FF0D5;--dur:6.2s;--dl:-5.0s"></i>
+        <i class="st" style="left:55.96%;top:90.26%;--sz:1px;--op:0.46;--col:#8FF0D5;--dur:5.1s;--dl:-4.0s"></i>
+        <i class="st" style="left:84.39%;top:11.40%;--sz:1px;--op:0.42;--col:#EAF2FF;--dur:4.0s;--dl:-5.3s"></i>
+        <i class="st" style="left:48.26%;top:6.93%;--sz:1px;--op:0.46;--col:#EAF2FF;--dur:5.6s;--dl:-4.9s"></i>
+        <i class="st" style="left:98.06%;top:44.13%;--sz:1px;--op:0.45;--col:#EAF2FF;--dur:4.9s;--dl:-4.5s"></i>
+        <i class="st" style="left:60.31%;top:37.77%;--sz:1px;--op:0.48;--col:#EAF2FF;--dur:6.5s;--dl:-3.0s"></i>
+        <i class="st" style="left:71.59%;top:2.55%;--sz:2px;--op:0.25;--col:#A8DCFF;--dur:4.9s;--dl:-4.9s"></i>
+        <i class="st" style="left:2.15%;top:6.05%;--sz:1px;--op:0.25;--col:#8FF0D5;--dur:4.5s;--dl:-3.9s"></i>
+        <i class="st" style="left:29.08%;top:45.68%;--sz:1.5px;--op:0.43;--col:#EAF2FF;--dur:7.4s;--dl:-4.8s"></i>
+        <i class="st" style="left:45.14%;top:37.69%;--sz:1px;--op:0.31;--col:#FDE7A6;--dur:6.6s;--dl:-3.8s"></i>
+        <i class="st" style="left:94.60%;top:70.81%;--sz:1px;--op:0.52;--col:#C4B5FD;--dur:3.9s;--dl:-1.0s"></i>
+        <i class="st" style="left:34.80%;top:61.90%;--sz:2px;--op:0.28;--col:#A8DCFF;--dur:6.8s;--dl:-2.6s"></i>
+        <i class="st" style="left:53.66%;top:59.81%;--sz:1px;--op:0.49;--col:#EAF2FF;--dur:6.2s;--dl:-5.3s"></i>
+        <i class="st" style="left:41.31%;top:96.14%;--sz:1px;--op:0.5;--col:#EAF2FF;--dur:4.3s;--dl:-5.6s"></i>
+        <i class="st" style="left:44.50%;top:47.79%;--sz:2px;--op:0.52;--col:#A8DCFF;--dur:5.5s;--dl:-5.6s"></i>
+        <i class="st" style="left:4.10%;top:56.66%;--sz:1px;--op:0.46;--col:#EAF2FF;--dur:6.0s;--dl:-1.9s"></i>
+        <i class="st" style="left:4.84%;top:13.36%;--sz:1.5px;--op:0.55;--col:#FDE7A6;--dur:5.0s;--dl:-6.1s"></i>
+        <i class="st" style="left:85.43%;top:6.35%;--sz:1px;--op:0.35;--col:#A8DCFF;--dur:5.7s;--dl:-0.1s"></i>
+        <i class="st" style="left:71.80%;top:14.89%;--sz:1px;--op:0.32;--col:#EAF2FF;--dur:6.2s;--dl:-5.4s"></i>
+        <i class="st" style="left:44.54%;top:31.38%;--sz:1px;--op:0.27;--col:#EAF2FF;--dur:6.0s;--dl:-2.3s"></i>
+        <i class="st" style="left:1.27%;top:70.06%;--sz:1.5px;--op:0.54;--col:#EAF2FF;--dur:5.0s;--dl:-0.2s"></i>
+        <i class="st" style="left:0.62%;top:11.07%;--sz:1px;--op:0.44;--col:#EAF2FF;--dur:4.8s;--dl:-5.2s"></i>
+        <i class="st" style="left:3.09%;top:85.22%;--sz:2px;--op:0.37;--col:#A8DCFF;--dur:7.3s;--dl:-4.0s"></i>
+        <i class="st" style="left:98.16%;top:72.39%;--sz:1px;--op:0.5;--col:#EAF2FF;--dur:6.9s;--dl:-4.8s"></i>
+        <i class="st" style="left:98.84%;top:71.67%;--sz:1px;--op:0.4;--col:#8FF0D5;--dur:4.6s;--dl:-6.7s"></i>
+        <i class="st" style="left:97.78%;top:64.46%;--sz:1.5px;--op:0.35;--col:#EAF2FF;--dur:5.8s;--dl:-5.0s"></i>
+        <i class="st" style="left:98.67%;top:69.47%;--sz:1px;--op:0.46;--col:#8FF0D5;--dur:3.6s;--dl:-1.6s"></i>
+        <i class="st" style="left:96.27%;top:39.58%;--sz:1px;--op:0.53;--col:#EAF2FF;--dur:6.4s;--dl:-2.3s"></i>
+        <i class="st" style="left:98.17%;top:75.55%;--sz:1px;--op:0.43;--col:#EAF2FF;--dur:4.7s;--dl:-2.6s"></i>
+        <i class="st" style="left:97.41%;top:24.98%;--sz:1px;--op:0.43;--col:#EAF2FF;--dur:5.5s;--dl:-3.2s"></i>
+        <i class="st" style="left:0.98%;top:39.44%;--sz:2px;--op:0.53;--col:#EAF2FF;--dur:3.7s;--dl:-6.9s"></i>
+        <i class="st" style="left:98.55%;top:80.45%;--sz:1.5px;--op:0.48;--col:#EAF2FF;--dur:3.9s;--dl:-3.9s"></i>
+        <i class="st" style="left:0.67%;top:63.04%;--sz:1px;--op:0.36;--col:#C4B5FD;--dur:4.4s;--dl:-2.9s"></i>
+        <i class="st" style="left:1.62%;top:60.04%;--sz:2px;--op:0.4;--col:#8FF0D5;--dur:5.8s;--dl:-4.1s"></i>
+        <i class="st" style="left:97.18%;top:21.89%;--sz:1px;--op:0.31;--col:#8FF0D5;--dur:5.1s;--dl:-6.6s"></i>
+        <i class="st" style="left:97.80%;top:46.19%;--sz:1px;--op:0.48;--col:#EAF2FF;--dur:4.8s;--dl:-1.6s"></i>
+        <i class="st" style="left:98.03%;top:60.89%;--sz:1.5px;--op:0.53;--col:#8FF0D5;--dur:6.1s;--dl:-0.7s"></i>
+        <i class="st" style="left:97.06%;top:54.64%;--sz:1.5px;--op:0.31;--col:#A8DCFF;--dur:4.5s;--dl:-4.0s"></i>
+        <i class="st" style="left:3.65%;top:93.13%;--sz:2px;--op:0.29;--col:#EAF2FF;--dur:6.8s;--dl:-4.6s"></i>
+        <i class="st" style="left:2.36%;top:73.92%;--sz:1px;--op:0.29;--col:#EAF2FF;--dur:7.0s;--dl:-2.9s"></i>
+        <i class="st" style="left:95.97%;top:76.53%;--sz:2px;--op:0.42;--col:#EAF2FF;--dur:6.2s;--dl:-4.1s"></i>
+        <i class="st" style="left:99.03%;top:22.81%;--sz:1px;--op:0.32;--col:#EAF2FF;--dur:7.1s;--dl:-1.3s"></i>
+  </div>
+      <span class="bg-spark" style="left:3.0%;top:9.5%;--sz:14px;--col:#5EEAD4;--op:0.9;--dl:-0.0s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:95.4%;top:8.0%;--sz:11px;--col:#C4B5FD;--op:0.85;--dl:-0.9s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:1.9%;top:26.0%;--sz:9px;--col:#7DD3FC;--op:0.8;--dl:-1.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:96.0%;top:23.0%;--sz:13px;--col:#6EE7B7;--op:0.85;--dl:-2.7s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:5.2%;top:45.0%;--sz:10px;--col:#C4B5FD;--op:0.8;--dl:-3.6s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:94.2%;top:50.0%;--sz:9px;--col:#7DD3FC;--op:0.8;--dl:-4.5s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:2.8%;top:67.0%;--sz:12px;--col:#F8D083;--op:0.8;--dl:-5.4s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <span class="bg-spark" style="left:95.0%;top:80.0%;--sz:14px;--col:#5EEAD4;--op:0.85;--dl:-6.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
 </div>
 
 <div class="page">
@@ -545,6 +738,14 @@
     </p>
     <h1>내 마음을 읽는 <em>심리 테스트</em></h1>
   </header>
+
+  <!-- 데스크톱 전용 미니 통계 바 -->
+  <div class="stats" aria-label="연구소 한눈에">
+    <span class="stat"><i aria-hidden="true"></i><b>6개</b> 무료 테스트</span>
+    <span class="stat"><i aria-hidden="true"></i><b>28종</b> 심층 리포트</span>
+    <span class="stat"><i aria-hidden="true"></i><b>3권</b> 워크북</span>
+    <span class="stat"><i aria-hidden="true"></i>약 <b>2분</b> 소요</span>
+  </div>
 
   <!-- 필터 탭 바 -->
   <div class="tabs-wrap" id="tests">
@@ -757,6 +958,10 @@
             <span class="c-meta">그림 4장 · 맛보기 해설</span>
             <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
           </div>
+        </div>
+        <div class="htp-side" aria-label="검사 구성">
+          <span class="htp-tag"><i aria-hidden="true"></i>집 · 나무 · 사람</span>
+          <span class="htp-tag alt"><i aria-hidden="true"></i>그림 4장 분석</span>
         </div>
       </article>
 
