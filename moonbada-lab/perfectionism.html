@@ -1535,7 +1535,7 @@ function legacyCopy(text) {
     ctx.fillText(info.tag, L, hookCy + Math.round(hookSize * 0.36));
 
     // ⑤ 사각 태그 3개 (첫 태그만 잉크 반전)
-    const tagTop = 584, tagH = 48, tagFs = 28, tagPadX = 16, tagGap = 12;
+    const tagTop = info.sub ? 584 : 548, tagH = 48, tagFs = 28, tagPadX = 16, tagGap = 12;
     ctx.font = `600 ${tagFs}px ${CARD_FONT_UI}`;
     const tagBase = tagTop + 34;
     let tx = L;
@@ -1566,7 +1566,7 @@ function legacyCopy(text) {
     }
     const descLH = Math.round(descSize * 1.55);
     // 사각 태그 아래 여백 +20px (태그 하단 632 → 설명 첫 줄 상단 689)
-    const descFirstBase = 689 + Math.round(descSize * 0.807);
+    const descFirstBase = (info.sub ? 689 : 653) + Math.round(descSize * 0.807);
     ctx.fillStyle = BODY;
     ctx.textAlign = "left";
     descLines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, L, descFirstBase + i * descLH));
