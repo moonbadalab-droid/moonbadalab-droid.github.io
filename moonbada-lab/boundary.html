@@ -967,9 +967,9 @@
     .share-link-btn:hover { border-color: var(--accent); color: var(--accent); }
   }
 
-  /* ── 다시 하기 — 결과 카드 박스 밖 · 아이콘 없는 텍스트 링크형 ── */
-  /* .wrap gap(18px)과 합쳐져 위 14px · 아래 4px이 되도록 음수 마진으로 보정 */
-  .retry-wrap { display: flex; justify-content: center; margin: -4px auto -14px; }
+  /* ── 다시 하기 — 결과 카드 박스 밖 · ↺ 아이콘 텍스트 링크형(밑줄 없음) ── */
+  /* .wrap gap(18px)과 합쳐져 위 18px · 아래 26px이 되도록 아래 마진만 양수로 보정 */
+  .retry-wrap { display: flex; justify-content: center; margin: 0 auto 8px; }
   .retry-wrap.hidden { display: none !important; }
   .retry-link {
     appearance: none;
@@ -977,20 +977,17 @@
     border: 0;
     padding: 4px 8px;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: #6b6b74;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-    text-decoration-color: rgba(107, 107, 116, 0.4);
+    color: #55555d;
+    text-decoration: none;
     cursor: pointer;
     transition: color 0.15s ease, opacity 0.15s ease;
   }
   .retry-link:active { opacity: 0.55; }
   @media (hover: hover) {
-    .retry-link:hover { color: var(--sage); text-decoration-color: var(--sage); }
+    .retry-link:hover { color: var(--sage); }
   }
 
 </style>
@@ -1084,7 +1081,7 @@
 
   <!-- 다시 하기 — 결과 카드 박스 밖 텍스트 링크형 -->
   <div class="retry-wrap hidden" id="retry-wrap">
-    <button class="retry-link" id="btn-retry" type="button">테스트 다시 하기</button>
+    <button class="retry-link" id="btn-retry" type="button">↺ 테스트 다시 하기</button>
   </div>
 
   <!-- 판매처 안내 카드 -->
