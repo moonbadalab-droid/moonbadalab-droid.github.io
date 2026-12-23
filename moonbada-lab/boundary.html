@@ -803,7 +803,7 @@
   #res-script { padding-top: 5px; padding-bottom: 14px; }
 
   /* ── 블러 잠금 챕터 01~05 — 원본 카드(순백·1px 테두리·24px 라운드) 톤 그대로 ── */
-  .lock-zone { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+  .lock-zone { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
   .lock-zone.hidden { display: none !important; }
   .lb-chapter {
     background: var(--surface);
@@ -1543,6 +1543,14 @@
     coaster: ["온도 민감형", "답장 확인", "흑백 온도"],
     stable: ["균형", "거리두기", "안정"]
   };
+  // 키워드 칩 아래 · 막대 그래프 위에 넣는 2줄 짧은 핵심 설명
+  const CARD_TYPE_DESCS = {
+    sponge: ["상대의 한숨까지 내 기분처럼 받아들이는 타입.", "다정한 만큼 관계 뒤엔 피로가 크게 몰려와요."],
+    clearwall: ["속으론 싫어도 '괜찮아'가 먼저 나오는 타입.", "거절이 어려워 내 선을 자꾸 뒤로 미뤄요."],
+    ironwall: ["상처받기 전에 미리 셔터를 내리는 타입.", "독립적이지만 속으론 혼자 끙끙 앓아요."],
+    coaster: ["답장 하나에 하루가 흔들리는 타입.", "상대 반응이 늦으면 불안해 아무것도 못 해요."],
+    stable: ["지금의 균형이 이미 건강하게 잡혀 있어요.", "상대 감정과 내 감정을 나눠 들을 수 있어요."]
+  };
   let cardState = null;
 
   function cardRgba(hex, a) {
@@ -1595,13 +1603,13 @@
       return {
         key: "stable", icon: STABLE.icon, title: `「${STABLE.name}」`,
         tag: "안정형 · 지금의 균형이 이미 건강해요",
-        chips: CARD_CHIPS.stable, color: "#1f6f54"
+        chips: CARD_CHIPS.stable, desc: CARD_TYPE_DESCS.stable, color: "#1f6f54"
       };
     }
     const t = TYPES[key];
     return {
       key: key, icon: t.icon, title: `「${t.name}」`, tag: t.tag,
-      chips: CARD_CHIPS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
+      chips: CARD_CHIPS[key] || [], desc: CARD_TYPE_DESCS[key] || [], color: CARD_TYPE_COLORS[key] || "#a8482c"
     };
   }
 
@@ -1697,13 +1705,27 @@
     });
     ctx.textBaseline = "alphabetic";
 
+    // ⑥-2 짧은 핵심 설명 (키워드 칩 아래 · 막대 그래프 위)
+    const descLines = info.desc || [];
+    let descBottom = chipsCy + chipH / 2;
+    if (descLines.length) {
+      const descSize = 31, descLH = 46;
+      const descFirstBaseline = chipsCy + chipH / 2 + 36 + descSize;
+      ctx.textAlign = "center";
+      ctx.font = `500 ${descSize}px ${CARD_FONT_UI}`;
+      ctx.fillStyle = "#3f3f46";
+      descLines.forEach((ln, i) => ctx.fillText(ln, 540, descFirstBaseline + i * descLH));
+      descBottom = descFirstBaseline + (descLines.length - 1) * descLH + 10;
+    }
+
     // ⑦ 4가지 경계선 유형 강도 (하단 URL·중복 푸터 없음)
     const counts = lastScores || { sponge: 0, clearwall: 0, ironwall: 0, coaster: 0 };
     const orderKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     const total = QUESTIONS.length;
-    const ROW_STEP = 106;
-    let rowsTop = 870;
+    const ROW_STEP = 82;
+    let rowsTop = 950;
     if (chipsCy + 26 + 66 > rowsTop) rowsTop = chipsCy + 26 + 66;
+    if (descBottom + 48 > rowsTop) rowsTop = descBottom + 48;
     ctx.textAlign = "left";
     ctx.font = `600 26px ${CARD_FONT_UI}`;
     ctx.fillStyle = "#6b6b73";
@@ -1737,7 +1759,8 @@
     return {
       key: key, title: info.title, caption: CARD_CAPTION,
       titleSize: titleSize, tagSize: tagSize, tagLines: tagLines.length,
-      chips: info.chips, chipsCy: chipsCy, rowsTop: rowsTop, rowStep: ROW_STEP
+      chips: info.chips, chipsCy: chipsCy, desc: descLines, descBottom: descBottom,
+      rowsTop: rowsTop, rowStep: ROW_STEP
     };
   }
 
@@ -1780,7 +1803,8 @@
         document.fonts.load("800 92px Hahmlet", info.title + "스펀지형투명벽형철벽형롤러코스터형"),
         document.fonts.load("600 40px Pretendard", info.tag),
         document.fonts.load("700 32px Pretendard", "4가지 경계선 유형 강도 " + info.chips.join(" ")),
-        document.fonts.load("600 26px Pretendard", "4가지 경계선 유형 강도")
+        document.fonts.load("600 26px Pretendard", "4가지 경계선 유형 강도"),
+        document.fonts.load("500 31px Pretendard", (info.desc || []).join(" "))
       ];
       Promise.all(loads.map(p => p.catch(() => null)))
         .then(() => (document.fonts.ready ? document.fonts.ready : null))
