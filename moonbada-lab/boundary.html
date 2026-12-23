@@ -967,6 +967,32 @@
     .share-link-btn:hover { border-color: var(--accent); color: var(--accent); }
   }
 
+  /* ── 다시 하기 — 결과 카드 박스 밖 · 아이콘 없는 텍스트 링크형 ── */
+  /* .wrap gap(18px)과 합쳐져 위 14px · 아래 4px이 되도록 음수 마진으로 보정 */
+  .retry-wrap { display: flex; justify-content: center; margin: -4px auto -14px; }
+  .retry-wrap.hidden { display: none !important; }
+  .retry-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #6b6b74;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(107, 107, 116, 0.4);
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+  .retry-link:active { opacity: 0.55; }
+  @media (hover: hover) {
+    .retry-link:hover { color: var(--sage); text-decoration-color: var(--sage); }
+  }
+
 </style>
 </head>
 <body>
@@ -1049,16 +1075,17 @@
       <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
     </div>
 
-    <div class="row-2">
-      <button class="btn btn-soft" id="btn-retry" type="button">🔁 다시 하기</button>
-    </div>
-
     <p class="stable-note hidden" id="stable-note">
       혹시 특정 관계에서만 유독 지친다면, 그 관계를 떠올리며 이 테스트를 한 번 더 해 보세요.
     </p>
 
     <div class="all-types hidden" id="all-types-list"></div>
   </section>
+
+  <!-- 다시 하기 — 결과 카드 박스 밖 텍스트 링크형 -->
+  <div class="retry-wrap hidden" id="retry-wrap">
+    <button class="retry-link" id="btn-retry" type="button">테스트 다시 하기</button>
+  </div>
 
   <!-- 판매처 안내 카드 -->
   <section class="upsell-card hidden" id="screen-upsell">
@@ -1263,6 +1290,7 @@
   const elIntro = document.getElementById("screen-intro");
   const elQuiz = document.getElementById("screen-quiz");
   const elResult = document.getElementById("screen-result");
+  const elRetry = document.getElementById("retry-wrap");
   const elUpsell = document.getElementById("screen-upsell");
   const elAuthor = document.getElementById("author-card");
 
@@ -1281,6 +1309,7 @@
     pickToken++;
     elIntro.classList.add("hidden");
     elResult.classList.add("hidden");
+    elRetry.classList.add("hidden");
     elUpsell.classList.add("hidden");
     elAuthor.classList.add("hidden");
     elQuiz.classList.remove("hidden");
@@ -1384,6 +1413,7 @@
   function showResult() {
     elQuiz.classList.add("hidden");
     elResult.classList.remove("hidden");
+    elRetry.classList.remove("hidden");
     elAuthor.classList.remove("hidden");
 
     lastScores = computeScores();
