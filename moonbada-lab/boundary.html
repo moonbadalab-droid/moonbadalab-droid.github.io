@@ -1100,6 +1100,69 @@
     .retry-link:hover { color: var(--sage); }
   }
 
+
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-23 · 버튼 양식 통일 (#43054) — 4~6호 라이트 버전
+     [결과 페이지 버튼] 54px · 둥글기 15px · 폰트 15px (주 800 / 보조 700)
+     1호 · 관계 경계선 시그니처 180deg 세로 그라데이션 · 보조 버튼 #FFFFFF + #D8DCE3 + #181A1F
+     ══════════════════════════════════════════════════════════════ */
+  #btn-start.btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; padding: 0 12px;
+    border: 0; border-radius: 15px; box-sizing: border-box;
+    background: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
+    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
+    box-shadow: 0 6px 14px rgba(143, 53, 32, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  #btn-start.btn-primary:active { transform: scale(0.985); }
+  @media (hover: hover) { #btn-start.btn-primary:hover { filter: brightness(1.05); } }
+
+  .cta-box .lite-cta {
+    height: 54px; padding: 0 12px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
+    background-image: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
+    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
+    box-shadow: 0 6px 14px rgba(143, 53, 32, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .cta-box .lite-cta:active { transform: scale(0.985); }
+  @media (hover: hover) { .cta-box .lite-cta:hover { filter: brightness(1.05); } }
+
+  .cta-sample {
+    border: 1px solid #D8DCE3;
+    background: #FFFFFF;
+    color: #181A1F;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  }
+
+  .share-btn {
+    height: 54px; padding: 0 12px;
+    border: 0; border-radius: 15px;
+    background: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
+    background-image: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
+    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
+    box-shadow: 0 6px 14px rgba(143, 53, 32, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .share-btn:active { transform: scale(0.985); }
+  @media (hover: hover) { .share-btn:hover { filter: brightness(1.05); } }
+
+  .share-link-btn {
+    border: 1px solid #D8DCE3;
+    background: #FFFFFF;
+    color: #181A1F;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 340px) {
+    #btn-start.btn-primary, .cta-box .lite-cta, .cta-sample, .share-btn, .share-link-btn { font-size: 13.5px; letter-spacing: -0.03em; }
+  }
+
 </style>
 </head>
 <body>
@@ -1173,7 +1236,7 @@
 
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
       <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
-      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,900원</a>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/boundary-sample.html">웹 리포트 예시 보기</a>
       <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
@@ -1509,7 +1572,7 @@
     const ctaBox = document.getElementById("cta");
     const ctaBtn = document.getElementById("lite-cta");
     if (lite) {
-      ctaBtn.textContent = "🔓 심층 리포트 열기 · 1,900원";
+      ctaBtn.textContent = "🔓 심층 리포트 열기 · 1,500원";
       ctaBtn.href = lite.url;
       ctaBtn.dataset.type = key;
       document.getElementById("cta-sub").textContent = CTA_SUB[key] || "";

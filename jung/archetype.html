@@ -628,7 +628,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════════
-     결과페이지 블러 잠금 v3 — 공개 구간 → 챕터 03~07 블러 잠금 → 🔓 1,900원 심층 웹 리포트 CTA
+     결과페이지 블러 잠금 v3 — 공개 구간 → 챕터 03~07 블러 잠금 → 🔓 1,500원 심층 웹 리포트 CTA
      ══════════════════════════════════════════════════════════════ */
   .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
@@ -651,7 +651,7 @@
     border-radius: 0;
     box-shadow: none;
   }
-  /* 🔓 1,900원 포인트 CTA 버튼 */
+  /* 🔓 1,500원 포인트 CTA 버튼 */
   .cta-report {
     display: flex; align-items: center; justify-content: center;
     width: 100%; height: 54px; padding: 0 12px;
@@ -1125,7 +1125,7 @@
     <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
     <div class="cta-box" id="ctaBox">
       <p class="cta-box-head">🔒 잠긴 다섯 챕터, 결제 후 바로 펼쳐져요<small>원형의 빛과 그림자 다음 이야기가 여기서 이어져요</small></p>
-      <a class="cta-report" id="btn-report-2" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,900원</a>
+      <a class="cta-report" id="btn-report-2" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/archetype-sample.html">웹 리포트 예시 보기</a>
       <p class="trust-line">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </div>
@@ -1578,6 +1578,18 @@ const TYPES = {
 };
 
 const LS_KEY = "mgb_result_archetype";
+
+// 리틀리 5호 원형 심층 웹 리포트 직결 URL (원형별)
+const REPORT_URLS = {
+  "hero": "https://litt.ly/moonbada_lab/sale/7MNbnzm",
+  "caregiver": "https://litt.ly/moonbada_lab/sale/PMmUxqu",
+  "explorer": "https://litt.ly/moonbada_lab/sale/GFm3hIr",
+  "sage": "https://litt.ly/moonbada_lab/sale/JvcdM0C",
+  "creator": "https://litt.ly/moonbada_lab/sale/hQhyWTZ",
+  "ruler": "https://litt.ly/moonbada_lab/sale/w2KrFaO",
+  "harmonizer": "https://litt.ly/moonbada_lab/sale/nxHiUSw",
+  "rebel": "https://litt.ly/moonbada_lab/sale/E8b21Ze"
+};
 
 // 원형별 잠금 챕터 03~07 (제목 또렷 + 앞 도입 1줄 또렷 + 본문 blur(5.5px))
 const LB_CHAPTERS = {
@@ -2440,8 +2452,14 @@ function showResult(opts) {
     ul.appendChild(li);
   });
 
-  // 잠금 구간 · CTA — 항상 1위 단일 원형의 실제 챕터 03~07
+  // 잠금 구간 · CTA — 항상 1위 단일 원형의 실제 챕터 03~07 + 리틀리 상품 직결
   renderLockChapters(res.primary);
+  const cta = $("btn-report-2");
+  if (cta) {
+    cta.setAttribute("href", REPORT_URLS[res.primary] || "https://litt.ly/moonbada_lab");
+    cta.setAttribute("target", "_blank");
+    cta.setAttribute("rel", "noopener");
+  }
 
   $("copy-status").textContent = "";
   const saveBtn = $("btn-save-card");
@@ -2606,7 +2624,7 @@ function restoreSaved() {
 bindCommonEvents();
 
 // 검증용 노출 (화면 동작에는 영향 없음)
-window.__mgbArchetype = { QUESTIONS, TYPES, ORDER, SCORE_MAX, LS_KEY, LB_CHAPTERS, scoreArchetype, buildShareText, copyShareText, cardKeyOf, cardInfoOf, drawResultCard, prepareResultCard, saveResultCard, copyTestLink, copyTextFallback };
+window.__mgbArchetype = { QUESTIONS, TYPES, ORDER, SCORE_MAX, LS_KEY, REPORT_URLS, LB_CHAPTERS, scoreArchetype, buildShareText, copyShareText, cardKeyOf, cardInfoOf, drawResultCard, prepareResultCard, saveResultCard, copyTestLink, copyTextFallback };
 
 // 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
 if (!restoreSaved()) show("view-intro");
