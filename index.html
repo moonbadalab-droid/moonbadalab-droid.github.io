@@ -73,6 +73,19 @@
       radial-gradient(90% 520px at 50% 0%, rgba(30, 46, 74, 0.55) 0%, rgba(30, 46, 74, 0) 70%),
       linear-gradient(180deg, #0B101B 0%, #0C111D 42%, #090D16 100%);
   }
+  /* ── 풀스크린 그라데이션 메시 플로우 — 배경 자체가 흐르는 레이어 ── */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(135deg, #07131A 0%, #0D2A2F 22%, #11152C 45%, #241336 68%, #0E1F2A 85%, #1E1A2E 100%);
+    background-size: 300% 300%;
+    background-position: 50% 50%;
+    animation: meshFlow 10s ease-in-out infinite alternate;
+  }
+  @keyframes meshFlow {
+    0%   { background-position: 0% 20%; }
+    50%  { background-position: 100% 80%; }
+    100% { background-position: 20% 100%; }
+  }
   .bg i { position: absolute; display: block; border-radius: 50%; }
   .bg .g1 {
     left: -130px; top: -70px; width: 380px; height: 420px;
@@ -108,24 +121,24 @@
   .bg .g4 { animation: aurora4 9s ease-in-out infinite alternate; animation-delay: -2.4s; }
   .bg .g5 { animation: aurora5 11s ease-in-out infinite alternate; animation-delay: -7.8s; }
   @keyframes aurora1 {
-    0%   { transform: translate3d(-74px, -48px, 0) scale(0.90); opacity: 0.62; }
-    100% { transform: translate3d(78px, 56px, 0) scale(1.18); opacity: 1; }
+    0%   { transform: translate3d(-74px, -48px, 0) scale(0.90); opacity: 0.50; }
+    100% { transform: translate3d(78px, 56px, 0) scale(1.18); opacity: 0.82; }
   }
   @keyframes aurora2 {
-    0%   { transform: translate3d(82px, -62px, 0) scale(1.18); opacity: 1; }
-    100% { transform: translate3d(-78px, 64px, 0) scale(0.90); opacity: 0.62; }
+    0%   { transform: translate3d(82px, -62px, 0) scale(1.18); opacity: 0.82; }
+    100% { transform: translate3d(-78px, 64px, 0) scale(0.90); opacity: 0.50; }
   }
   @keyframes aurora3 {
-    0%   { transform: translate3d(-68px, 65px, 0) scale(0.90); opacity: 0.62; }
-    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 1; }
+    0%   { transform: translate3d(-68px, 65px, 0) scale(0.90); opacity: 0.50; }
+    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 0.82; }
   }
   @keyframes aurora4 {
-    0%   { transform: translate3d(84px, 60px, 0) scale(1.18); opacity: 1; }
-    100% { transform: translate3d(-80px, -56px, 0) scale(0.90); opacity: 0.62; }
+    0%   { transform: translate3d(84px, 60px, 0) scale(1.18); opacity: 0.82; }
+    100% { transform: translate3d(-80px, -56px, 0) scale(0.90); opacity: 0.50; }
   }
   @keyframes aurora5 {
-    0%   { transform: translate3d(-82px, 62px, 0) scale(0.90); opacity: 0.62; }
-    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 1; }
+    0%   { transform: translate3d(-82px, 62px, 0) scale(0.90); opacity: 0.50; }
+    100% { transform: translate3d(78px, -58px, 0) scale(1.18); opacity: 0.82; }
   }
 
   /* ── 밤하늘 별빛 레이어 (배경 전용 · pointer-events:none) ──── */
@@ -608,8 +621,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .card, .bg i, .bg-spark, .spark { animation: none !important; }
-    .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5, .bg-spark, .spark { will-change: auto; }
+    .card, .bg-mesh, .bg i, .bg-spark, .spark { animation: none !important; }
+    .bg-mesh, .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5, .bg-spark, .spark { will-change: auto; }
     * { transition: none !important; }
   }
 </style>
@@ -633,6 +646,7 @@
 
 <div class="bg" aria-hidden="true">
   <div class="bg-base"></div>
+  <div class="bg-mesh"></div>
   <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i>
   <div class="starfield">
         <i class="st" style="left:43.71%;top:90.32%;--sz:1px;--op:0.24;--col:#8FF0D5;--dur:4.1s;--dl:-1.0s"></i>
