@@ -625,13 +625,14 @@
   }
   /* 🔓 1,900원 포인트 CTA 버튼 */
   .cta-report {
-    display: block; width: 100%;
-    border: 0; border-radius: 15px;
-    background: linear-gradient(135deg, #a64637 0%, #7f3126 100%);
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; padding: 0 12px;
+    border: 1px solid transparent; border-radius: 15px;
+    background: linear-gradient(180deg, #b35243 0%, #7f3126 100%);
     color: #FFFFFF;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
-    line-height: 1.4; padding: 15px 12px;
+    line-height: 1.4; white-space: nowrap;
     cursor: pointer;
     box-shadow: none;
     transition: transform 0.12s ease, filter 0.12s ease;
@@ -641,10 +642,11 @@
   .cta-report:active { transform: scale(0.985); }
   @media (hover: hover) { .cta-report:hover { filter: brightness(1.05); } }
   .cta-report:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
-  /* 👀 실제 웹 리포트 예시 먼저 보기 — 결제 버튼 바로 아래 힘 뺀 보조 링크 */
+  /* 웹 리포트 예시 보기 — 결제 버튼 바로 아래 힘 뺀 보조 링크 */
   .cta-sample {
-    display: block; width: 100%; box-sizing: border-box;
-    margin: 9px 0 0; padding: 13px 12px;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 54px; box-sizing: border-box;
+    margin: 9px 0 0; padding: 0 12px;
     border-radius: 15px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -652,12 +654,13 @@
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
     line-height: 1.4; text-align: center; text-decoration: none;
-    cursor: pointer; word-break: keep-all;
+    cursor: pointer; word-break: keep-all; white-space: nowrap;
     transition: border-color 0.15s ease, transform 0.12s ease;
   }
   .cta-sample:active { transform: scale(0.985); }
   @media (hover: hover) { .cta-sample:hover { border-color: #3A4452; } }
   .cta-sample:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
+  @media (max-width: 340px) { .cta-report { font-size: 13.5px; letter-spacing: -0.03em; } }
   .trust-line {
     margin: 10px 2px 0;
     font-size: 11.5px; line-height: 1.6; font-weight: 500;
@@ -976,8 +979,8 @@
     <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
     <div class="cta-box" id="ctaBox">
       <p class="cta-box-head">🔒 잠긴 다섯 챕터, 결제 후 바로 펼쳐져요<small>가면·욕망 다음의 진짜 이야기가 여기서 이어져요</small></p>
-      <a class="cta-report" id="btn-report-2" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">🔓 내 그림자 심층 웹 리포트 열기 · 1,900원</a>
-      <a class="cta-sample" id="btn-sample" href="./reports/shadow-sample.html">👀 실제 웹 리포트 예시 먼저 보기</a>
+      <a class="cta-report" id="btn-report-2" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,900원</a>
+      <a class="cta-sample" id="btn-sample" href="./reports/shadow-sample.html">웹 리포트 예시 보기</a>
       <p class="trust-line">결제 직후 전용 웹 링크 + 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </div>
 
