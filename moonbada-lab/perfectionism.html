@@ -262,14 +262,6 @@
   .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
   .axis-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
   .axis-fill { height: 100%; border-radius: 999px; }
-  .rx-box {
-    background: var(--sage-soft); border-left: 4px solid var(--sage);
-    border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
-    font-size: 15px; line-height: 1.68;
-  }
-  .rx-box b { display: block; color: var(--sage); margin-bottom: 4px; font-size: 13px; }
-  .routine-list { margin: 0 0 18px; padding-left: 18px; font-size: 15px; line-height: 1.7; }
-  .routine-list li { margin-bottom: 6px; }
 
   /* 판매처 안내 */
   .sell-box {
@@ -366,9 +358,6 @@
   .meter-top { font-size: 16px; }
   .meter-sub { font-size: 14px; }
   .axis-row { font-size: 14px; }
-  .rx-box { background: var(--surface); border: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; }
-  .rx-box b { font-size: 14px; }
-  .routine-list { font-size: 16.5px; line-height: 1.72; }
   .sell-box { background: var(--surface); border: 1px dashed var(--line); }
   .sell-box b { font-size: 17px; }
   .sell-box p { font-size: 15.5px; }
@@ -650,6 +639,13 @@
   }
   .lb-para { margin: 0 0 10px; font-size: 14px; line-height: 1.75; color: var(--ink); word-break: keep-all; }
   .lb-para:last-child { margin-bottom: 0; }
+  /* CHAPTER 05 아래 BONUS 잠금 카드 — 순백 + 1px 테두리 · 좌측 세로선/그라데이션 없음 */
+  .lb-chapter.lb-bonus { background: #ffffff; border-radius: 18px; padding: 14px 16px 12px; box-shadow: var(--shadow); }
+  .lb-bonus .lb-headrow { margin: 0 0 6px; }
+  .lb-bonus .lb-title { font-size: 15.5px; }
+  .lb-bonus .lb-body { margin-top: 6px; }
+  .lb-bonus .lb-body-blur { max-height: 50px; }
+  .lb-bonus .lb-para { margin-bottom: 0; }
 
   /* ── 하단 단일 결제 CTA — IMG_3951 문구 ── */
   .cta-box {
@@ -930,14 +926,6 @@
     </div>
 
     <div class="axis-list" id="r-axes"></div>
-
-    <div class="rx-box">
-      <b>🦦 수달 소장님의 다정한 처방</b>
-      <span id="r-rx"></span>
-    </div>
-
-    <strong style="font-size:14px; display:block; margin-bottom:8px;" id="lbl-routine">오늘 3분 자기자비(Self-Compassion) 연습</strong>
-    <ul class="routine-list" id="r-routines"></ul>
 
     <!-- 1호 템플릿(7bd0a29): 블러 잠금 티저 5챕터 -->
     <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
@@ -1340,15 +1328,6 @@ function showResult() {
       </div>`;
   });
 
-  $("r-rx").textContent = t.rx;
-  const ul = $("r-routines");
-  ul.innerHTML = "";
-  t.routines.forEach(r => {
-    const li = document.createElement("li");
-    li.textContent = r;
-    ul.appendChild(li);
-  });
-
   // ── 1호 템플릿(7bd0a29) 결과 화면: 블러 티저 5챕터 + 웹 리포트 CTA + 4:5 결과 카드 ──
   lastDetailKey = isStable ? "stable" : topKey;
   lastScores = sums;
@@ -1366,10 +1345,9 @@ function showResult() {
     ctaBox.classList.add("hidden");
     ctaBtn.dataset.type = "";
   }
-  renderLockZone(lastDetailKey);
+  renderLockZone(lastDetailKey, isStable ? "" : t.rx);
   prepareResultCard(lastDetailKey);
 
-  $("lbl-routine").textContent = isStable ? "유지 팁 한 가지" : "오늘 3분 자기자비(Self-Compassion) 연습";
   $("stable-note").classList.toggle("hidden", !isStable);
   $("all-types-list").classList.add("hidden");
   $("all-types-list").innerHTML = order.map(k =>
@@ -1419,7 +1397,7 @@ function legacyCopy(text) {
   let lastScores = null;
   let lastStable = false;
 
-  function renderLockZone(key) {
+  function renderLockZone(key, rxText) {
     const host = document.getElementById("lockZone");
     const data = TEASER[key];
     if (!data) {
@@ -1428,6 +1406,21 @@ function legacyCopy(text) {
       return;
     }
     host.classList.remove("hidden");
+    const bonusHtml = rxText ? `
+      <section class="lb-chapter lb-bonus" id="chBonus" data-bonus="1">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker">• BONUS</p>
+            <span class="lb-lockchip">🔒 잠김</span>
+          </div>
+          <h2 class="lb-title">🦦 수달 소장님의 다정한 처방</h2>
+        </header>
+        <div class="lb-body">
+          <div class="lb-body-blur" aria-hidden="true">
+            <p class="lb-para" id="lb-bonus-para"></p>
+          </div>
+        </div>
+      </section>` : "";
     host.innerHTML = data.chapters.map(ch => `
       <section class="lb-chapter" id="ch${ch.no}" data-chapter="${ch.no}">
         <header class="lb-head">
@@ -1443,7 +1436,9 @@ function legacyCopy(text) {
             ${ch.paras.map(p => `<p class="lb-para">${p}</p>`).join("")}
           </div>
         </div>
-      </section>`).join("");
+      </section>`).join("") + bonusHtml;
+    const bonusPara = document.getElementById("lb-bonus-para");
+    if (bonusPara) bonusPara.textContent = rxText;
   }
 
 
