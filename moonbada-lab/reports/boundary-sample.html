@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ECF2F0">
+<meta name="theme-color" content="#FBF6F1">
 <title>[무료 샘플] 1호 관계 경계선 · 스펀지형 심층 웹 리포트</title>
 <meta name="description" content="1호 관계 경계선 무료 샘플 — 🧽 스펀지형 (과잉공감) 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 일부 공개했어요. 일상의 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta name="author" content="마음경계 연구소 · 문바다">
@@ -33,7 +33,7 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #ECF2F0;
+    --bg: #F4EAE2;
     --card: #ffffff;
     --card-2: #fffdf9;
     --card-inset: #fbf8f2;
@@ -43,11 +43,11 @@
     --body: #2F343D;
     --muted: #2F343D;
     --dim: #5C6370;
-    --accent: #BB5905;
-    --accent-deep: #934605;
-    --accent-soft: #FDF4E7;
-    --accent-line: #F1D4A6;
-    --accent-rgb: 187,89,5;
+    --accent: #C86D4B;
+    --accent-deep: #9E4B2E;
+    --accent-soft: rgba(200,109,75,.12);
+    --accent-line: rgba(200,109,75,.30);
+    --accent-rgb: 200,109,75;
     --sage: #1f6f54;
     --sage-soft: #edf5f0;
     --shadow: 0 14px 34px rgba(24, 24, 27, 0.07);
@@ -71,19 +71,14 @@
     overflow-x: hidden;
   }
   /* ══════════════════════════════════════════════════
-     허브·테스트 3종과 동일한 배경 (2026-12-23) —
-     바탕 #ECF2F0 + 세이지&틸 오로라 글로우 4겹 (B-light 대비 1.5배) · 상단 화이트 페이드 없음 (y=0부터 오로라 노출)
+     호별 팔레트 톤다운 배경 (2026-12-24) —
+     아주 살짝 톤다운된 따뜻한 3스톱 그라데이션 (위→아래) · 흰 카드 #FFFFFF와 부드럽게 분리
      ══════════════════════════════════════════════════ */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.225), rgba(30, 128, 116, 0) 66%),
-      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.20), rgba(136, 148, 226, 0) 68%),
-      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.21), rgba(226, 174, 82, 0) 68%),
-      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.125), rgba(42, 158, 150, 0) 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+    background: linear-gradient(180deg, #FBF6F1 0%, #F4EAE2 50%, #EADCD1 100%);
   }
-  /* 상단 화이트 페이드 없음 (2026-12-23) — y=0부터 세이지·틸 오로라가 그대로 보임 */
+  /* 상단 화이트 페이드 없음 — y=0부터 톤다운 그라데이션이 그대로 보임 */
   .serif { font-family: var(--serif); letter-spacing: -0.02em; }
   p { margin: 0; }
   button { font-family: var(--sans); }
@@ -606,6 +601,22 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+  /* BONUS · 수달 소장님의 다정한 처방 (잠김 · 순백 + 1px 테두리 · 좌측 선·그라데이션 없음) */
+  .chapter.bonus-card { background: #ffffff; border: 1px solid var(--accent-line); padding: 20px 20px 16px; }
+  .chapter.bonus-card::before { display: none; }
+  .bonus-card .chap-head { margin: 0 0 6px; }
+  .bonus-card .chap-title { font-size: 20px; margin: 0 0 10px; }
+  .bonus-card .bonus-em { font-family: var(--sans); margin-right: 2px; }
+  .bonus-blur {
+    max-height: 54px; overflow: hidden; padding: 2px 0 4px;
+    filter: blur(5.5px); -webkit-filter: blur(5.5px);
+    transform: translateZ(0); opacity: .85;
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0,0,0,.40) 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0,0,0,.40) 78%, transparent 100%);
+  }
+  .bonus-blur p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink); word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -671,6 +682,7 @@
         <li><button class="toc-btn locked" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">내가 무너지는 진짜 이유, 그리고 흔한 오해</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">나의 경계, 한눈에 체크하기</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn locked toc-bonus" type="button" data-target="bonus"><span class="toc-no">✦</span><span class="toc-txt">BONUS · 수달 소장님의 다정한 처방</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
       </ol>
     </nav>
 
@@ -842,6 +854,18 @@
           <p class="bc-text">달라진 부분을 비교해 볼 수 있도록 가볍게 다시 해 보는 방법을 안내합니다.</p>
         </div>
         <p class="para">정답은 없고, 지금의 나를 알아차리는 데 쓰는 자리예요.</p>
+      </div>
+    </section>
+
+    <!-- BONUS · 잠김 (유료 보너스 원문 블러) -->
+    <section id="bonus" class="chapter is-locked bonus-card" aria-labelledby="bonusTitle">
+      <div class="chap-head">
+        <p class="chap-kicker"><span class="dot"></span>BONUS</p>
+        <span class="lock-chip" aria-hidden="true">🔒 잠김</span>
+      </div>
+      <h2 id="bonusTitle" class="chap-title"><span class="bonus-em" aria-hidden="true">🦦</span> 수달 소장님의 다정한 처방</h2>
+      <div class="bonus-blur" aria-hidden="true">
+        <p>“지금 많이 속상하구나. 네가 힘들어하는 건 이해하는데, 이 부분은 나도 조금 정리할 시간이 필요해.”</p>
       </div>
     </section>
 
