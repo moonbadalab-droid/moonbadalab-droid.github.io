@@ -512,24 +512,6 @@
   .rx-done-note.show { display: block; }
   .chapter p.save-note { margin: 10px 0 0; font-size: 11.8px; line-height: 1.6; color: var(--dim); }
 
-  /* 07 · 기록 노트 */
-  .note-card { background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 14px 12px; }
-  .note-q { font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #F5ECE5; margin: 0 0 12px; letter-spacing: -0.02em; }
-  #noteInput {
-    width: 100%; min-height: 94px; resize: vertical;
-    padding: 12px 13px; border-radius: 12px;
-    background: #0F1216; border: 1px solid var(--line); color: var(--ink);
-    font: 500 14px/1.66 var(--sans); outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  #noteInput::placeholder { color: #5C6672; }
-  #noteInput:focus { border-color: var(--flame); box-shadow: 0 0 0 3px rgba(232, 124, 105, 0.16); }
-  .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
-  .note-status { font-size: 11.5px; color: var(--dim); }
-  .note-status.saved { color: var(--sage); font-weight: 600; }
-  .note-count { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .chapter p.note-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.62; color: var(--dim); }
-
   /* 푸터 */
   .report-footer { max-width: 430px; margin: 0 auto; padding: 0 18px; }
   .closing {
@@ -630,8 +612,7 @@
       <p class="hero-lead">겉으론 차분하고 이성적인 척하지만, 무의식엔 화를 내고 상대를 통제하며 위에 서고 싶은 충동이 숨어 있어요.</p>
       <div class="hero-meta">
         <span class="meta-pill">읽는 시간 약 6분</span>
-        <span class="meta-pill">7개 챕터</span>
-        <span class="meta-pill">한 줄 기록 노트 포함</span>
+        <span class="meta-pill">6개 챕터</span>
       </div>
       <p class="flavor-label">이 그림자를 이루는 결</p>
       <div class="flavor-row">
@@ -653,7 +634,6 @@
         <li><button class="toc-btn" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">관계별 그림자 폭발 패턴</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">일상에서 터지는 순간 &amp; 감정 신호</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s06"><span class="toc-no">06</span><span class="toc-txt">오늘 바로 쓰는 3가지 통합 처방</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s07"><span class="toc-no">07</span><span class="toc-txt">한 줄 기록 노트</span><span class="toc-arrow">›</span></button></li>
       </ol>
     </nav>
 
@@ -905,24 +885,6 @@
       <p class="rx-done-note" id="rxDoneNote" aria-live="polite">오늘의 처방 3가지를 모두 골랐어요. 작은 실천이 그림자를 다루는 힘이 됩니다.</p>
       <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
     </section>
-
-    <!-- 07 -->
-    <section id="s07" class="chapter" aria-labelledby="t07">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 07</p>
-      <h2 id="t07" class="chap-title">한 줄 기록 노트</h2>
-      <p class="chap-sub">오늘의 폭군을 한 문장으로 남겨 두는 자리</p>
-
-      <div class="note-card">
-        <label class="note-q" for="noteInput">오늘 내가 통제하고 싶었던 순간은?</label>
-        <textarea id="noteInput" maxlength="200" rows="3"
-                  placeholder="예: 회의에서 내 의견이 조용히 넘어갔을 때, 말투가 갑자기 차가워졌다."></textarea>
-        <div class="note-foot">
-          <span class="note-status" id="noteStatus" aria-live="polite">입력하면 자동 저장돼요</span>
-          <span class="note-count" id="noteCount">0 / 200</span>
-        </div>
-      </div>
-      <p class="note-privacy">이 노트는 이 브라우저 안에만 저장돼요. 서버로 보내지 않으니, 내가 볼 때만 편하게 써 보세요.</p>
-    </section>
   </main>
 
   <footer class="report-footer">
@@ -957,7 +919,6 @@
   var DEMO_CODE = '385698';
   var UNLOCK_KEY = 'shadow_tyrant_report_v1_unlocked';
   var CHECK_KEY = 'shadow_tyrant_report_v1_checklist';
-  var NOTE_KEY = 'shadow_tyrant_report_v1_note';
 
   var lockScreen = document.getElementById('lockScreen');
   var lockForm = document.getElementById('lockForm');
@@ -1127,48 +1088,6 @@
     checks.forEach(function (c) { c.checked = false; });
     saveChecks();
     refreshCheckUI();
-  });
-
-  /* ── 07. 한 줄 기록 노트 ────────────────────── */
-  var noteInput = document.getElementById('noteInput');
-  var noteStatus = document.getElementById('noteStatus');
-  var noteCount = document.getElementById('noteCount');
-  var noteTimer = null;
-
-  function setNoteStatus(text, saved) {
-    noteStatus.textContent = text;
-    noteStatus.classList.toggle('saved', !!saved);
-  }
-
-  function storedNote() {
-    try { return localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; }
-  }
-
-  (function initNote() {
-    var initial = storedNote();
-    if (initial) {
-      noteInput.value = initial;
-      noteCount.textContent = initial.length + ' / 200';
-      setNoteStatus('저장됨 ✓', true);
-    } else {
-      noteCount.textContent = '0 / 200';
-    }
-  })();
-
-  noteInput.addEventListener('input', function () {
-    noteCount.textContent = noteInput.value.length + ' / 200';
-    setNoteStatus('저장 중…', false);
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () {
-      try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
-      setNoteStatus('저장됨 ✓', true);
-    }, 300);
-  });
-
-  noteInput.addEventListener('blur', function () {
-    clearTimeout(noteTimer);
-    try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
-    if (noteInput.value.length || storedNote()) setNoteStatus('저장됨 ✓', true);
   });
 
   /* ── 초기화 ───────────────────────────────── */
