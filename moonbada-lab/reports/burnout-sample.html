@@ -432,24 +432,6 @@
   }
   .reading-row p { font-size: 13px; line-height: 1.64; color: var(--body); }
 
-  /* 06 · 기록 노트 */
-  .note-card { background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 14px 12px; }
-  .note-q { display: block; font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.5; color: var(--ink); margin: 0 0 12px; letter-spacing: -0.02em; }
-  #noteInput {
-    width: 100%; min-height: 94px; resize: vertical;
-    padding: 12px 13px; border-radius: 12px;
-    background: #ffffff; border: 1px solid var(--line); color: var(--ink);
-    font: 500 14px/1.66 var(--sans); outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  #noteInput::placeholder { color: #9c968a; }
-  #noteInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.13); }
-  .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
-  .note-status { font-size: 11.5px; color: var(--dim); }
-  .note-status.saved { color: var(--sage); font-weight: 600; }
-  .note-count { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .chapter p.note-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.62; color: var(--dim); }
-
   /* 푸터 */
   .report-footer { max-width: 430px; margin: 0 auto; padding: 0 18px; }
   .closing {
@@ -492,7 +474,7 @@
   .toc-btn.locked .toc-arrow { margin-left: 6px; }
   .toc-btn.locked .toc-txt { color: var(--muted); }
 
-  /* 잠긴 챕터 (CHAPTER 02~06) — 제목 + 앞 1줄 또렷, 나머지는 더미 요약 blur(5.5px) */
+  /* 잠긴 챕터 (CHAPTER 01~05) — 제목 + 앞 1줄 또렷, 나머지는 더미 요약 blur(5.5px) */
   .chap-head {
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px; margin: 0 0 8px;
@@ -535,12 +517,23 @@
   /* CHAPTER 01 일부 공개 — 핵심 강점 3부터 블러 + 잠금 오버레이 */
   .partial-lock { position: relative; margin-top: 10px; }
   .partial-blur {
-    max-height: 220px; overflow: hidden; padding: 2px 0 0;
-    filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
-    pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
+    max-height: 220px; overflow: hidden; padding: 2px 6px 0; margin: 0 -6px;
+    filter: blur(4.8px); -webkit-filter: blur(4.8px); transform: translateZ(0);
+    pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .82;
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
     mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
   }
+  /* 블러 영역 안쪽은 카드 배경·테두리·그림자를 지우고 글씨만 흐리게 */
+  .partial-blur > .mini-card,
+  .partial-blur > .mini-card.keep,
+  .partial-blur > .pull {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    border-radius: 0 !important; padding: 0;
+    padding-left: 0 !important; padding-right: 0 !important;
+  }
+  .partial-blur > .mini-card { margin: 12px 0 0; padding-bottom: 10px; }
+  .partial-blur > .mini-card:first-child { margin-top: 0; }
+  .partial-blur > .pull { margin: 10px 0 0; padding-bottom: 4px; }
   .partial-card {
     position: relative; z-index: 1; margin: -120px 8px 0;
     padding: 14px 14px 12px; border-radius: 18px; text-align: center;
@@ -635,7 +628,6 @@
         <button class="chip" type="button" data-target="s03">03 이유</button>
         <button class="chip" type="button" data-target="s04">04 처방</button>
         <button class="chip" type="button" data-target="s05">05 체크</button>
-        <button class="chip" type="button" data-target="s06">06 노트</button>
       </nav>
     </div>
   </header>
@@ -657,7 +649,7 @@
       <p class="hero-lead">쉬는 순간에도 “뒤처지면 어쩔지”가 먼저 켜져, 충전을 스스로 가로막는 사람의 심층 리포트.</p>
       <div class="hero-meta">
         <span class="meta-pill">일부 공개 CHAPTER 01 🔒</span>
-        <span class="meta-pill">잠금 CHAPTER 02~06</span>
+        <span class="meta-pill">잠금 CHAPTER 01~05</span>
         <span class="meta-pill">전체 읽는 시간 약 6분</span>
       </div>
       <p class="flavor-label">이 유형을 이루는 결</p>
@@ -679,7 +671,6 @@
         <li><button class="toc-btn locked" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">내가 쉬지 못하는 진짜 이유, 그리고 흔한 오해</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">나의 배터리, 한눈에 체크하기</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn locked" type="button" data-target="s06"><span class="toc-no">06</span><span class="toc-txt">한 줄 기록 노트</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
       </ol>
     </nav>
 
@@ -857,41 +848,11 @@
       <p class="lock-note">🔒 이 챕터의 전문은 유료 심층 리포트에서 이어집니다</p>
     </section>
 
-    <!-- 06 · 잠김 (더미 요약만 · 유료 본문 없음) -->
-    <section id="s06" class="chapter is-locked" aria-labelledby="t06">
-      <div class="chap-head">
-        <p class="chap-kicker"><span class="dot"></span>CHAPTER 06</p>
-        <span class="lock-chip" aria-hidden="true">🔒 잠김</span>
-      </div>
-      <h2 id="t06" class="chap-title">한 줄 기록 노트</h2>
-      <p class="chap-lead">오늘의 순간을 한 문장으로 남겨 두는 자리</p>
-      <div class="blur-zone" aria-hidden="true">
-        <p class="para">이 챕터에서는 오늘의 순간을 한 문장으로 남겨 두는 기록 노트를 제공합니다. 노트는 기기 안에만 저장되고 서버로 보내지 않아요.</p>
-        <div class="blur-card">
-          <p class="bc-eyebrow">질문</p>
-          <p class="bc-title">오늘의 한 줄 질문</p>
-          <p class="bc-text">오늘 멈추지 못했던 순간을 한 문장으로 적어 봅니다.</p>
-        </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">기록</p>
-          <p class="bc-title">200자까지 자동 저장</p>
-          <p class="bc-text">입력하는 대로 내 기기에만 조용히 저장됩니다.</p>
-        </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">다음 날</p>
-          <p class="bc-title">어제의 한 줄 다시 읽기</p>
-          <p class="bc-text">남겨 둔 문장을 다시 꺼내 보며 달라진 마음을 확인합니다.</p>
-        </div>
-        <p class="para">200자까지 적을 수 있고, 입력하는 대로 자동 저장돼요.</p>
-      </div>
-      <p class="lock-note">🔒 이 챕터의 전문은 유료 심층 리포트에서 이어집니다</p>
-    </section>
-
     <!-- 구매 · 테스트 유도 CTA 카드 -->
     <section class="cta-card" aria-label="전체 리포트 열기 안내">
       <p class="cta-kicker">2호 번아웃 심층 웹 리포트 · 과열형</p>
-      <h2 class="cta-title">잠긴 CHAPTER 02~06,<br>결제 즉시 바로 펼쳐져요</h2>
-      <p class="cta-desc">배터리가 새는 세 장면 · 쉬지 못하는 이유와 흔한 오해 · 3가지 미니 처방 · 체크리스트 · 기록 노트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
+      <h2 class="cta-title">잠긴 CHAPTER 01~05,<br>결제 즉시 바로 펼쳐져요</h2>
+      <p class="cta-desc">강점과 자주 겪는 상황 · 흔한 오해 · 미니처방과 체크리스트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
       <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/IddVCjj" target="_blank" rel="noopener">🔓 전체 리포트 열기 · 1,500원</a>
       <a class="cta-sub" id="btn-back-result" href="https://moonbadalab-droid.github.io/moonbada-lab/burnout.html">← 내 결과 화면으로 돌아가기</a>
       <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 일부 공개한 무료 샘플이에요.</p>
