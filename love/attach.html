@@ -1142,19 +1142,21 @@ function drawPixelResultCard(canvas, key) {
   ctx.fillStyle = tGrad;
   ctx.fillText(title, L, tBaseY);
 
-  // ③ 픽셀 알약 배지
+  // ③ 픽셀 알약 배지 (sub가 없는 균형 결과는 배지 생략)
   const subText = CARD_SUBS[key] || info.sub || "";
-  const subFont = "800 40px " + PR;
-  const subW = pixelMeasure(ctx, subText, subFont, "-0.5px");
-  const badX = L, badY = IS_NINE ? 420 : 424, badH = 62, badW = 6 + 18 + 44 + 12 + subW + 26;
-  ctx.fillStyle = INK;
-  cardRoundRect(ctx, badX + 5, badY + 5, badW, badH, 16); ctx.fill();
-  ctx.fillStyle = "#FFFDF6";
-  cardRoundRect(ctx, badX, badY, badW, badH, 16); ctx.fill();
-  ctx.strokeStyle = INK; ctx.lineWidth = 3;
-  cardRoundRect(ctx, badX + 1.5, badY + 1.5, badW - 3, badH - 3, 14.5); ctx.stroke();
-  pixelDrawContain(ctx, pixelImgCache[pixelIconSrc(key)], badX + 21, badY + 9, 44, 44);
-  pixelDrawText(ctx, subText, badX + 3 + 18 + 44 + 12, badY + badH / 2, subFont, "-0.5px", INK);
+  if (subText) {
+    const subFont = "800 40px " + PR;
+    const subW = pixelMeasure(ctx, subText, subFont, "-0.5px");
+    const badX = L, badY = IS_NINE ? 420 : 424, badH = 62, badW = 6 + 18 + 44 + 12 + subW + 26;
+    ctx.fillStyle = INK;
+    cardRoundRect(ctx, badX + 5, badY + 5, badW, badH, 16); ctx.fill();
+    ctx.fillStyle = "#FFFDF6";
+    cardRoundRect(ctx, badX, badY, badW, badH, 16); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    cardRoundRect(ctx, badX + 1.5, badY + 1.5, badW - 3, badH - 3, 14.5); ctx.stroke();
+    pixelDrawContain(ctx, pixelImgCache[pixelIconSrc(key)], badX + 21, badY + 9, 44, 44);
+    pixelDrawText(ctx, subText, badX + 3 + 18 + 44 + 12, badY + badH / 2, subFont, "-0.5px", INK);
+  }
 
   // ④ 갈고리 문구 (9호 v5: 상단 540~594 · 폭 700)
   const hook = CARD_HOOKS[key] || info.tag || "";
