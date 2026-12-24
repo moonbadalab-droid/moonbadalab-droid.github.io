@@ -24,9 +24,13 @@
 <meta property="og:title" content="9호 갈등의 4기사 테스트 · 마음경계 연구소">
 <meta property="og:description" content="싸울 때 나는 어떤 무기를 먼저 꺼낼까요? 12문항 2분이면 갈등의 4기사(비난·방어·경멸·담쌓기)와 해독제 대화 멘트를 알 수 있어요.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/love/horsemen.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moonbadalab-droid.github.io/love/assets/og/og_love_9.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="9호 갈등의 4기사 테스트 · 마음경계 연구소">
 <meta name="twitter:description" content="싸울 때 나는 어떤 무기를 먼저 꺼낼까요? 12문항 2분이면 갈등의 4기사(비난·방어·경멸·담쌓기)와 해독제 대화 멘트를 알 수 있어요.">
+<meta name="twitter:image" content="https://moonbadalab-droid.github.io/love/assets/og/og_love_9.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -708,10 +712,10 @@ function showResult() {
     secondKey = second;
     if (tieBroken) {
       isMixed = true;
-      mixedText = `「${TYPES[second].name}」도 똑같이 높게 나왔어요 — 두 빛깔이 함께 나타난 혼합 결과예요. 「${t.name}」부터 읽고 「${TYPES[second].name}」도 함께 살펴보세요.`;
+      mixedText = `「${TYPES[second].name}」도 똑같이 높게 나왔어요. 두 빛깔이 함께 나타난 혼합 결과예요.`;
     }
     if (lowSpread) {
-      stableText = `여러 빛깔이 고르게 섞여 있어요 — 「${t.name}」을 중심으로 다른 유형의 빛깔도 함께 읽어 보세요.`;
+      stableText = `여러 빛깔이 고르게 섞여 있어요 — 「${t.name}」을 대표 유형으로 보여 드려요.`;
     }
   } else {
     const topKey = ORDER.reduce((a, b) => sums[b] > sums[a] ? b : a, ORDER[0]);
@@ -727,7 +731,7 @@ function showResult() {
       t = isBalanced ? TYPES.secure : TYPES[topKey];
       key = isBalanced ? "secure" : topKey;
       if (isMixed) {
-        mixedText = `「${TYPES[secondKey].name}」도 똑같이 높게 나왔어요. 두 유형이 함께 나타난 혼합 결과예요 — 먼저 「${t.name}」부터 읽고 「${TYPES[secondKey].name}」도 함께 살펴보세요.`;
+        mixedText = `「${TYPES[secondKey].name}」도 똑같이 높게 나왔어요. 두 유형이 함께 나타난 혼합 결과예요.`;
       }
       if (isBalanced) {
         stableText = "네 신호가 고르게 나왔어요 — 어느 한쪽으로 치우치지 않은 균형 잡힌 안정형(등대지기형)으로 읽어요.";
@@ -736,7 +740,7 @@ function showResult() {
       t = isBalanced ? STABLE : TYPES[topKey];
       key = isBalanced ? "stable" : topKey;
       if (isMixed) {
-        mixedText = `「${TYPES[secondKey].name}」도 똑같이 높게 나왔어요. 두 유형이 함께 나타난 혼합 결과예요 — 먼저 「${t.name}」부터 읽고 「${TYPES[secondKey].name}」도 함께 살펴보세요.`;
+        mixedText = `「${TYPES[secondKey].name}」도 똑같이 높게 나왔어요. 두 유형이 함께 나타난 혼합 결과예요.`;
       }
       if (isBalanced) {
         stableText = "특정 갈등 무기에 치우치지 않은 균형 상태예요 — 오늘도 내가 언제 서운해하는지 한 줄 적어 보세요.";
