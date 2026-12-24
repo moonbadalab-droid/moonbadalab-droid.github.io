@@ -6,17 +6,17 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F0EAF7">
 <title>[무료 예시] 9호 갈등의 4기사 · 화살 발사형 심층 웹 리포트 | 마음경계 연구소</title>
-<meta name="description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
+<meta name="description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 공개했어요. 핵심 강점 3과 지치는 지점 3부터는 잠금이고 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
 <meta name="author" content="마음경계 연구소 · 문바다">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="[무료 예시] 9호 갈등의 4기사 · 화살 발사형 심층 웹 리포트 | 마음경계 연구소">
-<meta property="og:description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
+<meta property="og:description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 공개했어요. 핵심 강점 3과 지치는 지점 3부터는 잠금이고 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/love/reports/horsemen-criticism-sample.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="[무료 예시] 9호 갈등의 4기사 · 화살 발사형 심층 웹 리포트 | 마음경계 연구소">
-<meta name="twitter:description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
+<meta name="twitter:description" content="9호 갈등의 4기사 무료 예시 — 👉 화살 발사형 (비난) 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 공개했어요. 핵심 강점 3과 지치는 지점 3부터는 잠금이고 잠긴 CHAPTER 02~06의 제목도 미리 볼 수 있어요.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🦦%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -226,6 +226,34 @@
   .bc-text { margin: 0; font-size: 13.8px; line-height: 1.66; color: var(--muted); }
   .lock-note { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--dim); text-align: center; letter-spacing: .01em; }
 
+  /* CHAPTER 01 일부 공개 — 핵심 강점 3부터 블러 + 잠금 오버레이 */
+  .partial-lock { position: relative; margin-top: 10px; border-radius: 20px; overflow: hidden; }
+  .partial-blur {
+    max-height: 420px; overflow: hidden; padding: 2px 0 0;
+    filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
+    pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+  }
+  .partial-blur > .mini-card:first-child { margin-top: 0; }
+  .partial-card {
+    position: absolute; left: 8px; right: 8px; bottom: 10px;
+    padding: 16px 14px 14px; border-radius: 18px; text-align: center;
+    background: rgba(255,255,255,.92);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 10px 26px rgba(var(--accent-rgb), .16);
+  }
+  .partial-eyebrow {
+    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line);
+  }
+  .partial-title { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; line-height: 1.42; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .partial-card .cta-main { height: 52px; font-size: 15.5px; }
+  .partial-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.55; color: var(--dim); }
+
   /* 안내 · 테스트 유도 CTA 카드 */
   .cta-card {
     margin: 22px 0 4px; padding: 24px 18px 20px; background: var(--card);
@@ -299,7 +327,7 @@
     <!-- 무료 예시 안내 -->
     <div class="sample-bar" role="note" aria-label="무료 미리보기 예시 안내">
       <span class="sample-badge">무료 미리보기 예시 · 화살 발사형 편</span>
-      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분을 그대로 담은 무료 예시예요</p>
+      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분을 일부 공개한 무료 예시예요</p>
     </div>
 
     <!-- 히어로 -->
@@ -310,7 +338,7 @@
       <p class="hero-quote">넌 항상 이래는 고치려는 말이 아니라 공격이 돼요</p>
       <p class="hero-lead">서운한 마음이 조금만 커지면 넌 항상 이래로 튀어나오는 사람. 그 화살 밑에 숨은 나 좀 봐 달라는 말을 꺼내는 법을 담은 심층 리포트.</p>
       <div class="hero-meta">
-        <span class="meta-pill">무료 공개 CHAPTER 01</span> <span class="meta-pill">잠금 CHAPTER 02~06</span> <span class="meta-pill">전체 읽는 시간 약 9분</span>
+        <span class="meta-pill">일부 공개 CHAPTER 01 🔒</span> <span class="meta-pill">잠금 CHAPTER 02~06</span> <span class="meta-pill">전체 읽는 시간 약 9분</span>
       </div>
       <p class="flavor-label">이 유형을 이루는 결</p>
       <div class="flavor-row">
@@ -326,7 +354,7 @@
     <nav class="toc-card" aria-label="리포트 목차">
       <p class="toc-label">이 리포트의 목차</p>
       <ol class="toc-list">
-        <li><button class="toc-btn" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">한눈에 보는 나</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn partial" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">한눈에 보는 나</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s02"><span class="toc-no">02</span><span class="toc-txt">넌 항상 이래가 튀어나오는 네 가지 장면</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">탓으로 변장한 서운함 — 그리고 흔한 오해</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방 + 해독제 대화 멘트</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
@@ -335,9 +363,12 @@
       </ol>
     </nav>
 
-    <!-- 01 (공개) -->
+    <!-- 01 (일부 공개 · 3줄 요약까지 선명 · 핵심 강점 3부터 블러) -->
     <section id="s01" class="chapter" aria-labelledby="t01">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+      <div class="chap-head">
+        <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+        <span class="lock-chip" aria-hidden="true">🔒 일부 공개</span>
+      </div>
       <h2 id="t01" class="chap-title">한눈에 보는 나</h2>
       <p class="chap-sub">화살 발사형의 키워드와 강점 그리고 지치는 지점을 한눈에.</p>
 
@@ -356,24 +387,33 @@
       <div class="dcard"><span class="num">2</span><div><span>시작은 사소한 불만인데 말이 커지면서 대화는 변명과 반박으로 번지고 나는 더 화가 나요.</span></div></div>
       <div class="dcard"><span class="num">3</span><div><span>화를 내고 나서 혼자 후회해요. 하고 싶었던 건 그게 아니었는데 입이 먼저 나갔어요.</span></div></div>
 
-      <div class="mini-card keep">
-        <h4>핵심 강점 3</h4>
-        <ul>
-          <li><b>서운함을 숨기지 않는 솔직함</b> — 불편한 걸 참고 얼버무리지 않아요. 문제가 생기면 분명하게 꺼내는 편이에요.</li>
-          <li><b>문제를 빨리 드러내는 힘</b> — 작은 불만을 오래 묵히지 않으려 해요. 빨리 말하는 만큼 고칠 기회도 빨리 생겨요.</li>
-          <li><b>관계를 진지하게 여기는 마음</b> — 화를 낼 만큼 이 관계를 중요하게 봐요. 관심이 멀면 화도 나지 않아요.</li>
-        </ul>
+      <div class="partial-lock">
+        <div class="partial-blur" aria-hidden="true">
+          <div class="mini-card keep">
+            <h4>핵심 강점 3</h4>
+            <ul>
+              <li><b>서운함을 숨기지 않는 솔직함</b> — 불편한 걸 참고 얼버무리지 않아요. 문제가 생기면 분명하게 꺼내는 편이에요.</li>
+              <li><b>문제를 빨리 드러내는 힘</b> — 작은 불만을 오래 묵히지 않으려 해요. 빨리 말하는 만큼 고칠 기회도 빨리 생겨요.</li>
+              <li><b>관계를 진지하게 여기는 마음</b> — 화를 낼 만큼 이 관계를 중요하게 봐요. 관심이 멀면 화도 나지 않아요.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>지치는 지점 3</h4>
+            <ul>
+              <li><b>상대가 공격으로 들어 말문이 막힘</b> — 고치려고 한 말인데 상대는 비난으로 들어요. 방어가 올라오고 내 말은 끝까지 전달되지 못해요.</li>
+              <li><b>대화가 변명과 반박으로 번짐</b> — 그건 네가 먼저 했잖아. 작은 다툼이 서로의 과거를 꺼내는 싸움으로 번져요.</li>
+              <li><b>말하고 나서 혼자 후회</b> — 결국 내가 다 이겼어요. 그런데 상대의 차가운 얼굴을 보고 나면 왜 이랬나 싶어 혼자 후회해요.</li>
+            </ul>
+          </div>
+          <p class="pull">화살 발사형은 화를 쉽게 내는 사람이 아니에요. 서운함이 많은데 그걸 탓이라는 화살로 쏘아 보내는 거예요.</p>
+        </div>
+        <div class="partial-card">
+          <p class="partial-eyebrow">🔒 여기서부터 잠금</p>
+          <p class="partial-title">핵심 강점 3과 지치는 지점 3은<br>결제 즉시 바로 펼쳐져요</p>
+          <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/TXsg2jW" target="_blank" rel="noopener">🔓 결제하기 · 1,500원</a>
+          <p class="partial-note">결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요</p>
+        </div>
       </div>
-      <div class="mini-card">
-        <h4>지치는 지점 3</h4>
-        <ul>
-          <li><b>상대가 공격으로 들어 말문이 막힘</b> — 고치려고 한 말인데 상대는 비난으로 들어요. 방어가 올라오고 내 말은 끝까지 전달되지 못해요.</li>
-          <li><b>대화가 변명과 반박으로 번짐</b> — 그건 네가 먼저 했잖아. 작은 다툼이 서로의 과거를 꺼내는 싸움으로 번져요.</li>
-          <li><b>말하고 나서 혼자 후회</b> — 결국 내가 다 이겼어요. 그런데 상대의 차가운 얼굴을 보고 나면 왜 이랬나 싶어 혼자 후회해요.</li>
-        </ul>
-      </div>
-
-      <p class="pull">화살 발사형은 화를 쉽게 내는 사람이 아니에요. 서운함이 많은데 그걸 탓이라는 화살로 쏘아 보내는 거예요.</p>
     </section>
 
     <!-- 02 · 잠김 (안내 더미만 · 유료 본문 없음) -->
@@ -529,7 +569,7 @@
       <p class="cta-desc">일상의 네 장면 · 이유와 흔한 오해 · 3가지 미니 처방 · 해독제 대화 멘트 · 체크리스트 · 기록 노트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
       <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/TXsg2jW" target="_blank" rel="noopener">🔓 결제하기 · 1,500원</a>
       <a class="cta-sub" id="btn-back-result" href="../horsemen.html">← 테스트 결과 화면으로 돌아가기</a>
-      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 그대로 담은 무료 예시예요.</p>
+      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 일부 공개한 무료 예시예요.</p>
     </section>
   </main>
 
