@@ -6,7 +6,7 @@
 <title>3호 완벽주의 · 자기비판 테스트 · 마음경계 연구소</title>
 <meta name="description" content="남들에겐 괜찮다고 말하면서 유독 나에게만 잔인한 잣대를 들이댄다면. 12문항 2분이면 내 안의 감독관이 얼마나 엄격한지와 3분 자기자비 연습을 알려 드려요.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ECF2F0">
+<meta name="theme-color" content="#F4F6FA">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
@@ -44,13 +44,18 @@
   /* 라이트 톤 고정 — 배경은 은은한 미색, 카드는 순백 (판매 사이트와 동일 톤) */
   :root {
     color-scheme: light;
-    --bg: #ECF2F0;
+    --bg: #E8EDF5;
     --surface: #ffffff;
     --surface-2: #f1ede4;
-    --ink: #18181b;
-    --muted: #2F343D;
-    --sage: #1f6f54;
-    --sage-soft: #edf5f0;
+    --ink: #171B1E;
+    --muted: #232B32;
+    --accent: #3D66B0;
+    --accent-deep: #254C96;
+    --accent-soft: rgba(61,102,176,.12);
+    --accent-line: rgba(61,102,176,.30);
+    --accent-rgb: 61,102,176;
+    --sage: #3D66B0;
+    --sage-soft: rgba(61,102,176,.12);
     --terra: #a8482c;
     --terra-soft: #fdf3ef;
     --blue: #2f6f96;
@@ -82,12 +87,12 @@
     font-size: 12px; font-weight: 600; color: var(--muted);
     text-decoration: none; padding: 5px 9px 5px 2px; border-radius: 8px;
   }
-  .top-nav a:active { color: var(--sage); }
-  @media (hover: hover) { .top-nav a:hover { color: var(--sage); } }
+  .top-nav a:active { color: var(--accent-deep); }
+  @media (hover: hover) { .top-nav a:hover { color: var(--accent-deep); } }
 
   .brand {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.5px; color: var(--sage); font-weight: 700;
+    font-size: 12.5px; color: var(--accent-deep); font-weight: 700;
     padding-bottom: 12px; border-bottom: 1px solid var(--line);
     margin-bottom: 18px;
   }
@@ -162,7 +167,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.04em;
-    color: var(--sage);
+    color: var(--accent-deep);
   }
   .theory-box .theory-names {
     margin: 0 0 4px;
@@ -229,7 +234,7 @@
   .opt-score { flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
   .opt-check {
     flex-shrink: 0; width: 14px; text-align: right;
-    color: var(--sage); font-size: 14px; font-weight: 800;
+    color: var(--accent-deep); font-size: 14px; font-weight: 800;
     opacity: 0; transform: scale(0.6);
     transition: opacity 0.15s ease, transform 0.15s ease;
   }
@@ -294,7 +299,7 @@
     font-size: 12.5px; line-height: 1.65; color: var(--muted);
     word-break: keep-all;
   }
-  .stable-note b { color: var(--sage); }
+  .stable-note b { color: var(--accent-deep); }
   .cta-link {
     display: block; text-align: center; text-decoration: none;
     border-radius: 14px; padding: 14px 16px; font-size: 15.5px; font-weight: 800;
@@ -331,10 +336,10 @@
      2026-12-13 개편 — 더 밝은 미색 · 내부 순백 · 큰 글씨 · 좌측 정렬
      ══════════════════════════════════════════════════ */
   :root {
-    --bg: #ECF2F0;
+    --bg: #E8EDF5;
     --surface-2: #f1ede4;   /* 진행 바·트랙 등 옅은 면에만 */
     --line: #e7e3d9;
-    --muted: #2F343D;
+    --muted: #232B32;
   }
   html, body { font-size: 17px; }
   .wrap { max-width: 600px; padding: 22px 18px calc(34px + env(safe-area-inset-bottom)); }
@@ -483,7 +488,7 @@
   .author-chips span {
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--sage);
+    color: var(--accent-deep);
     background: var(--sage-soft);
     border-radius: 999px;
     padding: 4px 10px;
@@ -512,7 +517,7 @@
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.03em;
-    color: var(--sage);
+    color: var(--accent-deep);
     background: var(--sage-soft);
     border-radius: 999px;
     padding: 4px 10px;
@@ -556,7 +561,7 @@
     font-size: 14px;
     font-weight: 700;
     line-height: 1.5;
-    color: var(--sage);
+    color: var(--accent-deep);
   }
   .share-toast.show { display: block; }
   .share-toast.err { color: var(--terra); }
@@ -612,7 +617,7 @@
   }
   .lb-kicker {
     display: flex; align-items: center; gap: 6px; margin: 0;
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--sage);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-deep);
   }
   .lb-kicker i {
     width: 5px; height: 5px; border-radius: 50%; background: var(--sage); display: inline-block;
@@ -621,7 +626,7 @@
     flex: none; display: inline-flex; align-items: center; gap: 4px;
     padding: 4px 10px; border-radius: 999px;
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em;
-    color: var(--sage); background: var(--sage-soft); white-space: nowrap;
+    color: var(--accent-deep); background: var(--sage-soft); white-space: nowrap;
   }
   .lb-title {
     margin: 0; font-family: 'Hahmlet', Georgia, serif;
@@ -651,7 +656,7 @@
   .cta-box {
     margin-top: 16px;
     background: #ffffff;
-    border: 1.5px solid var(--sage);
+    border: 1.5px solid var(--accent-line);
     border-radius: 20px; padding: 18px 17px;
     display: flex; flex-direction: column; gap: 10px;
     word-break: keep-all;
@@ -712,7 +717,7 @@
   }
   .cta-sample:active { transform: scale(0.985); border-color: var(--sage); }
   @media (hover: hover) {
-    .cta-sample:hover { border-color: var(--sage); color: var(--sage); }
+    .cta-sample:hover { border-color: var(--sage); color: var(--accent-deep); }
   }
   .cta-note {
     margin: 2px 0 0; text-align: center; font-size: 12.5px; line-height: 1.55;
@@ -753,7 +758,7 @@
   }
   .share-link-btn:active { transform: scale(0.985); border-color: var(--sage); }
   @media (hover: hover) {
-    .share-link-btn:hover { border-color: var(--sage); color: var(--sage); }
+    .share-link-btn:hover { border-color: var(--sage); color: var(--accent-deep); }
   }
 
   @media (max-width: 340px) {
@@ -777,7 +782,7 @@
     border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
   }
   .upsell-card.hidden { display: none !important; }
-  .upsell-badge { font-size: 13px; font-weight: 700; color: var(--sage); }
+  .upsell-badge { font-size: 13px; font-weight: 700; color: var(--accent-deep); }
   .upsell-title {
     margin: 0; font-family: 'Hahmlet', Georgia, serif;
     font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35;
@@ -796,7 +801,7 @@
     cursor: pointer; transition: color 0.15s ease, opacity 0.15s ease;
   }
   .retry-link:active { opacity: 0.55; }
-  @media (hover: hover) { .retry-link:hover { color: var(--sage); } }
+  @media (hover: hover) { .retry-link:hover { color: var(--accent-deep); } }
 
 
   /* ══════════════════════════════════════════════════════════════
@@ -809,10 +814,10 @@
     display: inline-flex; align-items: center; justify-content: center;
     width: 100%; height: 62px; padding: 0 12px;
     border: 0; border-radius: 13px; box-sizing: border-box;
-    background: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
     color: #ffffff;
     font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
-    box-shadow: 0 6px 14px rgba(95, 58, 124, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 0.12s ease, filter 0.12s ease;
   }
   #btn-start.btn-main:active { transform: scale(0.985); }
@@ -821,11 +826,11 @@
   .cta-box .lite-cta {
     height: 54px; padding: 0 12px;
     border-radius: 15px;
-    background: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
-    background-image: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    background-image: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
     color: #ffffff;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
-    box-shadow: 0 6px 14px rgba(95, 58, 124, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 0.12s ease, filter 0.12s ease;
   }
   .cta-box .lite-cta:active { transform: scale(0.985); }
@@ -841,11 +846,11 @@
   .share-btn {
     height: 54px; padding: 0 12px;
     border: 0; border-radius: 15px;
-    background: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
-    background-image: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    background-image: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
     color: #ffffff;
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
-    box-shadow: 0 6px 14px rgba(95, 58, 124, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 0.12s ease, filter 0.12s ease;
   }
   .share-btn:active { transform: scale(0.985); }
@@ -932,7 +937,7 @@
 
     <!-- 하단 단일 결제 CTA (IMG_3951 문구) -->
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
-      <p class="cta-box-head">🔒 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
+      <p class="cta-box-head">🔒 잠긴 CHAPTER 01~05는 결제 즉시 바로 펼쳐져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/perfectionism-sample.html">웹 리포트 예시 보기</a>
       <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
@@ -2130,17 +2135,12 @@ window.__mgbPerfectionism = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareTex
   .clp-sub { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, 0.72); word-break: keep-all; }
 
   /* ══════════════════════════════════════════════════
-     허브(moonbada-lab/index.html)와 동일한 배경 —
-     바탕 #ECF2F0 + 세이지&틸 오로라 글로우 4겹 (B-light 대비 1.5배 · 상단 화이트 페이드 없음 — y=0부터 오로라 노출)
+     호별 팔레트 배경 (2026-12-24) — 리포트 15종과 동일
+     아주 살짝 톤다운된 차분한 3스톱 그라데이션 (위→아래) · 흰 카드 #FFFFFF와 부드럽게 분리
      ══════════════════════════════════════════════════ */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.225), rgba(30, 128, 116, 0) 66%),
-      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.20), rgba(136, 148, 226, 0) 68%),
-      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.21), rgba(226, 174, 82, 0) 68%),
-      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.125), rgba(42, 158, 150, 0) 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+    background: linear-gradient(180deg, #F4F6FA 0%, #E8EDF5 50%, #DCE4F0 100%);
   }
   .wrap { position: relative; z-index: 1; }
 </style>
