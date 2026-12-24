@@ -466,15 +466,6 @@
     line-height: 1.68;
   }
 
-  .script-box {
-    background: var(--sage-soft);
-    border: 1px solid rgba(74, 124, 107, 0.22);
-    border-radius: 16px;
-    padding: 15px 16px;
-    font-size: 14.5px;
-    line-height: 1.65;
-  }
-
   .bars {
     display: flex;
     flex-direction: column;
@@ -649,7 +640,6 @@
   .type-sub { font-size: 16.5px; line-height: 1.62; }
   .section-label { font-size: 13.5px; margin-bottom: 10px; }
   .insight-box { background: var(--surface); border: 1px solid var(--border); padding: 16px 17px; font-size: 16.5px; line-height: 1.7; }
-  .script-box { background: var(--surface); border: 1px solid var(--sage-line); padding: 16px 17px; font-size: 16.5px; line-height: 1.7; }
   .bar-row { font-size: 13.5px; grid-template-columns: 88px 1fr 36px; }
   .upsell-card { background: var(--surface); border: 1.5px solid var(--accent); padding: 20px; }
   .upsell-badge { font-size: 13px; }
@@ -854,11 +844,6 @@
      2026-12-23 · 1호 블러 티저 · 웹 리포트 CTA · 4:5 결과 카드
      ══════════════════════════════════════════════════ */
 
-  /* '오늘 바로 써먹는 한 마디' 제목–대사 사이 여백 축소 (8~10px) */
-  .script-block { margin-top: 18px; }
-  #lbl-script { margin-bottom: 0; }
-  #res-script { padding-top: 5px; padding-bottom: 14px; }
-
   /* ── 블러 잠금 챕터 01~05 — 원본 카드(순백·1px 테두리·24px 라운드) 톤 그대로 ── */
   .lock-zone { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
   .lock-zone.hidden { display: none !important; }
@@ -947,6 +932,13 @@
     word-break: keep-all;
   }
   .lb-para:last-child { margin-bottom: 0; }
+  /* CHAPTER 05 아래 BONUS 잠금 카드 — 순백 + 1px 테두리 · 좌측 세로선/그라데이션 없음 */
+  .lb-chapter.lb-bonus { background: #ffffff; border-radius: 18px; padding: 14px 16px 12px; box-shadow: var(--shadow); }
+  .lb-bonus .lb-headrow { margin: 0 0 6px; }
+  .lb-bonus .lb-title { font-size: 15.5px; }
+  .lb-bonus .lb-body { margin-top: 6px; }
+  .lb-bonus .lb-body-blur { max-height: 50px; }
+  .lb-bonus .lb-para { margin-bottom: 0; }
 
   /* ── 하단 단일 결제 CTA — IMG_3951 (6호 개성화) 웹 리포트 CTA 문구 · 1호 라이트 톤 ── */
   .cta-box {
@@ -1227,11 +1219,6 @@
     <div class="section-block">
       <div class="section-label" id="lbl-why">🧠 왜 자꾸 지칠까요?</div>
       <div class="insight-box" id="res-why"></div>
-    </div>
-
-    <div class="section-block script-block">
-      <div class="section-label" id="lbl-script">💬 오늘 바로 써먹는 한 마디</div>
-      <div class="script-box" id="res-script"></div>
     </div>
 
     <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
@@ -1559,9 +1546,7 @@
     document.getElementById("res-name").textContent = t.name;
     document.getElementById("res-sub").textContent = t.sub;
     document.getElementById("res-why").textContent = t.why;
-    document.getElementById("res-script").textContent = t.script;
     document.getElementById("lbl-why").textContent = key === "stable" ? "🌿 지금의 균형, 이렇게 지키면 좋아요" : "🧠 왜 자꾸 지칠까요?";
-    document.getElementById("lbl-script").textContent = key === "stable" ? "💬 이 균형을 지키는 한 마디" : "💬 오늘 바로 써먹는 한 마디";
 
     document.querySelectorAll(".mini-type-card").forEach(c => {
       c.classList.toggle("active", c.dataset.type === key);
@@ -1582,7 +1567,7 @@
       ctaBox.classList.add("hidden");
       ctaBtn.dataset.type = "";
     }
-    renderLockZone(key);
+    renderLockZone(key, key === "stable" ? "" : t.script);
     prepareResultCard(key);
   }
 
@@ -1676,7 +1661,7 @@
   let lastDetailKey = "sponge";
   let lastScores = null;
 
-  function renderLockZone(key) {
+  function renderLockZone(key, rxText) {
     const host = document.getElementById("lockZone");
     const data = TEASER[key];
     if (!data) {
@@ -1685,6 +1670,21 @@
       return;
     }
     host.classList.remove("hidden");
+    const bonusHtml = rxText ? `
+      <section class="lb-chapter lb-bonus" id="chBonus" data-bonus="1">
+        <header class="lb-head">
+          <div class="lb-headrow">
+            <p class="lb-kicker">• BONUS</p>
+            <span class="lb-lockchip">🔒 잠김</span>
+          </div>
+          <h2 class="lb-title">🦦 수달 소장님의 다정한 처방</h2>
+        </header>
+        <div class="lb-body">
+          <div class="lb-body-blur" aria-hidden="true">
+            <p class="lb-para" id="lb-bonus-para"></p>
+          </div>
+        </div>
+      </section>` : "";
     host.innerHTML = data.chapters.map(ch => `
       <section class="lb-chapter" id="ch${ch.no}" data-chapter="${ch.no}">
         <header class="lb-head">
@@ -1700,7 +1700,9 @@
             ${ch.paras.map(p => `<p class="lb-para">${p}</p>`).join("")}
           </div>
         </div>
-      </section>`).join("");
+      </section>`).join("") + bonusHtml;
+    const bonusPara = document.getElementById("lb-bonus-para");
+    if (bonusPara) bonusPara.textContent = rxText;
   }
 
 
