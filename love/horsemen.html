@@ -44,11 +44,12 @@
     --body: #3A2630;
     --muted: #5A434E;
     --faint: #5A434E;
-    --line: rgba(196,112,146,.30);
-    --line-soft: rgba(196,112,146,.18);
+    --line: rgba(98,70,128,.28);
+    --line-soft: rgba(98,70,128,.14);
+    --accent-line: #d3c7de;
     --glass-border: rgba(255,255,255,.96);
     --card-bg: linear-gradient(170deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 100%);
-    --card-shadow: 0 24px 40px -22px rgba(118,66,92,.11), 0 6px 16px -10px rgba(118,66,92,.06), 0 0 0 1px rgba(196,120,150,.16), inset 0 1px 0 rgba(255,255,255,1);
+    --card-shadow: 0 24px 40px -22px rgba(98,70,128,.11), 0 6px 16px -10px rgba(98,70,128,.06), 0 0 0 1px rgba(98,70,128,.16), inset 0 1px 0 rgba(255,255,255,1);
     --sig1: #8B6BA8;
     --sig2: #624680;
     --sig-ink: #624680;
@@ -86,7 +87,7 @@
     display: flex; flex-direction: column;
   }
   .hidden { display: none !important; }
-  ::selection { background: rgba(196,96,132,.28); }
+  ::selection { background: rgba(98,70,128,.20); }
   :focus-visible { outline: 2px solid var(--sig-ink); outline-offset: 2px; border-radius: 8px; }
   /* 장식·유형 이모지 — 채도를 낮춰 차분한 더스티 톤으로 */
   .em { display: inline-block; filter: saturate(.68); opacity: .88; font-style: normal; }
@@ -103,8 +104,8 @@
   .brand {
     display: flex; align-items: center; justify-content: space-between;
     font-size: 13.5px; color: var(--sig-ink); font-weight: 700;
-    padding-bottom: 13px; border-bottom: 1px solid var(--line);
-    margin-bottom: 20px;
+    padding-bottom: 0; border-bottom: 0;
+    margin-bottom: 14px;
   }
   .brand-pill { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sig2); display: inline-block; }
@@ -211,7 +212,7 @@
     width: 74px; height: 74px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 40px; margin-bottom: 12px;
-    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.98), rgba(242,224,232,.88) 70%, rgba(224,190,208,.62));
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.98), rgba(229,220,242,.88) 70%, rgba(200,182,222,.62));
     border: 1.5px solid #fff;
     box-shadow: 0 10px 22px -14px var(--sig-shadow), inset 0 1px 0 #fff;
     filter: saturate(.68); opacity: .9;
@@ -232,14 +233,14 @@
     border-radius: 18px; padding: 15px 16px; margin: 14px 0 18px;
   }
   .meter-top { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
-  .meter-track { height: 11px; background: rgba(242,226,233,.95); border: 1px solid var(--line-soft); border-radius: 999px; overflow: hidden; }
+  .meter-track { height: 11px; background: rgba(233,226,244,.95); border: 1px solid var(--line-soft); border-radius: 999px; overflow: hidden; }
   .meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sig1), var(--sig2)); transition: width .4s ease; }
   .meter-sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 7px; }
   .axis-list { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 16px; }
   .axis-row { font-size: 14px; }
   .axis-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 700; color: var(--ink); }
   .axis-head span:last-child { color: var(--muted); font-weight: 600; font-size: 13px; }
-  .axis-track { height: 8px; background: rgba(242,226,233,.95); border-radius: 999px; overflow: hidden; }
+  .axis-track { height: 8px; background: rgba(233,226,244,.95); border-radius: 999px; overflow: hidden; }
   .axis-fill { height: 100%; border-radius: 999px; }
   .desc-text { margin: 0 0 16px; font-size: 16.5px; line-height: 1.72; color: var(--body); word-break: keep-all; }
   .rx-box {
@@ -307,7 +308,7 @@
   .lite-cta { margin-top: 4px; border: 0; background: linear-gradient(180deg, var(--sig1) 0%, var(--sig2) 100%); color: #fff; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 6px 14px var(--sig-shadow), inset 0 1px 0 rgba(255,255,255,.28); }
   .lite-cta:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .lite-cta:hover { filter: brightness(1.05); } }
-  .cta-sample { border: 1px solid rgba(196,112,146,.36); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+  .cta-sample { border: 1px solid var(--accent-line); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
   .cta-sample:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .cta-sample:hover { filter: brightness(1.02); } }
   .cta-note { margin: 2px 0 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
@@ -324,7 +325,7 @@
   .share-btn { border: 0; background: linear-gradient(180deg, var(--sig1) 0%, var(--sig2) 100%); color: #fff; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 6px 14px var(--sig-shadow), inset 0 1px 0 rgba(255,255,255,.28); }
   .share-btn:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .share-btn:hover { filter: brightness(1.05); } }
-  .share-link-btn { border: 1px solid rgba(196,112,146,.36); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+  .share-link-btn { border: 1px solid var(--accent-line); background: #FFFFFF; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
   .share-link-btn:active { transform: scale(.985); }
   @media (hover: hover) and (pointer: fine) { .share-link-btn:hover { filter: brightness(1.02); } }
   .share-toast { display: none; margin: 0; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--sig-ink); }
@@ -378,8 +379,8 @@
   .aux a {
     display: inline-flex; align-items: center; justify-content: center;
     height: 38px; padding: 0 16px; border-radius: 999px;
-    background: rgba(255,255,255,.88); border: 1px solid rgba(196,96,132,.48);
-    color: #A93668; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
+    background: #F3F3F6; border: 1px solid #D6D6DC;
+    color: #4A4A55; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
     line-height: 1.4; white-space: nowrap; text-decoration: none;
     transition: filter .15s ease;
   }
@@ -916,6 +917,7 @@ const CARD_HOOKS = CFG.cardHooks;
 const CARD_SUBS = CFG.cardSubs;
 const CARD_TITLES = CFG.cardTitles;
 const IS_SIX = CFG.cardRows === 6;
+const IS_NINE = CFG.no === 9;
 const IS_HORSEMEN = MODE === "horsemen";
 
 function cardRgba(hex, a) {
@@ -1036,13 +1038,13 @@ function drawTicketBgFrame(ctx, W, H, key) {
    - 7호: 민트 프레임 + PF스타더스트 800 + 4유형 표
    - 8호: 핑크 프레임 + PF스타더스트 800 + 6유형 표
    ══════════════════════════════════════════════ */
-const PIXEL_CARD = (MODE === "attach" || MODE === "color");
+const PIXEL_CARD = (MODE === "attach" || MODE === "color" || MODE === "horsemen");
 const PIXEL_ASSET_DIR = "assets/cards/";
 const PIXEL_TITLE_FONT = "'PFStardust', 'Pretendard', sans-serif";
 const PIXEL_INK = "#1D1C2E";
 const pixelImgCache = {};
 
-function pixelFrameSrc() { return PIXEL_ASSET_DIR + (CFG.no === 7 ? "frame_7_mint.png" : "frame_8_pink.png"); }
+function pixelFrameSrc() { return PIXEL_ASSET_DIR + (CFG.no === 7 ? "frame_7_mint.png" : CFG.no === 8 ? "frame_8_pink.png" : "frame_9_plum_vivid.png"); }
 function pixelIconSrc(k) { return PIXEL_ASSET_DIR + "icon_" + CFG.no + "_" + k + ".png"; }
 function pixelLoadImage(src) {
   return new Promise((resolve) => {
@@ -1149,7 +1151,7 @@ function drawPixelResultCard(canvas, key) {
   const subText = CARD_SUBS[key] || info.sub || "";
   const subFont = "800 40px " + PR;
   const subW = pixelMeasure(ctx, subText, subFont, "-0.5px");
-  const badX = L, badY = 424, badH = 62, badW = 6 + 18 + 44 + 12 + subW + 26;
+  const badX = L, badY = IS_NINE ? 420 : 424, badH = 62, badW = 6 + 18 + 44 + 12 + subW + 26;
   ctx.fillStyle = INK;
   cardRoundRect(ctx, badX + 5, badY + 5, badW, badH, 16); ctx.fill();
   ctx.fillStyle = "#FFFDF6";
@@ -1159,11 +1161,12 @@ function drawPixelResultCard(canvas, key) {
   pixelDrawContain(ctx, pixelImgCache[pixelIconSrc(key)], badX + 21, badY + 9, 44, 44);
   pixelDrawText(ctx, subText, badX + 3 + 18 + 44 + 12, badY + badH / 2, subFont, "-0.5px", INK);
 
-  // ④ 갈고리 문구
+  // ④ 갈고리 문구 (9호 v5: 상단 540~594 · 폭 700)
   const hook = CARD_HOOKS[key] || info.tag || "";
   let hSize = 45;
-  while (hSize > 26 && pixelMeasure(ctx, hook, "500 " + hSize + "px " + PR, "-1.4px") > 578) hSize -= 1;
-  pixelDrawText(ctx, hook, L, 591, "500 " + hSize + "px " + PR, "-1.4px", "#525264");
+  const hookMaxW = IS_NINE ? 688 : 578, hookCy = IS_NINE ? 567 : 591;
+  while (hSize > 26 && pixelMeasure(ctx, hook, "500 " + hSize + "px " + PR, "-1.4px") > hookMaxW) hSize -= 1;
+  pixelDrawText(ctx, hook, L, hookCy, "500 " + hSize + "px " + PR, "-1.4px", "#525264");
 
   // ⑤ 키워드 칩
   const chips = CARD_CHIPS[key] || info.chips || [];
@@ -1174,7 +1177,7 @@ function drawPixelResultCard(canvas, key) {
   while (cSize > 20 && chipsTotal(cSize) > 590) cSize -= 1;
   let chipX = L;
   chips.forEach((t) => {
-    const cw = chipWOf(t, cSize), ch = 54, cy = 634;
+    const cw = chipWOf(t, cSize), ch = 54, cy = IS_NINE ? 610 : 634;
     ctx.fillStyle = INK;
     cardRoundRect(ctx, chipX + 4, cy + 4, cw, ch, 9); ctx.fill();
     ctx.fillStyle = "#FFFDF6";
@@ -1198,18 +1201,47 @@ function drawPixelResultCard(canvas, key) {
     ctx.restore();
   }
 
-  // ⑦ 2줄 설명
-  const descLines = (CARD_DESCS[key] || info.desc || []).slice(0, 2);
-  descLines.forEach((line, i) => {
-    let dSize = 33;
-    while (dSize > 22 && pixelMeasure(ctx, line, "500 " + dSize + "px " + PR, "-0.4px") > CW) dSize -= 1;
-    pixelDrawText(ctx, line, L, 740 + i * 44.88 + 22.44, "500 " + dSize + "px " + PR, "-0.4px", "#4E4E60");
-  });
+  // ⑦ 2줄 설명 (7·8호) / 9호 v5: 해독제 인용 대화문 2줄(42px · #2A2344 · 상단 714~815)
+  let pixelAntidoteLines = [];
+  let pixelAntidoteSize = null;
+  if (IS_NINE) {
+    const raw = (CARD_ANTIDOTES[key] || info.antidote || "").trim();
+    const sep = raw.indexOf(" — ");
+    const body = sep >= 0 ? raw.slice(sep + 3) : raw;
+    let srcLines = [body];
+    const cut = body.match(/[.?!]\s+(?=\S)/);
+    if (cut) srcLines = [body.slice(0, cut.index + 1), body.slice(cut.index + cut[0].length)];
+    const layout = (fs) => {
+      const f = "800 " + fs + "px " + PR;
+      let out = [];
+      srcLines.forEach((ln) => {
+        pixelFontSet(ctx, f, "-0.8px");
+        if (ctx.measureText(ln).width <= CW) { out.push(ln); return; }
+        out = out.concat(cardWrapText(ctx, ln, CW));
+      });
+      return out;
+    };
+    let aSize = 42, outLines = layout(aSize);
+    while (aSize > 34 && outLines.length > 2) { aSize -= 1; outLines = layout(aSize); }
+    if (outLines.length > 2) outLines = outLines.slice(0, 2);
+    pixelAntidoteLines = outLines; pixelAntidoteSize = aSize;
+    const adLH = aSize * 1.2;
+    outLines.forEach((ln, i) => {
+      pixelDrawText(ctx, ln, L, 714 + i * adLH + adLH / 2, "800 " + aSize + "px " + PR, "-0.8px", "#2A2344");
+    });
+  } else {
+    const descLines = (CARD_DESCS[key] || info.desc || []).slice(0, 2);
+    descLines.forEach((line, i) => {
+      let dSize = 33;
+      while (dSize > 22 && pixelMeasure(ctx, line, "500 " + dSize + "px " + PR, "-0.4px") > CW) dSize -= 1;
+      pixelDrawText(ctx, line, L, 740 + i * 44.88 + 22.44, "500 " + dSize + "px " + PR, "-0.4px", "#4E4E60");
+    });
+  }
 
   // ⑧ 하단 표 (NO / 유형 / 분포 / 점수 / 비율)
   const max = SCORE_MAX;
   const scores = lastScores || {};
-  const headH = SIX ? 38 : 40, tableTop = 900;
+  const headH = SIX ? 38 : 40, tableTop = IS_NINE ? 924 : 900;
   const headFont = "700 " + (SIX ? 19 : 21) + "px " + PR;
   const headCy = tableTop + headH / 2;
   const colNo = L, colName = 178, colBar = 446, colScore = 744, colPct = 866;
@@ -1264,7 +1296,8 @@ function drawPixelResultCard(canvas, key) {
   });
 
   ctx.restore();
-  return { key: key, title: title, sub: subText, caption: CARD_CAPTION, pixel: true, titleSize: tSize, hookSize: hSize };
+  return { key: key, title: title, sub: subText, caption: CARD_CAPTION, pixel: true, titleSize: tSize, hookSize: hSize,
+           antidoteLines: IS_NINE ? pixelAntidoteLines : null, antidoteSize: pixelAntidoteSize };
 }
 
 function drawResultCard(canvas, key) {
