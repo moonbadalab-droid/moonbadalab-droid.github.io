@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ECF2F0">
 <title>[무료 샘플] 2호 번아웃 · 과열형 심층 웹 리포트</title>
-<meta name="description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
+<meta name="description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 일부 공개했어요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta name="author" content="마음경계 연구소 · 문바다">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="[무료 샘플] 2호 번아웃 · 과열형 심층 웹 리포트">
-<meta property="og:description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
+<meta property="og:description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 일부 공개했어요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/og-test-02-burnout.png?v=20261220v5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://moonbadalab-droid.github.io/moonbada-lab/reports/burnout-sample.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[무료 샘플] 2호 번아웃 · 과열형 심층 웹 리포트">
-<meta name="twitter:description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
+<meta name="twitter:description" content="2호 번아웃 무료 샘플 — 🔥 과열형 심층 웹 리포트의 앞부분(CHAPTER 01)을 3줄 요약까지 일부 공개했어요. 배터리가 새는 세 장면, 그리고 잠긴 다섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta name="twitter:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/og-test-02-burnout.png?v=20261220v5">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🦦%3C/text%3E%3C/svg%3E">
@@ -532,6 +532,34 @@
     color: var(--dim); text-align: center; letter-spacing: 0.01em;
   }
 
+  /* CHAPTER 01 일부 공개 — 핵심 강점 3부터 블러 + 잠금 오버레이 */
+  .partial-lock { position: relative; margin-top: 10px; border-radius: 20px; overflow: hidden; }
+  .partial-blur {
+    max-height: 420px; overflow: hidden; padding: 2px 0 0;
+    filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
+    pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+  }
+  .partial-card {
+    position: absolute; left: 8px; right: 8px; bottom: 10px;
+    padding: 16px 14px 14px; border-radius: 18px; text-align: center;
+    background: rgba(255,255,255,.92);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 10px 26px rgba(var(--accent-rgb), .16);
+  }
+  .partial-eyebrow {
+    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--accent-line);
+  }
+  .partial-title { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; line-height: 1.42; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .partial-card .cta-main { height: 52px; font-size: 15.5px; }
+  .partial-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.55; color: var(--dim); }
+  .toc-btn.partial .toc-arrow { margin-left: 6px; }
+
   /* 구매 · 테스트 유도 CTA 카드 (플랫 단색 · 그라데이션 없음) */
   .cta-card {
     margin: 22px 0 4px; padding: 24px 18px 20px;
@@ -617,7 +645,7 @@
     <!-- 무료 샘플 안내 -->
     <div class="sample-bar" role="note" aria-label="무료 미리보기 샘플 안내">
       <span class="sample-badge">무료 미리보기 샘플 · 과열형 편</span>
-      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분 샘플이에요</p>
+      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분을 일부 공개한 무료 샘플이에요</p>
     </div>
 
     <!-- 히어로 -->
@@ -628,7 +656,7 @@
       <p class="hero-quote">몸은 누워 있는데, 머릿속 알람은 꺼지지 않는다</p>
       <p class="hero-lead">쉬는 순간에도 “뒤처지면 어쩔지”가 먼저 켜져, 충전을 스스로 가로막는 사람의 심층 리포트.</p>
       <div class="hero-meta">
-        <span class="meta-pill">무료 공개 CHAPTER 01</span>
+        <span class="meta-pill">일부 공개 CHAPTER 01 🔒</span>
         <span class="meta-pill">잠금 CHAPTER 02~06</span>
         <span class="meta-pill">전체 읽는 시간 약 6분</span>
       </div>
@@ -646,7 +674,7 @@
     <nav class="toc-card" aria-label="리포트 목차">
       <p class="toc-label">이 리포트의 목차</p>
       <ol class="toc-list">
-        <li><button class="toc-btn" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">한눈에 보는 나</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn partial" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">한눈에 보는 나</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s02"><span class="toc-no">02</span><span class="toc-txt">일상에서 배터리가 새는 3가지 장면</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">내가 쉬지 못하는 진짜 이유, 그리고 흔한 오해</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn locked" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
@@ -655,9 +683,12 @@
       </ol>
     </nav>
 
-    <!-- 01 (원문 공개) -->
+    <!-- 01 (일부 공개 · 3줄 요약까지 선명 · 핵심 강점 3부터 블러) -->
     <section id="s01" class="chapter" aria-labelledby="t01">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+      <div class="chap-head">
+        <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+        <span class="lock-chip" aria-hidden="true">🔒 일부 공개</span>
+      </div>
       <h2 id="t01" class="chap-title">한눈에 보는 나</h2>
       <p class="chap-sub">과열형의 키워드와 강점, 지치는 지점을 한눈에.</p>
 
@@ -676,24 +707,34 @@
       <div class="dcard"><span class="num">2</span><div><span>쉬는 날에도 “이래도 되나” 하는 죄책감이 올라와, 쉼을 허락받지 못한다.</span></div></div>
       <div class="dcard"><span class="num">3</span><div><span>생각만 굴리다 잠든다 — 몸은 쉬었는데 머리는 한숨도 쉬지 못한다.</span></div></div>
 
-      <div class="mini-card keep">
-        <h4>핵심 강점 3</h4>
-        <ul>
-          <li>놓치지 않는 준비성 — 미리 그리고 한 번 더, 큰일을 막는다.</li>
-          <li>빠른 원인 파악 — 남들이 지나칠 실수와 위험을 먼저 본다.</li>
-          <li>책임감과 추진력 — 맡은 일은 끝까지 해내고, 주변이 믿는다.</li>
-        </ul>
-      </div>
-      <div class="mini-card">
-        <h4>지치는 지점 3</h4>
-        <ul>
-          <li>꺼지지 않는 스위치 — 쉬어도 머리가 일을 멈추지 않는다.</li>
-          <li>충전이 안 되는 밤 — 누워도 잠들기 어렵고, 푹 잔 느낌이 없다.</li>
-          <li>이름 없는 압박감 — 아무도 안 시켰는데 “더 해야 할 것 같다”.</li>
-        </ul>
-      </div>
+      <div class="partial-lock">
+        <div class="partial-blur" aria-hidden="true">
+        <div class="mini-card keep">
+          <h4>핵심 강점 3</h4>
+          <ul>
+            <li>놓치지 않는 준비성 — 미리 그리고 한 번 더, 큰일을 막는다.</li>
+            <li>빠른 원인 파악 — 남들이 지나칠 실수와 위험을 먼저 본다.</li>
+            <li>책임감과 추진력 — 맡은 일은 끝까지 해내고, 주변이 믿는다.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>지치는 지점 3</h4>
+          <ul>
+            <li>꺼지지 않는 스위치 — 쉬어도 머리가 일을 멈추지 않는다.</li>
+            <li>충전이 안 되는 밤 — 누워도 잠들기 어렵고, 푹 잔 느낌이 없다.</li>
+            <li>이름 없는 압박감 — 아무도 안 시켰는데 “더 해야 할 것 같다”.</li>
+          </ul>
+        </div>
 
-      <p class="pull">과열형은 게으르지 않아서가 아니라, 멈추는 순간 ‘뒤처짐’이 떠올라서 멈추지 못한다.</p>
+        <p class="pull">과열형은 게으르지 않아서가 아니라, 멈추는 순간 ‘뒤처짐’이 떠올라서 멈추지 못한다.</p>
+        </div>
+        <div class="partial-card">
+          <p class="partial-eyebrow">🔒 여기서부터 잠금</p>
+          <p class="partial-title">핵심 강점 3과 지치는 지점 3은<br>결제 즉시 바로 펼쳐져요</p>
+          <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/IddVCjj" target="_blank" rel="noopener">🔓 결제하기 · 1,500원</a>
+          <p class="partial-note">결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요</p>
+        </div>
+      </div>
     </section>
 
     <!-- 02 · 잠김 (더미 요약만 · 유료 본문 없음) -->
@@ -853,7 +894,7 @@
       <p class="cta-desc">배터리가 새는 세 장면 · 쉬지 못하는 이유와 흔한 오해 · 3가지 미니 처방 · 체크리스트 · 기록 노트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
       <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/IddVCjj" target="_blank" rel="noopener">🔓 전체 리포트 열기 · 1,500원</a>
       <a class="cta-sub" id="btn-back-result" href="https://moonbadalab-droid.github.io/moonbada-lab/burnout.html">← 내 결과 화면으로 돌아가기</a>
-      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 그대로 담은 무료 샘플이에요.</p>
+      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 일부 공개한 무료 샘플이에요.</p>
     </section>
   </main>
 

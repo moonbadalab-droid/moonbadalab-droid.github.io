@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F1216">
 <title>[무료 샘플] 5호 나의 원형 · 불꽃 영웅 심층 웹 리포트</title>
-<meta name="description" content="5호 나의 원형 무료 샘플 — 🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 읽어 보세요. 불꽃 영웅의 빛과 그림자, 그리고 잠긴 여섯 챕터의 제목을 미리 볼 수 있어요.">
+<meta name="description" content="5호 나의 원형 무료 샘플 — 🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 비교표까지 일부 공개했어요. 불꽃 영웅의 빛과 그림자, 그리고 잠긴 여섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta name="author" content="마음경계 연구소 · 문바다">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="[무료 샘플] 5호 나의 원형 · 불꽃 영웅 심층 웹 리포트">
-<meta property="og:description" content="🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 공개하는 무료 미리보기 샘플. 불꽃 영웅의 빛과 그림자, 그리고 잠긴 여섯 챕터의 제목을 미리 볼 수 있어요.">
+<meta property="og:description" content="🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 일부 공개하는 무료 미리보기 샘플. 불꽃 영웅의 빛과 그림자, 그리고 잠긴 여섯 챕터의 제목을 미리 볼 수 있어요.">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://moonbadalab-droid.github.io/jung/reports/archetype-sample.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[무료 샘플] 5호 나의 원형 · 불꽃 영웅 심층 웹 리포트">
-<meta name="twitter:description" content="🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 그대로 공개하는 무료 미리보기 샘플.">
+<meta name="twitter:description" content="🔥 불꽃 영웅 심층 웹 리포트의 앞부분(CHAPTER 01)을 일부 공개하는 무료 미리보기 샘플.">
 <meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-archetype.png?v=20261223">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -540,6 +540,34 @@
     color: #8C95A2; text-align: center; letter-spacing: 0.01em;
   }
 
+  /* CHAPTER 01 일부 공개 — 지켜 온 것과 그 대가부터 블러 + 잠금 오버레이 */
+  .partial-lock { position: relative; margin-top: 10px; border-radius: 20px; overflow: hidden; }
+  .partial-blur {
+    max-height: 420px; overflow: hidden; padding: 2px 0 0;
+    filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
+    pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+  }
+  .partial-card {
+    position: absolute; left: 8px; right: 8px; bottom: 10px;
+    padding: 16px 14px 14px; border-radius: 18px; text-align: center;
+    background: rgba(23,28,35,.92);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    border: 1px solid var(--flame-line);
+    box-shadow: 0 10px 26px rgba(0,0,0,.4);
+  }
+  .partial-eyebrow {
+    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    color: #F0A593; background: var(--flame-soft); border: 1px solid var(--flame-line);
+  }
+  .partial-title { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; line-height: 1.42; font-weight: 700; letter-spacing: -.02em; color: #F8F2E9; }
+  .partial-card .cta-main { height: 52px; font-size: 15.5px; }
+  .partial-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.55; color: var(--dim); }
+  .toc-btn.partial .toc-arrow { margin-left: 6px; }
+
   /* 구매 · 테스트 유도 CTA 카드 (플랫 다크) */
   .cta-card {
     margin: 22px 0 4px; padding: 24px 18px 20px;
@@ -611,7 +639,7 @@
     <!-- 무료 샘플 안내 -->
     <div class="sample-bar" role="note" aria-label="무료 미리보기 샘플 안내">
       <span class="sample-badge">무료 미리보기 샘플 · 불꽃 영웅 편</span>
-      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분 샘플이에요</p>
+      <p class="sample-desc">실제 구매 시 제공되는 심층 웹 리포트의 앞부분을 일부 공개한 무료 샘플이에요</p>
     </div>
 
     <!-- 히어로 -->
@@ -622,7 +650,7 @@
       <p class="hero-quote">“괜찮아, 내가 할게 — 그 한마디 뒤에 ‘나도 좀 도와줘’를 삼키고 있다”</p>
       <p class="hero-lead">어려운 일 앞에서 뒷걸음치기보다 먼저 나서는 힘이 있어요. 위기에서 오히려 침착하게 중심을 잡고, 맡은 일은 끝까지 해내려는 책임감이 강해요. 그런데 그 힘이 과해지면 혼자 다 짊어지고 “나 좀 힘들어”라는 말을 삼키게 돼요.</p>
       <div class="hero-meta">
-        <span class="meta-pill">무료 공개 CHAPTER 01</span>
+        <span class="meta-pill">일부 공개 CHAPTER 01 🔒</span>
         <span class="meta-pill">잠금 CHAPTER 02~07</span>
         <span class="meta-pill">전체 읽는 시간 약 6분</span>
       </div>
@@ -640,7 +668,7 @@
     <nav class="toc-card" aria-label="리포트 목차">
       <p class="toc-label">이 리포트의 목차</p>
       <ol class="toc-list">
-<li><button class="toc-btn" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">불꽃 영웅의 빛과 그림자</span><span class="toc-arrow">›</span></button></li>
+<li><button class="toc-btn partial" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">불꽃 영웅의 빛과 그림자</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
 <li><button class="toc-btn locked" type="button" data-target="s02"><span class="toc-no">02</span><span class="toc-txt">오늘의 5분 실행</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
 <li><button class="toc-btn locked" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">내가 유독 싫어하는 사람 (투사 해부)</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
 <li><button class="toc-btn locked" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">관계별 원형 사용 패턴</span><span class="toc-lock" aria-hidden="true">🔒</span><span class="toc-arrow">›</span></button></li>
@@ -650,9 +678,12 @@
       </ol>
     </nav>
 
-    <!-- 01 -->
+    <!-- 01 (일부 공개 · 비교표까지 선명 · 지켜 온 것과 그 대가부터 블러) -->
     <section id="s01" class="chapter" aria-labelledby="t01">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+      <div class="chap-head">
+        <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
+        <span class="lock-chip" aria-hidden="true">🔒 일부 공개</span>
+      </div>
       <h2 id="t01" class="chap-title">불꽃 영웅의 빛과 그림자</h2>
       <p class="chap-sub">“다 해내는 사람” 뒤에 숨은, 꺼지지 않는 불꽃</p>
 
@@ -672,24 +703,34 @@
         <div class="compare-cell shadow" role="cell">한 번도 편하게 기댄 적이 없다</div>
       </div>
 
-      <div class="mini-card keep">
-        <h4>이 빛이 지켜 온 것</h4>
-        <ul>
-          <li>어려운 순간에도 먼저 나서는 용기</li>
-          <li>“이 사람에게 맡기면 된다”는 신뢰</li>
-          <li>막힌 판을 뚫어 내는 추진력</li>
-        </ul>
-      </div>
-      <div class="mini-card">
-        <h4>그리고 그 대가</h4>
-        <ul>
-          <li>아무도 모르는 피로</li>
-          <li>“나 좀 힘들어”를 삼키는 습관</li>
-          <li>혼자 다 짊어질수록 멀어지는 곁</li>
-        </ul>
-      </div>
+      <div class="partial-lock">
+        <div class="partial-blur" aria-hidden="true">
+        <div class="mini-card keep">
+          <h4>이 빛이 지켜 온 것</h4>
+          <ul>
+            <li>어려운 순간에도 먼저 나서는 용기</li>
+            <li>“이 사람에게 맡기면 된다”는 신뢰</li>
+            <li>막힌 판을 뚫어 내는 추진력</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>그리고 그 대가</h4>
+          <ul>
+            <li>아무도 모르는 피로</li>
+            <li>“나 좀 힘들어”를 삼키는 습관</li>
+            <li>혼자 다 짊어질수록 멀어지는 곁</li>
+          </ul>
+        </div>
 
-      <p class="pull">불꽃은 꺼지지 않는다. 문제는 그 불을 혼자서만 끌어안고 있다는 것.</p>
+        <p class="pull">불꽃은 꺼지지 않는다. 문제는 그 불을 혼자서만 끌어안고 있다는 것.</p>
+        </div>
+        <div class="partial-card">
+          <p class="partial-eyebrow">🔒 여기서부터 잠금</p>
+          <p class="partial-title">지켜 온 것과 그 대가는<br>결제 즉시 바로 펼쳐져요</p>
+          <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/7MNbnzm" target="_blank" rel="noopener">🔓 결제하기 · 1,500원</a>
+          <p class="partial-note">결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요</p>
+        </div>
+      </div>
     </section>
 
     <!-- 02 · 잠김 (더미 요약만 · 유료 본문 없음) -->
@@ -864,7 +905,7 @@
       <p class="cta-desc">투사 해부 · 관계별 원형 사용 패턴 · 지칠 때의 어두운 뒷면 · 3가지 원형 다이얼 처방 · 기록 노트까지.<br>결제 완료 화면과 메일로 웹 리포트 주소와 6자리 비밀번호가 바로 발송돼요.</p>
       <a class="cta-main" href="https://litt.ly/moonbada_lab/sale/7MNbnzm" target="_blank" rel="noopener">🔓 전체 리포트 열기 · 1,500원</a>
       <a class="cta-sub" id="btn-back-result" href="https://moonbadalab-droid.github.io/jung/archetype.html">← 내 결과 화면으로 돌아가기</a>
-      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 그대로 담은 무료 샘플이에요.</p>
+      <p class="cta-note">이 페이지는 실제 심층 리포트의 앞부분(CHAPTER 01)을 일부 공개한 무료 샘플이에요.</p>
     </section>
   </main>
 
