@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FCEBF3">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>☕ 스며드는 찐친형 (스토르게) · 8호 사랑의 색채 심층 리포트 | 마음경계 연구소</title>
 <meta name="description" content="8호 사랑의 색채 심층 리포트 — ☕ 스며드는 찐친형 (스토르게). 가장 편한 친구가 가장 좋은 연인이 되는 사람. 천천히 스며드는 사랑의 힘과 그 안에 설렘을 다시 켜는 법을 담은 심층 리포트.">
 <meta name="author" content="마음경계 연구소 · 문바다">
@@ -622,6 +622,13 @@
     color: var(--ink);
   }
   .bonus-text b { color: var(--accent-ink); font-weight: 700; }
+
+
+  /* ── 안티 스크래핑 (2026-12-25) · 선택/롱프레스 복사 방지 — 입력칸은 예외 ── */
+  #report, #report * { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #report input, #report textarea { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  #lockScreen, #lockScreen * { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #lockScreen input { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
 </style>
 </head>
 <body>
@@ -654,354 +661,13 @@
 <!-- ══════════════════════════════════════════
      2단계 · 웹 리포트 (잠금 해제 후 펼쳐짐)
      ══════════════════════════════════════════ -->
-<div id="report" class="report" hidden>
-
-  <div class="progress-track" aria-hidden="true">
-    <div id="progressBar" class="progress-bar" role="progressbar" aria-label="읽음 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-brand">
-        <strong>☕ 스며드는 찐친형</strong>
-        <span>8호 사랑의 색채 심층 리포트</span>
-      </div>
-      <nav class="chips" id="chipNav" aria-label="목차 빠른 이동">
-        <button class="chip" type="button" data-target="s01">01 한눈에</button>
-        <button class="chip" type="button" data-target="s02">02 장면</button>
-        <button class="chip" type="button" data-target="s03">03 이유</button>
-        <button class="chip" type="button" data-target="s04">04 처방</button>
-        <button class="chip" type="button" data-target="s05">05 체크</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <!-- 히어로 -->
-    <section class="hero" aria-label="리포트 표지">
-      <p class="hero-badge">마음경계 연구소 · 8호 사랑의 색채 심층 리포트</p>
-      <h1 class="hero-title">☕ 스며드는 찐친형</h1>
-      <p class="hero-traits">사랑의 색채 · 스토르게</p>
-      <p class="hero-quote">오래 가는 사랑은 결국 편안함에서 와요</p>
-      <p class="hero-lead">가장 편한 친구가 가장 좋은 연인이 되는 사람. 천천히 스며드는 사랑의 힘과 그 안에 설렘을 다시 켜는 법을 담은 심층 리포트.</p>
-      <div class="hero-meta">
-        <span class="meta-pill">읽는 시간 약 8분</span> <span class="meta-pill">5개 챕터</span> <span class="meta-pill">실전 대화 멘트 포함</span> <span class="meta-pill">수달 소장님의 처방 포함</span>
-      </div>
-      <p class="flavor-label">이 유형을 이루는 결</p>
-      <div class="flavor-row">
-        <span class="flavor"><i></i>친구에서 연인</span>
-        <span class="flavor"><i></i>오래 가는 신뢰</span>
-        <span class="flavor"><i></i>편안함</span>
-        <span class="flavor"><i></i>묵묵한 배려</span>
-        <span class="flavor"><i></i>설렘 더하기</span>
-      </div>
-    </section>
-
-    <!-- 목차 -->
-    <nav class="toc-card" aria-label="리포트 목차">
-      <p class="toc-label">이 리포트의 목차</p>
-      <ol class="toc-list">
-        <li><button class="toc-btn" type="button" data-target="s01"><span class="toc-no">01</span><span class="toc-txt">한눈에 보는 나</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s02"><span class="toc-no">02</span><span class="toc-txt">친구가 연인으로 번지는 네 가지 순간</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">천천히 오래 가는 진짜 이유 — 그리고 흔한 오해</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">나의 오래 가는 사랑 한눈에 체크하기</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn toc-bonus" type="button" data-target="bonus"><span class="toc-no">✦</span><span class="toc-txt">BONUS · 수달 소장님의 다정한 처방</span><span class="toc-arrow">›</span></button></li>
-      </ol>
-    </nav>
-
-    <!-- 01 -->
-    <section id="s01" class="chapter" aria-labelledby="t01">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 01</p>
-      <h2 id="t01" class="chap-title">한눈에 보는 나</h2>
-      <p class="chap-sub">스며드는 찐친형의 키워드와 강점 그리고 지치는 지점을 한눈에.</p>
-
-      <div class="def-card">
-        <p class="def-label">한 줄 정의</p>
-        <p class="def-text">오래 곁에 있던 사람에게서 사랑을 알아보고 천천히 오래 곁에 있는 사랑을 하는 사람</p>
-      </div>
-
-      <h3 class="sub-head">핵심 키워드</h3>
-      <div class="tag-row">
-<span>친구 연인</span><span>편안함</span><span>신뢰</span><span>오래 가는</span><span>설렘 더하기</span>
-      </div>
-
-      <h3 class="sub-head">3줄 요약</h3>
-      <div class="dcard"><span class="num">1</span><div><span>제일 편한 친구가 제일 좋은 연인이에요. 처음엔 분명 친구였는데 어느 순간 이 사람이 없으면 안 되겠다 싶어져요.</span></div></div>
-      <div class="dcard"><span class="num">2</span><div><span>설렘보다 편안함과 신뢰를 먼저 느껴요. 화가 나도 조용히 다독이며 곁을 지켜요.</span></div></div>
-      <div class="dcard"><span class="num">3</span><div><span>너무 편해서 고마움과 설렘을 표현하는 일을 잊기 쉬워요. 익숙함이 사랑을 당연하게 만들어요.</span></div></div>
-
-      <div class="mini-card keep">
-        <h4>핵심 강점 3</h4>
-        <ul>
-          <li><b>오래 가는 신뢰</b> — 한 번 믿으면 오래 가요. 말보다 함께 있는 시간으로 신뢰를 쌓아요.</li>
-          <li><b>편안한 안식처</b> — 곁에 있으면 숨이 편해져요. 상대가 긴장을 풀고 제 이야기를 꺼내게 만드는 사람이에요.</li>
-          <li><b>묵묵한 배려</b> — 티 내지 않고 챙겨요. 상대가 필요한 걸 미리 알아보고 조용히 해 둬요.</li>
-        </ul>
-      </div>
-      <div class="mini-card">
-        <h4>지치는 지점 3</h4>
-        <ul>
-          <li><b>설렘 부족으로 시작이 늦어짐</b> — 마음이 생겨도 고백이 늦어요. 친구로 오래 머무는 사이에 다른 사람이 먼저 다가오기도 해요.</li>
-          <li><b>친구로만 남을 위험</b> — 좋아하는 마음을 말하지 않으면 상대는 나를 편한 친구로만 기억해요. 선을 넘는 게 무서워 더 오래 참아요.</li>
-          <li><b>익숙함에 표현이 줄어듦</b> — 사귄 지 오래되면 고마움도 설렘도 말하지 않아요. 마음이 식은 게 아니라 말이 줄어든 거예요.</li>
-        </ul>
-      </div>
-
-      <p class="pull">스며드는 찐친형의 사랑은 불꽃이 아니라 온기예요. 온기는 보이지 않아서 소중함을 잊기 쉬워요.</p>
-    </section>
-
-    <!-- 02 -->
-    <section id="s02" class="chapter" aria-labelledby="t02">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 02</p>
-      <h2 id="t02" class="chap-title">친구가 연인으로 번지는 네 가지 순간</h2>
-      <p class="chap-sub">곁 · 질투 · 고백 · 익숙함 — 천천히 번지는 네 장면</p>
-
-      <div class="rel">
-        <div class="rel-head"><h3 class="rel-title">친구가 힘든 일을 털어놓을 때</h3><span class="rel-tag">곁</span></div>
-        <dl class="rel-dl">
-          <div class="rel-row voice"><dt>겉으로</dt><dd>그냥 옆에 있어. 지금은 아무 말 안 해도 돼.</dd></div>
-          <div class="rel-row need"><dt>속마음</dt><dd>위로의 말보다 이 사람 곁에 내가 있으면 좋겠다는 마음이 올라와요.</dd></div>
-          <div class="rel-row step"><dt>패턴</dt><dd>해결책을 이리저리 꺼내다가도 먼저 상대의 얘기를 끝까지 들어요. 늦은 밤까지 곁을 지키고 다음 날 아침에 밥은 먹었는지 물어요.</dd></div>
-          <div class="rel-row say"><dt>한마디</dt><dd>오늘 얘기해 줘서 고마워. 나는 언제든 들을 목이 준비돼 있어.</dd></div>
-        </dl>
-      </div>
-      <div class="rel">
-        <div class="rel-head"><h3 class="rel-title">친구가 다른 사람 얘기를 할 때</h3><span class="rel-tag">질투</span></div>
-        <dl class="rel-dl">
-          <div class="rel-row voice"><dt>겉으로</dt><dd>아 그래? 좋겠다. 잘 어울리네.</dd></div>
-          <div class="rel-row need"><dt>속마음</dt><dd>응원하는 척했지만 속에서는 이 사람이 다른 사람 곁에 있는 상상이 불편해요. 지금 내가 친구인지 연인인지 헷갈려요.</dd></div>
-          <div class="rel-row step"><dt>패턴</dt><dd>그 자리에서는 웃고 넘기고 혼자서 오래 생각해요. 그 사람이 없으면 안 되겠다는 걸 그제야 알아차려요.</dd></div>
-          <div class="rel-row say"><dt>한마디</dt><dd>솔직히 요즘 네가 다른 사람 얘기할 때 마음이 불편해. 나는 네가 좋아.</dd></div>
-        </dl>
-      </div>
-      <div class="rel">
-        <div class="rel-head"><h3 class="rel-title">친구와의 사이에 어색한 침묵이 흐를 때</h3><span class="rel-tag">고백</span></div>
-        <dl class="rel-dl">
-          <div class="rel-row voice"><dt>겉으로</dt><dd>나 우리 그냥 이대로가 좋은데. 근데 이 마음을 말해도 되나?</dd></div>
-          <div class="rel-row need"><dt>속마음</dt><dd>관계가 망가질까 봐 무서워요. 그래도 이 마음을 숨기는 건 더 힘들어요.</dd></div>
-          <div class="rel-row step"><dt>패턴</dt><dd>운을 뗐다가 다시 접기를 몇 번 반복하고 어느 날 갑자기 차분하게 말해요. 분위기 없이. 술도 없이. 그리고 상대의 대답을 오래 기다려요.</dd></div>
-          <div class="rel-row say"><dt>한마디</dt><dd>우리 친구로 지낸 시간이 아까워서 말하는 게 아니야. 나는 너랑 다른 사람이 되고 싶어.</dd></div>
-        </dl>
-      </div>
-      <div class="rel">
-        <div class="rel-head"><h3 class="rel-title">연인이 된 지 오래되어 익숙한 날</h3><span class="rel-tag">익숙함</span></div>
-        <dl class="rel-dl">
-          <div class="rel-row voice"><dt>겉으로</dt><dd>고마워. 이런 것까지 말하나 싶어서 그냥 웃었어.</dd></div>
-          <div class="rel-row need"><dt>속마음</dt><dd>편한데 가끔 첫날의 설렘이 그리워져요. 식은 건지 아니면 그냥 익숙한 건지 궁금해요.</dd></div>
-          <div class="rel-row step"><dt>패턴</dt><dd>고마운 일이 있어도 말하지 않고 그냥 해 줘요. 상대도 나에게 그래요. 둘 다 마음은 같은데 말이 없어서 가끔 서운해요.</dd></div>
-          <div class="rel-row say"><dt>한마디</dt><dd>오늘 같이 있었으면 좋았을 텐데. 보고 싶었어.</dd></div>
-        </dl>
-      </div>
-
-      <p class="pull">친구에서 연인으로 가는 길은 멀지 않아요. 다만 한 걸음을 미루면 그 길이 더 길어질 뿐이에요.</p>
-    </section>
-
-    <!-- 03 -->
-    <section id="s03" class="chapter" aria-labelledby="t03">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 03</p>
-      <h2 id="t03" class="chap-title">천천히 오래 가는 진짜 이유 — 그리고 흔한 오해</h2>
-      <p class="chap-sub">스토르게의 심리. 그리고 편안한 사랑에 대한 흔한 오해 세 가지.</p>
-
-      <h3 class="sub-head">왜 이렇게 되는가</h3>
-      <div class="dcard"><span class="num">1</span><div><b>우정이 위로 쌓일 때 시작되는 사랑</b><span>존 앨런 리는 스토르게를 오랜 시간 함께한 사이에서 자라는 사랑으로 설명했어요. 낯선 사람에게 불이 붙는 대신 함께 견딘 시간이 쌓이면서 신뢰가 사랑으로 바뀌어요. 처음에는 친구였는데 어느 순간 없으면 안 되겠다 싶어지는 거예요.</span></div></div>
-      <div class="dcard"><span class="num">2</span><div><b>편안함 속에 숨어 있는 애착의 힘</b><span>좋아하는 사람 옆에서 긴장이 풀리는 건 안전한 애착의 신호예요. 사람은 자신을 안전하게 볼 때 마음이 깊어져요. 두근거림이 큰 사랑도 있지만 몸과 마음이 먼저 편해지는 사랑은 오래 버티는 힘이 강해요.</span></div></div>
-      <div class="dcard"><span class="num">3</span><div><b>신뢰가 쌓이는 느린 문</b><span>스토르게형은 상대의 말과 행동이 일치하는지 오랜 시간을 두고 봐요. 시간이 걸리지만 한 번 확인하면 쉽게 흔들리지 않아요. 느린 게 약점이 아니라 오래 가는 사랑의 저금통인 셈이에요.</span></div></div>
-
-      <h3 class="sub-head">흔한 오해 3 vs 실제 작동 방식</h3>
-      <div class="proj">
-        <div class="proj-top">
-          <span class="proj-no">01</span>
-          <div>
-            <p class="proj-eyebrow">흔한 오해</p>
-            <p class="proj-title">편안한 사랑은 설렘이 없는 사랑이에요.</p>
-          </div>
-        </div>
-        <p class="proj-row"><b>실제</b>편안함과 설렘은 반대말이 아니에요. 설렘은 꼭 처음이나 낯섦에서만 오지 않아요. 오래 알수록 새로 보이는 면이 있어요.</p>
-      </div>
-      <div class="proj">
-        <div class="proj-top">
-          <span class="proj-no">02</span>
-          <div>
-            <p class="proj-eyebrow">흔한 오해</p>
-            <p class="proj-title">좋은 친구면 좋은 연인이 될 수 없어요.</p>
-          </div>
-        </div>
-        <p class="proj-row"><b>실제</b>친구에서 연인으로 가는 게 어렵다는 말도 맞아요. 다만 그만큼 서로를 더 깊이 알고 있는 거예요. 어색함을 지나면 편안함이 오히려 큰 힘이 돼요.</p>
-      </div>
-      <div class="proj">
-        <div class="proj-top">
-          <span class="proj-no">03</span>
-          <div>
-            <p class="proj-eyebrow">흔한 오해</p>
-            <p class="proj-title">고백이 없어도 마음은 통할 거예요.</p>
-          </div>
-        </div>
-        <p class="proj-row"><b>실제</b>오래 친구로 지내면 말하지 않은 마음까지 알 것 같지만 사람은 생각보다 잘 몰라요. 선을 넘는 말 한마디가 필요해요.</p>
-      </div>
-
-      <h3 class="sub-head">에너지가 가장 크게 새는 순간 Top 3</h3>
-      <div class="trigger-list">
-        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span><div><b>고백할까 말까 고민하는 시간</b><span>선을 넘으면 사이가 깨질까 봐 마음이 커질수록 말이 줄어들어요. 그동안 상대는 나를 친구로만 봐요.</span></div></div>
-        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span><div><b>고마운 마음을 말 대신 행동으로만 남기기</b><span>해 줬으면 고맙다고 말로 해야 상대도 내 마음의 크기를 알아요. 행동만으로는 고마움의 온도가 잘 전해지지 않아요.</span></div></div>
-        <div class="trigger"><span class="bolt" aria-hidden="true">⚡</span><div><b>익숙함에 둘러싸인 서운함</b><span>사귄 지 오래되면 데이트도 예전 같지 않다며 서운해해요. 그러나 실제로는 내가 설렘을 말로 켜지 않고 있던 경우가 많아요.</span></div></div>
-      </div>
-
-      <div class="ask-card">
-        <h4>스스로에게 묻는 마음 챙김 질문</h4>
-        <ul class="ask-list">
-          <li>이 사람이 내게 부탁을 들어줬을 때 나는 고마움을 말로 전했나요?</li>
-          <li>아직 하지 못한 선을 넘어야 할 말이 하나 있나요?</li>
-          <li>편안함을 핑계로 오늘 상대를 한 번 더 알아보는 질문을 했나요?</li>
-          <li>나에게 설렘은 낯섦인가 아니면 새로워 보이는 너인가요?</li>
-        </ul>
-      </div>
-
-      <p class="pull">오래 가는 사랑은 두근거림보다 쌓여 가는 문장이에요. 오늘 그 문장을 하나 더 적어 봐요.</p>
-    </section>
-
-    <!-- 04 -->
-    <section id="s04" class="chapter" aria-labelledby="t04">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 04</p>
-      <h2 id="t04" class="chap-title">오늘 바로 쓰는 3가지 미니 처방</h2>
-      <p class="chap-sub">셋 다 하지 않아도 괜찮아요. 가장 끌리는 하나만 오늘 한 번 해 보세요.</p>
-
-      <p class="para">작은 실천 하나면 충분해요. 오늘 해 볼 것을 직접 탭해서 체크해 보세요.</p>
-
-      <div class="rx-list">
-        <label class="rx" for="rx1">
-          <input class="rx-check" type="checkbox" id="rx1" data-rx="rx1">
-          <span class="rx-body">
-            <span class="rx-title"><span class="rx-step">01</span>고마운 마음 한 가지를 말로 전하기</span>
-            <span class="rx-desc"><b>이렇게 —</b> 오늘 상대가 해 준 일 중 고마운 것 하나를 골라 말로 전해요. 그냥 해 주니까 고마운 게 아니라 내가 그걸 좋아해서 고맙다고 말해요. 오늘 밥 고마웠어. 너랑 먹으면 맛있어요.</span>
-            <span class="rx-why"><b>왜 —</b> 편해서 고마움을 말하지 않으면 상대는 자기 노력이 당연한 건가 싶어요. 말로 전하는 고마움은 편안함을 식히지 않고 오히려 데워요.</span>
-            <span class="rx-why"><b>주의 —</b> 한 번에 많이 말하지 않아도 돼요. 오늘 한 가지만.</span>
-          </span>
-        </label>
-        <label class="rx" for="rx2">
-          <input class="rx-check" type="checkbox" id="rx2" data-rx="rx2">
-          <span class="rx-body">
-            <span class="rx-title"><span class="rx-step">02</span>편안함에 묻어 둔 설렘 한 가지 꺼내 보기</span>
-            <span class="rx-desc"><b>이렇게 —</b> 최근에 상대에게 새로 알게 된 점이나 예전에 몰랐던 매력을 하나 찾아요. 그리고 그걸 말로 전해요. 너 아까 웃을 때 눈이 반짝여서 좋았어.</span>
-            <span class="rx-why"><b>왜 —</b> 오래 본 사람도 가끔 처음 보는 표정을 해요. 그걸 찾아 말해 주면 관계에 작은 불씨가 다시 올라요. 설렘은 두근거림이 아니라 새로 쌓이는 문장이기도 해요.</span>
-            <span class="rx-why"><b>주의 —</b> 과한 설정은 필요 없어요. 있는 그대로 본 것을 말하는 게 좋아요.</span>
-          </span>
-        </label>
-        <label class="rx" for="rx3">
-          <input class="rx-check" type="checkbox" id="rx3" data-rx="rx3">
-          <span class="rx-body">
-            <span class="rx-title"><span class="rx-step">03</span>선을 넘는 말을 미루지 않기</span>
-            <span class="rx-desc"><b>이렇게 —</b> 마음이 있는데 아직 말하지 못한 상대가 있다면 오늘 그 마음의 한 부분만 꺼내요. 고백이 아니어도 좋아요. 너랑 있으면 마음이 편해가 아니고 너랑 더 가까워지고 싶다고 한 문장 말해 봐요.</span>
-            <span class="rx-why"><b>왜 —</b> 친구로 오래 머물다 끝나는 관계의 대부분은 마음을 말하지 않은 채 시간이 지났기 때문이에요. 지금의 관계를 깨뜨리는 건 말이 아니라 말하지 않은 시간이에요.</span>
-            <span class="rx-why"><b>주의 —</b> 상대의 대답이 바로 오지 않아도 괜찮아요. 마음을 전했다는 사실은 이미 내 몫이에요.</span>
-          </span>
-        </label>
-      </div>
-
-      <div class="rx-status">
-        <span class="rx-count" id="rxCount" aria-live="polite">오늘의 실천 <b>0</b> / 3</span>
-        <button class="rx-reset" id="rxReset" type="button">체크 초기화</button>
-      </div>
-      <p class="rx-done-note" id="rxDoneNote" aria-live="polite">오늘의 처방 3가지를 모두 골랐어요. 편안함은 사랑의 끝이 아니라 오래 가는 시작이에요.</p>
-      <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
-
-      <h3 class="sub-head">실전 표현 한 문장 3</h3>
-      <ul class="speech-diff">
-        <li><span class="sit">고마운 마음을 전할 때</span><span class="to">오늘 전화해 줘서 고마웠어. 평소에 말 안 했는데 그게 나한테 꽤 컸어.</span></li>
-        <li><span class="sit">친구 이상의 마음을 말할 때</span><span class="to">나 너랑 친구로 지내는 게 편하지만 요즘은 조금 더 가까워지고 싶어. 이렇게 말해도 괜찮아?</span></li>
-        <li><span class="sit">설렘을 표현할 때</span><span class="to">오늘 너 웃는 거 봤는데 아직도 나는 너한테 설레.</span></li>
-      </ul>
-
-      <h3 class="sub-head">실전 대화 루틴 4단계</h3>
-      <ol class="steps">
-        <li class="step-item">
-          <div class="step-head"><span class="step-no">1</span><span class="step-name">멈추기</span></div>
-          <p class="step-desc">고마운 일이 생기면 그냥 넘기지 않고 한 번 멈춰요.</p>
-          <span class="step-say">잠깐. 이거 말로 해 볼까?</span>
-        </li>
-        <li class="step-item">
-          <div class="step-head"><span class="step-no">2</span><span class="step-name">한 문장 고마움</span></div>
-          <p class="step-desc">상대가 해 준 행동과 내 마음을 한 문장으로 말해요.</p>
-          <span class="step-say">오늘 밥 챙겨 줘서 고마웠어. 덕분에 든든했어.</span>
-        </li>
-        <li class="step-item">
-          <div class="step-head"><span class="step-no">3</span><span class="step-name">새로움 묻기</span></div>
-          <p class="step-desc">상대에게 몰랐던 점을 하나 물어요.</p>
-          <span class="step-say">너는 어렸을 때 뭐 제일 좋아했어?</span>
-        </li>
-        <li class="step-item">
-          <div class="step-head"><span class="step-no">4</span><span class="step-name">한 걸음 다가가기</span></div>
-          <p class="step-desc">말하지 못한 마음이 있다면 한 문장만 꺼내요.</p>
-          <span class="step-say">너랑 조금 더 가까워지고 싶어.</span>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 05 -->
-    <section id="s05" class="chapter" aria-labelledby="t05">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 05</p>
-      <h2 id="t05" class="chap-title">나의 오래 가는 사랑 한눈에 체크하기</h2>
-      <p class="chap-sub">지난 한 달을 떠올리며 나에게 해당하는 것에 표시해 보세요. 정답은 없어요.</p>
-
-      <div class="rx-list">
-        <label class="ck" for="ck1">
-          <input class="ck-check" type="checkbox" id="ck1" data-ck="ck1">
-          <span class="ck-title">좋아하는 사람과 오래 편하게 지내다 마음이 깊어지는 편이에요.</span>
-        </label>
-        <label class="ck" for="ck2">
-          <input class="ck-check" type="checkbox" id="ck2" data-ck="ck2">
-          <span class="ck-title">마음이 생겨도 선을 넘는 말을 미루고 친구로 머문 적이 있어요.</span>
-        </label>
-        <label class="ck" for="ck3">
-          <input class="ck-check" type="checkbox" id="ck3" data-ck="ck3">
-          <span class="ck-title">고마운 마음이 있어도 말보다 행동으로만 표현해요.</span>
-        </label>
-        <label class="ck" for="ck4">
-          <input class="ck-check" type="checkbox" id="ck4" data-ck="ck4">
-          <span class="ck-title">설렘이 부족하다고 느끼면서도 표현을 켜지 않곤 해요.</span>
-        </label>
-        <label class="ck" for="ck5">
-          <input class="ck-check" type="checkbox" id="ck5" data-ck="ck5">
-          <span class="ck-title">사귀는 사이가 편해질수록 오히려 데이트나 다정한 말이 줄어들어요.</span>
-        </label>
-      </div>
-      <div class="ck-status">
-        <span class="ck-count" id="ckCount" aria-live="polite">체크 <b>0</b> / 5</span>
-        <button class="ck-reset" id="ckReset" type="button">체크 초기화</button>
-      </div>
-
-      <h3 class="sub-head">결과 읽기</h3>
-      <div class="reading">
-        <div class="reading-row"><span class="lv">0~1개</span><p>지금은 편안함과 설렘을 함께 잘 지키고 있어요. 이 온기를 유지해 가요.</p></div>
-        <div class="reading-row"><span class="lv">2~3개</span><p>오래 가는 사랑의 패턴이 자주 켜져요. 오늘부터 고마운 한 가지를 말로 전해 봐요.</p></div>
-        <div class="reading-row"><span class="lv">4~5개</span><p>익숙함에 마음이 묻혀 표현이 줄고 있어요. 한 문장 고마움과 미뤄 온 말을 먼저 꺼내 보고 서운함이 오래 쌓이면 전문 상담을 함께 고려해 봐요.</p></div>
-      </div>
-      <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
-    </section>
-
-    <!-- BONUS -->
-    <section id="bonus" class="bonus-card" aria-labelledby="bonusTitle">
-      <p class="bonus-kicker"><span class="dot"></span>BONUS</p>
-      <h2 id="bonusTitle" class="bonus-title"><span class="bonus-em" aria-hidden="true">🦦</span> 수달 소장님의 다정한 처방</h2>
-      <p class="bonus-text">당신의 사랑은 오래 발효되는 온기예요. 다만 편해서 전부 지나치지 않도록 오늘은 고마운 마음을 한 번 말로 꺼내 보세요. 설렘은 두근거림이 아니라 쌓여 가는 문장이기도 해요.</p>
-    </section>
-  </main>
-
-  <footer class="report-footer">
-    <p class="closing">오래 가는 사랑은 결국 편안함에서 와요. 오늘 그 편안함에 고마운 문장 하나를 더해 보세요.</p>
-
-    <p class="disclaimer">이 리포트는 자기 이해를 위한 참고 자료예요. 어떤 질환도 진단하거나 치료하지 않으며 타인을 분석하는 도구가 아니에요. 유형은 지금 켜져 있는 패턴을 읽는 이름표이지 사람을 규정하는 낙인이 아니에요. 읽는 과정에서 강한 감정이 올라온다면 잠시 덮고 불안·우울·무기력이 2주 이상 이어질 때는 전문 상담이나 진료를 먼저 이용해 주세요.</p>
-    <p class="copyright">마음경계 연구소 · 8호 사랑의 색채<br>스며드는 찐친형 (스토르게) 심층 리포트</p>
-  </footer>
-</div>
+<div id="report" class="report" hidden></div>
 
 <!--
   [운영 노트 — 화면에는 노출하지 않음]
-  · 이 페이지는 GitHub Pages 정적 HTML 리포트입니다. 열람 비밀번호는 화면 잠금용 최소 장치이며
-    소스 보기로 우회하면 본문을 볼 수 있습니다.
-  · 저장된 값은 6자리 비밀번호의 SHA-256 해시뿐입니다. 원문 비밀번호는 리틀리 전달 메시지와 열람 안내서에만 둡니다.
-  · 2026-12-24 · 마음경계 연구소 8호 스며드는 찐친형 심층 리포트
+  · 이 페이지는 GitHub Pages 정적 HTML 리포트입니다. 유료 본문은 AES-256-GCM(PBKDF2-SHA256 100,000회)으로
+    암호화되어 소스 보기·직접 저장만으로는 본문이 보이지 않으며, 비밀번호를 아는 구매자 브라우저에서만 복호화됩니다.
+  · 열람 비밀번호는 리틀리 상품 전달 메시지·열람 안내서와 동일하게 유지합니다. 파일에는 비밀번호 원문·해시를 저장하지 않습니다.
 -->
 
 
@@ -1009,73 +675,55 @@
 (function () {
   'use strict';
 
-  /* 6자리 비밀번호는 SHA-256 해시로만 이 파일에 저장한다. */
-  var PASS_HASH = '47923ef24fb634c7cdcd4f8c89fcd4773910e56f4cf538dbdd6cf7fa3ee9b980';
-  var UNLOCK_KEY = 'love8_color_storge_report_v1_unlocked';
-  var RX_KEY = 'love8_color_storge_report_v1_rx';
-  var CK_KEY = 'love8_color_storge_report_v1_checklist';
+  /* 2026-12-25 · 본문 HTML은 AES-256-GCM(PBKDF2-SHA256 100,000회)으로 암호화해 이 파일에 담는다.
+     비밀번호 원문·해시는 파일에 저장하지 않으며, 복호화 성공 여부로만 검증한다. */
+  var UNLOCK_KEY = "love8_color_storge_report_v1_unlocked";
+  var RX_KEY = "love8_color_storge_report_v1_rx";
+  var CK_KEY = "love8_color_storge_report_v1_checklist";
 
-  function sha256Hex(msg) {
-    function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
-    var K = [
-      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ];
-    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    var bytes = [], i;
-    for (i = 0; i < msg.length; i++) bytes.push(msg.charCodeAt(i) & 255);
-    var bitLen = bytes.length * 8;
-    bytes.push(0x80);
-    while (bytes.length % 64 !== 56) bytes.push(0);
-    bytes.push(0, 0, 0, 0);
-    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
-    var h = H.slice();
-    for (var off = 0; off < bytes.length; off += 64) {
-      var w = new Array(64);
-      for (i = 0; i < 16; i++) {
-        w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) | 0;
-      }
-      for (i = 16; i < 64; i++) {
-        var s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-        var s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
-      }
-      var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
-      for (i = 0; i < 64; i++) {
-        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
-        var ch = (e & f) ^ ((~e) & g);
-        var t1 = (hh + S1 + ch + K[i] + w[i]) | 0;
-        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
-        var maj = (a & b) ^ (a & c) ^ (b & c);
-        var t2 = (S0 + maj) | 0;
-        hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0;
-      h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + hh) | 0;
-    }
-    var out = '';
-    for (i = 0; i < 8; i++) {
-      var hex = (h[i] >>> 0).toString(16);
-      while (hex.length < 8) hex = '0' + hex;
-      out += hex;
-    }
-    return out;
-  }
+  var CIPHER_ITER = 100000;
+  var CIPHER_SALT = 'aLIhSypJk20o8ALWD9Oyxg==';
+  var CIPHER_IV = 'rqgY/SbfhYzwdiY0';
+  var CIPHER_B64 = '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';
+  var REPORT_HTML_KEY = UNLOCK_KEY + '_html';
 
   var lockScreen = document.getElementById('lockScreen');
   var lockForm = document.getElementById('lockForm');
   var pwInput = document.getElementById('pwInput');
   var lockError = document.getElementById('lockError');
   var report = document.getElementById('report');
-  var progressBar = document.getElementById('progressBar');
-  var chipNav = document.getElementById('chipNav');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var progressBar = null;
+  var chipNav = null;
+  var chips = [];
+  var chipTargets = [];
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function decryptReport(passcode) {
+    if (!(window.crypto && crypto.subtle && window.TextEncoder && window.TextDecoder)) {
+      return Promise.reject(new Error('crypto-unavailable'));
+    }
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(passcode), 'PBKDF2', false, ['deriveKey'])
+      .then(function (baseKey) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(CIPHER_SALT), iterations: CIPHER_ITER, hash: 'SHA-256' },
+          baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+        );
+      })
+      .then(function (key) {
+        return crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(CIPHER_IV), tagLength: 128 },
+          key, b64ToBytes(CIPHER_B64)
+        );
+      })
+      .then(function (buf) { return new TextDecoder('utf-8').decode(buf); });
+  }
 
   /* ── 잠금 해제 ───────────────────────────── */
   function unlock() {
@@ -1094,23 +742,42 @@
     lockError.classList.add('show');
     pwInput.setAttribute('aria-invalid', 'true');
     lockForm.classList.remove('shake');
-    void lockForm.offsetWidth;
+    void lockForm.offsetWidth; // 애니메이션 재시작
     lockForm.classList.add('shake');
   }
 
+  function openReport(html) {
+    report.innerHTML = html;
+    initReport();
+    unlock();
+  }
+
+  var unlocking = false;
   lockForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (unlocking) return;
     var value = (pwInput.value || '').trim();
-    if (value.length === 6 && sha256Hex(value) === PASS_HASH) {
+    if (!value) {
+      showLockError();
+      pwInput.focus();
+      return;
+    }
+    unlocking = true;
+    Promise.resolve().then(function () {
+      return decryptReport(value);
+    }).then(function (html) {
+      unlocking = false;
       lockError.classList.remove('show');
       lockError.textContent = '';
       pwInput.setAttribute('aria-invalid', 'false');
-      unlock();
-    } else {
+      try { sessionStorage.setItem(REPORT_HTML_KEY, html); } catch (err) {}
+      openReport(html);
+    }).catch(function () {
+      unlocking = false;
       showLockError();
       pwInput.focus();
       pwInput.select();
-    }
+    });
   });
 
   pwInput.addEventListener('input', function () {
@@ -1121,10 +788,8 @@
   });
 
   /* ── 읽음 진행률 + 목차 칩 ─────────────────── */
-  var chipTargets = chips.map(function (c) { return document.getElementById(c.dataset.target); });
-
   function updateProgress() {
-    if (report.hidden) return;
+    if (report.hidden || !progressBar) return;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
@@ -1151,7 +816,7 @@
       if (on) c.setAttribute('aria-current', 'true');
       else c.removeAttribute('aria-current');
     });
-    if (active && lastActive !== active.id && chipNav.scrollWidth > chipNav.clientWidth + 4) {
+    if (active && lastActive !== active.id && chipNav && chipNav.scrollWidth > chipNav.clientWidth + 4) {
       lastActive = active.id;
       var targetChip = chips.filter(function (c) { return c.dataset.target === active.id; })[0];
       if (targetChip) {
@@ -1172,16 +837,6 @@
       ticking = false;
     });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-
-  document.querySelectorAll('[data-target]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var el = document.getElementById(btn.dataset.target);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
 
   function todayStr() {
     var d = new Date();
@@ -1204,77 +859,122 @@
     } catch (e) {}
   }
 
-  /* ── 04. 미니 처방 체크리스트 ───────────────── */
-  var rxChecks = Array.prototype.slice.call(document.querySelectorAll('.rx-check'));
-  var rxCount = document.getElementById('rxCount');
-  var rxReset = document.getElementById('rxReset');
-  var rxDoneNote = document.getElementById('rxDoneNote');
+  function initReport() {
+    progressBar = document.getElementById('progressBar');
+    chipNav = document.getElementById('chipNav');
+    chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    chipTargets = chips.map(function (c) { return document.getElementById(c.dataset.target); });
 
-  function rxDoneList() {
-    return rxChecks.filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.rx; });
-  }
-  function refreshRxUI() {
-    var n = 0;
-    rxChecks.forEach(function (c) {
-      if (c.checked) n++;
-      var row = c.closest('.rx');
-      if (row) row.classList.toggle('done', c.checked);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    document.querySelectorAll('[data-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.dataset.target);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
-    rxCount.innerHTML = '오늘의 실천 <b>' + n + '</b> / ' + rxChecks.length;
-    rxDoneNote.classList.toggle('show', rxChecks.length > 0 && n === rxChecks.length);
-  }
-  var savedRx = loadToday(RX_KEY);
-  rxChecks.forEach(function (c) {
-    c.checked = savedRx.indexOf(c.dataset.rx) !== -1;
-    c.addEventListener('change', function () {
-      saveToday(RX_KEY, rxDoneList());
+
+    /* 04. 미니 처방 체크리스트 */
+    var rxChecks = Array.prototype.slice.call(document.querySelectorAll('.rx-check'));
+    var rxCount = document.getElementById('rxCount');
+    var rxReset = document.getElementById('rxReset');
+    var rxDoneNote = document.getElementById('rxDoneNote');
+
+    function rxDoneList() {
+      return rxChecks.filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.rx; });
+    }
+    function refreshRxUI() {
+      var n = 0;
+      rxChecks.forEach(function (c) {
+        if (c.checked) n++;
+        var row = c.closest('.rx');
+        if (row) row.classList.toggle('done', c.checked);
+      });
+      rxCount.innerHTML = '오늘의 실천 <b>' + n + '</b> / ' + rxChecks.length;
+      rxDoneNote.classList.toggle('show', rxChecks.length > 0 && n === rxChecks.length);
+    }
+    var savedRx = loadToday(RX_KEY);
+    rxChecks.forEach(function (c) {
+      c.checked = savedRx.indexOf(c.dataset.rx) !== -1;
+      c.addEventListener('change', function () {
+        saveToday(RX_KEY, rxDoneList());
+        refreshRxUI();
+      });
+    });
+    refreshRxUI();
+    rxReset.addEventListener('click', function () {
+      rxChecks.forEach(function (c) { c.checked = false; });
+      saveToday(RX_KEY, []);
       refreshRxUI();
     });
-  });
-  refreshRxUI();
-  rxReset.addEventListener('click', function () {
-    rxChecks.forEach(function (c) { c.checked = false; });
-    saveToday(RX_KEY, []);
-    refreshRxUI();
-  });
 
-  /* ── 05. 신호 체크리스트 ────────────────────── */
-  var ckChecks = Array.prototype.slice.call(document.querySelectorAll('.ck-check'));
-  var ckCount = document.getElementById('ckCount');
-  var ckReset = document.getElementById('ckReset');
+    /* 05. 체크리스트 */
+    var ckChecks = Array.prototype.slice.call(document.querySelectorAll('.ck-check'));
+    var ckCount = document.getElementById('ckCount');
+    var ckReset = document.getElementById('ckReset');
 
-  function ckDoneList() {
-    return ckChecks.filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.ck; });
-  }
-  function refreshCkUI() {
-    var n = 0;
+    function ckDoneList() {
+      return ckChecks.filter(function (c) { return c.checked; }).map(function (c) { return c.dataset.ck; });
+    }
+    function refreshCkUI() {
+      var n = 0;
+      ckChecks.forEach(function (c) {
+        if (c.checked) n++;
+        var row = c.closest('.ck');
+        if (row) row.classList.toggle('done', c.checked);
+      });
+      ckCount.innerHTML = '체크 <b>' + n + '</b> / ' + ckChecks.length;
+    }
+    var savedCk = loadToday(CK_KEY);
     ckChecks.forEach(function (c) {
-      if (c.checked) n++;
-      var row = c.closest('.ck');
-      if (row) row.classList.toggle('done', c.checked);
+      c.checked = savedCk.indexOf(c.dataset.ck) !== -1;
+      c.addEventListener('change', function () {
+        saveToday(CK_KEY, ckDoneList());
+        refreshCkUI();
+      });
     });
-    ckCount.innerHTML = '체크 <b>' + n + '</b> / ' + ckChecks.length;
-  }
-  var savedCk = loadToday(CK_KEY);
-  ckChecks.forEach(function (c) {
-    c.checked = savedCk.indexOf(c.dataset.ck) !== -1;
-    c.addEventListener('change', function () {
-      saveToday(CK_KEY, ckDoneList());
+    refreshCkUI();
+    ckReset.addEventListener('click', function () {
+      ckChecks.forEach(function (c) { c.checked = false; });
+      saveToday(CK_KEY, []);
       refreshCkUI();
     });
+  }
+
+  /* ── 복사·우클릭·단축키 차단 (입력칸은 예외) ── */
+  function isEditableEl(t) {
+    if (!t || !t.tagName) return false;
+    var tag = t.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || t.isContentEditable === true;
+  }
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (evt) {
+    document.addEventListener(evt, function (e) {
+      if (isEditableEl(e.target)) return;
+      e.preventDefault();
+    }, true);
   });
-  refreshCkUI();
-  ckReset.addEventListener('click', function () {
-    ckChecks.forEach(function (c) { c.checked = false; });
-    saveToday(CK_KEY, []);
-    refreshCkUI();
-  });
+  document.addEventListener('keydown', function (e) {
+    if (isEditableEl(e.target)) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = (e.key || '').toLowerCase();
+    var code = e.code || '';
+    if (k === 'c' || k === 's' || k === 'u' || k === 'p' ||
+        code === 'KeyC' || code === 'KeyS' || code === 'KeyU' || code === 'KeyP') {
+      e.preventDefault();
+    }
+  }, true);
 
   /* ── 초기화 ───────────────────────────────── */
   var alreadyUnlocked = false;
-  try { alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
-  if (alreadyUnlocked) {
-    unlock();
+  var savedHtml = null;
+  try {
+    alreadyUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1';
+    savedHtml = sessionStorage.getItem(REPORT_HTML_KEY);
+  } catch (e) {}
+  if (alreadyUnlocked && savedHtml) {
+    openReport(savedHtml);
   } else {
     setTimeout(function () { pwInput.focus({ preventScroll: true }); }, 250);
   }

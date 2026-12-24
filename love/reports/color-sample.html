@@ -318,6 +318,11 @@
     mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0,0,0,.40) 78%, transparent 100%);
   }
   .bonus-blur p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--ink); word-break: keep-all; }
+
+
+  /* ── 안티 스크래핑 (2026-12-25) · 가벼운 복사 방지 — 입력칸은 예외 ── */
+  body { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
 </style>
 </head>
 <body>
@@ -669,6 +674,34 @@
 
   updateProgress();
   updateActiveChip();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── 복사·우클릭·단축키 차단 (입력칸은 예외) ── */
+  function isEditableEl(t) {
+    if (!t || !t.tagName) return false;
+    var tag = t.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || t.isContentEditable === true;
+  }
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (evt) {
+    document.addEventListener(evt, function (e) {
+      if (isEditableEl(e.target)) return;
+      e.preventDefault();
+    }, true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (isEditableEl(e.target)) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = (e.key || '').toLowerCase();
+    var code = e.code || '';
+    if (k === 'c' || k === 's' || k === 'u' || k === 'p' ||
+        code === 'KeyC' || code === 'KeyS' || code === 'KeyU' || code === 'KeyP') {
+      e.preventDefault();
+    }
+  }, true);
 })();
 </script>
 </body>
