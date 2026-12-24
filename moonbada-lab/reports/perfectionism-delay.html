@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ECF2F0">
 <meta name="robots" content="noindex, nofollow">
 <title>⏳ 미루기형 · 3호 완벽주의 · 자기비판 심층 리포트 | 마음경계 연구소</title>
-<meta name="description" content="3호 완벽주의 · 자기비판 심층 리포트 — ⏳ 미루기형 (실패 회피 · 완벽한 초안). 못 해낼까 봐 두려워서, 출발선 앞에서 멈춰 선 사람의 패턴과 이유, 오늘 바로 쓰는 미니 처방, 체크리스트, 한 줄 기록 노트까지.">
+<meta name="description" content="3호 완벽주의 · 자기비판 심층 리포트 — ⏳ 미루기형 (실패 회피 · 완벽한 초안). 못 해낼까 봐 두려워서, 출발선 앞에서 멈춰 선 사람의 패턴과 이유, 오늘 바로 쓰는 미니 처방, 체크리스트까지.">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🦦%3C/text%3E%3C/svg%3E">
@@ -507,24 +507,6 @@
   }
   .reading-row p { font-size: 13px; line-height: 1.64; color: var(--body); }
 
-  /* 06 · 기록 노트 */
-  .note-card { background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 14px 12px; }
-  .note-q { display: block; font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.5; color: var(--ink); margin: 0 0 12px; letter-spacing: -0.02em; }
-  #noteInput {
-    width: 100%; min-height: 94px; resize: vertical;
-    padding: 12px 13px; border-radius: 12px;
-    background: #ffffff; border: 1px solid var(--line); color: var(--ink);
-    font: 500 14px/1.66 var(--sans); outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  #noteInput::placeholder { color: #9c968a; }
-  #noteInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.13); }
-  .note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
-  .note-status { font-size: 11.5px; color: var(--dim); }
-  .note-status.saved { color: var(--sage); font-weight: 600; }
-  .note-count { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .chapter p.note-privacy { margin: 10px 0 0; font-size: 12px; line-height: 1.62; color: var(--dim); }
-
   /* 푸터 */
   .report-footer { max-width: 430px; margin: 0 auto; padding: 0 18px; }
   .closing {
@@ -595,7 +577,6 @@
         <button class="chip" type="button" data-target="s03">03 이유</button>
         <button class="chip" type="button" data-target="s04">04 처방</button>
         <button class="chip" type="button" data-target="s05">05 체크</button>
-        <button class="chip" type="button" data-target="s06">06 노트</button>
       </nav>
     </div>
   </header>
@@ -611,8 +592,7 @@
       <p class="hero-lead">못 해낼까 봐 두려워서, 출발선 앞에서 멈춰 선 사람의 심층 리포트.</p>
       <div class="hero-meta">
         <span class="meta-pill">읽는 시간 약 6분</span>
-        <span class="meta-pill">6개 챕터</span>
-        <span class="meta-pill">한 줄 기록 노트 포함</span>
+        <span class="meta-pill">5개 챕터</span>
       </div>
       <p class="flavor-label">이 유형을 이루는 결</p>
       <div class="flavor-row">
@@ -633,7 +613,6 @@
         <li><button class="toc-btn" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">출발선 앞에서 멈추는 진짜 이유, 그리고 흔한 오해</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">나의 완벽주의, 한눈에 체크하기</span><span class="toc-arrow">›</span></button></li>
-        <li><button class="toc-btn" type="button" data-target="s06"><span class="toc-no">06</span><span class="toc-txt">한 줄 기록 노트</span><span class="toc-arrow">›</span></button></li>
       </ol>
     </nav>
 
@@ -859,24 +838,6 @@
       </div>
       <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
     </section>
-
-    <!-- 06 -->
-    <section id="s06" class="chapter" aria-labelledby="t06">
-      <p class="chap-kicker"><span class="dot"></span>CHAPTER 06</p>
-      <h2 id="t06" class="chap-title">한 줄 기록 노트</h2>
-      <p class="chap-sub">오늘의 순간을 한 문장으로 남겨 두는 자리</p>
-
-      <div class="note-card">
-        <label class="note-q" for="noteInput">오늘 ‘준비만 하다’ 시작하지 못한 일은?</label>
-        <textarea id="noteInput" maxlength="200" rows="3"
-                  placeholder="예: 보고서를 쓰려고 자료만 40분 찾다가 저녁이 돼서 한 줄도 못 썼다."></textarea>
-        <div class="note-foot">
-          <span class="note-status" id="noteStatus" aria-live="polite">입력하면 자동 저장돼요</span>
-          <span class="note-count" id="noteCount">0 / 200</span>
-        </div>
-      </div>
-      <p class="note-privacy">이 노트는 이 브라우저 안에만 저장돼요. 서버로 보내지 않으니, 내가 볼 때만 편하게 써 보세요.</p>
-    </section>
   </main>
 
   <footer class="report-footer">
@@ -902,7 +863,6 @@
   var UNLOCK_KEY = 'perfectionism_delay_report_v1_unlocked';
   var RX_KEY = 'perfectionism_delay_report_v1_rx';
   var CK_KEY = 'perfectionism_delay_report_v1_checklist';
-  var NOTE_KEY = 'perfectionism_delay_report_v1_note';
 
   var lockScreen = document.getElementById('lockScreen');
   var lockForm = document.getElementById('lockForm');
@@ -1104,48 +1064,6 @@
     ckChecks.forEach(function (c) { c.checked = false; });
     saveToday(CK_KEY, []);
     refreshCkUI();
-  });
-
-  /* ── 06. 한 줄 기록 노트 ────────────────────── */
-  var noteInput = document.getElementById('noteInput');
-  var noteStatus = document.getElementById('noteStatus');
-  var noteCount = document.getElementById('noteCount');
-  var noteTimer = null;
-
-  function setNoteStatus(text, saved) {
-    noteStatus.textContent = text;
-    noteStatus.classList.toggle('saved', !!saved);
-  }
-
-  function storedNote() {
-    try { return localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; }
-  }
-
-  (function initNote() {
-    var initial = storedNote();
-    if (initial) {
-      noteInput.value = initial;
-      noteCount.textContent = initial.length + ' / 200';
-      setNoteStatus('저장됨 ✓', true);
-    } else {
-      noteCount.textContent = '0 / 200';
-    }
-  })();
-
-  noteInput.addEventListener('input', function () {
-    noteCount.textContent = noteInput.value.length + ' / 200';
-    setNoteStatus('저장 중…', false);
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () {
-      try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
-      setNoteStatus('저장됨 ✓', true);
-    }, 300);
-  });
-
-  noteInput.addEventListener('blur', function () {
-    clearTimeout(noteTimer);
-    try { localStorage.setItem(NOTE_KEY, noteInput.value); } catch (e) {}
-    if (noteInput.value.length || storedNote()) setNoteStatus('저장됨 ✓', true);
   });
 
   /* ── 초기화 ───────────────────────────────── */
