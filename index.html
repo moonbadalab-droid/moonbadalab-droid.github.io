@@ -239,7 +239,7 @@
     background: linear-gradient(180deg, rgba(52, 63, 84, 0.92) 0%, rgba(34, 43, 60, 0.92) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.10), 0 8px 16px -10px rgba(0, 0, 0, 0.9);
   }
-  /* 7~9호 필터 선택 시에만 나타나는 /love/ 허브 링크 */
+  /* 카테고리 탭 선택 시에만 나타나는 시리즈 허브 링크 */
   .hub-link {
     display: none; align-items: center; gap: 3px;
     width: fit-content; margin: 9px auto 0; padding: 4px 10px;
@@ -774,6 +774,8 @@
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="love">사랑</button>
     </div>
     <a class="hub-link" id="love-hub" href="/love/" aria-label="연애·사랑 3부작 허브로 이동">연애·사랑 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+    <a class="hub-link" id="daily-hub" href="./moonbada-lab/" aria-label="마음경계 3부작 허브로 이동">마음경계 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+    <a class="hub-link" id="jung-hub" href="./jung/" aria-label="칼 융 무의식 3부작 허브로 이동">칼 융 무의식 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
   </div>
 
   <main>
@@ -1064,7 +1066,7 @@
         <div class="store-frame">
           <a class="store-band" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">
             <span class="store-text">
-              <span class="store-title">심층 웹 리포트 <b>28종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
+              <span class="store-title">심층 웹 리포트 <b>42종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
             </span>
             <span class="store-go">스토어 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
           </a>
@@ -1112,8 +1114,10 @@
           card.style.animation = '';
         }
       });
-      var hub = document.getElementById('love-hub');
-      if (hub) hub.classList.toggle('is-on', key === 'love');
+      [['love-hub', 'love'], ['daily-hub', 'daily'], ['jung-hub', 'jung']].forEach(function (pair) {
+        var hub = document.getElementById(pair[0]);
+        if (hub) hub.classList.toggle('is-on', key === pair[1]);
+      });
     }
 
     tabs.forEach(function (tab) {
