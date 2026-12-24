@@ -1,0 +1,34 @@
+# 마음경계 연구소 · moonbadalab-droid.github.io
+# 2026-12-25 안티 스크래핑 정책
+# · 유료 심층 리포트(각 사이트 reports/ 폴더)는 크롤링을 막고, 무료 샘플(*-sample.html)만 허용합니다.
+# · 생성형 AI 학습·인용 수집 크롤러는 사이트 전체를 막습니다. 일반 검색엔진은 홈·무료 테스트·샘플을 그대로 색인합니다.
+
+User-agent: *
+Allow: /moonbada-lab/reports/*-sample.html
+Allow: /jung/reports/*-sample.html
+Allow: /love/reports/*-sample.html
+Disallow: /moonbada-lab/reports/
+Disallow: /jung/reports/
+Disallow: /love/reports/
+
+# ── AI 크롤러 · 학습/수집 봇: 사이트 전체 차단 ──
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: DuckAssistBot
+Disallow: /
