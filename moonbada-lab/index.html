@@ -187,14 +187,19 @@
   }
   .test-card:hover { border-color: var(--card-hover); transform: translateY(-1px); }
   .card-top { display: flex; align-items: center; gap: 13px; }
-  .num { font-size: 28px; line-height: 1; flex: none; }
-  .card-no { font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--c); }
+  .num {
+    width: 46px; height: 46px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 14px; background: var(--c-soft);
+    font-size: 25px; line-height: 1;
+  }
+  .card-no { font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--c-deep); }
   .card-title { margin: 3px 0 0; font-size: 23px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.35; }
   .hook { margin-top: 13px; font-size: 16.5px; line-height: 1.72; color: var(--muted); }
   .meta { display: block; margin-top: 13px; font-size: 13px; color: var(--dim); font-weight: 600; }
   .recent {
     display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700;
-    color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-line);
+    color: var(--c-deep); background: var(--c-soft); border: 1px solid var(--c-line);
     border-radius: 999px; padding: 3px 10px;
   }
   .recent[hidden], .recent:empty { display: none; }
@@ -207,9 +212,9 @@
     line-height: 1.4; white-space: nowrap;
     transition: filter .15s ease;
   }
-  .tc-1 { --c: var(--c1); }
-  .tc-2 { --c: var(--c2); }
-  .tc-3 { --c: var(--c3); }
+  .tc-1 { --c: var(--c1); --c-deep: var(--c1-deep); --c-soft: var(--c1-soft); --c-line: var(--c1-line); --c-rgb: var(--c1-rgb); }
+  .tc-2 { --c: var(--c2); --c-deep: var(--c2-deep); --c-soft: var(--c2-soft); --c-line: var(--c2-line); --c-rgb: var(--c2-rgb); }
+  .tc-3 { --c: var(--c3); --c-deep: var(--c3-deep); --c-soft: var(--c3-soft); --c-line: var(--c3-line); --c-rgb: var(--c3-rgb); }
   @media (hover: hover) { .test-card:hover .card-cta { filter: brightness(1.05); } }
   .test-note { margin: 16px 2px 0; font-size: 13px; line-height: 1.65; color: var(--dim); text-align: center; }
 
@@ -520,9 +525,9 @@
     --surface-2: #F1F3F6;
     --line: #E5E7EB;
     --line-soft: #E9EBEF;
-    --ink: #181A1F;
-    --muted: #2F343D;
-    --dim: #5C6370;
+    --ink: #171B1E;
+    --muted: #232B32;
+    --dim: #46505A;
     --sage: #1B7A55;
     --sage-fill: #1B7A55;
     --sage-soft: rgba(27, 122, 85, 0.08);
@@ -538,13 +543,25 @@
     --shadow: 0 14px 34px rgba(24, 26, 31, 0.08), 0 1px 2px rgba(24, 26, 31, 0.04);
     --shadow-sm: 0 1px 2px rgba(24, 26, 31, 0.04), 0 12px 26px -14px rgba(24, 26, 31, 0.16);
     --r: 22px;
-    /* 1·2·3호 시그니처 톤 — 1호 테라코타 · 2호 딥 그린 · 3호 딥 퍼플 */
-    --c1: #c1583a;
-    --c2: #1d7d58;
-    --c3: #8a5cad;
+    /* 1·2·3호 시그니처 톤 — 2026-12-24 새 팔레트 (1호 테라코타 · 2호 그린 · 3호 블루) */
+    --c1: #D86238;
+    --c1-deep: #B5431C;
+    --c1-soft: rgba(216, 98, 56, 0.12);
+    --c1-line: rgba(216, 98, 56, 0.30);
+    --c1-rgb: 216, 98, 56;
+    --c2: #2F9174;
+    --c2-deep: #176E54;
+    --c2-soft: rgba(47, 145, 116, 0.12);
+    --c2-line: rgba(47, 145, 116, 0.30);
+    --c2-rgb: 47, 145, 116;
+    --c3: #3D66B0;
+    --c3-deep: #254C96;
+    --c3-soft: rgba(61, 102, 176, 0.12);
+    --c3-line: rgba(61, 102, 176, 0.30);
+    --c3-rgb: 61, 102, 176;
     --nav-bg: rgba(255, 255, 255, 0.88);
     --sel-bg: rgba(27, 122, 85, 0.18);
-    --sel-ink: #181A1F;
+    --sel-ink: #171B1E;
     --card-hover: #C9D0DA;
     --ghost-hover-bg: #F3F5F8;
     --ghost-hover-line: #C9D0DA;
@@ -661,15 +678,16 @@
     box-shadow: 0 6px 14px rgba(17, 82, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
   .tc-1 .card-cta {
-    background: linear-gradient(180deg, #c1583a 0%, #8f3520 100%);
-    box-shadow: 0 6px 14px rgba(143, 53, 32, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, var(--c1) 0%, var(--c1-deep) 100%);
+    box-shadow: 0 6px 14px rgba(var(--c1-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
   .tc-2 .card-cta {
-    background: linear-gradient(180deg, #1d7d58 0%, #115238 100%);
+    background: linear-gradient(180deg, var(--c2) 0%, var(--c2-deep) 100%);
+    box-shadow: 0 6px 14px rgba(var(--c2-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
   .tc-3 .card-cta {
-    background: linear-gradient(180deg, #8a5cad 0%, #5f3a7c 100%);
-    box-shadow: 0 6px 14px rgba(95, 58, 124, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, var(--c3) 0%, var(--c3-deep) 100%);
+    box-shadow: 0 6px 14px rgba(var(--c3-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
   /* 워크북 구매 버튼 · 다크 밴드 · 모바일 CTA — 같은 그린 그라데이션 */
