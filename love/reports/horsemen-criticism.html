@@ -276,8 +276,8 @@
   .flavor {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 10px; border-radius: 999px;
-    background: #ffffff; border: 1px solid var(--line-soft);
-    font-size: 12px; font-weight: 700; color: var(--body);
+    background: #ffffff; border: 1px solid var(--accent-line);
+    font-size: 12px; font-weight: 700; color: var(--accent-ink);
   }
   .flavor i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 
@@ -344,11 +344,11 @@
   .def-text { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.56; color: var(--ink); margin: 0; letter-spacing: -0.015em; }
 
   .mini-card {
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     border-radius: 16px; padding: 14px 15px 10px; margin-bottom: 9px;
   }
   .mini-card h4 { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--accent-ink); margin: 0 0 6px; }
-  .mini-card.keep { background: var(--card-inset); }
+  .mini-card.keep { background: var(--card-inset); border-color: var(--accent-line); }
   .mini-card.keep h4 { color: var(--sage); }
   .mini-card ul { margin: 0; padding: 0; list-style: none; }
   .mini-card li {
@@ -363,8 +363,8 @@
 
   .pull {
     margin: 18px 0 2px; padding: 14px 15px;
-    background: var(--card-inset);
-    border: 1px solid var(--line-soft);
+    background: #ffffff;
+    border: 1px solid var(--line);
     border-left: 3px solid var(--accent);
     border-radius: 14px;
     font-family: var(--serif); font-weight: 600;
@@ -375,7 +375,7 @@
   .dcard {
     display: flex; gap: 13px; align-items: flex-start;
     padding: 14px 15px; background: #ffffff;
-    border: 1px solid var(--line-soft); border-radius: 16px; margin-bottom: 9px;
+    border: 1px solid var(--line); border-radius: 16px; margin-bottom: 9px;
   }
   .dcard .num {
     flex: none; width: 30px; height: 30px; border-radius: 50%;
@@ -390,20 +390,20 @@
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
   .tag-row span {
     padding: 6px 11px; border-radius: 999px;
-    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    background: #ffffff; border: 1px solid var(--accent-line);
     color: var(--accent-ink); font-size: 12.2px; font-weight: 700;
   }
 
   /* 02 · 장면 */
   .rel {
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     border-radius: 18px; padding: 16px 15px 10px; margin-bottom: 11px;
   }
   .rel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
   .rel-title { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin: 0; line-height: 1.4; }
   .rel-tag {
     flex: none; font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-    background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent-ink);
+    background: #ffffff; border: 1px solid var(--accent-line); color: var(--accent-ink);
     white-space: nowrap;
   }
   .rel-dl { margin: 0; }
@@ -421,10 +421,12 @@
     background: var(--accent-soft); border: 1px solid var(--accent-line);
     border-radius: 12px; padding: 8px 11px; color: var(--accent-ink); font-weight: 700;
   }
+  /* 한마디 말풍선 번갈아 배치 — 채움/비움 리듬 */
+  .rel.alt .rel-row.say dd { background: #ffffff; border-color: var(--accent-line); }
 
   /* 03 · 오해 */
   .proj {
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     border-radius: 18px; padding: 16px 15px 14px; margin-bottom: 11px;
   }
   .proj-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 10px; }
@@ -439,7 +441,7 @@
   .trigger {
     display: flex; align-items: flex-start; gap: 10px;
     padding: 11px 13px; border-radius: 13px;
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     font-size: 13.4px; line-height: 1.6; font-weight: 600; color: var(--body);
   }
   .trigger .bolt { flex: none; color: var(--accent-ink); font-size: 13px; }
@@ -448,7 +450,7 @@
 
   /* 03 · 마음 챙김 질문 */
   .ask-card {
-    background: var(--card-inset); border: 1px solid var(--line-soft);
+    background: var(--card-inset); border: 1px solid var(--accent-line);
     border-radius: 16px; padding: 14px 15px 8px; margin: 4px 0 6px;
   }
   .ask-card h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--accent-ink); }
@@ -469,7 +471,7 @@
   .rx, .ck {
     position: relative; display: flex; align-items: flex-start; gap: 12px;
     padding: 15px 14px; border-radius: 16px; cursor: pointer;
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     transition: border-color 0.2s ease, background 0.2s ease;
   }
   .rx.done, .ck.done { border-color: var(--accent-line); background: var(--accent-soft); }
@@ -517,11 +519,12 @@
     background: var(--accent-soft); border: 1px solid var(--accent-line);
     color: var(--accent-ink); font-weight: 700; font-size: 13.4px; line-height: 1.6;
   }
+  .speech-diff li.alt .to { background: #ffffff; border-color: var(--accent-line); }
 
   /* 04 · 실전 대화 루틴 */
   .steps { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .step-item {
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
     border-radius: 14px; padding: 12px 13px 11px;
   }
   .step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
@@ -537,6 +540,7 @@
     background: var(--accent-soft); border: 1px solid var(--accent-line);
     font-size: 13px; line-height: 1.58; font-weight: 700; color: var(--accent-ink);
   }
+  .step-item.alt .step-say { background: #ffffff; border-color: var(--accent-line); }
 
   /* 04 · 9호 해독제 카드 */
   .antidote-card {
@@ -563,18 +567,18 @@
   .reading-row {
     display: flex; align-items: flex-start; gap: 11px;
     padding: 12px 13px; border-radius: 14px;
-    background: #ffffff; border: 1px solid var(--line-soft);
+    background: #ffffff; border: 1px solid var(--line);
   }
   .reading-row .lv {
     flex: none; min-width: 48px; padding: 2px 9px; border-radius: 999px; text-align: center;
     font-size: 11.5px; font-weight: 800; color: var(--accent-ink);
-    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    background: #ffffff; border: 1px solid var(--accent-line);
     white-space: nowrap;
   }
   .reading-row p { font-size: 13px; line-height: 1.64; color: var(--body); }
 
   /* 06 · 기록 노트 */
-  .note-card { background: var(--card-inset); border: 1px solid var(--line-soft); border-radius: 16px; padding: 14px 14px 12px; }
+  .note-card { background: #ffffff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; }
   .note-q { display: block; font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.5; color: var(--ink); margin: 0 0 12px; letter-spacing: -0.02em; }
   #noteInput {
     width: 100%; min-height: 94px; resize: vertical;
@@ -757,7 +761,7 @@
           <div class="rel-row say"><dt>해독제</dt><dd>나 오늘 삼십 분 기다리면서 좀 서운했어. 다음엔 늦을 것 같으면 미리 한 마디 해 줘.</dd></div>
         </dl>
       </div>
-      <div class="rel">
+      <div class="rel alt">
         <div class="rel-head"><h3 class="rel-title">상대가 내 말을 잘랐을 때</h3><span class="rel-tag">말 끊김</span></div>
         <dl class="rel-dl">
           <div class="rel-row voice"><dt>겉으로</dt><dd>너는 말을 왜 자꾸 끊어? 남 얘기 끝까지 듣는 법이 없어.</dd></div>
@@ -775,7 +779,7 @@
           <div class="rel-row say"><dt>해독제</dt><dd>오늘 생일을 좀 기대했어. 기억해 주면 나에게 큰 힘이 돼.</dd></div>
         </dl>
       </div>
-      <div class="rel">
+      <div class="rel alt">
         <div class="rel-head"><h3 class="rel-title">말다툼 한가운데에서 화가 넘을 때</h3><span class="rel-tag">폭발</span></div>
         <dl class="rel-dl">
           <div class="rel-row voice"><dt>겉으로</dt><dd>그래. 다 내가 나쁜 사람이지. 너는 항상 그렇고말고.</dd></div>
@@ -912,9 +916,9 @@
       <h3 class="sub-head">상황별 해독제 멘트 4</h3>
       <ul class="speech-diff">
         <li><span class="sit">또 늦었을 때</span><span class="to">나 오늘 삼십 분 기다리면서 서운했어. 다음엔 늦을 것 같으면 미리 한 마디 해 줘.</span></li>
-        <li><span class="sit">말을 끊겼을 때</span><span class="to">방금 내 말이 끊겨서 아쉬웠어. 내 얘기 끝까지 들어 주면 좋겠어.</span></li>
+        <li class="alt"><span class="sit">말을 끊겼을 때</span><span class="to">방금 내 말이 끊겨서 아쉬웠어. 내 얘기 끝까지 들어 주면 좋겠어.</span></li>
         <li><span class="sit">기대했던 걸 잊혔을 때</span><span class="to">오늘 생일이라 좀 기대했어. 기억해 주면 나에게 정말 큰 힘이 돼.</span></li>
-        <li><span class="sit">화가 끝까지 올라올 때</span><span class="to">지금 내가 서운해서 목소리가 커질 것 같아. 잠깐 숨 고르고 얘기해도 될까?</span></li>
+        <li class="alt"><span class="sit">화가 끝까지 올라올 때</span><span class="to">지금 내가 서운해서 목소리가 커질 것 같아. 잠깐 숨 고르고 얘기해도 될까?</span></li>
       </ul>
 
       <h3 class="sub-head">실전 대화 루틴 5단계</h3>
@@ -924,7 +928,7 @@
           <p class="step-desc">화가 올라오면 말보다 먼저 세 번 숨을 쉰다. 그 삼 초가 비난과 부탁을 가른다.</p>
           <span class="step-say">잠깐. 숨 고르고 얘기할게.</span>
         </li>
-        <li class="step-item">
+        <li class="step-item alt">
           <div class="step-head"><span class="step-no">2</span><span class="step-name">그날의 사실 하나만 말하기</span></div>
           <p class="step-desc">사람이나 과거가 아니라 오늘 있었던 일 하나를 짚는다.</p>
           <span class="step-say">오늘 약속에 삼십 분 늦었잖아.</span>
@@ -934,7 +938,7 @@
           <p class="step-desc">사실 다음에 내 감정을 한 문장으로 놓는다.</p>
           <span class="step-say">기다리는 동안 나는 좀 서운하고 외로웠어.</span>
         </li>
-        <li class="step-item">
+        <li class="step-item alt">
           <div class="step-head"><span class="step-no">4</span><span class="step-name">부탁 하나 더하기</span></div>
           <p class="step-desc">상대가 할 수 있는 작은 행동을 청한다.</p>
           <span class="step-say">다음엔 늦을 것 같으면 미리 한 마디 해 줘.</span>
