@@ -247,15 +247,6 @@
   .axis-track { height: 8px; background: rgba(233,226,244,.95); border-radius: 999px; overflow: hidden; }
   .axis-fill { height: 100%; border-radius: 999px; }
   .desc-text { margin: 0 0 16px; font-size: 16.5px; line-height: 1.72; color: var(--body); word-break: keep-all; }
-  .antidote-box {
-    background: #F6F2FB;
-    background-image: none;
-    border: 1px solid rgba(98,70,128,.28);
-    border-radius: 16px; padding: 15px 16px; margin-bottom: 16px; word-break: keep-all;
-  }
-  .antidote-box b { display: block; color: var(--sig-ink); font-size: 13.5px; margin-bottom: 6px; }
-  .antidote-msg { margin: 0; font-size: 16.5px; line-height: 1.62; font-weight: 700; color: var(--ink); }
-  .antidote-tip { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
   /* 잠긴 챕터 블러 티저 */
   .lock-zone { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
   .lock-zone.hidden { display: none !important; }
@@ -499,11 +490,6 @@
 
     <div class="axis-list" id="r-axes"></div>
     <p class="desc-text" id="r-desc"></p>
-    <div class="antidote-box" id="r-antidote-box">
-      <b><span class="em">🕊️</span> 오늘 바로 쓰는 해독제 대화 멘트</b>
-      <p class="antidote-msg" id="r-antidote"></p>
-      <p class="antidote-tip" id="r-antidote-tip"></p>
-    </div>
 
     <div id="lockZone" class="lock-zone hidden" aria-label="리포트 챕터 미리보기"></div>
 
@@ -790,16 +776,6 @@ function showResult() {
 
   // ⑤ 해설
   $("r-desc").textContent = t.desc;
-
-  // ⑥ 9호 전용 해독제 박스
-  const antiBox = $("r-antidote-box");
-  if (MODE === "horsemen" && antiBox) {
-    $("r-antidote").textContent = t.antidote;
-    $("r-antidote-tip").textContent = t.antidoteTip;
-    antiBox.classList.remove("hidden");
-  } else if (antiBox) {
-    antiBox.classList.add("hidden");
-  }
 
   // ⑦ 잠긴 챕터 + 웹 리포트 CTA
   const hasReport = !(MODE === "horsemen" && isStable);
