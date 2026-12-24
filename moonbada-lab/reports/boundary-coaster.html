@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ECF2F0">
+<meta name="theme-color" content="#FBF6F1">
 <meta name="robots" content="noindex, nofollow">
 <title>🎢 롤러코스터형 (불안·밀착) · 1호 관계 경계선 심층 리포트 | 마음경계 연구소</title>
 <meta name="description" content="1호 관계 경계선 심층 리포트 — 🎢 롤러코스터형 (불안·밀착) (불안 · 밀착). 관계의 온도를 상대의 반응에서 확인하고, 그 온도에 따라 하루가 오르내리는 사람의 패턴과 이유, 오늘 바로 쓰는 미니 처방, 체크리스트까지.">
@@ -20,7 +20,7 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #ECF2F0;
+    --bg: #F4EAE2;
     --card: #ffffff;
     --card-2: #fffdf9;
     --card-inset: #fbf8f2;
@@ -30,11 +30,11 @@
     --body: #2F343D;
     --muted: #2F343D;
     --dim: #5C6370;
-    --accent: #7E3AF2;
-    --accent-deep: #5B21B6;
-    --accent-soft: #F5F1FE;
-    --accent-line: #DACEFA;
-    --accent-rgb: 126,58,242;
+    --accent: #C86D4B;
+    --accent-deep: #9E4B2E;
+    --accent-soft: rgba(200,109,75,.12);
+    --accent-line: rgba(200,109,75,.30);
+    --accent-rgb: 200,109,75;
     --sage: #1f6f54;
     --sage-soft: #edf5f0;
     --shadow: 0 14px 34px rgba(24, 24, 27, 0.07);
@@ -58,19 +58,14 @@
     overflow-x: hidden;
   }
   /* ══════════════════════════════════════════════════
-     허브·테스트 3종과 동일한 배경 (2026-12-23) —
-     바탕 #ECF2F0 + 세이지&틸 오로라 글로우 4겹 (B-light 대비 1.5배) · 상단 화이트 페이드 없음 (y=0부터 오로라 노출)
+     호별 팔레트 톤다운 배경 (2026-12-24) —
+     아주 살짝 톤다운된 따뜻한 3스톱 그라데이션 (위→아래) · 흰 카드 #FFFFFF와 부드럽게 분리
      ══════════════════════════════════════════════════ */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.225), rgba(30, 128, 116, 0) 66%),
-      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.20), rgba(136, 148, 226, 0) 68%),
-      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.21), rgba(226, 174, 82, 0) 68%),
-      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.125), rgba(42, 158, 150, 0) 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+    background: linear-gradient(180deg, #FBF6F1 0%, #F4EAE2 50%, #EADCD1 100%);
   }
-  /* 상단 화이트 페이드 없음 (2026-12-23) — y=0부터 세이지·틸 오로라가 그대로 보임 */
+  /* 상단 화이트 페이드 없음 — y=0부터 톤다운 그라데이션이 그대로 보임 */
   .serif { font-family: var(--serif); letter-spacing: -0.02em; }
   p { margin: 0; }
   button { font-family: var(--sans); }
@@ -527,6 +522,36 @@
     .lock-form.shake { animation: none; }
     .report.ready { transition: none; }
   }
+
+  /* BONUS · 수달 소장님의 다정한 처방 (순백 + 1px 호별 톤 테두리 · 좌측 선·그라데이션 없음) */
+  .bonus-card {
+    background: #ffffff;
+    border: 1px solid var(--accent-line);
+    border-radius: 24px;
+    padding: 22px 20px 21px;
+    margin: 0 0 16px;
+    scroll-margin-top: 102px;
+    box-shadow: 0 10px 26px rgba(24, 24, 27, 0.045);
+  }
+  .bonus-kicker {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.18em; color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .bonus-kicker .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .bonus-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 21px; line-height: 1.4; letter-spacing: -0.025em;
+    color: var(--ink); margin: 0 0 12px;
+  }
+  .bonus-title .bonus-em { font-family: var(--sans); margin-right: 2px; }
+  .bonus-text {
+    margin: 0;
+    font-family: var(--serif); font-weight: 600;
+    font-size: 17.5px; line-height: 1.72; letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .bonus-text b { color: var(--accent-deep); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -613,6 +638,7 @@
         <li><button class="toc-btn" type="button" data-target="s03"><span class="toc-no">03</span><span class="toc-txt">온도에 흔들리는 진짜 이유, 그리고 흔한 오해</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s04"><span class="toc-no">04</span><span class="toc-txt">오늘 바로 쓰는 3가지 미니 처방</span><span class="toc-arrow">›</span></button></li>
         <li><button class="toc-btn" type="button" data-target="s05"><span class="toc-no">05</span><span class="toc-txt">나의 경계, 한눈에 체크하기</span><span class="toc-arrow">›</span></button></li>
+        <li><button class="toc-btn toc-bonus" type="button" data-target="bonus"><span class="toc-no">✦</span><span class="toc-txt">BONUS · 수달 소장님의 다정한 처방</span><span class="toc-arrow">›</span></button></li>
       </ol>
     </nav>
 
@@ -837,6 +863,13 @@
         <div class="reading-row"><span class="lv">4~5개</span><p>불안에 내 하루를 많이 내어 주고 있다. 오늘 ‘나를 위한 30분’ 하나를 정해 보고, 불안이 잠을 못 이룰 만큼 이어지면 전문 상담을 함께 고려해 본다.</p></div>
       </div>
       <p class="save-note">체크 상태는 이 기기 브라우저에만 자동 저장돼요.</p>
+    </section>
+
+    <!-- BONUS -->
+    <section id="bonus" class="bonus-card" aria-labelledby="bonusTitle">
+      <p class="bonus-kicker"><span class="dot"></span>BONUS</p>
+      <h2 id="bonusTitle" class="bonus-title"><span class="bonus-em" aria-hidden="true">🦦</span> 수달 소장님의 다정한 처방</h2>
+      <p class="bonus-text">“방금 답장이 늦어서 잠깐 신경 쓰였는데, 바쁜 거지? 나는 이럴 때 미리 한 마디만 해 주면 마음이 훨씬 편해.”</p>
     </section>
   </main>
 
