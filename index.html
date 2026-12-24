@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마음경계 연구소 · 내 마음을 읽는 심리 테스트</title>
-<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 6종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
+<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 9종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정, 애착유형·사랑의 색채·갈등의 4기사까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
 <link rel="canonical" href="https://moonbadalab-droid.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="마음경계 연구소 · 내 마음을 읽는 심리 테스트">
-<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 6종과 그림 심리검사(HTP). 내 마음을 읽는 심리 테스트 모음.">
+<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 9종과 그림 심리검사(HTP). 내 마음을 읽는 심리 테스트 모음.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/assets/og-portal.png?v=20261223v2">
 <meta property="og:image:width" content="1200">
@@ -239,6 +239,22 @@
     background: linear-gradient(180deg, rgba(52, 63, 84, 0.92) 0%, rgba(34, 43, 60, 0.92) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.10), 0 8px 16px -10px rgba(0, 0, 0, 0.9);
   }
+  /* 7~9호 필터 선택 시에만 나타나는 /love/ 허브 링크 */
+  .hub-link {
+    display: none; align-items: center; gap: 3px;
+    width: fit-content; margin: 9px auto 0; padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+    color: rgba(214, 224, 238, 0.72);
+    transition: color .16s ease, background .16s ease;
+  }
+  .hub-link svg { width: 12px; height: 12px; flex: none; }
+  .hub-link.is-on { display: flex; }
+  @media (hover: hover) {
+    .hub-link:hover { color: #F5F8FC; background: rgba(255, 255, 255, 0.06); }
+    .hub-link:hover svg { transform: translateX(2px); }
+  }
+  .hub-link svg { transition: transform .16s ease; }
 
   /* ── 테스트 카드 그리드 ─────────────────────────────────── */
   .grid {
@@ -328,6 +344,31 @@
     --aurora: rgba(52, 211, 153, 0.20);
     --rim1: rgba(110, 231, 190, 0.42); --rim2: rgba(45, 212, 191, 0.20);
     --glow: rgba(74, 222, 170, 0.36); --neon: rgba(94, 234, 212, 0.52);
+  }
+  /* 7~9호 — 민트 틸 · 로즈핑크 · 플럼 */
+  .c7 {
+    --a: #5CA69A; --a-rgb: 92, 166, 154; --a-ink: #72BDB2;
+    --fill1: #7CC5BA; --fill2: #3D9E91; --fill-ink: #04211C;
+    --arrow: #5CA69A; --arrow-rgb: 92, 166, 154;
+    --aurora: rgba(61, 158, 145, 0.20);
+    --rim1: rgba(92, 166, 154, 0.44); --rim2: rgba(61, 158, 145, 0.20);
+    --glow: rgba(61, 158, 145, 0.34); --neon: rgba(92, 166, 154, 0.52);
+  }
+  .c8 {
+    --a: #EC80A8; --a-rgb: 236, 128, 168; --a-ink: #F198BA;
+    --fill1: #F29BBD; --fill2: #CF5886; --fill-ink: #2B0A17;
+    --arrow: #EC80A8; --arrow-rgb: 236, 128, 168;
+    --aurora: rgba(207, 88, 134, 0.20);
+    --rim1: rgba(236, 128, 168, 0.44); --rim2: rgba(207, 88, 134, 0.20);
+    --glow: rgba(236, 128, 168, 0.34); --neon: rgba(236, 128, 168, 0.52);
+  }
+  .c9 {
+    --a: #8B6BA8; --a-rgb: 139, 107, 168; --a-ink: #A98CC5;
+    --fill1: #A98BC4; --fill2: #624680; --fill-ink: #160A22;
+    --arrow: #8B6BA8; --arrow-rgb: 139, 107, 168;
+    --aurora: rgba(98, 70, 128, 0.22);
+    --rim1: rgba(139, 107, 168, 0.46); --rim2: rgba(98, 70, 128, 0.22);
+    --glow: rgba(139, 107, 168, 0.38); --neon: rgba(164, 136, 190, 0.55);
   }
 
   .c-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
@@ -540,7 +581,7 @@
   @media (min-width: 1020px) {
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
     .card { min-height: 204px; }
-    .htp { grid-column: span 2; }
+    .htp { grid-column: span 3; }
   }
   @media (max-width: 359px) {
     .hero h1 { font-size: 25px; }
@@ -599,7 +640,7 @@
     .c-meta { font-size: 12.5px; }
     .c-arrow { width: 20px; height: 20px; }
 
-    .htp { grid-column: span 2; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
+    .htp { grid-column: span 3; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
     .htp-art { width: 136px; height: 116px; }
     .htp-head { gap: 6px; }
     .htp .c-title { margin-top: 9px; font-size: 21px; }
@@ -716,7 +757,7 @@
 
   <!-- 데스크톱 전용 미니 통계 바 -->
   <div class="stats" aria-label="연구소 한눈에">
-    <span class="stat"><i aria-hidden="true"></i><b>6개</b> 무료 테스트</span>
+    <span class="stat"><i aria-hidden="true"></i><b>9개</b> 무료 테스트</span>
     <span class="stat"><i aria-hidden="true"></i><b>28종</b> 심층 리포트</span>
     <span class="stat"><i aria-hidden="true"></i><b>3권</b> 워크북</span>
     <span class="stat"><i aria-hidden="true"></i>약 <b>2분</b> 소요</span>
@@ -725,11 +766,12 @@
   <!-- 필터 탭 바 -->
   <div class="tabs-wrap" id="tests">
     <div class="tabs" role="tablist" aria-label="테스트 카테고리">
-      <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(7)</span></button>
+      <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(10)</span></button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="daily">1~3호</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="jung">4~6호</button>
-      <a class="tab" href="/love/">7~9호</a>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="love">7~9호</button>
     </div>
+    <a class="hub-link" id="love-hub" href="/love/" aria-label="연애·사랑 3부작 허브로 이동">연애·사랑 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
   </div>
 
   <main>
@@ -894,6 +936,78 @@
         </div>
       </a>
 
+      <!-- 7호 성인 애착유형 -->
+      <a class="card c7" href="/love/attach.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">7호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g7" x1="6" y1="7" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7CC5BA"/><stop offset=".55" stop-color="#5CA69A"/><stop offset="1" stop-color="#3D9E91"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#g7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 28.6C11.8 22.3 9.5 18 11.3 14.6C13.2 11.3 17.7 11.2 20 14.4C22.3 11.2 26.8 11.3 28.7 14.6C30.5 18 28.2 22.3 20 28.6Z"/>
+              <ellipse cx="20" cy="20" rx="16.2" ry="6.2" transform="rotate(-24 20 20)" stroke-width="1.5" opacity=".72"/>
+            </g>
+            <circle cx="33.7" cy="13.4" r="1.4" fill="url(#g7)"/>
+          </svg>
+        </div>
+        <h3 class="c-title">성인 애착유형</h3>
+        <p class="c-desc">사랑이 가까워질수록, 나는 왜 이렇게 흔들릴까?</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 4유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 8호 사랑의 색채 -->
+      <a class="card c8" href="/love/color.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">8호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g8" x1="8" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#F29BBD"/><stop offset=".55" stop-color="#EC80A8"/><stop offset="1" stop-color="#CF5886"/>
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="14.3" r="7" stroke="url(#g8)" stroke-width="2" fill="url(#g8)" fill-opacity=".12"/>
+            <circle cx="14.5" cy="24.3" r="7" stroke="url(#g8)" stroke-width="2" fill="url(#g8)" fill-opacity=".08"/>
+            <circle cx="25.5" cy="24.3" r="7" stroke="url(#g8)" stroke-width="2" fill="url(#g8)" fill-opacity=".08"/>
+          </svg>
+        </div>
+        <h3 class="c-title">사랑의 색채</h3>
+        <p class="c-desc">나는 어떤 색으로 사랑하는 사람일까?</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 6유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 9호 갈등의 4기사 -->
+      <a class="card c9" href="/love/horsemen.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">9호</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g9" x1="8" y1="6" x2="33" y2="35" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#A98BC4"/><stop offset=".55" stop-color="#8B6BA8"/><stop offset="1" stop-color="#624680"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#g9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 5.5L30.7 9.3V18.7C30.7 26 26.3 31.1 20 34.3C13.7 31.1 9.3 26 9.3 18.7V9.3L20 5.5Z"/>
+              <path d="M21.3 12.8L15.5 21.5H19.6L18.4 28.2L24.8 18.8H20.9L21.3 12.8Z" stroke-width="1.8" fill="url(#g9)" fill-opacity=".12"/>
+            </g>
+          </svg>
+        </div>
+        <h3 class="c-title">갈등의 4기사</h3>
+        <p class="c-desc">싸울 때 나는, 어떤 무기를 먼저 꺼낼까?</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 4유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
       <!-- HTP 그림 심리검사 -->
       <article class="card htp" data-cat="htp">
         <svg class="htp-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
@@ -995,6 +1109,8 @@
           card.style.animation = '';
         }
       });
+      var hub = document.getElementById('love-hub');
+      if (hub) hub.classList.toggle('is-on', key === 'love');
     }
 
     tabs.forEach(function (tab) {
