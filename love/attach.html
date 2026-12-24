@@ -474,7 +474,7 @@
       </div>
       <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
-    <p class="quiz-solo">지금 연애 중이 아니어도 가까워지는 사람이나 지난 연애를 떠올려 골라 주세요.</p>
+    <p class="quiz-solo" id="quiz-solo">지금 연애 중이 아니어도 가까워지는 사람이나 지난 연애를 떠올려 골라 주세요.</p>
     <h2 class="q-text" id="q-text"></h2>
     <div class="opt-list" id="opt-list"></div>
     <div class="back-row">
@@ -623,6 +623,7 @@ function renderQ() {
   $("q-fill").style.width = `${pct}%`;
   $("q-text").textContent = `Q${idx + 1}. ${q.q}`;
   $("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+  $("quiz-solo").style.display = idx === 0 ? "" : "none";
 
   const list = $("opt-list");
   list.innerHTML = "";
