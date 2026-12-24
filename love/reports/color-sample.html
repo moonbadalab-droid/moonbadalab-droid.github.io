@@ -227,32 +227,32 @@
   .lock-note { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--dim); text-align: center; letter-spacing: .01em; }
 
   /* CHAPTER 01 일부 공개 — 핵심 강점 3부터 블러 + 잠금 오버레이 */
-  .partial-lock { position: relative; margin-top: 10px; border-radius: 20px; overflow: hidden; }
+  .partial-lock { position: relative; margin-top: 10px; }
   .partial-blur {
-    max-height: 420px; overflow: hidden; padding: 2px 0 0;
+    max-height: 220px; overflow: hidden; padding: 2px 0 0;
     filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
     pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.38) 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
+    mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
   }
   .partial-blur > .mini-card:first-child { margin-top: 0; }
   .partial-card {
-    position: absolute; left: 8px; right: 8px; bottom: 10px;
-    padding: 16px 14px 14px; border-radius: 18px; text-align: center;
+    position: relative; z-index: 1; margin: -120px 8px 0;
+    padding: 14px 14px 12px; border-radius: 18px; text-align: center;
     background: rgba(255,255,255,.92);
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     border: 1px solid var(--accent-line);
     box-shadow: 0 10px 26px rgba(var(--accent-rgb), .16);
   }
   .partial-eyebrow {
-    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px;
+    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 6px;
     padding: 4px 10px; border-radius: 999px;
     font-size: 11px; font-weight: 800; letter-spacing: .02em;
     color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line);
   }
-  .partial-title { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; line-height: 1.42; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
-  .partial-card .cta-main { height: 52px; font-size: 15.5px; }
-  .partial-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.55; color: var(--dim); }
+  .partial-title { margin: 0 0 10px; font-family: var(--serif); font-size: 17px; line-height: 1.38; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .partial-card .cta-main { height: 50px; font-size: 15.5px; }
+  .partial-note { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--dim); }
 
   /* 안내 · 테스트 유도 CTA 카드 */
   .cta-card {
