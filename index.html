@@ -728,7 +728,7 @@
       <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(7)</span></button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="daily">1~3호</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="jung">4~6호</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="htp">그림검사</button>
+      <a class="tab" href="/love/">7~9호</a>
     </div>
   </div>
 
@@ -981,7 +981,7 @@
 <script>
   /* 카테고리 탭 필터 — 실제 클릭 동작 */
   (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-filter]'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('#test-grid .card'));
 
     function applyFilter(key) {
