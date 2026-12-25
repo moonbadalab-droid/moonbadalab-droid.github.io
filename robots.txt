@@ -7,9 +7,11 @@ User-agent: *
 Allow: /moonbada-lab/reports/*-sample.html
 Allow: /jung/reports/*-sample.html
 Allow: /love/reports/*-sample.html
+Allow: /love-s2/reports/*-sample.html
 Disallow: /moonbada-lab/reports/
 Disallow: /jung/reports/
 Disallow: /love/reports/
+Disallow: /love-s2/reports/
 
 # ── AI 크롤러 · 학습/수집 봇: 사이트 전체 차단 ──
 User-agent: GPTBot

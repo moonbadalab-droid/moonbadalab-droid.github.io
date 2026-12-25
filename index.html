@@ -774,6 +774,7 @@
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="love">사랑</button>
     </div>
     <a class="hub-link" id="love-hub" href="/love/" aria-label="연애·사랑 3부작 허브로 이동">연애·사랑 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+    <a class="hub-link" id="love2-hub" href="./love-s2/" aria-label="10~12호 연애 시즌2 허브로 이동">10~12호 연애 시즌2 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
     <a class="hub-link" id="daily-hub" href="./moonbada-lab/" aria-label="마음경계 3부작 허브로 이동">마음경계 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
     <a class="hub-link" id="jung-hub" href="./jung/" aria-label="무의식 3부작 허브로 이동">무의식 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
   </div>
@@ -1114,7 +1115,7 @@
           card.style.animation = '';
         }
       });
-      [['love-hub', 'love'], ['daily-hub', 'daily'], ['jung-hub', 'jung']].forEach(function (pair) {
+      [['love-hub', 'love'], ['love2-hub', 'love'], ['daily-hub', 'daily'], ['jung-hub', 'jung']].forEach(function (pair) {
         var hub = document.getElementById(pair[0]);
         if (hub) hub.classList.toggle('is-on', key === pair[1]);
       });
