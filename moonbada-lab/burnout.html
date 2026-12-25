@@ -868,9 +868,22 @@
     font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
   }
 
+  /* PDF 워크북 자세히 보기 — [결과 페이지 버튼] 고정 규격 54px · 둥글기 15px · 15px · 800 · 180deg 세로 그라데이션 (2026-12-25) */
+  .upsell-card .btn.upsell-btn {
+    height: 54px; padding: 0 12px;
+    border: 0; border-radius: 15px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4;
+    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .upsell-card .btn.upsell-btn:active { transform: scale(0.985); }
+  @media (hover: hover) { .upsell-card .btn.upsell-btn:hover { filter: brightness(1.05); } }
+
   @media (max-width: 340px) {
     #btn-start.btn-main { font-size: 16px; }
-    .cta-box .lite-cta, .cta-sample, .share-btn, .share-link-btn { font-size: 13.5px; letter-spacing: -0.03em; }
+    .cta-box .lite-cta, .cta-sample, .share-btn, .share-link-btn, .upsell-card .btn.upsell-btn { font-size: 13.5px; letter-spacing: -0.03em; }
   }
 
 </style>
@@ -970,12 +983,12 @@
 
   <!-- 판매처 안내 카드 (PDF 워크북) -->
   <section class="upsell-card hidden" id="screen-upsell">
-    <div class="upsell-badge">📘 PDF 워크북</div>
+    <div class="upsell-badge">📗 PDF 워크북</div>
     <h3 class="upsell-title">3단계 번아웃 리셋 워크북</h3>
     <p class="upsell-desc">
       내 방전 유형에 맞춘 3단계 회복 루틴을 필요한 날, 조금씩 따라 해 볼 수 있는 A4 26쪽 PDF 워크북이에요.
     </p>
-    <a class="btn btn-sage" href="index.html#book2" style="text-decoration:none">📘 워크북 자세히 보기 →</a>
+    <a class="btn btn-sage upsell-btn" href="index.html#book2" style="text-decoration:none">📗 워크북 자세히 보기 →</a>
   </section>
 
   <!-- 만든 사람 (저자 소개) -->
