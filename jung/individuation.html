@@ -405,7 +405,7 @@
   .copy-status:empty { display: none; margin: 0; }
 
   /* ══════════════════════════════════════════════════════
-     JUNG DARK THEME — 칼 융 3부작 전용 딥 차콜 · 미드나잇 톤
+     JUNG DARK THEME — 칼 융·무의식 전용 딥 차콜 · 미드나잇 톤
      (원본 라이트 CSS 뒤에서 변수와 면·글자 대비를 한 번에 정리)
      ══════════════════════════════════════════════════════ */
   :root {
@@ -494,7 +494,7 @@
   .chip { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
   .sell-sep { background: var(--line); }
 
-  /* 칼 융 3부작 시리즈 교차링크 */
+  /* 칼 융·무의식 시리즈 교차링크 */
   .series-nav {
     background: var(--surface-2);
     border: 1px solid var(--line);
@@ -1434,7 +1434,7 @@ const STAGES = {
     ],
     "trapLine": "다 해냈다는 안도가 다시 나를 탓하게 만들 수 있어요. 흔들리는 날에도 돌아올 자리를 내 안에 두면 항해는 멈추지 않아요.",
     "shareLine": "가면과 그림자까지 내 편으로 품고 내 기준으로 걷고",
-    "trio": "4호 「내면의 그림자」의 가면과 그림자 그리고 5호 「나의 원형」의 중심 캐릭터를 한 몸에 데리고 걷는 칼 융 3부작의 마지막 자리예요.",
+    "trio": "4호 「내면의 그림자」의 가면과 그림자 그리고 5호 「나의 원형」의 중심 캐릭터를 한 몸에 데리고 걷는 칼 융·무의식 시리즈의 마지막 자리예요.",
     "shadowLink": "냉혹한 이기주의자",
     "reportTitle": "온전한 항해자 심리 분석 리포트"
   }
@@ -1608,7 +1608,7 @@ function shadowLinkJosa(word) {
   return (last >= 0xAC00 && last <= 0xD7A3 && (last - 0xAC00) % 28 > 0) ? "과" : "와";
 }
 
-// CHAPTER 01 · {유형}의 빛과 그림자 (기존 신호/해설 + 3부작 연결)
+// CHAPTER 01 · {유형}의 빛과 그림자 (기존 신호/해설 + 칼 융·무의식 연결)
 function chapter01HTML(t) {
   return `<p class="desc-text">${t.desc}</p>
     <div class="ch-part is-light">
@@ -2215,7 +2215,7 @@ function showResult(opts) {
       </div>`);
   });
 
-  // 공개 구간 — CHAPTER 01 빛과 그림자 무료 카드(해설·신호·3부작 연결)
+  // 공개 구간 — CHAPTER 01 빛과 그림자 무료 카드(해설·신호·칼 융·무의식 연결)
   $("r-ch01-title").textContent = `${t.icon} ${t.name}의 빛과 그림자`;
   $("r-ch01-body").innerHTML = chapter01HTML(t);
 
