@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마음경계 연구소 · 내 마음을 읽는 심리 테스트</title>
-<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 9종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정, 애착유형·사랑의 색채·갈등의 4기사까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
+<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 12종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정, 애착유형·사랑의 색채·갈등의 4기사, 이상형 투사·질투·불안 트리거·연애 역할 각본까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
 <link rel="canonical" href="https://moonbadalab-droid.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="마음경계 연구소 · 내 마음을 읽는 심리 테스트">
-<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 9종과 그림 심리검사(HTP). 내 마음을 읽는 심리 테스트 모음.">
+<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 12종과 그림 심리검사(HTP). 이상형 투사·질투·불안 트리거·연애 역할 각본까지, 내 마음을 읽는 심리 테스트 모음.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/assets/og-portal.png?v=20261223v2">
 <meta property="og:image:width" content="1200">
@@ -234,6 +234,13 @@
   }
   .tab .cnt { font-size: 11px; font-weight: 700; opacity: 0.85; }
   .tab:hover { color: #E8EEF8; }
+  /* 상단 바 안의 10~12호 연애 시즌2 허브 링크 (필터 탭이 아닌 이동 메뉴) */
+  .tab.tab-love2 {
+    color: #F2A6AE;
+    background: linear-gradient(180deg, rgba(198, 75, 85, 0.18) 0%, rgba(110, 96, 220, 0.16) 100%);
+    box-shadow: inset 0 0 0 1px rgba(226, 124, 133, 0.30);
+  }
+  .tab.tab-love2:hover { color: #FFE6E9; background: linear-gradient(180deg, rgba(198, 75, 85, 0.28) 0%, rgba(110, 96, 220, 0.24) 100%); }
   .tab.is-on {
     color: #F8FAFC;
     background: linear-gradient(180deg, rgba(52, 63, 84, 0.92) 0%, rgba(34, 43, 60, 0.92) 100%);
@@ -369,6 +376,31 @@
     --aurora: rgba(98, 70, 128, 0.22);
     --rim1: rgba(139, 107, 168, 0.46); --rim2: rgba(98, 70, 128, 0.22);
     --glow: rgba(139, 107, 168, 0.38); --neon: rgba(164, 136, 190, 0.55);
+  }
+  /* 10~12호 연애 시즌2 — 코랄 로즈 · 라벤더 · 로열 블루 */
+  .c10 {
+    --a: #C64B55; --a-rgb: 198, 75, 85; --a-ink: #F29AA2;
+    --fill1: #E27C85; --fill2: #A6354B; --fill-ink: #2A0A0F;
+    --arrow: #E27C85; --arrow-rgb: 226, 124, 133;
+    --aurora: rgba(198, 75, 85, 0.22);
+    --rim1: rgba(214, 106, 116, 0.46); --rim2: rgba(166, 53, 75, 0.22);
+    --glow: rgba(214, 100, 110, 0.36); --neon: rgba(232, 132, 142, 0.52);
+  }
+  .c11 {
+    --a: #6E60DC; --a-rgb: 110, 96, 220; --a-ink: #B6ACF8;
+    --fill1: #8F82EA; --fill2: #5140B8; --fill-ink: #0E0A26;
+    --arrow: #978BEC; --arrow-rgb: 151, 139, 236;
+    --aurora: rgba(110, 96, 220, 0.22);
+    --rim1: rgba(151, 139, 236, 0.46); --rim2: rgba(81, 64, 184, 0.24);
+    --glow: rgba(126, 112, 235, 0.38); --neon: rgba(166, 154, 246, 0.54);
+  }
+  .c12 {
+    --a: #3B6EC2; --a-rgb: 59, 110, 194; --a-ink: #94B9EF;
+    --fill1: #5C8FDF; --fill2: #264F96; --fill-ink: #06132A;
+    --arrow: #6E9EE6; --arrow-rgb: 110, 158, 230;
+    --aurora: rgba(59, 110, 194, 0.24);
+    --rim1: rgba(110, 158, 230, 0.46); --rim2: rgba(38, 79, 150, 0.24);
+    --glow: rgba(80, 130, 220, 0.38); --neon: rgba(124, 168, 236, 0.54);
   }
 
   .c-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
@@ -548,7 +580,7 @@
     .c-meta { font-size: 12px; }
     .c-arrow { width: 18px; height: 18px; }
 
-    .htp { grid-column: span 3; padding: 18px 20px; gap: 16px; border-radius: 18px; }
+    .htp { grid-column: 1 / -1; padding: 18px 20px; gap: 16px; border-radius: 18px; }
     .htp-art { width: 132px; height: 112px; }
     .htp-head { gap: 6px; }
     .htp .c-title { margin-top: 8px; font-size: 20px; }
@@ -583,7 +615,7 @@
   @media (min-width: 1020px) {
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
     .card { min-height: 204px; }
-    .htp { grid-column: span 3; }
+    .htp { grid-column: 1 / -1; }
   }
   @media (max-width: 359px) {
     .hero h1 { font-size: 25px; }
@@ -642,7 +674,7 @@
     .c-meta { font-size: 12.5px; }
     .c-arrow { width: 20px; height: 20px; }
 
-    .htp { grid-column: span 3; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
+    .htp { grid-column: 1 / -1; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
     .htp-art { width: 136px; height: 116px; }
     .htp-head { gap: 6px; }
     .htp .c-title { margin-top: 9px; font-size: 21px; }
@@ -759,8 +791,8 @@
 
   <!-- 데스크톱 전용 미니 통계 바 -->
   <div class="stats" aria-label="연구소 한눈에">
-    <span class="stat"><i aria-hidden="true"></i><b>9개</b> 무료 테스트</span>
-    <span class="stat"><i aria-hidden="true"></i><b>42종</b> 심층 리포트</span>
+    <span class="stat"><i aria-hidden="true"></i><b>12개</b> 무료 테스트</span>
+    <span class="stat"><i aria-hidden="true"></i><b>54종</b> 심층 리포트</span>
     <span class="stat"><i aria-hidden="true"></i><b>3권</b> 워크북</span>
     <span class="stat"><i aria-hidden="true"></i>약 <b>2분</b> 소요</span>
   </div>
@@ -768,10 +800,11 @@
   <!-- 필터 탭 바 -->
   <div class="tabs-wrap" id="tests">
     <div class="tabs" role="tablist" aria-label="테스트 카테고리">
-      <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(10)</span></button>
+      <button class="tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체<span class="cnt">(13)</span></button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="daily">일상</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="jung">무의식</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="love">사랑</button>
+      <a class="tab tab-love2" href="./love-s2/" aria-label="10~12호 연애 시즌2 허브로 이동">10~12호</a>
     </div>
     <a class="hub-link" id="love-hub" href="/love/" aria-label="연애·사랑 3부작 허브로 이동">연애·사랑 3부작 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
     <a class="hub-link" id="love2-hub" href="./love-s2/" aria-label="10~12호 연애 시즌2 허브로 이동">10~12호 연애 시즌2 허브 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></a>
@@ -1013,6 +1046,77 @@
         </div>
       </a>
 
+      <!-- 10호 이상형 투사 -->
+      <a class="card c10" href="./love-s2/projection.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">10호</span></div>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g10" x1="9" y1="5" x2="39" y2="43" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#E88A92"/><stop offset=".55" stop-color="#C64B55"/><stop offset="1" stop-color="#9A3144"/>
+              </linearGradient>
+            </defs>
+            <rect x="11" y="6.5" width="26" height="29" rx="13" stroke="url(#g10)" stroke-width="2"/>
+            <path d="M24 30.8c-4.6-3.1-7.4-5.6-7.4-8.8a4.2 4.2 0 0 1 7.4-2.7 4.2 4.2 0 0 1 7.4 2.7c0 3.2-2.8 5.7-7.4 8.8Z" stroke="url(#g10)" stroke-width="1.9" stroke-linejoin="round" fill="url(#g10)" fill-opacity=".10"/>
+            <path d="M24 35.5V42" stroke="url(#g10)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.5 42h9" stroke="url(#g10)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="c-title">이상형 투사</h3>
+        <p class="c-desc">나는 왜 비슷한 사람한테만 끌릴까?</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 4유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 11호 질투·불안 트리거 -->
+      <a class="card c11" href="./love-s2/jealousy.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">11호</span></div>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g11" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9C90EE"/><stop offset=".55" stop-color="#6E60DC"/><stop offset="1" stop-color="#4A3AAE"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 39.6C15.3 33.4 8 27.5 8 19.3A8.3 8.3 0 0 1 24 15.5a8.3 8.3 0 0 1 16 3.8c0 8.2-7.3 14.1-16 20.3Z" stroke="url(#g11)" stroke-width="2" stroke-linejoin="round" fill="url(#g11)" fill-opacity=".10"/>
+            <path d="M13.5 23.2h5.1l2.6-6.1 4.3 11.2 2.8-6.6h6.2" stroke="url(#g11)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="c-title">질투·불안 트리거</h3>
+        <p class="c-desc">유독 이 순간에 마음이 서늘해지는 이유</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 4유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
+      <!-- 12호 연애 역할 각본 -->
+      <a class="card c12" href="./love-s2/drama.html" data-cat="love">
+        <div class="c-top">
+          <div class="chips"><span class="chip">12호</span></div>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g12" x1="8" y1="6" x2="41" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#77A3E8"/><stop offset=".55" stop-color="#3B6EC2"/><stop offset="1" stop-color="#234B92"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 11.6Q34.6 20.6 36.4 34.4Q24 39.4 11.6 34.4Q13.4 20.6 24 11.6Z" stroke="url(#g12)" stroke-width="2" stroke-linejoin="round" fill="url(#g12)" fill-opacity=".08"/>
+            <path d="M24 14.9c-1.9-1.4-3.1-2.4-3.1-3.9a1.85 1.85 0 0 1 3.1-1.15 1.85 1.85 0 0 1 3.1 1.15c0 1.5-1.2 2.5-3.1 3.9Z" fill="url(#g12)" stroke="#111A29" stroke-width="2.2" paint-order="stroke"/>
+            <path d="M36.4 37.7c-1.9-1.4-3.1-2.4-3.1-3.9a1.85 1.85 0 0 1 3.1-1.15 1.85 1.85 0 0 1 3.1 1.15c0 1.5-1.2 2.5-3.1 3.9Z" fill="url(#g12)" stroke="#111A29" stroke-width="2.2" paint-order="stroke"/>
+            <path d="M11.6 37.7c-1.9-1.4-3.1-2.4-3.1-3.9a1.85 1.85 0 0 1 3.1-1.15 1.85 1.85 0 0 1 3.1 1.15c0 1.5-1.2 2.5-3.1 3.9Z" fill="url(#g12)" stroke="#111A29" stroke-width="2.2" paint-order="stroke"/>
+            <path d="M24 30.9c-2.7-1.8-4.3-3.3-4.3-5.3a2.55 2.55 0 0 1 4.3-1.6 2.55 2.55 0 0 1 4.3 1.6c0 2-1.6 3.5-4.3 5.3Z" stroke="url(#g12)" stroke-width="1.9" stroke-linejoin="round" fill="url(#g12)" fill-opacity=".12"/>
+          </svg>
+        </div>
+        <h3 class="c-title">연애 역할 각본</h3>
+        <p class="c-desc">연애가 자꾸 같은 각본으로 끝나는 이유</p>
+        <div class="c-foot">
+          <span class="c-meta">12문항 · 4유형 · 약 2분</span>
+          <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+        </div>
+      </a>
+
       <!-- HTP 그림 심리검사 -->
       <article class="card htp" data-cat="htp">
         <svg class="htp-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
@@ -1067,7 +1171,7 @@
         <div class="store-frame">
           <a class="store-band" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">
             <span class="store-text">
-              <span class="store-title">심층 웹 리포트 <b>42종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
+              <span class="store-title">심층 웹 리포트 <b>54종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
             </span>
             <span class="store-go">스토어 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
           </a>
