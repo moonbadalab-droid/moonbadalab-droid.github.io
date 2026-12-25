@@ -682,9 +682,14 @@
   }
   .d-reading-row p { margin: 0; font-size: 13.4px; line-height: 1.6; color: var(--muted); }
 
-  /* ── 안티 스크래핑 (2026-12-25) · 가벼운 복사 방지 — 입력칸은 예외 ── */
-  body { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  input, textarea, [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default; }
+</style>
+<style data-mbl-copyguard>
+  /* ── 유료 리포트 본문 복사·드래그·우클릭 방지 (2026-12-26) · 입력칸·링크·이미지는 예외 ── */
+  #report, #report *, #lockScreen, #lockScreen * { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #report input, #report textarea, #report [contenteditable="true"], #report a, #report img,
+  #lockScreen input, #lockScreen textarea, #lockScreen [contenteditable="true"], #lockScreen a, #lockScreen img {
+    -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default;
+  }
 </style>
 </head>
 <body>
@@ -1102,29 +1107,46 @@
   updateActiveChip();
 })();
 </script>
-<script>
+<script data-mbl-copyguard>
 (function () {
   'use strict';
+  /* 2026-12-26 · 본문 텍스트 우클릭·드래그·복사 방지 — 입력칸·링크·이미지는 예외 */
+  var ALLOW_MENU = 'input, textarea, a, img';
+  var ALLOW_EDIT = 'input, textarea, [contenteditable="true"]';
 
-  /* ── 복사·우클릭·단축키 차단 (입력칸은 예외) ── */
-  function isEditableEl(t) {
-    if (!t || !t.tagName) return false;
-    var tag = t.tagName;
-    return tag === 'INPUT' || tag === 'TEXTAREA' || t.isContentEditable === true;
+  function elOf(t) {
+    if (!t) return null;
+    return t.nodeType === 3 ? t.parentElement : t;
   }
-  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (evt) {
+  function closestEl(t, sel) {
+    var el = elOf(t);
+    return (el && el.closest) ? el.closest(sel) : null;
+  }
+  function isTyping() {
+    var a = document.activeElement;
+    return !!(a && a.closest && a.closest('input, textarea, [contenteditable="true"]'));
+  }
+
+  document.addEventListener('contextmenu', function (e) {
+    if (closestEl(e.target, ALLOW_MENU)) return;
+    e.preventDefault();
+  }, true);
+
+  ['copy', 'cut'].forEach(function (evt) {
     document.addEventListener(evt, function (e) {
-      if (isEditableEl(e.target)) return;
+      if (closestEl(e.target, ALLOW_EDIT)) return;
       e.preventDefault();
     }, true);
   });
+
   document.addEventListener('keydown', function (e) {
-    if (isEditableEl(e.target)) return;
+    if (isTyping() || closestEl(e.target, ALLOW_EDIT)) return;
+    if (e.key === 'F12' || e.code === 'F12') { e.preventDefault(); return; }
     if (!(e.ctrlKey || e.metaKey)) return;
     var k = (e.key || '').toLowerCase();
     var code = e.code || '';
-    if (k === 'c' || k === 's' || k === 'u' || k === 'p' ||
-        code === 'KeyC' || code === 'KeyS' || code === 'KeyU' || code === 'KeyP') {
+    if (k === 'c' || k === 'u' || k === 's' ||
+        code === 'KeyC' || code === 'KeyU' || code === 'KeyS') {
       e.preventDefault();
     }
   }, true);
