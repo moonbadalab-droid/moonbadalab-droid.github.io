@@ -179,6 +179,15 @@
     min-height: 62px;
     word-break: keep-all;
   }
+  .q-hint {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgba(241, 241, 246, 0.66);
+    margin: -6px 0 16px;
+    word-break: keep-all;
+  }
   .opt-list { display: flex; flex-direction: column; gap: 10px; }
   .opt-btn {
     width: 100%; text-align: left;
@@ -1062,6 +1071,7 @@
       <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:8%"></div></div>
     </div>
     <div class="q-text" id="q-text"></div>
+    <p class="q-hint" id="q-hint">지금 나와 가장 가까운 답변을 고르세요</p>
     <div class="opt-list" id="opt-list"></div>
     <div class="back-row">
       <button class="btn-ghost" id="btn-prev" type="button">← 이전 문항</button>
