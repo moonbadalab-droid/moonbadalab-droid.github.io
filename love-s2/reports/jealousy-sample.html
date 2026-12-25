@@ -243,7 +243,7 @@
   /* CHAPTER 01 일부 공개 — 핵심 강점 3부터 블러 + 잠금 오버레이 */
   .partial-lock { position: relative; margin-top: 10px; }
   .partial-blur {
-    max-height: 640px; overflow: hidden; padding: 2px 6px 0; margin: 0 -6px;
+    max-height: 720px; overflow: hidden; padding: 2px 6px 0; margin: 0 -6px;
     filter: blur(4.8px); -webkit-filter: blur(4.8px); transform: translateZ(0);
     pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .82;
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 194px), rgba(0,0,0,.55) calc(100% - 128px), transparent calc(100% - 24px));
@@ -330,7 +330,7 @@
   .bonus-card .chap-title { font-size: 20px; margin: 0 0 10px; }
   .bonus-card .bonus-em { font-family: var(--sans); margin-right: 2px; }
   .bonus-blur {
-    max-height: 140px; overflow: hidden; padding: 2px 0 4px;
+    max-height: 180px; overflow: hidden; padding: 2px 0 4px;
     filter: blur(5.5px); -webkit-filter: blur(5.5px);
     transform: translateZ(0); opacity: .85;
     pointer-events: none; user-select: none; -webkit-user-select: none;
@@ -341,14 +341,6 @@
   .bonus-card .d-bonus p + p { margin-top: 7px; }
 
   /* ── 2026-12-25 예시 v2: 블러 약 3배 확장 + 전체 챕터 골격 ── */
-  .vol-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
-  .partial-lock .vol-row { margin: 0 0 8px; }
-  .vol-chip {
-    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--dim);
-    background: #fff; border: 1px solid var(--line-soft); white-space: nowrap;
-  }
-
   /* 챕터 02~05 잠금 블러 블록 (박스·카드·말풍선·체크박스 뼈대째 흐리게) */
   .d-blur {
     position: relative; overflow: hidden; margin: 0 -2px; padding: 2px 0 0;
@@ -549,6 +541,14 @@
             </ul>
           </div>
           <p class="pull">한 줄 정리 문장이 들어가는 자리예요. 이 유형을 관통하는 문장 한 줄이 이 자리에 놓이고 잠금을 풀면 그대로 펼쳐져요. 이 문단은 분량을 가늠하기 위한 자리 표시예요. 실제 리포트에서는 두세 줄 길이의 문장이 이 자리에 놓여요.</p>
+          <div class="mini-card">
+            <h4>이 유형을 이루는 결 자리</h4>
+            <ul>
+              <li>핵심 키워드를 한 줄로 묶어 놓는 자리예요.</li>
+              <li>강점과 지치는 지점을 이어 주는 한 마디가 들어가는 자리예요.</li>
+              <li>리포트 전체를 관통하는 키워드가 놓이는 자리예요.</li>
+            </ul>
+          </div>
         </div>
         <div class="partial-card">
           <p class="partial-eyebrow">🔒 여기서부터 잠금</p>
@@ -567,7 +567,7 @@
       </div>
       <h2 id="t02" class="chap-title">비교 자극이 올라오는 네 가지 장면</h2>
       <p class="chap-lead">일상에서 이 유형이 드러나는 네 가지 장면</p>
-      <div class="d-blur" style="max-height:450px" aria-hidden="true">
+      <div class="d-blur" style="max-height:520px" aria-hidden="true">
         <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 잠금을 풀면 이 자리부터 실제 본문이 이어져요.</p>
         <div class="blur-card">
           <div class="d-scene-head">
@@ -626,7 +626,7 @@
       </div>
       <h2 id="t03" class="chap-title">나란히 놓일 때 마음이 서늘해지는 진짜 이유 — 그리고 흔한 오해</h2>
       <p class="chap-lead">왜 이렇게 되는가 그리고 흔한 오해 세 가지</p>
-      <div class="d-blur" style="max-height:470px" aria-hidden="true">
+      <div class="d-blur" style="max-height:540px" aria-hidden="true">
         <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 이 유형이 만들어지는 과정을 세 가지 관점에서 풀어 주는 자리예요.</p>
         <div class="dcard"><span class="num">1</span><div><b>이유 01 제목 자리</b> <span>— 이 유형이 만들어지는 첫 번째 이유를 풀어 주는 두세 줄 문단이 들어가는 자리예요.</span></div></div>
         <div class="dcard"><span class="num">2</span><div><b>이유 02 제목 자리</b> <span>— 익숙한 반응이 지금 어떻게 켜지는지 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
@@ -670,7 +670,7 @@
       </div>
       <h2 id="t04" class="chap-title">오늘 바로 쓰는 3가지 미니 처방 + 한 마디</h2>
       <p class="chap-lead">셋 다 하지 않아도 괜찮아요. 가장 끌리는 하나만 오늘 한 번</p>
-      <div class="d-blur" style="max-height:540px" aria-hidden="true">
+      <div class="d-blur" style="max-height:620px" aria-hidden="true">
         <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 끌리는 하나만 골라 쓸 수 있게 정리한 자리예요.</p>
         <div class="d-rx">
           <span class="d-box" aria-hidden="true"></span>
@@ -731,7 +731,7 @@
       </div>
       <h2 id="t05" class="chap-title">나의 비교 자극 신호 한눈에 체크하기</h2>
       <p class="chap-lead">지난 한 주를 떠올리며 나에게 해당하는 것에 표시해 보세요</p>
-      <div class="d-blur" style="max-height:330px" aria-hidden="true">
+      <div class="d-blur" style="max-height:380px" aria-hidden="true">
         <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 한 주를 돌아보며 가볍게 표시해 보는 자리예요.</p>
         <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 01이 들어가는 자리예요</span></div>
         <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 02가 들어가는 자리예요</span></div>
@@ -755,6 +755,7 @@
       <div class="bonus-blur d-bonus" aria-hidden="true">
         <p>수달 소장님이 건네는 다정한 처방 편지가 들어가는 자리예요. 이 유형에게 꼭 해 주고 싶은 한 마디가 이 문단에 담기는 자리예요. 잠금을 풀면 두어 문단 길이의 편지가 그대로 펼쳐져요.</p>
         <p>두 번째 문단이 들어가는 자리예요. 오늘 한 번 스스로에게 해 볼 작은 제안이 이 자리에 놓여요.</p>
+        <p>마무리 문단이 들어가는 자리예요. 잠금을 풀면 다정한 한 마디로 편지가 마무리되는 자리예요.</p>
       </div>
     </section>
 

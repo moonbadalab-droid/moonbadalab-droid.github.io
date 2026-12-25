@@ -525,11 +525,11 @@
   /* CHAPTER 01 일부 공개 — 도입부 소개까지 선명 · 비교표부터 블러 + 잠금 오버레이 */
   .partial-lock { position: relative; margin-top: 10px; }
   .partial-blur {
-    max-height: 220px; overflow: hidden; padding: 2px 0 0;
+    max-height: 860px; overflow: hidden; padding: 2px 0 0;
     filter: blur(5.5px); -webkit-filter: blur(5.5px); transform: translateZ(0);
     pointer-events: none; user-select: none; -webkit-user-select: none; opacity: .8;
-    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
-    mask-image: linear-gradient(180deg, #000 0, #000 48px, rgba(0,0,0,.5) 78px, transparent 104px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 194px), rgba(0,0,0,.55) calc(100% - 128px), transparent calc(100% - 24px));
+    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 194px), rgba(0,0,0,.55) calc(100% - 128px), transparent calc(100% - 24px));
   }
   .partial-blur > .compare:first-child { margin-top: 0; }
   .partial-card {
@@ -592,6 +592,94 @@
   .cta-note { margin: 14px 2px 0; font-size: 11.5px; line-height: 1.62; color: var(--dim); }
   .copyright a { color: #8C95A1; text-decoration: underline; text-underline-offset: 3px; }
 
+
+
+  /* ── 2026-12-26 예시 v3: 블러 약 3배 확장 + 전체 챕터 골격 ── */
+  /* 챕터 02~05 잠금 블러 블록 (박스·카드·말풍선·체크박스 뼈대째 흐리게) */
+  .d-blur {
+    position: relative; overflow: hidden; margin: 0 -2px; padding: 2px 0 0;
+    filter: blur(5px); -webkit-filter: blur(5px); transform: translateZ(0);
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+    opacity: .86;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 108px), rgba(0,0,0,.5) calc(100% - 56px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 108px), rgba(0,0,0,.5) calc(100% - 56px), transparent 100%);
+  }
+  .d-para { font-size: 15px; line-height: 1.78; color: var(--body); margin: 0 0 11px; }
+
+  /* CH02 장면 카드 뼈대 */
+  .d-scene-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+  .d-scene-head .bc-eyebrow { margin: 0; }
+  .d-tag {
+    flex: none; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    color: #F0A593; background: var(--flame-soft); border: 1px solid var(--flame-line); line-height: 1.4;
+  }
+  .d-rx-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; font-size: 13.4px; line-height: 1.6; color: var(--muted); }
+  .d-k { flex: none; width: 36px; font-size: 10.5px; font-weight: 800; letter-spacing: 0; color: var(--dim); padding-top: 2px; }
+  .d-v { flex: 1; min-width: 0; }
+
+  /* CH03 비교 카드 · 흔들리는 순간 · 질문 카드 */
+  .d-cmp { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 11px; margin: 0 0 9px; }
+  .d-cmp-eyebrow { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--dim); }
+  .d-cmp-row { display: flex; gap: 8px; align-items: flex-start; font-size: 13.4px; line-height: 1.6; color: var(--muted); margin: 0 0 4px; }
+  .d-cmp-row:last-child { margin-bottom: 0; }
+  .d-cmp-k {
+    flex: none; min-width: 36px; text-align: center; padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; color: var(--dim); background: var(--card-inset); border: 1px solid var(--line-soft);
+  }
+  .d-cmp-row.real .d-cmp-k { color: #F0A593; background: var(--flame-soft); border-color: var(--flame-line); }
+  .d-trigger { display: flex; gap: 9px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 0 0 8px; }
+  .d-trigger .bolt {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--flame-soft); border: 1px solid var(--flame-line); color: #F0A593; font-size: 11px; line-height: 1;
+  }
+  .d-trigger b { display: block; font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .d-trigger .t { display: block; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .d-ask { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 10px; margin: 0 0 9px; }
+  .d-ask-title { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: #F0A593; }
+  .d-ask ul { margin: 0; padding-left: 17px; font-size: 13.4px; line-height: 1.62; color: var(--muted); }
+  .d-ask li { margin-bottom: 3px; }
+
+  /* CH04 처방 카드 · 한 마디 · 말풍선 · 5단계 */
+  .d-rx { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 0 0 9px; }
+  .d-box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--flame-line); background: var(--card-inset); margin-top: 1px; }
+  .d-rx .t { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+  .d-rx .s { display: block; font-size: 13.4px; line-height: 1.62; color: var(--muted); }
+  .d-rx .w { display: block; font-size: 12.6px; line-height: 1.58; color: var(--dim); }
+  .d-quote { background: var(--flame-soft); border: 1px solid var(--flame-line); border-radius: 16px; padding: 13px 15px 12px; margin: 0 0 10px; }
+  .d-quote-label { margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #F0A593; }
+  .d-quote-line { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--ink); margin: 0 0 5px; }
+  .d-quote-tip { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .d-diff { margin: 0 0 10px; }
+  .d-diff-row { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 12.8px; }
+  .d-sit {
+    flex: 0 0 40%; padding: 6px 9px; border-radius: 12px 12px 12px 4px; background: var(--card-inset);
+    border: 1px solid var(--line-soft); color: var(--muted); font-weight: 700; line-height: 1.45;
+  }
+  .d-arrow { flex: none; color: var(--flame); font-weight: 800; font-size: 12px; }
+  .d-to {
+    flex: 1; padding: 6px 9px; border-radius: 12px 12px 4px 12px; background: var(--flame-soft);
+    border: 1px solid var(--flame-line); color: #F0A593; font-weight: 700; line-height: 1.45;
+  }
+  .d-steps { list-style: none; margin: 0 0 4px; padding: 0; }
+  .d-step { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+  .d-step-no {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--flame); color: #241310; font-size: 11px; font-weight: 800;
+  }
+  .d-step b { display: block; font-size: 14px; color: var(--ink); line-height: 1.45; }
+  .d-step p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 2px 0 3px; }
+  .d-step-say { display: block; font-size: 12.4px; line-height: 1.5; color: #F0A593; background: var(--flame-soft); border-radius: 8px; padding: 4px 8px; }
+
+  /* CH05 체크박스 · 결과 읽기 */
+  .d-check { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin: 0 0 7px; font-size: 13.6px; line-height: 1.55; color: var(--body); }
+  .d-check .d-box { margin-top: 0; }
+  .d-count { margin: 2px 0 10px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--dim); }
+  .d-reading-row { display: flex; gap: 9px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 9px 12px; margin: 0 0 7px; }
+  .d-lv {
+    flex: none; min-width: 46px; text-align: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; color: #F0A593; background: var(--flame-soft); border: 1px solid var(--flame-line); line-height: 1.5;
+  }
+  .d-reading-row p { margin: 0; font-size: 13.4px; line-height: 1.6; color: var(--muted); }
 
   /* ── 안티 스크래핑 (2026-12-25) · 가벼운 복사 방지 — 입력칸은 예외 ── */
   body { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -677,38 +765,44 @@
 
       <div class="partial-lock">
         <div class="partial-blur" aria-hidden="true">
-      <div class="compare" role="table" aria-label="빛과 그림자 비교">
-        <div class="compare-head mask" role="columnheader">겉으로 보이는 나</div>
-        <div class="compare-head shadow" role="columnheader">안에 숨은 나</div>
-        <div class="compare-cell mask" role="cell">“괜찮아, 내가 할게” 하고 앞장선다</div>
-        <div class="compare-cell shadow" role="cell">뒤에 서 있으면 마음이 불안하다</div>
-        <div class="compare-cell mask" role="cell">위기에서 오히려 침착하다</div>
-        <div class="compare-cell shadow" role="cell">사실 긴장을 놓을 수가 없다</div>
-        <div class="compare-cell mask" role="cell">맡은 일은 끝까지 해낸다</div>
-        <div class="compare-cell shadow" role="cell">내가 안 하면 안 된다고 믿는다</div>
-        <div class="compare-cell mask" role="cell">든든하고 믿음직한 사람</div>
-        <div class="compare-cell shadow" role="cell">한 번도 편하게 기댄 적이 없다</div>
-      </div>
-
+        <div class="compare" role="table" aria-label="빛과 그림자 비교 자리">
+          <div class="compare-head mask" role="columnheader">겉으로 보이는 나 자리</div>
+          <div class="compare-head shadow" role="columnheader">안에 숨은 나 자리</div>
+          <div class="compare-cell mask" role="cell">겉으로 드러나는 모습 자리 01</div>
+          <div class="compare-cell shadow" role="cell">안쪽에서 오가는 마음 자리 01</div>
+          <div class="compare-cell mask" role="cell">겉으로 드러나는 모습 자리 02</div>
+          <div class="compare-cell shadow" role="cell">안쪽에서 오가는 마음 자리 02</div>
+          <div class="compare-cell mask" role="cell">겉으로 드러나는 모습 자리 03</div>
+          <div class="compare-cell shadow" role="cell">안쪽에서 오가는 마음 자리 03</div>
+          <div class="compare-cell mask" role="cell">겉으로 드러나는 모습 자리 04</div>
+          <div class="compare-cell shadow" role="cell">안쪽에서 오가는 마음 자리 04</div>
+        </div>
         <div class="mini-card keep">
-          <h4>이 빛이 지켜 온 것</h4>
+          <h4>이 결이 지켜 온 것 자리</h4>
           <ul>
-            <li>어려운 순간에도 먼저 나서는 용기</li>
-            <li>“이 사람에게 맡기면 된다”는 신뢰</li>
-            <li>막힌 판을 뚫어 내는 추진력</li>
+            <li>이 유형의 첫 번째 강점을 풀어 주는 문단이 들어가는 자리예요. 잠금을 풀면 이 자리가 그대로 펼쳐져요.</li>
+            <li>카드 안에 들어갈 설명 문장을 놓는 자리예요. 두 줄에서 세 줄 길이로 실제 본문이 이어져요.</li>
+            <li>이 유형의 강점을 한 줄로 짚어 주는 문장이 이 자리에 들어가요.</li>
           </ul>
         </div>
         <div class="mini-card">
-          <h4>그리고 그 대가</h4>
+          <h4>그리고 그 대가 자리</h4>
           <ul>
-            <li>아무도 모르는 피로</li>
-            <li>“나 좀 힘들어”를 삼키는 습관</li>
-            <li>혼자 다 짊어질수록 멀어지는 곁</li>
+            <li>이 유형이 지치는 첫 번째 지점을 풀어 주는 문단이 들어가는 자리예요. 잠금을 풀면 그대로 이어져요.</li>
+            <li>설명이 두세 줄로 이어지고 마음이 흔들릴 때를 짚어 주는 자리예요.</li>
+            <li>이 유형이 지칠 때를 한 줄로 짚어 주는 문장이 이 자리에 들어가요.</li>
           </ul>
         </div>
-
-        <p class="pull">불꽃은 꺼지지 않는다. 문제는 그 불을 혼자서만 끌어안고 있다는 것.</p>
+        <p class="pull">한 줄 정리 문장이 들어가는 자리예요. 이 유형을 관통하는 문장 한 줄이 이 자리에 놓이고 잠금을 풀면 그대로 펼쳐져요. 이 문단은 분량을 가늠하기 위한 자리 표시예요. 실제 리포트에서는 두세 줄 길이의 문장이 이 자리에 놓여요.</p>
+        <div class="mini-card">
+          <h4>무의식에 억눌린 진짜 욕망 자리</h4>
+          <ul>
+            <li>마음 깊은 곳에서 올라오는 첫 번째 충동을 놓는 자리예요.</li>
+            <li>평소의 행동과 이어지는 두 번째 충동을 놓는 자리예요.</li>
+            <li>한 줄로 적어 보는 세 번째 바람을 놓는 자리예요.</li>
+          </ul>
         </div>
+      </div>
         <div class="partial-card">
           <p class="partial-eyebrow">🔒 여기서부터 잠금</p>
           <p class="partial-title">결제 즉시 바로 펼쳐져요</p>
@@ -726,24 +820,42 @@
       </div>
       <h2 id="t02" class="chap-title">내가 유독 싫어하는 사람</h2>
       <p class="chap-lead">영웅을 가장 찌르는 3가지 얼굴과, 그게 내 그림자인 이유 (투사 해부)</p>
-      <div class="blur-zone" aria-hidden="true">
-        <p class="para">이 챕터에서는 유독 싫어하는 사람의 얼굴을 세 가지 유형으로 나누고, 그 사람에게서 느끼는 감정이 내 안의 어떤 얼굴을 가리키는지 차분히 풀어냅니다.</p>
+      <div class="d-blur" style="max-height:520px" aria-hidden="true">
+        <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 잠금을 풀면 이 자리부터 실제 본문이 이어져요.</p>
         <div class="blur-card">
-          <p class="bc-eyebrow">유형 01</p>
-          <p class="bc-title">첫 번째 얼굴</p>
-          <p class="bc-text">왜 그 사람이 유독 눈에 밟히는지, 감정의 이름을 붙여 봅니다.</p>
+          <div class="d-scene-head">
+            <p class="bc-eyebrow">장면 01</p>
+            <span class="d-tag">태그 자리</span>
+          </div>
+          <p class="bc-title">첫 번째 장면 제목 자리예요</p>
+          <div class="d-rx-row"><span class="d-k">칸 01</span><span class="d-v">겉으로 드러나는 반응을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 02</span><span class="d-v">그 순간 마음속에서 오가는 생각을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 03</span><span class="d-v">이어지는 행동을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 04</span><span class="d-v">대신 꺼내 볼 한 마디를 놓는 자리예요</span></div>
         </div>
         <div class="blur-card">
-          <p class="bc-eyebrow">유형 02</p>
-          <p class="bc-title">두 번째 얼굴</p>
-          <p class="bc-text">그 사람에게서 미워하는 것이 태도인지, 그가 가진 힘인지 구분해 봅니다.</p>
+          <div class="d-scene-head">
+            <p class="bc-eyebrow">장면 02</p>
+            <span class="d-tag">태그 자리</span>
+          </div>
+          <p class="bc-title">두 번째 장면 제목 자리예요</p>
+          <div class="d-rx-row"><span class="d-k">칸 01</span><span class="d-v">겉으로 드러나는 반응을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 02</span><span class="d-v">그 순간 마음속에서 오가는 생각을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 03</span><span class="d-v">이어지는 행동을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 04</span><span class="d-v">대신 꺼내 볼 한 마디를 놓는 자리예요</span></div>
         </div>
         <div class="blur-card">
-          <p class="bc-eyebrow">유형 03</p>
-          <p class="bc-title">세 번째 얼굴</p>
-          <p class="bc-text">싫어하는 마음 뒤에 숨어 있는 내 소망을 한 줄로 적어 봅니다.</p>
+          <div class="d-scene-head">
+            <p class="bc-eyebrow">장면 03</p>
+            <span class="d-tag">태그 자리</span>
+          </div>
+          <p class="bc-title">세 번째 장면 제목 자리예요</p>
+          <div class="d-rx-row"><span class="d-k">칸 01</span><span class="d-v">겉으로 드러나는 반응을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 02</span><span class="d-v">그 순간 마음속에서 오가는 생각을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 03</span><span class="d-v">이어지는 행동을 놓는 자리예요</span></div>
+          <div class="d-rx-row"><span class="d-k">칸 04</span><span class="d-v">대신 꺼내 볼 한 마디를 놓는 자리예요</span></div>
         </div>
-        <p class="para">챕터 끝에는 오늘 스스로에게 던져 볼 수 있는 질문이 함께 놓여 있어요.</p>
+        <p class="pull">세 장면을 관통하는 한 줄 정리가 들어가는 자리예요. 잠금을 풀면 이 자리부터 실제 문장이 펼쳐져요.</p>
       </div>
     </section>
 
@@ -755,24 +867,39 @@
       </div>
       <h2 id="t03" class="chap-title">관계별 원형 사용 패턴</h2>
       <p class="chap-lead">영웅은 장면마다 다른 얼굴로 나온다 — 연인·가족 / 직장·팀플 / 친구·모임</p>
-      <div class="blur-zone" aria-hidden="true">
-        <p class="para">이 챕터에서는 연인·가족 / 직장·팀플 / 친구·모임 세 가지 관계로 나누어, 관계마다 영웅이 나오는 장면과 겉으로 드러나는 방식, 그 밑에 깔린 한마디, 한 걸음 물러서는 방법을 정리합니다.</p>
-        <div class="blur-card">
-          <p class="bc-eyebrow">연인 · 가족</p>
-          <p class="bc-title">첫 번째 관계</p>
-          <p class="bc-text">가까운 사이일수록 앞장서서 다 해내려는 순간의 장면과 속마음을 다룹니다.</p>
+      <div class="d-blur" style="max-height:540px" aria-hidden="true">
+        <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 이 유형이 만들어지는 과정을 세 가지 관점에서 풀어 주는 자리예요.</p>
+        <div class="dcard"><span class="num">1</span><div><b>이유 01 제목 자리</b> <span>— 이 유형이 만들어지는 첫 번째 이유를 풀어 주는 두세 줄 문단이 들어가는 자리예요.</span></div></div>
+        <div class="dcard"><span class="num">2</span><div><b>이유 02 제목 자리</b> <span>— 익숙한 반응이 지금 어떻게 켜지는지 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
+        <div class="dcard"><span class="num">3</span><div><b>이유 03 제목 자리</b> <span>— 몸과 마음이 함께 반응하는 방식을 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
+        <div class="d-cmp">
+          <p class="d-cmp-eyebrow">오해 01 vs 실제 01</p>
+          <p class="d-cmp-row"><span class="d-cmp-k">오해</span><span class="d-cmp-v">스스로를 옭아매는 생각을 놓는 자리예요</span></p>
+          <p class="d-cmp-row real"><span class="d-cmp-k">실제</span><span class="d-cmp-v">실제로 작동하는 방식을 놓는 자리예요</span></p>
         </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">직장 · 팀플</p>
-          <p class="bc-title">두 번째 관계</p>
-          <p class="bc-text">해결사가 앞에 서는 자리에서 혼자 짊어지는 순간을 다룹니다.</p>
+        <div class="d-cmp">
+          <p class="d-cmp-eyebrow">오해 02 vs 실제 02</p>
+          <p class="d-cmp-row"><span class="d-cmp-k">오해</span><span class="d-cmp-v">스스로를 옭아매는 생각을 놓는 자리예요</span></p>
+          <p class="d-cmp-row real"><span class="d-cmp-k">실제</span><span class="d-cmp-v">실제로 작동하는 방식을 놓는 자리예요</span></p>
         </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">친구 · 모임</p>
-          <p class="bc-title">세 번째 관계</p>
-          <p class="bc-text">분위기를 띄우지만 내 고민은 접어 두는 순간을 다룹니다.</p>
+        <div class="d-cmp">
+          <p class="d-cmp-eyebrow">오해 03 vs 실제 03</p>
+          <p class="d-cmp-row"><span class="d-cmp-k">오해</span><span class="d-cmp-v">스스로를 옭아매는 생각을 놓는 자리예요</span></p>
+          <p class="d-cmp-row real"><span class="d-cmp-k">실제</span><span class="d-cmp-v">실제로 작동하는 방식을 놓는 자리예요</span></p>
         </div>
-        <p class="para">관계마다 장면, 겉으로 드러나는 모습, 안의 한마디, 한 걸음을 같은 순서로 정리해 두었어요.</p>
+        <div class="d-trigger"><span class="bolt" aria-hidden="true">✦</span><div><b>순간 01 제목 자리</b><span class="t">마음이 요동치는 순간을 놓는 자리예요</span></div></div>
+        <div class="d-trigger"><span class="bolt" aria-hidden="true">✦</span><div><b>순간 02 제목 자리</b><span class="t">마음이 요동치는 순간을 놓는 자리예요</span></div></div>
+        <div class="d-trigger"><span class="bolt" aria-hidden="true">✦</span><div><b>순간 03 제목 자리</b><span class="t">마음이 요동치는 순간을 놓는 자리예요</span></div></div>
+        <div class="d-ask">
+          <p class="d-ask-title">나에게 던지는 질문 4</p>
+          <ul>
+            <li>질문 01이 들어가는 자리예요</li>
+            <li>질문 02가 들어가는 자리예요</li>
+            <li>질문 03이 들어가는 자리예요</li>
+            <li>질문 04가 들어가는 자리예요</li>
+          </ul>
+        </div>
+        <p class="pull">이 챕터를 관통하는 한 줄 정리가 들어가는 자리예요. 잠금을 풀면 실제 문장이 그대로 이어져요.</p>
       </div>
     </section>
 
@@ -784,24 +911,56 @@
       </div>
       <h2 id="t04" class="chap-title">지칠 때 튀어나오는 어두운 뒷면 &amp; 감정 신호</h2>
       <p class="chap-lead">영웅은 큰 사건이 아니라, 작은 순간에 먼저 지친다</p>
-      <div class="blur-zone" aria-hidden="true">
-        <p class="para">이 챕터에서는 지칠 때 튀어나오는 어두운 뒷면과 몸에서 먼저 오는 신호, 말버릇이 달라지는 지점을 짚어 봅니다.</p>
-        <div class="blur-card">
-          <p class="bc-eyebrow">순간</p>
-          <p class="bc-title">작은 순간에 먼저 오는 신호</p>
-          <p class="bc-text">스스로를 가장 쉽게 자극하는 장면을 몇 가지로 묶어 정리해요.</p>
+      <div class="d-blur" style="max-height:620px" aria-hidden="true">
+        <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 끌리는 하나만 골라 쓸 수 있게 정리한 자리예요.</p>
+        <div class="d-rx">
+          <span class="d-box" aria-hidden="true"></span>
+          <div>
+            <span class="t">처방 01 제목 자리</span>
+            <span class="s">오늘 한 번 꺼내 쓸 수 있는 말과 행동을 놓는 자리예요</span>
+            <span class="w">왜 통하는지 한 줄 설명이 이어지는 자리예요</span>
+            <span class="w">쓰기 전에 붙는 작은 안내가 이어지는 자리예요</span>
+          </div>
         </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">몸</p>
-          <p class="bc-title">생각보다 먼저 오는 몸의 변화</p>
-          <p class="bc-text">몸에서 먼저 오는 피로와 긴장의 신호를 차례로 살펴봅니다.</p>
+        <div class="d-rx">
+          <span class="d-box" aria-hidden="true"></span>
+          <div>
+            <span class="t">처방 02 제목 자리</span>
+            <span class="s">마음이 흔들릴 때 나를 붙들어 주는 작은 질문을 놓는 자리예요</span>
+            <span class="w">왜 통하는지 한 줄 설명이 이어지는 자리예요</span>
+            <span class="w">쓰기 전에 붙는 작은 안내가 이어지는 자리예요</span>
+          </div>
         </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">말</p>
-          <p class="bc-title">말이 달라지는 순간</p>
-          <p class="bc-text">평소의 말버릇이 어떻게 달라지는지 비교해 보여 줘요.</p>
+        <div class="d-rx">
+          <span class="d-box" aria-hidden="true"></span>
+          <div>
+            <span class="t">처방 03 제목 자리</span>
+            <span class="s">일상에서 나를 지키는 한 문장을 함께 적어 보는 자리예요</span>
+            <span class="w">왜 통하는지 한 줄 설명이 이어지는 자리예요</span>
+            <span class="w">쓰기 전에 붙는 작은 안내가 이어지는 자리예요</span>
+          </div>
         </div>
-        <p class="para">이 챕터의 전문은 유료 리포트에서 이어집니다.</p>
+        <div class="d-quote">
+          <p class="d-quote-label">한 마디 자리</p>
+          <p class="d-quote-line">한 마디 문장이 들어가는 자리예요</p>
+          <p class="d-quote-tip">이 한 마디가 왜 통하는지 풀어 주는 문단이 들어가는 자리예요</p>
+        </div>
+        <div class="dcard"><span class="num">1</span><div><b>이유 01 제목 자리</b> <span>— 한 마디가 왜 통하는지 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
+        <div class="dcard"><span class="num">2</span><div><b>이유 02 제목 자리</b> <span>— 한 마디가 왜 통하는지 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
+        <div class="dcard"><span class="num">3</span><div><b>이유 03 제목 자리</b> <span>— 한 마디가 왜 통하는지 풀어 주는 문단이 들어가는 자리예요.</span></div></div>
+        <div class="d-diff">
+          <div class="d-diff-row"><span class="d-sit">상황 01 자리</span><span class="d-arrow">→</span><span class="d-to">한 마디 자리</span></div>
+          <div class="d-diff-row"><span class="d-sit">상황 02 자리</span><span class="d-arrow">→</span><span class="d-to">한 마디 자리</span></div>
+          <div class="d-diff-row"><span class="d-sit">상황 03 자리</span><span class="d-arrow">→</span><span class="d-to">한 마디 자리</span></div>
+          <div class="d-diff-row"><span class="d-sit">상황 04 자리</span><span class="d-arrow">→</span><span class="d-to">한 마디 자리</span></div>
+        </div>
+        <ol class="d-steps">
+          <li class="d-step"><span class="d-step-no">1</span><div><b>단계 01 이름 자리</b><p>실전 대화 루틴 첫 단계 설명이 들어가는 자리예요</p><span class="d-step-say">예시로 꺼내 볼 문장 자리</span></div></li>
+          <li class="d-step"><span class="d-step-no">2</span><div><b>단계 02 이름 자리</b><p>실전 대화 루틴 두 번째 단계 설명이 들어가는 자리예요</p><span class="d-step-say">예시로 꺼내 볼 문장 자리</span></div></li>
+          <li class="d-step"><span class="d-step-no">3</span><div><b>단계 03 이름 자리</b><p>실전 대화 루틴 세 번째 단계 설명이 들어가는 자리예요</p><span class="d-step-say">예시로 꺼내 볼 문장 자리</span></div></li>
+          <li class="d-step"><span class="d-step-no">4</span><div><b>단계 04 이름 자리</b><p>실전 대화 루틴 네 번째 단계 설명이 들어가는 자리예요</p><span class="d-step-say">예시로 꺼내 볼 문장 자리</span></div></li>
+          <li class="d-step"><span class="d-step-no">5</span><div><b>단계 05 이름 자리</b><p>실전 대화 루틴 다섯 번째 단계 설명이 들어가는 자리예요</p><span class="d-step-say">예시로 꺼내 볼 문장 자리</span></div></li>
+        </ol>
       </div>
     </section>
 
@@ -813,24 +972,17 @@
       </div>
       <h2 id="t05" class="chap-title">오늘 바로 쓰는 3가지 원형 다이얼 처방</h2>
       <p class="chap-lead">불꽃을 10% 낮추고, 돌아보는 다이얼을 10% 올리는 오늘의 실전</p>
-      <div class="blur-zone" aria-hidden="true">
-        <p class="para">이 챕터에서는 오늘 바로 해 볼 수 있는 처방 세 가지를 체크리스트로 정리합니다. 각 처방마다 왜 통하는지 한 줄 설명이 함께 붙어 있어요.</p>
-        <div class="blur-card">
-          <p class="bc-eyebrow">처방 01</p>
-          <p class="bc-title">첫 번째 다이얼</p>
-          <p class="bc-text">“내가 다 해야 해”가 올라올 때 불꽃을 살짝 낮춰 보는 연습을 다룹니다.</p>
-        </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">처방 02</p>
-          <p class="bc-title">두 번째 다이얼</p>
-          <p class="bc-text">약한 모습을 보여 주는 일이 왜 진짜 용기인지 함께 짚어 봅니다.</p>
-        </div>
-        <div class="blur-card">
-          <p class="bc-eyebrow">처방 03</p>
-          <p class="bc-title">세 번째 다이얼</p>
-          <p class="bc-text">도움을 요청하는 한 문장을 입 밖으로 꺼내 보는 연습을 합니다.</p>
-        </div>
-        <p class="para">처방은 직접 체크해 볼 수 있는 체크리스트로 구성돼 있어요.</p>
+      <div class="d-blur" style="max-height:380px" aria-hidden="true">
+        <p class="d-para">이 챕터의 도입 문단이 들어가는 자리예요. 한 달을 돌아보며 가볍게 표시해 보는 자리예요.</p>
+        <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 01이 들어가는 자리예요</span></div>
+        <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 02가 들어가는 자리예요</span></div>
+        <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 03이 들어가는 자리예요</span></div>
+        <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 04가 들어가는 자리예요</span></div>
+        <div class="d-check"><span class="d-box" aria-hidden="true"></span><span>체크 문장 05가 들어가는 자리예요</span></div>
+        <p class="d-count">체크 0 / 5</p>
+        <div class="d-reading-row"><span class="d-lv">0~1개</span><p>구간 설명이 들어가는 자리예요. 표시한 개수에 맞춰 지금의 리듬을 읽어 주는 안내예요.</p></div>
+        <div class="d-reading-row"><span class="d-lv">2~3개</span><p>구간 설명이 들어가는 자리예요. 표시한 개수에 맞춰 지금의 리듬을 읽어 주는 안내예요.</p></div>
+        <div class="d-reading-row"><span class="d-lv">4~5개</span><p>구간 설명이 들어가는 자리예요. 표시한 개수에 맞춰 지금의 리듬을 읽어 주는 안내예요.</p></div>
       </div>
     </section>
 
