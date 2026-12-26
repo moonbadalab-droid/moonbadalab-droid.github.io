@@ -1599,11 +1599,13 @@
     prepareResultCard(key);
   }
 
-  function showResult() {
+  function showResult(opts) {
+    opts = opts || {};
     elQuiz.classList.add("hidden");
     elResult.classList.remove("hidden");
     elRetry.classList.remove("hidden");
     elAuthor.classList.remove("hidden");
+    elIntro.classList.add("hidden");
 
     lastScores = computeScores();
     const sorted = Object.entries(lastScores).sort((a, b) => b[1] - a[1]);
@@ -1614,22 +1616,28 @@
     // 최고 점수가 0점이거나 25% 이하(모든 유형이 고르게 낮음)면 유형 대신 안정형 결과를 보여 줌
     const isStable = topScore === 0 || topPct <= 25;
     const view = isStable ? STABLE : TYPES[topKey];
-    if (typeof gtag === "function") {
-      gtag("event", "test_complete", { test_name: "boundary", result_type: isStable ? "stable" : topKey });
+    if (!opts.fromRestore) {
+      if (typeof gtag === "function") {
+        gtag("event", "test_complete", { test_name: "boundary", result_type: isStable ? "stable" : topKey });
+      }
     }
 
     elUpsell.classList.toggle("hidden", isStable);
     document.getElementById("stable-note").classList.toggle("hidden", !isStable);
 
     // 최근 결과를 내 브라우저에만 저장 (허브 페이지에서 표시)
-    try {
-      localStorage.setItem("mgb_result_boundary", JSON.stringify({
-        name: view.name,
-        icon: view.icon || "",
-        stable: isStable,
-        at: new Date().toISOString()
-      }));
-    } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+    if (!opts.fromRestore) {
+      try {
+        localStorage.setItem("mgb_result_boundary", JSON.stringify({
+          name: view.name,
+          icon: view.icon || "",
+          stable: isStable,
+          version: "v3",
+          answers: answers.slice(),
+          at: new Date().toISOString()
+        }));
+      } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+    }
 
     const barsWrap = document.getElementById("res-bars");
     const labels = {
@@ -1674,6 +1682,9 @@
     }
   });
   document.getElementById("btn-retry").addEventListener("click", startQuiz);
+  document.getElementById("btn-retry").addEventListener("click", () => {
+    try { localStorage.removeItem("mgb_result_boundary"); } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  });
   document.getElementById("lite-cta").addEventListener("click", () => {
     if (typeof gtag === "function") {
       gtag("event", "lite_report_click", {
@@ -2467,6 +2478,24 @@
     document.body.removeChild(ta);
     return ok;
   }
+
+  // 새로고침하면 저장된 결과를 복원 (같은 브라우저에만 저장)
+  function restoreSaved() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem("mgb_result_boundary")); } catch (e) { saved = null; }
+    if (!saved || saved.version !== "v3") return false;
+    if (!Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return false;
+    if (!saved.answers.every((v, i) => Number.isInteger(v) && v >= 0 && v < QUESTIONS[i].opts.length)) return false;
+    answers = saved.answers.slice();
+    step = QUESTIONS.length - 1;
+    pickLock = false;
+    pickToken++;
+    showResult({ fromRestore: true });
+    return true;
+  }
+
+  // 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
+  restoreSaved();
 
 </script>
 <!-- 결과 카드 '꾹 눌러 저장' 전체 화면 모달 (스레드·인스타·카톡 등 인앱 브라우저 대응) -->

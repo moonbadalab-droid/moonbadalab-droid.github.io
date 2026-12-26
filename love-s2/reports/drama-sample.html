@@ -855,6 +855,24 @@
     });
   });
 
+  /* 같은 사이트(/love-s2/)에서 넘어왔으면 바로 뒤로 */
+  var backBtn = document.getElementById('btn-back-result');
+  if (backBtn) {
+    backBtn.addEventListener('click', function (e) {
+      var fromSameSite = false;
+      try {
+        if (document.referrer) {
+          var ref = new URL(document.referrer);
+          fromSameSite = ref.origin === location.origin && ref.pathname.indexOf('/love-s2/') === 0;
+        }
+      } catch (err) { fromSameSite = false; }
+      if (fromSameSite && window.history.length > 1) {
+        e.preventDefault();
+        window.history.back();
+      }
+    });
+  }
+
   updateProgress();
   updateActiveChip();
 })();
