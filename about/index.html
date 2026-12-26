@@ -209,17 +209,17 @@
     background: radial-gradient(circle at 50% 50%, rgba(94, 234, 212, .26) 0%, rgba(167, 139, 250, .20) 45%, transparent 72%);
     filter: blur(34px); z-index: 0; pointer-events: none;
   }
-  .art-stage { position: relative; z-index: 1; width: 100%; max-width: 436px; aspect-ratio: 1.5 / 1; }
+  .art-stage { position: relative; z-index: 1; width: 100%; max-width: min(436px, calc(100% - 24px)); aspect-ratio: 1.5 / 1; }
   .art-card {
     position: absolute; border-radius: 24px; overflow: hidden; background: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, .28);
     box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .70), 0 0 0 1px rgba(10, 16, 28, .22);
   }
   .art-card img { width: 100%; height: 100%; object-fit: cover; }
-  .a-left, .a-right { width: 37%; aspect-ratio: 1; top: 23.8%; }
-  .a-left { left: -2%; transform: rotate(-10deg); }
-  .a-right { right: -2%; transform: rotate(10deg); }
-  .a-mid { width: 46%; aspect-ratio: 1; left: 50%; top: 15%; z-index: 2; transform: translateX(-50%); box-shadow: 0 34px 64px -20px rgba(0, 0, 0, .72), 0 12px 26px -12px rgba(0, 0, 0, .50), 0 0 0 1px rgba(10, 16, 28, .22); }
+  .a-left, .a-right { width: 44.6%; aspect-ratio: 1; top: 18.2%; }
+  .a-left { left: -2.4%; transform: rotate(-10deg); }
+  .a-right { right: -2.4%; transform: rotate(10deg); }
+  .a-mid { width: 53.5%; aspect-ratio: 1; left: 50%; top: 9.5%; z-index: 2; transform: translateX(-50%); box-shadow: 0 34px 64px -20px rgba(0, 0, 0, .72), 0 12px 26px -12px rgba(0, 0, 0, .50), 0 0 0 1px rgba(10, 16, 28, .22); }
   .art-caption { position: relative; z-index: 1; margin-top: 14px; text-align: center; font-size: 12.5px; color: rgba(190, 206, 228, .56); letter-spacing: .01em; }
 
   /* ══════════════════════════════════════════════
@@ -748,7 +748,7 @@
             <div class="t-body">
               <span class="t-no">1호</span>
               <h4>관계 경계선</h4>
-              <p class="t-desc">좋은 사람에게 새는 에너지</p>
+              <p class="t-desc">좋은 사람이 되려다 새는 에너지</p>
               <span class="t-meta">8문항 · 2분</span>
             </div>
           </a>
