@@ -318,6 +318,11 @@
   /* 10~12호 썸네일 하단: 이미지 경계 서브픽셀 틈으로 어두운 배경이 비쳐 보이던 1px 선 제거 */
   .s-love2 .t-img { background: var(--paper); }
   .s-love2 .t-img img { transform: scale(1.012); }
+  /* 7~9호 어두운 썸네일: 카드 1px 테두리가 까만 선처럼 보이던 것 제거 + 서브픽셀 틈 방지 */
+  .s-rose .test-card { border-color: transparent; }
+  .s-rose .test-card:hover { border-color: transparent; }
+  .s-rose .t-img { background: var(--paper); }
+  .s-rose .t-img img { transform: scale(1.012); }
 
   .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .test-card {
