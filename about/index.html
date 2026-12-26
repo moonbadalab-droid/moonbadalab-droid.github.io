@@ -276,7 +276,7 @@
   }
   .t-img { aspect-ratio: 1200 / 630; overflow: hidden; background: #0E1626; }
   .t-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  .test-card:hover .t-img img, .feature-card:hover .f-img img { transform: scale(1.03); }
+  .test-card:hover .t-img img { transform: scale(1.03); }
   .t-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
   .t-no { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: var(--s-accent); }
   .t-body h4 { margin-top: 5px; font-size: 18px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
@@ -302,32 +302,6 @@
   .s-jung .t-desc { color: rgba(203, 216, 236, .68); }
   .s-jung .t-meta { color: rgba(160, 178, 204, .60); }
 
-  /* 시리즈 03 — 7호 성인 애착유형 강조 */
-  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .feature-card {
-    grid-column: 1 / -1; display: grid; grid-template-columns: 1.06fr 1fr; align-items: center;
-    overflow: hidden; border-radius: 24px;
-    background: linear-gradient(180deg, #FDF3F8 0%, #FBEDF4 100%);
-    border: 1px solid rgba(191, 71, 119, .16);
-    transition: transform .22s ease, box-shadow .22s ease;
-  }
-  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 28px 52px -26px rgba(191, 71, 119, .40); }
-  .f-img { aspect-ratio: 1200 / 630; overflow: hidden; background: #0E1626; }
-  .f-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  .f-body { padding: 26px 30px 28px 28px; }
-  .feature-card .t-no { color: #BF4777; }
-  .f-body h4 { margin-top: 6px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
-  .f-body .t-desc { margin-top: 8px; font-size: 16px; line-height: 1.6; }
-  .f-body .t-meta { margin-top: 0; padding-top: 14px; }
-  .f-go {
-    margin-top: 20px; display: flex; width: max-content; align-items: center; gap: 8px;
-    height: 48px; padding: 0 20px; border-radius: 13px;
-    background: linear-gradient(180deg, #D7658F 0%, #BB4774 100%); color: #FFFFFF;
-    font-size: 14.5px; font-weight: 700; box-shadow: 0 14px 28px -14px rgba(187, 71, 116, .60);
-  }
-  .f-go svg { width: 17px; height: 17px; }
-  .s-rose .test-card { background: #FDF7FA; }
-
   /* ══════════════════════════════════════════════
      5. 테스트 후 이어지는 단계
      ══════════════════════════════════════════════ */
@@ -343,7 +317,6 @@
   }
   .step h3 { margin-top: 16px; font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
   .step p { margin-top: 8px; font-size: 15px; line-height: 1.66; color: var(--sub); }
-  .step .step-price { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--accent); }
   .step-link {
     margin-top: 12px; display: inline-flex; align-items: center; gap: 5px;
     font-size: 14px; font-weight: 700; color: var(--ink); border-bottom: 1px solid transparent;
@@ -371,7 +344,6 @@
   .compare tbody th { font-size: 13.5px; font-weight: 600; color: #7C8799; white-space: nowrap; }
   .compare tbody td { color: var(--sub); }
   .compare tbody td.hl { color: var(--ink); font-weight: 600; }
-  .compare .hl { background: #F0FAF6; }
   .compare-note { margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--faint); text-align: center; }
 
   /* ══════════════════════════════════════════════
@@ -461,11 +433,7 @@
     .art-stage { max-width: 340px; }
     .art-caption { margin-top: 8px; font-size: 11.5px; }
 
-    .adv-grid, .test-grid, .steps, .feature-grid { grid-template-columns: 1fr; }
-    .feature-card { grid-template-columns: 1fr; }
-    .f-body { padding: 20px 20px 22px; }
-    .f-body h4 { font-size: 23px; }
-    .f-go { width: 100%; justify-content: center; }
+    .adv-grid, .test-grid, .steps { grid-template-columns: 1fr; }
 
     .series { padding: 22px 18px 24px; border-radius: 24px; }
     .series-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
@@ -498,7 +466,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    .test-card:hover, .feature-card:hover, .btn-primary:hover { transform: none; }
+    .test-card:hover, .btn-primary:hover { transform: none; }
   }
 </style>
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
@@ -756,18 +724,16 @@
           <a class="series-more" href="https://moonbadalab-droid.github.io/love/">사랑·연애 허브 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
         </header>
 
-        <div class="feature-grid">
-          <a class="feature-card" href="https://moonbadalab-droid.github.io/love/attach.html">
-            <div class="f-img"><img src="assets/og-07-attach.png" alt="" width="1200" height="630"></div>
-            <div class="f-body">
+        <div class="test-grid">
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love/attach.html">
+            <div class="t-img"><img src="assets/og-07-attach.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
               <span class="t-no">7호</span>
               <h4>성인 애착유형</h4>
               <p class="t-desc">사랑이 가까워질수록, 나는 왜 이렇게 흔들릴까?</p>
               <span class="t-meta">12문항 · 4유형 · 약 2분</span>
-              <span class="f-go">내 애착유형 확인하기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></span>
             </div>
           </a>
-
           <a class="test-card" href="https://moonbadalab-droid.github.io/love/color.html">
             <div class="t-img"><img src="assets/og-08-color.png" alt="" width="1200" height="630"></div>
             <div class="t-body">
@@ -851,19 +817,16 @@
         <span class="step-no" aria-hidden="true">1</span>
         <h3>무료 테스트</h3>
         <p>2분이면 끝나요. 가입 없이 결과 유형과 기본 해설까지 바로 확인해요.</p>
-        <p class="step-price">무료</p>
       </li>
       <li class="step">
         <span class="step-no" aria-hidden="true">2</span>
         <h3>심층 웹 리포트</h3>
         <p>결과 페이지에서 이어지는 5개 챕터 리포트예요. 결제하면 전용 링크와 6자리 코드를 메일로 보내드려요.</p>
-        <p class="step-price">1,500원</p>
       </li>
       <li class="step">
         <span class="step-no" aria-hidden="true">3</span>
         <h3>3단계 셀프 워크북</h3>
         <p>관계 경계선·번아웃·완벽주의를 직접 써 내려가며 연습하는 3권 워크북이에요.</p>
-        <p class="step-price">단권 5,900원 · 통합팩 13,900원</p>
         <a class="step-link" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">스토어에서 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
       </li>
     </ol>
@@ -940,7 +903,7 @@
           <span>무료인가요?</span><span class="faq-ic" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
-          <div class="faq-a-in"><p>네. 1~12호 무료 심리 테스트와 결과 유형 확인은 모두 무료예요. 심층 웹 리포트와 셀프 워크북만 유료예요.</p></div>
+          <div class="faq-a-in"><p>네. 1~12호 무료 심리 테스트와 결과 유형·기본 해설 확인은 모두 무료예요. 가입도 결제도 없이 바로 시작할 수 있어요. 심층 웹 리포트와 셀프 워크북만 유료예요.</p></div>
         </div>
       </div>
 
@@ -958,25 +921,70 @@
           <span>결제는 어떻게 하나요?</span><span class="faq-ic" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
-          <div class="faq-a-in"><p>유료 리포트와 워크북은 리틀리 스토어에서 결제해요. 리포트를 결제하면 전용 링크와 6자리 열람 코드가 메일로 발송되고, 코드를 입력하면 바로 열려요.</p></div>
+          <div class="faq-a-in"><p>유료 리포트와 워크북은 리틀리 스토어에서 결제해요. 결제가 완료되면 전용 링크와 6자리 열람 코드가 결제 완료 화면과 메일·카카오톡 알림톡으로 바로 안내되고, 리포트에는 열람 안내서(PDF)도 함께 첨부돼요. 링크를 열어 6자리 코드를 입력하면 바로 볼 수 있어요.</p></div>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
-          <span>상담을 대체하나요?</span><span class="faq-ic" aria-hidden="true"></span>
+          <span>결제했는데 메일을 못 받았어요.</span><span class="faq-ic" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
-          <div class="faq-a-in"><p>아니요. 마음경계 연구소는 의학적 진단이나 치료를 대신하지 않아요. 나를 이해하는 참고 도구로 가볍게 활용해 주세요. 마음이 오래 힘들다면 전문 상담을 함께 받아 보시길 권해요.</p></div>
+          <div class="faq-a-in"><p>결제가 끝나면 전용 링크와 6자리 열람 코드가 바로 자동 발송돼요. 메일이 보이지 않으면 스팸함·프로모션함(청구·결제함)을 먼저 확인해 주시고, 카카오톡 알림톡과 결제 완료 화면도 함께 확인해 주세요. 그래도 없다면 리틀리 스토어 상단의 문의(협업 제안)나 상품 페이지 아래 판매자 연락처로 결제한 메일 주소·주문번호를 알려 주시면 확인해서 다시 안내해 드려요.</p></div>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
-          <span>개인정보는 저장되나요?</span><span class="faq-ic" aria-hidden="true"></span>
+          <span>리포트는 다시 볼 수 있나요?</span><span class="faq-ic" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
-          <div class="faq-a-in"><p>테스트 답변은 내 브라우저에서만 계산되고 서버로 보내지 않아요. 이름·연락처 같은 개인정보도 받지 않아요. 최근 결과 유형 하나만 내 기기에 남고, 방문 통계는 Google Analytics로 집계돼요.</p></div>
+          <div class="faq-a-in"><p>네. 리포트는 웹 페이지라서 결제할 때 받은 전용 링크를 다시 열고 같은 6자리 열람 코드를 입력하면 언제든 다시 볼 수 있어요. 링크를 즐겨찾기(북마크)해 두면 다음에 더 편하게 열 수 있어요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+          <span>PC나 모바일에서도 볼 수 있나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+          <div class="faq-a-in"><p>네. 웹 리포트는 PC·스마트폰·태블릿 어디서든 브라우저에서 같은 링크와 6자리 코드로 열 수 있어요. PDF 다운로드 없이 웹에서 바로 열려요. 셀프 워크북은 A4 PDF라 인쇄하거나 태블릿에 저장해 필기해도 좋아요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+          <span>환불은 어떻게 되나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+          <div class="faq-a-in"><p>리포트와 워크북은 디지털 콘텐츠예요. 아직 열어 보지 않아 제공 전이라면 구매일로부터 7일 이내에 문의해 주시면 취소·환불을 안내해 드려요. 한 번 열어 본 뒤(제공이 시작된 뒤)에는 디지털 콘텐츠 특성상 단순 변심에 의한 취소·환불이 어려워요. 다만 파일이 열리지 않거나 내용에 오류가 있는 경우에는 구매일로부터 7일 이내에 알려 주시면 확인 후 처리해 드려요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
+          <span>상담이나 병원 진료를 대체하나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8">
+          <div class="faq-a-in"><p>아니요. 마음경계 연구소는 의학적 진단이나 치료, 상담을 대신하지 않는 비진단 자기이해 콘텐츠예요. 나를 이해하는 참고 도구로 가볍게 활용해 주세요. 마음이 오래 힘들거나 일상이 어려울 정도라면 전문 상담이나 진료를 함께 받아 보시길 권해요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q9" aria-expanded="false" aria-controls="faq-a9">
+          <span>개인정보는 저장되나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9">
+          <div class="faq-a-in"><p>테스트 답변은 내 브라우저에서만 계산되고 서버로 보내지 않아요. 테스트에서는 이름·연락처 같은 개인정보를 받지 않아요. 최근 결과 유형 하나만 내 기기에 남고, 방문 통계는 Google Analytics로 집계돼요. 결제는 리틀리에서 진행되어 이 사이트는 카드 정보를 받지 않아요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q10" aria-expanded="false" aria-controls="faq-a10">
+          <span>유료 리포트는 안전하게 보호되나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a10" role="region" aria-labelledby="faq-q10">
+          <div class="faq-a-in"><p>네. 유료 웹 리포트 본문은 암호화되어 있어 6자리 열람 코드를 아는 구매자의 브라우저에서만 열려요. 링크 주소만 알아서는 본문이 보이지 않고, 복사·우클릭도 막아 두었어요. 6자리 코드는 결제 완료 화면과 메일·알림톡, 열람 안내서(PDF)에 적어 보내드려요.</p></div>
         </div>
       </div>
     </div>
