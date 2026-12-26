@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마음경계 연구소 · 바꾸고 싶은데 왜 자꾸 같은 마음으로 돌아갈까요?</title>
+<meta name="description" content="상담심리 석사 전공자가 설계한 2분 무료 심리 테스트 12종. 관계 경계선·번아웃·완벽주의부터 그림자·원형·개성화, 애착유형·사랑의 색채·갈등의 4기사, 이상형 투사·질투·불안 트리거·연애 역할 각본까지 가볍게 시작해 보세요.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#090D16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  /* ══════════════════════════════════════════════════════════════
+     마음경계 연구소 — 소개 랜딩 시안 (2026-12-26 · 로컬 전용)
+     Sleek Premium Dark 히어로 + 차분한 라이트 본문 + 다크 마무리
+     ══════════════════════════════════════════════════════════════ */
+  :root {
+    --navy: #090D16;
+    --navy-2: #0B1120;
+    --navy-3: #0E1626;
+    --dtext: #EAF1FB;
+    --ddim: rgba(203, 216, 236, .68);
+    --dfaint: rgba(160, 178, 204, .55);
+
+    --mint: #5EEAD4;
+    --mint-2: #34C8A6;
+    --sky: #7DD3FC;
+    --lav: #A78BFA;
+    --gold: #F3CE8A;
+
+    --paper: #F4F6FB;
+    --white: #FFFFFF;
+    --ink: #0E1626;
+    --ink-2: #2B3648;
+    --sub: #5B6779;
+    --faint: #8792A4;
+    --line: rgba(14, 22, 38, .08);
+    --line-2: rgba(14, 22, 38, .14);
+    --accent: #0C8F76;
+    --accent-soft: rgba(15, 158, 128, .10);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background: #0A0F1A; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    letter-spacing: -.008em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  button { font-family: inherit; }
+  ::selection { background: rgba(74, 222, 176, .30); color: #07231C; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .hero :focus-visible, .closing :focus-visible { outline-color: var(--mint); }
+
+  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ── 공통 텍스트 ──────────────────────────────── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; font-weight: 700; letter-spacing: .01em; color: var(--accent);
+  }
+  .eyebrow .ic { width: 13px; height: 13px; flex: none; }
+  .sec { padding: 96px 0; }
+  .sec.paper { background: var(--paper); }
+  .sec-head { max-width: 760px; margin-bottom: 46px; }
+  .sec-head.center { margin-inline: auto; text-align: center; }
+  .sec-head h2 {
+    margin-top: 14px;
+    font-size: clamp(1.65rem, 1.5vw + 1.05rem, 2.45rem);
+    font-weight: 800; line-height: 1.24; letter-spacing: -.038em;
+    color: var(--ink);
+  }
+  .lead { margin-top: 14px; font-size: 17px; line-height: 1.7; color: var(--sub); }
+
+  /* ── 버튼 ─────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    height: 58px; padding: 0 28px; border-radius: 16px;
+    font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn .arr { width: 19px; height: 19px; flex: none; transition: transform .2s ease; }
+  .btn:hover .arr { transform: translateX(3px); }
+  .btn-primary {
+    background: linear-gradient(180deg, #79F2D8 0%, #30C6A4 100%);
+    color: #05231C;
+    box-shadow: 0 16px 36px -14px rgba(52, 200, 166, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 42px -14px rgba(52, 200, 166, .66), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+
+  /* ══════════════════════════════════════════════
+     1. 히어로 (Sleek Premium Dark)
+     ══════════════════════════════════════════════ */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: #0A0F1A; color: var(--dtext);
+    padding-bottom: 82px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(52% 46% at 10% 6%, rgba(45, 212, 191, .20) 0%, rgba(45, 212, 191, 0) 62%),
+      radial-gradient(48% 46% at 88% 4%, rgba(139, 105, 255, .24) 0%, rgba(139, 105, 255, 0) 64%),
+      radial-gradient(42% 40% at 68% 96%, rgba(56, 189, 248, .10) 0%, rgba(56, 189, 248, 0) 70%),
+      linear-gradient(180deg, #0A101C 0%, #0B1120 58%, #0A0F1A 100%);
+  }
+  .hero-stars {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(1.4px 1.4px at 8% 22%, rgba(234, 242, 255, .55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 17% 68%, rgba(143, 240, 213, .50) 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 26% 12%, rgba(234, 242, 255, .45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 36% 84%, rgba(196, 181, 253, .50) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 44% 34%, rgba(234, 242, 255, .40) 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 6%, rgba(253, 231, 166, .50) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 62%, rgba(234, 242, 255, .38) 50%, transparent 51%),
+      radial-gradient(1px 1px at 64% 28%, rgba(168, 220, 255, .55) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 71% 88%, rgba(234, 242, 255, .40) 50%, transparent 51%),
+      radial-gradient(1px 1px at 79% 54%, rgba(143, 240, 213, .45) 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 86% 18%, rgba(234, 242, 255, .50) 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 76%, rgba(196, 181, 253, .45) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 96% 40%, rgba(234, 242, 255, .40) 50%, transparent 51%),
+      radial-gradient(1px 1px at 3% 84%, rgba(168, 220, 255, .45) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 31% 52%, rgba(234, 242, 255, .30) 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 44%, rgba(253, 231, 166, .40) 50%, transparent 51%);
+    background-repeat: no-repeat;
+  }
+  .hero::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, .35), rgba(167, 139, 250, .35), transparent);
+  }
+  .hero-nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF;
+  }
+  .brand svg { width: 16px; height: 16px; color: #6FEED3; flex: none; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 2px; font-size: 13.5px; font-weight: 600;
+    color: rgba(226, 238, 255, .74); transition: color .2s ease;
+  }
+  .nav-link:hover { color: #FFFFFF; }
+  .nav-link svg { width: 14px; height: 14px; }
+
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: center; gap: 36px; padding-top: 42px;
+  }
+  .eyebrow-dark { color: #8FE9D6; }
+  .hero h1 {
+    margin-top: 16px;
+    font-size: clamp(2.1rem, 2.6vw + 1.1rem, 3.4rem);
+    font-weight: 800; line-height: 1.17; letter-spacing: -.045em;
+    color: #F6F9FF;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    margin-top: 20px; font-size: 16.5px; line-height: 1.68;
+    color: rgba(214, 225, 242, .80);
+  }
+  .hero-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .hero-note { font-size: 13px; color: rgba(190, 206, 228, .62); letter-spacing: .01em; }
+
+  .hero-art { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .hero-art::before {
+    content: ''; position: absolute; top: 2%; width: min(74%, 340px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(94, 234, 212, .26) 0%, rgba(167, 139, 250, .20) 45%, transparent 72%);
+    filter: blur(34px); z-index: 0; pointer-events: none;
+  }
+  .art-stage { position: relative; z-index: 1; width: 100%; max-width: 436px; aspect-ratio: 1.5 / 1; }
+  .art-card {
+    position: absolute; border-radius: 24px; overflow: hidden; background: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, .28);
+    box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .70), 0 0 0 1px rgba(10, 16, 28, .22);
+  }
+  .art-card img { width: 100%; height: 100%; object-fit: cover; }
+  .a-left { width: 44%; aspect-ratio: 1; left: 0; top: 16%; transform: rotate(-8deg); }
+  .a-mid { width: 52%; aspect-ratio: 1; left: 24%; top: 0; z-index: 2; transform: rotate(2deg); }
+  .a-right { width: 44%; aspect-ratio: 1; right: 0; top: 24%; transform: rotate(8deg); }
+  .a-right img { object-position: 82% 50%; }
+  .art-caption { position: relative; z-index: 1; margin-top: 10px; text-align: center; font-size: 12.5px; color: rgba(190, 206, 228, .56); letter-spacing: .01em; }
+
+  /* ══════════════════════════════════════════════
+     2. 공감
+     ══════════════════════════════════════════════ */
+  .empathy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .empathy-card {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px;
+    padding: 26px 26px 24px; box-shadow: 0 12px 32px -26px rgba(14, 22, 38, .30);
+  }
+  .e-no { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+  .empathy-card h3 { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+  .empathy-card p { margin-top: 8px; font-size: 15.5px; line-height: 1.66; color: var(--sub); }
+  .empathy-note { margin: 36px auto 0; max-width: 660px; text-align: center; font-size: 16.5px; line-height: 1.7; color: var(--sub); }
+  .empathy-note strong { display: block; margin-bottom: 6px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+
+  /* ══════════════════════════════════════════════
+     3. 3가지 강점
+     ══════════════════════════════════════════════ */
+  .adv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .adv { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 30px 28px 28px; }
+  .adv-ic {
+    display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center;
+    border-radius: 14px; background: linear-gradient(160deg, #DDF8F1 0%, #E3EEFF 100%); color: var(--accent);
+  }
+  .adv-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .adv h3 { margin-top: 18px; font-size: 19px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+  .adv p { margin-top: 8px; font-size: 15.5px; line-height: 1.68; color: var(--sub); }
+
+  /* ══════════════════════════════════════════════
+     4. 4개 시리즈 · 12개 무료 테스트
+     ══════════════════════════════════════════════ */
+  .series-list { display: flex; flex-direction: column; gap: 22px; }
+  .series {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 30px;
+    padding: 34px 34px 36px; box-shadow: 0 26px 60px -50px rgba(14, 22, 38, .40);
+    --s-accent: var(--accent);
+  }
+  .series-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+  .series-kicker { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--s-accent); }
+  .series h3 { margin-top: 8px; font-size: 24px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .series .range { margin-left: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--faint); }
+  .series-desc { margin-top: 6px; font-size: 15px; color: var(--sub); }
+  .series-more {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    padding-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--s-accent);
+    border-bottom: 1px solid transparent; transition: border-color .2s ease;
+  }
+  .series-more:hover { border-color: currentColor; }
+  .series-more svg { width: 16px; height: 16px; }
+
+  .s-teal { --s-accent: #1B7F68; }
+  .s-jung { --s-accent: #A8813B; }
+  .s-rose { --s-accent: #BF4777; }
+  .s-love2 { --s-accent: #5F52CE; }
+  .s-love2 .series-kicker {
+    background: linear-gradient(90deg, #C24B55 0%, #6E60DC 55%, #3B6EC2 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .test-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper); border: 1px solid rgba(14, 22, 38, .06); border-radius: 22px;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .test-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(14, 22, 38, .14);
+    box-shadow: 0 24px 46px -26px rgba(14, 22, 38, .45);
+  }
+  .t-img { aspect-ratio: 1200 / 630; overflow: hidden; background: #0E1626; }
+  .t-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .test-card:hover .t-img img, .feature-card:hover .f-img img { transform: scale(1.03); }
+  .t-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+  .t-no { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: var(--s-accent); }
+  .t-body h4 { margin-top: 5px; font-size: 18px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+  .t-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--sub); }
+  .t-meta { margin-top: auto; padding-top: 12px; font-size: 12.5px; font-weight: 500; color: var(--faint); }
+
+  /* 시리즈 02 — 칼 융 (다크 패널) */
+  .series.s-jung {
+    background: radial-gradient(120% 130% at 82% 0%, #1B2440 0%, #0D1424 46%, #0A101C 100%);
+    border-color: rgba(160, 190, 230, .14);
+    box-shadow: 0 32px 70px -42px rgba(0, 0, 0, .65);
+  }
+  .s-jung .series-kicker { color: #F3CE8A; }
+  .s-jung h3 { color: #F4F7FD; }
+  .s-jung .range { color: rgba(243, 206, 138, .62); }
+  .s-jung .series-desc { color: rgba(203, 216, 236, .68); }
+  .s-jung .series-more { color: #F3CE8A; }
+  .s-jung .test-card { background: rgba(255, 255, 255, .045); border-color: rgba(160, 190, 230, .14); }
+  .s-jung .test-card:hover { border-color: rgba(243, 206, 138, .42); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .70); }
+  .s-jung .t-img { background: #0A0F1A; }
+  .s-jung .t-no { color: #F3CE8A; }
+  .s-jung .t-body h4 { color: #F4F7FD; }
+  .s-jung .t-desc { color: rgba(203, 216, 236, .68); }
+  .s-jung .t-meta { color: rgba(160, 178, 204, .60); }
+
+  /* 시리즈 03 — 7호 성인 애착유형 강조 */
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .feature-card {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 1.06fr 1fr; align-items: center;
+    overflow: hidden; border-radius: 24px;
+    background: linear-gradient(180deg, #FDF3F8 0%, #FBEDF4 100%);
+    border: 1px solid rgba(191, 71, 119, .16);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 28px 52px -26px rgba(191, 71, 119, .40); }
+  .f-img { aspect-ratio: 1200 / 630; overflow: hidden; background: #0E1626; }
+  .f-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .f-body { padding: 26px 30px 28px 28px; }
+  .feature-card .t-no { color: #BF4777; }
+  .f-body h4 { margin-top: 6px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .f-body .t-desc { margin-top: 8px; font-size: 16px; line-height: 1.6; }
+  .f-body .t-meta { margin-top: 0; padding-top: 14px; }
+  .f-go {
+    margin-top: 20px; display: flex; width: max-content; align-items: center; gap: 8px;
+    height: 48px; padding: 0 20px; border-radius: 13px;
+    background: linear-gradient(180deg, #D7658F 0%, #BB4774 100%); color: #FFFFFF;
+    font-size: 14.5px; font-weight: 700; box-shadow: 0 14px 28px -14px rgba(187, 71, 116, .60);
+  }
+  .f-go svg { width: 17px; height: 17px; }
+  .s-rose .test-card { background: #FDF7FA; }
+
+  /* ══════════════════════════════════════════════
+     5. 테스트 후 이어지는 단계
+     ══════════════════════════════════════════════ */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step {
+    display: flex; flex-direction: column;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
+    padding: 28px 26px 26px;
+  }
+  .step-no {
+    display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--navy-3); color: #7CEEDA; font-size: 14px; font-weight: 800;
+  }
+  .step h3 { margin-top: 16px; font-size: 20px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+  .step p { margin-top: 8px; font-size: 15px; line-height: 1.66; color: var(--sub); }
+  .step .step-price { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .step-link {
+    margin-top: 12px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 14px; font-weight: 700; color: var(--ink); border-bottom: 1px solid transparent;
+  }
+  .step-link:hover { border-color: currentColor; }
+  .step-link svg { width: 15px; height: 15px; }
+
+  /* ══════════════════════════════════════════════
+     6. 비교표
+     ══════════════════════════════════════════════ */
+  .compare-wrap {
+    overflow: hidden; border-radius: 26px; border: 1px solid var(--line); background: #FFFFFF;
+    box-shadow: 0 26px 60px -52px rgba(14, 22, 38, .45);
+  }
+  .compare { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .compare th, .compare td { padding: 18px 20px; text-align: left; vertical-align: middle; font-size: 15px; line-height: 1.5; }
+  .compare thead th {
+    padding-top: 22px; padding-bottom: 18px; font-size: 14px; font-weight: 800;
+    letter-spacing: -.01em; border-bottom: 1px solid var(--line);
+  }
+  .compare thead th:first-child { width: 15%; }
+  .compare thead th:nth-child(2) { color: var(--sub); }
+  .compare thead th.hl { color: var(--ink); }
+  .compare tbody tr + tr th, .compare tbody tr + tr td { border-top: 1px solid var(--line); }
+  .compare tbody th { font-size: 13.5px; font-weight: 600; color: #7C8799; white-space: nowrap; }
+  .compare tbody td { color: var(--sub); }
+  .compare tbody td.hl { color: var(--ink); font-weight: 600; }
+  .compare .hl { background: #F0FAF6; }
+  .compare-note { margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--faint); text-align: center; }
+
+  /* ══════════════════════════════════════════════
+     7. FAQ
+     ══════════════════════════════════════════════ */
+  .faq { max-width: 780px; margin-inline: auto; border-top: 1px solid var(--line-2); }
+  .faq-item { border-bottom: 1px solid var(--line-2); }
+  .faq-q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 2px; background: none; border: 0; cursor: pointer; text-align: left;
+    font-size: 17.5px; font-weight: 700; letter-spacing: -.02em; color: var(--ink);
+  }
+  .faq-ic {
+    position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--paper); transition: background .2s ease;
+  }
+  .faq-ic::before, .faq-ic::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.8px;
+    border-radius: 2px; background: var(--ink-2);
+    transform: translate(-50%, -50%); transition: transform .25s ease, background .2s ease;
+  }
+  .faq-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .faq-item.open .faq-ic { background: var(--navy-3); }
+  .faq-item.open .faq-ic::before, .faq-item.open .faq-ic::after { background: #FFFFFF; }
+  .faq-item.open .faq-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .faq-a-in { padding: 0 2px 24px; max-width: 660px; }
+  .faq-a-in p { font-size: 15.5px; line-height: 1.72; color: var(--sub); }
+
+  /* ══════════════════════════════════════════════
+     8. 마무리 CTA + 푸터
+     ══════════════════════════════════════════════ */
+  .closing { position: relative; isolation: isolate; overflow: hidden; background: #090D16; color: var(--dtext); padding-top: 104px; }
+  .closing-bg {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(50% 55% at 50% 0%, rgba(94, 234, 212, .16) 0%, rgba(94, 234, 212, 0) 62%),
+      radial-gradient(44% 50% at 84% 22%, rgba(139, 105, 255, .20) 0%, rgba(139, 105, 255, 0) 64%),
+      radial-gradient(40% 46% at 12% 32%, rgba(56, 189, 248, .10) 0%, rgba(56, 189, 248, 0) 66%),
+      linear-gradient(180deg, #0A101C 0%, #0A0F1A 100%);
+  }
+  .closing-in { position: relative; max-width: 720px; text-align: center; }
+  .closing-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #8FE9D6; }
+  .closing h2 {
+    margin-top: 14px; font-size: clamp(1.8rem, 2.6vw + 1rem, 2.8rem);
+    font-weight: 800; line-height: 1.25; letter-spacing: -.04em; color: #F7FAFF;
+  }
+  .closing-sub { margin-top: 16px; font-size: 16.5px; color: rgba(206, 219, 238, .76); }
+  .closing-cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .closing-link {
+    display: inline-flex; align-items: center; gap: 7px; padding-bottom: 3px;
+    font-size: 14.5px; font-weight: 600; color: rgba(220, 232, 250, .78);
+    border-bottom: 1px solid rgba(220, 232, 250, .24); transition: color .2s ease, border-color .2s ease;
+  }
+  .closing-link:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, .55); }
+  .closing-link svg { width: 15px; height: 15px; }
+  .footer { position: relative; margin-top: 84px; border-top: 1px solid rgba(160, 190, 230, .14); padding: 26px 0 34px; }
+  .footer-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
+  .foot-brand { font-size: 14px; font-weight: 700; color: rgba(226, 238, 255, .82); }
+  .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; color: rgba(170, 188, 214, .62); }
+  .foot-links a:hover { color: #FFFFFF; }
+  .foot-note { margin-top: 14px; font-size: 12.5px; color: rgba(160, 178, 204, .54); }
+
+  /* ── 반응형 ─────────────────────────────────── */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 28px; }
+    .art-stage { max-width: 400px; }
+    .hero-art::before { width: min(58%, 300px); }
+    .hero-copy { max-width: 640px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 36px); }
+    .sec { padding: 64px 0; }
+    .sec-head { margin-bottom: 30px; }
+    .sec-head h2 { font-size: 1.62rem; }
+    .lead { font-size: 15.5px; }
+    .br-d { display: none; }
+
+    .hero { padding-bottom: 46px; }
+    .hero-nav { height: 60px; }
+    .hero-grid { padding-top: 14px; gap: 26px; }
+    .hero h1 { margin-top: 12px; font-size: clamp(2rem, 8.6vw, 2.6rem); }
+    .hero-sub { margin-top: 14px; font-size: 15px; }
+    .hero-cta { margin-top: 22px; flex-direction: column; align-items: stretch; gap: 10px; }
+    .hero .btn, .closing .btn { width: 100%; height: 56px; font-size: 16px; }
+    .hero-note { text-align: center; }
+    .art-stage { max-width: 340px; }
+    .art-caption { margin-top: 8px; font-size: 11.5px; }
+
+    .adv-grid, .test-grid, .steps, .feature-grid { grid-template-columns: 1fr; }
+    .feature-card { grid-template-columns: 1fr; }
+    .f-body { padding: 20px 20px 22px; }
+    .f-body h4 { font-size: 23px; }
+    .f-go { width: 100%; justify-content: center; }
+
+    .series { padding: 22px 18px 24px; border-radius: 24px; }
+    .series-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .series h3 { font-size: 21px; }
+    .series-more { font-size: 13.5px; }
+
+    .compare th, .compare td { padding: 13px 9px; font-size: 13px; }
+    .compare thead th { font-size: 12.5px; padding-top: 16px; padding-bottom: 14px; }
+    .compare thead th:first-child { width: 17%; }
+    .compare tbody th { font-size: 12.5px; }
+
+    .faq-q { font-size: 16px; padding: 18px 2px; }
+    .faq-a-in { padding-bottom: 20px; }
+    .faq-a-in p { font-size: 14.5px; }
+
+    .closing { padding-top: 72px; }
+    .closing-sub { font-size: 15px; }
+    .footer { margin-top: 56px; padding: 22px 0 28px; }
+    .footer-in { flex-direction: column; align-items: center; text-align: center; }
+    .foot-links { flex-direction: column; align-items: center; gap: 2px; }
+    .foot-links span { display: none; }
+    .foot-note { text-align: center; }
+  }
+  @media (max-width: 640px) {
+    .empathy-grid { grid-template-columns: 1fr; gap: 12px; }
+    .empathy-card { padding: 22px 20px 20px; }
+    .empathy-note { margin-top: 28px; font-size: 15px; }
+    .empathy-note strong { font-size: 17.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .test-card:hover, .feature-card:hover, .btn-primary:hover { transform: none; }
+  }
+</style>
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7D7G8LSTXD');
+</script>
+</head>
+<body>
+
+<!-- 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-arrow" viewBox="0 0 20 20">
+      <path d="M3.5 10H16M11 4.8L16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-arrow-ur" viewBox="0 0 20 20">
+      <path d="M6 14L14 6M7.6 6H14V12.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-arrow-d" viewBox="0 0 20 20">
+      <path d="M10 3.6V16M4.8 11L10 16.2 15.2 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24">
+      <path d="M12 2.4c.62 4.7 2.4 6.72 7.6 7.6-5.2.88-6.98 2.9-7.6 7.6-.62-4.7-2.4-6.72-7.6-7.6 5.2-.88 6.98-2.9 7.6-7.6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.1 1.9"/>
+    </symbol>
+    <symbol id="ico-cert" viewBox="0 0 24 24">
+      <circle cx="12" cy="9.4" r="5.2"/><path d="M8.7 13.6 7.4 20l4.6-2.4L16.6 20l-1.3-6.4"/><path d="M10 9.4l1.5 1.5 2.7-2.9"/>
+    </symbol>
+    <symbol id="ico-report" viewBox="0 0 24 24">
+      <path d="M7 3.8h7.2L18 7.6v12.6H7z"/><path d="M14 3.8v4h4"/><path d="M9.8 12.4h5.4M9.8 15.7h3.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════════════════════════
+     1. 히어로
+     ══════════════════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
+
+  <nav class="wrap hero-nav" aria-label="상단">
+    <a class="brand" href="#top" aria-label="마음경계 연구소 처음으로">
+      <svg aria-hidden="true"><use href="#ico-spark"/></svg>
+      <span>마음경계 연구소</span>
+    </a>
+    <a class="nav-link" href="#tests">무료 테스트 12종 <svg aria-hidden="true"><use href="#ico-arrow-d"/></svg></a>
+  </nav>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-dark"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>상담심리 기반 2분 자기이해</p>
+      <h1>바꾸고 싶은데<br>왜 자꾸 <em>같은 마음</em>으로<br>돌아갈까요?</h1>
+      <p class="hero-sub">상담심리 석사 전공자가 설계한 2분 무료 심리 테스트 12종.<br>관계도, 번아웃도, 사랑도 — 지금의 내 마음을 가볍게 들여다봐요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://moonbadalab-droid.github.io/">무료 테스트 시작하기 <svg class="arr" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        <span class="hero-note">가입 없이 · 결제 없이 · 약 2분</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-stage">
+        <figure class="art-card a-left"><img src="assets/thumb-11-jealousy.png" alt="" width="800" height="800"></figure>
+        <figure class="art-card a-mid"><img src="assets/thumb-07-attach.png" alt="" width="800" height="800"></figure>
+        <figure class="art-card a-right"><img src="assets/og-10-projection.png" alt="" width="1200" height="630"></figure>
+      </div>
+      <p class="art-caption">11호 질투·불안 트리거 · 7호 성인 애착유형 · 10호 이상형 투사</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════════
+     2. 공감
+     ══════════════════════════════════════════════ -->
+<section class="sec paper" id="empathy" aria-labelledby="empathy-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>혹시, 이런 순간이 있나요?</p>
+      <h2 id="empathy-title">설명하기는 어려운데,<br>자꾸 반복되는 마음</h2>
+    </div>
+
+    <ul class="empathy-grid">
+      <li class="empathy-card">
+        <span class="e-no">01</span>
+        <h3>연락이 조금 늦으면</h3>
+        <p>괜찮다고 생각하면서도, 대화를 몇 번이고 되짚어 보게 돼요.</p>
+      </li>
+      <li class="empathy-card">
+        <span class="e-no">02</span>
+        <h3>거절을 잘 못 해요</h3>
+        <p>싫다는 말을 삼키고 나면, 하루 종일 마음이 무거워요.</p>
+      </li>
+      <li class="empathy-card">
+        <span class="e-no">03</span>
+        <h3>연애할 때마다 같은 역할</h3>
+        <p>늘 맞춰 주는 사람, 늘 밀어내는 사람. 자리를 바꿔도 결말은 비슷해요.</p>
+      </li>
+      <li class="empathy-card">
+        <span class="e-no">04</span>
+        <h3>나에게만 유독 엄격해요</h3>
+        <p>남에게는 괜찮다고 말하면서, 정작 나에게는 아무것도 통과시키지 못해요.</p>
+      </li>
+    </ul>
+
+    <p class="empathy-note">
+      <strong>의지가 약해서가 아니에요.</strong>
+      마음에도 익숙한 패턴이 있어서, 그 패턴을 모르면 같은 자리로 돌아오기 쉬워요.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     3. 3가지 강점
+     ══════════════════════════════════════════════ -->
+<section class="sec" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>마음경계 연구소의 방식</p>
+      <h2 id="why-title">가볍게 시작해서,<br>조금 더 깊이 이해하는</h2>
+    </div>
+
+    <div class="adv-grid">
+      <article class="adv">
+        <span class="adv-ic" aria-hidden="true"><svg><use href="#ico-clock"/></svg></span>
+        <h3>2분 무료 시작</h3>
+        <p>가입도 결제도 없이 바로 시작해요. 8~12문항, 약 2분이면 결과 유형까지 확인할 수 있어요.</p>
+      </article>
+      <article class="adv">
+        <span class="adv-ic" aria-hidden="true"><svg><use href="#ico-cert"/></svg></span>
+        <h3>상담심리 석사 설계</h3>
+        <p>관계 경계·번아웃·칼 융·애착 이론을 바탕으로 상담심리 석사 전공자가 문항과 해설을 직접 설계했어요.</p>
+      </article>
+      <article class="adv">
+        <span class="adv-ic" aria-hidden="true"><svg><use href="#ico-report"/></svg></span>
+        <h3>부담 없는 심층 리포트</h3>
+        <p>결과가 더 궁금할 때만 1,500원 리포트로 이어져요. 5개 챕터로 내 마음을 차분히 읽어요.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     4. 4개 시리즈 · 12개 무료 테스트
+     ══════════════════════════════════════════════ -->
+<section class="sec paper" id="tests" aria-labelledby="tests-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>12개의 무료 심리 테스트</p>
+      <h2 id="tests-title">지금의 나에게 맞는 테스트부터</h2>
+      <p class="lead">일상·무의식·사랑, 4개 시리즈 12종이에요.<br>모두 무료이고 약 2분이면 끝나요.</p>
+    </div>
+
+    <div class="series-list">
+
+      <!-- 시리즈 01 · 일상 1~3호 -->
+      <section class="series s-teal" aria-labelledby="s1-title">
+        <header class="series-head">
+          <div>
+            <p class="series-kicker">시리즈 01 · 일상</p>
+            <h3 id="s1-title">일상 · 관계 경계선 <span class="range">1~3호</span></h3>
+            <p class="series-desc">매일의 관계에서 새는 에너지를 살펴보는 테스트</p>
+          </div>
+          <a class="series-more" href="https://moonbadalab-droid.github.io/moonbada-lab/">1~3호 전체 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        </header>
+
+        <div class="test-grid">
+          <a class="test-card" href="https://moonbadalab-droid.github.io/moonbada-lab/boundary.html">
+            <div class="t-img"><img src="assets/og-01-boundary.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">1호</span>
+              <h4>관계 경계선</h4>
+              <p class="t-desc">좋은 사람에게 새는 에너지</p>
+              <span class="t-meta">8문항 · 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/moonbada-lab/burnout.html">
+            <div class="t-img"><img src="assets/og-02-burnout.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">2호</span>
+              <h4>번아웃 배터리</h4>
+              <p class="t-desc">쉬어도 자꾸 닳는 마음의 배터리</p>
+              <span class="t-meta">12문항 · 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/moonbada-lab/perfectionism.html">
+            <div class="t-img"><img src="assets/og-03-perfectionism.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">3호</span>
+              <h4>완벽주의·자기비판</h4>
+              <p class="t-desc">나에게만 유독 엄격한 잣대</p>
+              <span class="t-meta">12문항 · 2분</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 시리즈 02 · 무의식 4~6호 (다크) -->
+      <section class="series s-jung" aria-labelledby="s2-title">
+        <header class="series-head">
+          <div>
+            <p class="series-kicker">시리즈 02 · 무의식</p>
+            <h3 id="s2-title">무의식 · 칼 융 <span class="range">4~6호</span></h3>
+            <p class="series-desc">가면 아래의 나를 천천히 들여다보는 칼 융 3부작</p>
+          </div>
+          <a class="series-more" href="https://moonbadalab-droid.github.io/jung/">4~6호 전체 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        </header>
+
+        <div class="test-grid">
+          <a class="test-card" href="https://moonbadalab-droid.github.io/jung/shadow.html">
+            <div class="t-img"><img src="assets/og-04-shadow.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">4호</span>
+              <h4>그림자</h4>
+              <p class="t-desc">가면 뒤에 숨은 어두운 나</p>
+              <span class="t-meta">10문항 · 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/jung/archetype.html">
+            <div class="t-img"><img src="assets/og-05-archetype.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">5호</span>
+              <h4>원형 찾기</h4>
+              <p class="t-desc">나를 움직이는 두 얼굴의 원형</p>
+              <span class="t-meta">12문항 · 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/jung/individuation.html">
+            <div class="t-img"><img src="assets/og-06-individuation.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">6호</span>
+              <h4>개성화 여정</h4>
+              <p class="t-desc">진짜 나로 가는 길 위의 나</p>
+              <span class="t-meta">12문항 · 2분</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 시리즈 03 · 사랑 7~9호 (7호 강조) -->
+      <section class="series s-rose" aria-labelledby="s3-title">
+        <header class="series-head">
+          <div>
+            <p class="series-kicker">시리즈 03 · 사랑</p>
+            <h3 id="s3-title">사랑 · 연애 <span class="range">7~9호</span></h3>
+            <p class="series-desc">사랑할 때 드러나는 나의 결을 읽는 연애 3부작</p>
+          </div>
+          <a class="series-more" href="https://moonbadalab-droid.github.io/love/">사랑·연애 허브 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        </header>
+
+        <div class="feature-grid">
+          <a class="feature-card" href="https://moonbadalab-droid.github.io/love/attach.html">
+            <div class="f-img"><img src="assets/og-07-attach.png" alt="" width="1200" height="630"></div>
+            <div class="f-body">
+              <span class="t-no">7호</span>
+              <h4>성인 애착유형</h4>
+              <p class="t-desc">사랑이 가까워질수록, 나는 왜 이렇게 흔들릴까?</p>
+              <span class="t-meta">12문항 · 4유형 · 약 2분</span>
+              <span class="f-go">내 애착유형 확인하기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></span>
+            </div>
+          </a>
+
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love/color.html">
+            <div class="t-img"><img src="assets/og-08-color.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">8호</span>
+              <h4>사랑의 색채</h4>
+              <p class="t-desc">나는 어떤 색으로 사랑하는 사람일까?</p>
+              <span class="t-meta">12문항 · 6유형 · 약 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love/horsemen.html">
+            <div class="t-img"><img src="assets/og-09-horsemen.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">9호</span>
+              <h4>갈등의 4기사</h4>
+              <p class="t-desc">싸울 때 나는, 어떤 무기를 먼저 꺼낼까?</p>
+              <span class="t-meta">12문항 · 4유형 · 약 2분</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 시리즈 04 · 사랑 시즌2 10~12호 -->
+      <section class="series s-love2" aria-labelledby="s4-title">
+        <header class="series-head">
+          <div>
+            <p class="series-kicker">시리즈 04 · 사랑 심화</p>
+            <h3 id="s4-title">사랑 · 연애 시즌2 <span class="range">10~12호</span></h3>
+            <p class="series-desc">관계 심리를 한 겹 더 깊이 — 연애의 더 안쪽을 들여다보는 시즌 2</p>
+          </div>
+          <a class="series-more" href="https://moonbadalab-droid.github.io/love-s2/">10~12호 모아 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+        </header>
+
+        <div class="test-grid">
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love-s2/projection.html">
+            <div class="t-img"><img src="assets/og-10-projection.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">10호</span>
+              <h4>이상형 투사</h4>
+              <p class="t-desc">나는 왜 비슷한 사람한테만 끌릴까?</p>
+              <span class="t-meta">12문항 · 4유형 · 약 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love-s2/jealousy.html">
+            <div class="t-img"><img src="assets/og-11-jealousy.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">11호</span>
+              <h4>질투·불안 트리거</h4>
+              <p class="t-desc">유독 이 순간에 마음이 서늘해지는 이유</p>
+              <span class="t-meta">12문항 · 4유형 · 약 2분</span>
+            </div>
+          </a>
+          <a class="test-card" href="https://moonbadalab-droid.github.io/love-s2/drama.html">
+            <div class="t-img"><img src="assets/og-12-drama.png" alt="" width="1200" height="630"></div>
+            <div class="t-body">
+              <span class="t-no">12호</span>
+              <h4>연애 역할 각본</h4>
+              <p class="t-desc">연애가 자꾸 같은 각본으로 끝나는 이유</p>
+              <span class="t-meta">12문항 · 4유형 · 약 2분</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     5. 테스트 후 이어지는 단계
+     ══════════════════════════════════════════════ -->
+<section class="sec" id="steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>테스트 다음에 이어지는 것</p>
+      <h2 id="steps-title">결과 확인부터, 더 깊은 리포트까지</h2>
+      <p class="lead">무료 테스트만으로도 나의 유형과 기본 해설은 충분히 확인할 수 있어요.<br class="br-d"> 더 궁금할 때만 다음 단계로 이어지면 돼요.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-no" aria-hidden="true">1</span>
+        <h3>무료 테스트</h3>
+        <p>2분이면 끝나요. 가입 없이 결과 유형과 기본 해설까지 바로 확인해요.</p>
+        <p class="step-price">무료</p>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">2</span>
+        <h3>심층 웹 리포트</h3>
+        <p>결과 페이지에서 이어지는 5개 챕터 리포트예요. 결제하면 전용 링크와 6자리 코드를 메일로 보내드려요.</p>
+        <p class="step-price">1,500원</p>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">3</span>
+        <h3>3단계 셀프 워크북</h3>
+        <p>관계 경계선·번아웃·완벽주의를 직접 써 내려가며 연습하는 3권 워크북이에요.</p>
+        <p class="step-price">단권 5,900원 · 통합팩 13,900원</p>
+        <a class="step-link" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">스토어에서 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     6. 비교표
+     ══════════════════════════════════════════════ -->
+<section class="sec paper" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>참고용 비교</p>
+      <h2 id="compare-title">한 번의 상담과, 가벼운 자기 점검</h2>
+      <p class="lead">두 가지는 대체 관계가 아니에요. 상담이 깊은 이야기를 나누는 자리라면,<br class="br-d"> 마음경계 연구소는 그 전에 나를 가볍게 들여다보는 첫걸음이에요.</p>
+    </div>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption class="sr-only">심리상담센터 1회와 마음경계 연구소 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">구분</span></th>
+            <th scope="col">심리상담센터 1회</th>
+            <th scope="col" class="hl">마음경계 연구소</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">비용</th>
+            <td>약 10만 원 안팎</td>
+            <td class="hl">무료 테스트 · 리포트 1,500원</td>
+          </tr>
+          <tr>
+            <th scope="row">예약</th>
+            <td>예약 후 방문</td>
+            <td class="hl">예약 없이, 모바일에서 바로</td>
+          </tr>
+          <tr>
+            <th scope="row">시간</th>
+            <td>보통 50분 안팎</td>
+            <td class="hl">약 2분</td>
+          </tr>
+          <tr>
+            <th scope="row">해설</th>
+            <td>상담사와 대면 해설</td>
+            <td class="hl">결과를 웹에서 바로 확인</td>
+          </tr>
+          <tr>
+            <th scope="row">다시 보기</th>
+            <td>회기마다 다시 예약</td>
+            <td class="hl">언제든 다시 보기</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">심리상담센터의 비용과 회기 시간은 기관과 상담사에 따라 달라요. 일반적인 기준으로 적은 참고용 안내예요.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     7. FAQ
+     ══════════════════════════════════════════════ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>자주 묻는 질문</p>
+      <h2 id="faq-title">궁금한 점을 먼저 확인해 보세요</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+          <span>무료인가요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="faq-a-in"><p>네. 1~12호 무료 심리 테스트와 결과 유형 확인은 모두 무료예요. 심층 웹 리포트와 셀프 워크북만 유료예요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+          <span>테스트는 얼마나 걸리나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="faq-a-in"><p>테스트마다 조금씩 다르지만 8~12문항이라 약 2분이면 끝나요. 결과는 화면에서 바로 확인할 수 있어요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+          <span>결제는 어떻게 하나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="faq-a-in"><p>유료 리포트와 워크북은 리틀리 스토어에서 결제해요. 리포트를 결제하면 전용 링크와 6자리 열람 코드가 메일로 발송되고, 코드를 입력하면 바로 열려요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+          <span>상담을 대체하나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="faq-a-in"><p>아니요. 마음경계 연구소는 의학적 진단이나 치료를 대신하지 않아요. 나를 이해하는 참고 도구로 가볍게 활용해 주세요. 마음이 오래 힘들다면 전문 상담을 함께 받아 보시길 권해요.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+          <span>개인정보는 저장되나요?</span><span class="faq-ic" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="faq-a-in"><p>테스트 답변은 내 브라우저에서만 계산되고 서버로 보내지 않아요. 이름·연락처 같은 개인정보도 받지 않아요. 최근 결과 유형 하나만 내 기기에 남고, 방문 통계는 Google Analytics로 집계돼요.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     8. 마무리 CTA + 푸터
+     ══════════════════════════════════════════════ -->
+<section class="closing" id="start" aria-labelledby="closing-title">
+  <div class="closing-bg" aria-hidden="true"></div>
+  <div class="wrap closing-in">
+    <p class="closing-eyebrow">마음경계 연구소</p>
+    <h2 id="closing-title">오늘, 나를 이해하는<br>2분을 써 볼까요?</h2>
+    <p class="closing-sub">바꾸고 싶은 마음의 시작은, 지금의 나를 아는 것부터예요.</p>
+    <div class="closing-cta">
+      <a class="btn btn-primary" href="https://moonbadalab-droid.github.io/">무료 테스트 시작하기 <svg class="arr" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+      <a class="closing-link" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">스토어에서 리포트·워크북 보기 <svg aria-hidden="true"><use href="#ico-arrow-ur"/></svg></a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-in">
+        <p class="foot-brand">© 마음경계 연구소</p>
+        <p class="foot-links">
+          <a href="https://moonbadalab-droid.github.io/">https://moonbadalab-droid.github.io/</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">https://litt.ly/moonbada_lab</a>
+        </p>
+      </div>
+      <p class="foot-note">의학적 진단·치료를 대신하지 않으며, 나를 알아가는 참고 도구예요.</p>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+  /* FAQ 아코디언 — 한 번에 하나만 펼쳐짐 */
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+
+    function closeItem(item) {
+      item.classList.remove('open');
+      item.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      item.querySelector('.faq-a').style.maxHeight = '0px';
+    }
+    function openItem(item) {
+      item.classList.add('open');
+      item.querySelector('.faq-q').setAttribute('aria-expanded', 'true');
+      var panel = item.querySelector('.faq-a');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+
+    items.forEach(function (item) {
+      item.querySelector('.faq-q').addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        items.forEach(function (other) { if (other !== item && other.classList.contains('open')) closeItem(other); });
+        if (isOpen) closeItem(item); else openItem(item);
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      items.forEach(function (item) {
+        if (item.classList.contains('open')) {
+          var panel = item.querySelector('.faq-a');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
