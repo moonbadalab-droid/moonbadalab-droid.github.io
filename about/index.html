@@ -172,11 +172,11 @@
 
   .hero-grid {
     display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-    align-items: center; gap: 48px; padding-top: 52px;
+    align-items: center; gap: 48px; padding-top: 40px;
   }
   .eyebrow-dark { color: #8FE9D6; font-size: 13.5px; }
   .hero h1 {
-    margin-top: 26px;
+    margin-top: 30px;
     font-size: clamp(2.3rem, 2.8vw + 1.15rem, 3.65rem);
     font-weight: 800; line-height: 1.24; letter-spacing: -.045em;
     color: #F6F9FF;
@@ -187,7 +187,7 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .hero-sub {
-    margin-top: 30px; font-size: 16.5px; line-height: 1.68;
+    margin-top: 30px; font-size: 16.5px; line-height: 1.84;
     color: rgba(214, 225, 242, .80);
   }
   .hero-cta { margin-top: 42px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
@@ -307,6 +307,9 @@
     background: linear-gradient(90deg, #C24B55 0%, #6E60DC 55%, #3B6EC2 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
+  /* 10~12호 썸네일 하단: 이미지 경계 서브픽셀 틈으로 어두운 배경이 비쳐 보이던 1px 선 제거 */
+  .s-love2 .t-img { background: var(--paper); }
+  .s-love2 .t-img img { transform: scale(1.012); }
 
   .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .test-card {
@@ -470,10 +473,11 @@
   .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: rgba(200, 214, 236, .74); }
   .foot-links a:hover { color: #FFFFFF; }
   .foot-note { margin-top: 14px; font-size: 14px; color: rgba(186, 202, 228, .68); }
+  .foot-warn { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: rgba(204, 218, 240, .74); }
 
   /* ── 반응형 ─────────────────────────────────── */
   @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 28px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 16px; }
     .art-stage { max-width: 400px; }
     .hero-art::before { width: min(58%, 300px); }
     .hero-copy { max-width: 640px; }
@@ -488,8 +492,8 @@
 
     .hero { padding-bottom: 0; }
     .hero-nav { height: 60px; }
-    .hero-grid { padding-top: 24px; gap: 38px; }
-    .hero h1 { margin-top: 22px; font-size: clamp(2.18rem, 9.2vw, 2.75rem); }
+    .hero-grid { padding-top: 12px; gap: 38px; }
+    .hero h1 { margin-top: 26px; font-size: clamp(2.18rem, 9.2vw, 2.75rem); }
     .hero-sub { margin-top: 24px; font-size: 15px; }
     .empathy { padding: 26px 0 22px; }
     .cosmos-fade { height: clamp(230px, 64vw, 270px); }
@@ -528,6 +532,7 @@
     .foot-links { flex-direction: column; align-items: center; gap: 2px; }
     .foot-links span { display: none; }
     .foot-note { text-align: center; }
+    .foot-warn { text-align: center; }
   }
   @media (max-width: 640px) {
     .empathy { padding: 22px 0 18px; }
@@ -1140,6 +1145,7 @@
         </p>
       </div>
       <p class="foot-note">의학적 진단·치료를 대신하지 않으며, 나를 알아가는 참고 도구예요.</p>
+      <p class="foot-warn">본 페이지의 모든 테스트 문항·해설·리포트·이미지의 무단 복제·배포·2차 가공 및 상업적 이용을 금합니다.</p>
     </div>
   </footer>
 </section>
