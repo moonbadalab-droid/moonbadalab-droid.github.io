@@ -679,7 +679,8 @@ function pickOption(btn, choiceIndex) {
 
 function setText(id, v) { const el = $(id); if (el) el.textContent = v; }
 
-function showResult() {
+function showResult(opts) {
+  opts = opts || {};
   const sums = {};
   ORDER.forEach(k => { sums[k] = 0; });
   const weights = {};
@@ -754,14 +755,18 @@ function showResult() {
   lastTypeObj = t;
   lastStable = isStable;
 
-  if (typeof gtag === "function") {
-    gtag("event", "test_complete", { test_name: TEST_NAME, result_type: key, stable: isStable });
+  if (!opts.fromRestore) {
+    if (typeof gtag === "function") {
+      gtag("event", "test_complete", { test_name: TEST_NAME, result_type: key, stable: isStable });
+    }
   }
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify({
-      name: t.name, icon: t.icon || "", key: key, stable: isStable, at: new Date().toISOString()
-    }));
-  } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  if (!opts.fromRestore) {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        name: t.name, icon: t.icon || "", key: key, stable: isStable, version: "v3", answers: answers.slice(), at: new Date().toISOString()
+      }));
+    } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  }
 
   // ① 배지 · 제목 · 리드 · 신호 칩
   const rIcon = t.icon || "🕊️";
@@ -1601,6 +1606,21 @@ async function copyTestLink() {
   }
 }
 
+// 새로고침하면 저장된 결과를 복원 (같은 브라우저에만 저장)
+function restoreSaved() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY)); } catch (e) { saved = null; }
+  if (!saved || saved.version !== "v3") return false;
+  if (!Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return false;
+  if (!saved.answers.every((v, i) => Number.isInteger(v) && v >= 0 && v < QUESTIONS[i].opts.length)) return false;
+  answers = saved.answers.slice();
+  idx = QUESTIONS.length - 1;
+  pickLock = false;
+  pickToken++;
+  showResult({ fromRestore: true });
+  return true;
+}
+
 // ── 이벤트 바인딩 ──
 $("btn-start").onclick = () => { idx = 0; answers.fill(-1); pickLock = false; pickToken++; renderQ(); show("view-quiz"); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("btn-start").addEventListener("click", () => { if (typeof gtag === "function") gtag("event", "test_start", { test_name: TEST_NAME }); });
@@ -1638,6 +1658,9 @@ window.__loveS2 = {
   buildShareText: buildShareText, cardInfoOf: cardInfoOf, drawResultCard: drawResultCard,
   cardDrawEmoji: cardDrawEmoji, getCardState: () => cardState, TEASER: TEASER
 };
+
+// 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
+if (!restoreSaved()) show("view-intro");
 </script>
 </body>
 </html>

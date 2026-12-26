@@ -1294,7 +1294,8 @@ function pickOption(btn, choiceIndex) {
   }, PICK_DELAY);
 }
 
-function showResult() {
+function showResult(opts) {
+  opts = opts || {};
   // 답지 1개 = 해당 유형 1점 (유형당 0~12점, 네 유형 합계 12점)
   const sums = { director: 0, eyes: 0, delay: 0, blame: 0 };
   QUESTIONS.forEach((q, i) => {
@@ -1314,19 +1315,25 @@ function showResult() {
   const isStable = maxPct <= 25;
   const isMixed = !isStable && tied.length >= 2;
   const t = isStable ? STABLE : TYPES[topKey];
-  if (typeof gtag === "function") {
-    gtag("event", "test_complete", { test_name: "perfectionism", result_type: isStable ? "stable" : topKey });
+  if (!opts.fromRestore) {
+    if (typeof gtag === "function") {
+      gtag("event", "test_complete", { test_name: "perfectionism", result_type: isStable ? "stable" : topKey });
+    }
   }
   const strictPct = maxPct;
 
-  try {
-    localStorage.setItem("mgb_result_perfectionism", JSON.stringify({
-      name: t.name,
-      icon: isStable ? "🕊️" : "",
-      stable: isStable,
-      at: new Date().toISOString()
-    }));
-  } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  if (!opts.fromRestore) {
+    try {
+      localStorage.setItem("mgb_result_perfectionism", JSON.stringify({
+        name: t.name,
+        icon: isStable ? "🕊️" : "",
+        stable: isStable,
+        version: "v3",
+        answers: answers.slice(),
+        at: new Date().toISOString()
+      }));
+    } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  }
 
   $("r-badge").textContent = t.badge;
   $("r-title").textContent = isStable ? `지금은 「${t.name}」` : `당신은 「${t.name}」`;
@@ -1387,10 +1394,28 @@ function showResult() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// 새로고침하면 저장된 결과를 복원 (같은 브라우저에만 저장)
+function restoreSaved() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("mgb_result_perfectionism")); } catch (e) { saved = null; }
+  if (!saved || saved.version !== "v3") return false;
+  if (!Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return false;
+  if (!saved.answers.every((v, i) => Number.isInteger(v) && v >= 0 && v < QUESTIONS[i].opts.length)) return false;
+  answers = saved.answers.slice();
+  idx = QUESTIONS.length - 1;
+  pickLock = false;
+  pickToken++;
+  showResult({ fromRestore: true });
+  return true;
+}
+
 $("btn-start").onclick = () => { idx = 0; answers.fill(-1); pickLock = false; pickToken++; renderQ(); show("view-quiz"); };
 $("btn-start").addEventListener("click", () => { if (typeof gtag === "function") gtag("event", "test_start", { test_name: "perfectionism" }); });
 $("btn-prev").onclick = () => { if (pickLock) return; if (idx > 0) { idx--; renderQ(); } };
-$("btn-retry").onclick = () => { idx = 0; answers.fill(-1); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("btn-retry").onclick = () => {
+  try { localStorage.removeItem("mgb_result_perfectionism"); } catch (e) { /* 저장소를 쓸 수 없으면 조용히 건너뜀 */ }
+  idx = 0; answers.fill(-1); pickLock = false; pickToken++; show("view-intro"); window.scrollTo({ top: 0, behavior: "smooth" });
+};
 $("lite-cta").addEventListener("click", () => {
   if (typeof gtag === "function") {
     gtag("event", "lite_report_click", {
@@ -2184,6 +2209,9 @@ function legacyCopy(text) {
   };
 
 window.__mgbPerfectionism = { QUESTIONS, TYPES, STABLE, SHARE_URL, buildShareText };
+
+// 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
+if (!restoreSaved()) show("view-intro");
 </script>
 <!-- 결과 카드 '꾹 눌러 저장' 전체 화면 모달 (스레드·인스타·카톡 등 인앱 브라우저 대응) -->
 <style>
