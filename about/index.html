@@ -216,10 +216,10 @@
     box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .70), 0 0 0 1px rgba(10, 16, 28, .22);
   }
   .art-card img { width: 100%; height: 100%; object-fit: cover; }
-  .a-left { width: 44%; aspect-ratio: 1; left: 0; top: 16%; transform: rotate(-8deg); }
-  .a-mid { width: 52%; aspect-ratio: 1; left: 24%; top: 0; z-index: 2; transform: rotate(2deg); }
-  .a-right { width: 44%; aspect-ratio: 1; right: 0; top: 24%; transform: rotate(8deg); }
-  .a-right img { object-position: 82% 50%; }
+  .a-left, .a-right { width: 37%; aspect-ratio: 1; top: 23.8%; }
+  .a-left { left: -2%; transform: rotate(-10deg); }
+  .a-right { right: -2%; transform: rotate(10deg); }
+  .a-mid { width: 46%; aspect-ratio: 1; left: 50%; top: 15%; z-index: 2; transform: translateX(-50%); box-shadow: 0 34px 64px -20px rgba(0, 0, 0, .72), 0 12px 26px -12px rgba(0, 0, 0, .50), 0 0 0 1px rgba(10, 16, 28, .22); }
   .art-caption { position: relative; z-index: 1; margin-top: 14px; text-align: center; font-size: 12.5px; color: rgba(190, 206, 228, .56); letter-spacing: .01em; }
 
   /* ══════════════════════════════════════════════
@@ -299,7 +299,6 @@
   .series-kicker { font-size: 14.5px; font-weight: 800; letter-spacing: .06em; color: var(--s-accent); }
   .series h3 { margin-top: 8px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
   .series .range { margin-left: 6px; font-size: 15.5px; font-weight: 600; letter-spacing: 0; color: var(--faint); }
-  .series-desc { margin-top: 6px; font-size: 17.5px; line-height: 1.65; color: var(--sub); }
   .series-more {
     flex: none; display: inline-flex; align-items: center; gap: 5px;
     padding-bottom: 4px; font-size: 16px; font-weight: 700; color: var(--s-accent);
@@ -349,7 +348,6 @@
   .s-jung .series-kicker { color: #F3CE8A; }
   .s-jung h3 { color: #F4F7FD; }
   .s-jung .range { color: rgba(243, 206, 138, .62); }
-  .s-jung .series-desc { color: rgba(238, 244, 255, .86); }
   .s-jung .series-more { color: #F3CE8A; }
   .s-jung .test-card { background: rgba(255, 255, 255, .045); border-color: rgba(160, 190, 230, .14); }
   .s-jung .test-card:hover { border-color: rgba(243, 206, 138, .42); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .70); }
@@ -510,7 +508,7 @@
     .hero .btn, .closing .btn { width: 100%; height: 56px; font-size: 16.5px; }
     .hero .btn { font-size: 17.5px; height: 60px; }
     .hero-note { text-align: center; }
-    .art-stage { max-width: 340px; }
+    .art-stage { max-width: min(340px, calc(100vw - 54px)); }
     .art-caption { margin-top: 12px; font-size: 11.5px; }
 
     .adv-grid, .test-grid, .steps, .stories-grid { grid-template-columns: 1fr; }
@@ -628,7 +626,7 @@
       <div class="art-stage">
         <figure class="art-card a-left"><img src="assets/thumb-11-jealousy.png" alt="" width="800" height="800"></figure>
         <figure class="art-card a-mid"><img src="assets/thumb-07-attach.png" alt="" width="800" height="800"></figure>
-        <figure class="art-card a-right"><img src="assets/og-10-projection.png" alt="" width="1200" height="630"></figure>
+        <figure class="art-card a-right"><img src="assets/thumb-10-projection.png" alt="" width="800" height="800"></figure>
       </div>
       <p class="art-caption">11호 질투·불안 트리거 · 7호 성인 애착유형 · 10호 이상형 투사</p>
     </div>
@@ -740,7 +738,6 @@
           <div>
             <p class="series-kicker">시리즈 01 · 일상</p>
             <h3 id="s1-title">일상 · 관계 경계선 <span class="range">1~3호</span></h3>
-            <p class="series-desc">매일의 관계에서 새는 에너지를 살펴보는 테스트</p>
           </div>
           <a class="series-more" href="https://moonbadalab-droid.github.io/moonbada-lab/">1~3호 전체 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
         </header>
@@ -782,7 +779,6 @@
           <div>
             <p class="series-kicker">시리즈 02 · 무의식</p>
             <h3 id="s2-title">무의식 · 칼 융 <span class="range">4~6호</span></h3>
-            <p class="series-desc">가면 뒤의 나를 살펴보는 칼 융 3부작</p>
           </div>
           <a class="series-more" href="https://moonbadalab-droid.github.io/jung/">4~6호 전체 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
         </header>
@@ -824,14 +820,13 @@
           <div>
             <p class="series-kicker">시리즈 03 · 사랑</p>
             <h3 id="s3-title">사랑 · 연애 <span class="range">7~9호</span></h3>
-            <p class="series-desc">사랑할 때 드러나는 내 모습을 알아보는 연애 3부작</p>
           </div>
           <a class="series-more" href="https://moonbadalab-droid.github.io/love/">사랑·연애 허브 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
         </header>
 
         <div class="test-grid">
           <a class="test-card" href="https://moonbadalab-droid.github.io/love/attach.html">
-            <div class="t-img"><img src="assets/og-07-attach.png" alt="" width="1200" height="630"></div>
+            <div class="t-img"><img src="assets/og-07-attach.png?v=20261227" alt="" width="1200" height="630"></div>
             <div class="t-body">
               <span class="t-no">7호</span>
               <h4>성인 애착유형</h4>
@@ -840,7 +835,7 @@
             </div>
           </a>
           <a class="test-card" href="https://moonbadalab-droid.github.io/love/color.html">
-            <div class="t-img"><img src="assets/og-08-color.png" alt="" width="1200" height="630"></div>
+            <div class="t-img"><img src="assets/og-08-color.png?v=20261227" alt="" width="1200" height="630"></div>
             <div class="t-body">
               <span class="t-no">8호</span>
               <h4>사랑의 색채</h4>
@@ -849,7 +844,7 @@
             </div>
           </a>
           <a class="test-card" href="https://moonbadalab-droid.github.io/love/horsemen.html">
-            <div class="t-img"><img src="assets/og-09-horsemen.png" alt="" width="1200" height="630"></div>
+            <div class="t-img"><img src="assets/og-09-horsemen.png?v=20261227" alt="" width="1200" height="630"></div>
             <div class="t-body">
               <span class="t-no">9호</span>
               <h4>갈등의 4기사</h4>
@@ -866,7 +861,6 @@
           <div>
             <p class="series-kicker">시리즈 04 · 사랑 심화</p>
             <h3 id="s4-title">사랑 · 연애 시즌2 <span class="range">10~12호</span></h3>
-            <p class="series-desc">연애의 더 안쪽까지 살펴보는 시즌 2</p>
           </div>
           <a class="series-more" href="https://moonbadalab-droid.github.io/love-s2/">10~12호 모아 보기 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></a>
         </header>
@@ -1148,7 +1142,7 @@
       <div class="footer-in">
         <p class="foot-brand">© 마음경계 연구소</p>
         <p class="foot-links">
-          <a href="https://moonbadalab-droid.github.io/">https://moonbadalab-droid.github.io/</a>
+          <a href="https://moonbadalab-droid.github.io/">https://moonbadalab-droid.github.io</a>
           <span aria-hidden="true">·</span>
           <a href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">https://litt.ly/moonbada_lab</a>
         </p>
