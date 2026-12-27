@@ -9,13 +9,21 @@
 <meta name="theme-color" content="#FBF6F1">
 <meta name="author" content="마음경계 연구소 · 문바다">
 
-<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD"></script>
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음 · 운영 도메인에서만 전송) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7D7G8LSTXD');
+  (function(){
+    var on = location.hostname === 'moonbadalab-droid.github.io';
+    window['ga-disable-G-7D7G8LSTXD'] = !on;
+    if (!on) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-7D7G8LSTXD');
+  })();
 </script>
 
 <meta property="og:type" content="website">
