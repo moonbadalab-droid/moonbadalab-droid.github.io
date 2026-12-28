@@ -272,7 +272,7 @@
   .faq summary::after { content: "＋"; position: absolute; right: 4px; top: 12px; color: #7FEAD8; font-size: 18px; font-weight: 700; }
   .faq details[open] summary::after { content: "－"; }
   .faq details p { padding: 0 6px 15px 2px; font-size: 15px; line-height: 1.72; color: var(--dim); letter-spacing: -0.01em; }
-  .faq details p a { color: #7FEAD8; text-decoration: underline; text-underline-offset: 2px; }
+  .faq details p a { color: inherit; font-weight: inherit; text-decoration: none; }
 
   /* 합본 전용 — 3권 카드 */
   .books { margin-top: 14px; display: grid; gap: 10px; }
@@ -338,15 +338,15 @@
   .guide-row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 12px 14px; background: #0D1320; font-size: 15px; line-height: 1.65; }
   .guide-row b { font-size: 14px; font-weight: 800; color: #9AEDE0; }
   .guide-row span { color: rgba(214, 224, 238, 0.92); letter-spacing: -0.01em; }
-  .guide-row a { color: #7FEAD8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .guide-row a { color: inherit; font-weight: inherit; text-decoration: none; }
   .notice {
     margin-top: 12px; padding: 14px 16px; border-radius: 14px;
     border: 1px solid rgba(127, 232, 216, 0.24); background: rgba(127, 232, 216, 0.06);
     font-size: 15px; line-height: 1.7; color: rgba(226, 236, 248, 0.95); letter-spacing: -0.01em;
   }
   .notice b { color: #7FEAD8; font-weight: 800; }
-  .notice a { color: #7FEAD8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-  .disclaim { margin-top: 13px; font-size: 13.5px; line-height: 1.7; color: var(--faint); letter-spacing: -0.005em; }
+  .notice a { color: inherit; font-weight: inherit; text-decoration: none; }
+  .disclaim { margin-top: 13px; font-size: 13.5px; line-height: 1.7; color: var(--faint); letter-spacing: -0.005em; text-align: center; }
 
   footer { padding: 26px 18px 40px; text-align: center; }
   .foot-brand { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: rgba(180, 194, 214, 0.86); }
@@ -425,7 +425,7 @@
             <span class="off">40% 할인</span>
           </div>
           <a class="buy-btn" href="https://www.groble.im/payment/QhGLnF" target="_blank" rel="noopener noreferrer">구매하기 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arr"/></svg></a>
-          <p class="price-note">3종 합본 13,900원으로 세 권을 한 번에 받을 수 있습니다. <a href="/workbooks/bundle.html">합본 보기 →</a></p>
+          <p class="price-note">3종 합본 13,900원으로 세 권을 한 번에 받을 수 있습니다.<br><a href="/workbooks/bundle.html">합본 보기 →</a></p>
         </div>
       </div>
     </section>
