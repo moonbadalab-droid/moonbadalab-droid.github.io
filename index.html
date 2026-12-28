@@ -557,43 +557,29 @@
   #test-grid:has(.card[hidden]) .wb-sec,
   #test-grid:has(.card[hidden]) .htp-sep { display: none; }
 
-  /* ── 스토어 배너 (민트→바이올렛 1px 그라데이션 테두리 글로우) ── */
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
-  .store-sec { margin-top: 16px; }
-  .store-frame {
-    padding: 1px; border-radius: 18px;
-    background: linear-gradient(98deg, #6EE7B7 0%, #7DD3FC 32%, #A78BFA 68%, #C4B5FD 100%);
-    box-shadow: 0 0 30px -10px rgba(124, 108, 246, 0.55), 0 0 26px -12px rgba(110, 231, 183, 0.5), 0 20px 40px -26px rgba(0, 0, 0, 0.95);
-  }
-  .store-band {
-    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 16px; border-radius: 17px;
-    background:
-      radial-gradient(120% 170% at 0% 0%, rgba(45, 212, 191, 0.15) 0%, rgba(45, 212, 191, 0) 46%),
-      radial-gradient(120% 160% at 100% 100%, rgba(139, 92, 246, 0.20) 0%, rgba(139, 92, 246, 0) 52%),
-      linear-gradient(160deg, #131B2A 0%, #0E1420 100%);
-    text-align: center;
-  }
-  .store-text { flex: 1; min-width: 0; }
-  .store-title {
-    display: block; font-size: 13px; font-weight: 700; line-height: 1.52;
-    letter-spacing: -0.025em; color: #F2F6FB;
-  }
-  .store-title b { font-weight: 800; color: #FFFFFF; }
-  .store-title em { font-style: normal; font-weight: 800; color: #5EEAD4; letter-spacing: -0.01em; }
-  .br-m { display: inline; }
-  .store-title .st-second { display: inline; }
 
   /* ── 만든 사람 미니 바 ──────────────────────────────────── */
   .maker-sec { margin-top: 10px; }
   .maker-in {
+    position: relative;
     padding: 12px 13px; border-radius: 16px;
     background: linear-gradient(158deg, rgba(24, 31, 46, 0.80) 0%, rgba(14, 19, 30, 0.84) 100%);
     border: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 30px -24px rgba(0, 0, 0, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 30px -10px rgba(124, 108, 246, 0.55), 0 0 26px -12px rgba(110, 231, 183, 0.5), 0 20px 40px -26px rgba(0, 0, 0, 0.95);
     transition: border-color .18s ease, box-shadow .18s ease;
   }
+  /* 민트→바이올렛 1px 그라데이션 테두리 글로우 */
+  .maker-in::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2; pointer-events: none;
+    background: linear-gradient(98deg, #6EE7B7 0%, #7DD3FC 32%, #A78BFA 68%, #C4B5FD 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
   @media (hover: hover) {
-    .maker-in:hover { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 26px -14px rgba(124, 140, 255, 0.55); }
+    .maker-in:hover { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 34px -8px rgba(124, 108, 246, 0.70), 0 0 30px -10px rgba(110, 231, 183, 0.62), 0 20px 40px -26px rgba(0, 0, 0, 0.95); }
   }
   .maker-top {
     display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center;
@@ -694,12 +680,6 @@
     .htp-sep { margin: 8px 0 -2px; }
 
     .wrap { padding: 0 32px; }
-    .store-sec { margin-top: 22px; }
-    .store-frame { border-radius: 20px; }
-    .store-band { padding: 17px 22px; gap: 16px; border-radius: 19px; }
-    .store-title { font-size: 14.5px; }
-    .br-m { display: none; }
-    .store-title .st-second { margin-left: 14px; }
 
     .maker-sec { margin-top: 12px; }
     .maker-in { padding: 13px 18px; border-radius: 18px; }
@@ -805,7 +785,6 @@
     .wb-name { font-size: 14px; }
     .htp-sep { margin: 10px 0 -2px; }
 
-    .store-sec { margin-top: 20px; }
     .maker-sec { margin-top: 14px; }
   }
 
@@ -1343,19 +1322,6 @@
         </div>
       </article>
 
-    </section>
-
-    <!-- 스토어 배너 -->
-    <section class="store-sec" id="store" aria-label="스토어">
-      <div class="wrap">
-        <div class="store-frame">
-          <div class="store-band">
-            <span class="store-text">
-              <span class="store-title">심층 웹 리포트 <b>55종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
-            </span>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 만든 사람 미니 바 -->
