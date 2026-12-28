@@ -551,6 +551,11 @@
     grid-column: 1 / -1; height: 1px; margin: 6px 0 -2px;
     background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 255, 255, 0) 100%);
   }
+  /* HTP 그림 심리검사 아래 → 만든 사람 사이 은은한 구분선 (탭 필터 시에도 유지) */
+  .maker-sep {
+    grid-column: 1 / -1; height: 1px; margin: 6px 0 7px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 255, 255, 0) 100%);
+  }
   /* 카테고리 탭 필터 시(카드가 숨겨진 상태)에는 워크북 섹션·구분선도 함께 숨김 */
   #test-grid:has(.card[hidden]) .wb-sec,
   #test-grid:has(.card[hidden]) .htp-sep { display: none; }
@@ -589,8 +594,8 @@
     color: rgba(216, 226, 240, 0.90);
   }
   .maker-note {
-    margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.58; letter-spacing: -0.01em;
-    color: rgba(168, 183, 205, 0.77);
+    margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.58; letter-spacing: -0.015em;
+    color: rgba(216, 226, 240, 0.90);
   }
   .maker-avatar {
     grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%; padding: 1.5px; flex: none;
@@ -599,7 +604,7 @@
   }
   .maker-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0E1420; }
   .maker-name { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
-  .maker-name b { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; }
+  .maker-name b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; }
   .maker-name i { font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
   .maker-th {
     grid-column: 3; grid-row: 1; justify-self: end;
@@ -676,6 +681,7 @@
     .wb-price { font-size: 13px; }
     .wb-arrow { width: 17px; height: 17px; }
     .htp-sep { margin: 8px 0 -2px; }
+    .maker-sep { margin: 8px 0 10px; }
 
     .wrap { padding: 0 32px; }
 
@@ -684,7 +690,7 @@
     .maker-top { display: flex; align-items: center; gap: 12px; }
     .maker-avatar { width: 44px; height: 44px; }
     .maker-name { order: 1; flex: none; }
-    .maker-name b { font-size: 15px; }
+    .maker-name b { font-size: 18px; }
     .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 13px; overflow: visible; text-overflow: clip; }
     .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 13px; }
     .maker-intro { margin-top: 11px; padding-top: 10px; font-size: 14px; }
@@ -783,6 +789,7 @@
     .wb-name { font-size: 15px; }
     .wb-price { font-size: 13.5px; }
     .htp-sep { margin: 10px 0 -2px; }
+    .maker-sep { margin: 10px 0 12px; }
 
     .maker-sec { margin-top: 14px; }
   }
@@ -1320,6 +1327,8 @@
           <span class="htp-tag alt"><i aria-hidden="true"></i>그림 4장 분석</span>
         </div>
       </article>
+
+      <div class="maker-sep" aria-hidden="true"></div>
 
     </section>
 
