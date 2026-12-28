@@ -1032,7 +1032,7 @@
     <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
     <div class="cta-box" id="ctaBox">
       <p class="cta-box-head">🔒 잠긴 네 챕터, 결제 후 바로 펼쳐져요<small>가면 다음의 네 챕터가 여기서 이어져요</small></p>
-      <a class="cta-report" id="btn-report-2" href="https://litt.ly/moonbada_lab" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
+      <a class="cta-report" id="btn-report-2" href="https://moonbadalab-droid.github.io/moonbada-lab/" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/shadow-sample.html">웹 리포트 예시 보기</a>
       <p class="trust-line">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </div>
@@ -1696,7 +1696,7 @@ function showResult(opts) {
   renderLockChapters(res.topKey);
   const ctaBox = $("ctaBox");
   const cta = $("btn-report-2");
-  const url = REPORT_URLS[res.topKey] || "https://litt.ly/moonbada_lab";
+  const url = REPORT_URLS[res.topKey] || "https://moonbadalab-droid.github.io/moonbada-lab/";
   cta.setAttribute("href", url);
   cta.setAttribute("target", "_blank");
   cta.setAttribute("rel", "noopener");
