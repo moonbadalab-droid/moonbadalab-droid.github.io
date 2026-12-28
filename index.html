@@ -469,6 +469,94 @@
   .htp .c-desc { margin-top: 2px; }
   .htp-foot { margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
+  /* ── 3단계 셀프 워크북 4종 (테스트 12종과 구분) ──────────── */
+  .wb-sec {
+    grid-column: 1 / -1; position: relative;
+    margin-top: 16px; padding-top: 24px;
+  }
+  .wb-sec::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, rgba(110, 231, 183, 0) 0%, rgba(110, 231, 183, 0.34) 22%, rgba(167, 139, 250, 0.34) 78%, rgba(167, 139, 250, 0) 100%);
+  }
+  .wb-head { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-bottom: 12px; }
+  .wb-kicker {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px;
+    border: 1px solid rgba(127, 232, 216, 0.28); background: rgba(127, 232, 216, 0.07);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #9AEDE0; line-height: 1;
+  }
+  .wb-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); }
+  .wb-title em {
+    font-style: normal;
+    background: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .wb-sub { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+  .wb-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .wb-card {
+    --glow: rgba(90, 220, 200, 0.26);
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px 11px 11px; border-radius: 16px;
+    background:
+      radial-gradient(150px 140px at 100% 100%, rgba(45, 212, 191, 0.15) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.84) 0%, rgba(15, 20, 32, 0.88) 60%, rgba(12, 17, 27, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 22px 38px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px -14px var(--glow);
+    color: var(--text); text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    animation: arise .34s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .wb-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2; pointer-events: none;
+    background: linear-gradient(140deg, rgba(110, 231, 200, 0.36) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0.02) 64%, rgba(167, 139, 250, 0.24) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .wb-card.set {
+    --glow: rgba(245, 196, 92, 0.24);
+    background:
+      radial-gradient(150px 140px at 100% 100%, rgba(232, 170, 60, 0.15) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.84) 0%, rgba(15, 20, 32, 0.88) 60%, rgba(12, 17, 27, 0.92) 100%);
+  }
+  .wb-card.set::before {
+    background: linear-gradient(140deg, rgba(245, 196, 92, 0.40) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0.02) 64%, rgba(167, 139, 250, 0.26) 100%);
+  }
+  @media (hover: hover) {
+    .wb-card:hover {
+      transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 26px 42px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 32px -12px var(--glow);
+    }
+    .wb-card:hover .wb-arrow { transform: translateX(3px); }
+  }
+  .wb-cover-wrap { position: relative; flex: none; width: 60px; aspect-ratio: 3 / 4; }
+  .wb-cover {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.14); background: #F4EDE3;
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.8), 0 0 16px -8px var(--glow);
+  }
+  .wb-stack .wb-cover { position: absolute; top: 50%; left: 50%; width: 66%; height: auto; aspect-ratio: 3 / 4; }
+  .wb-stack .wb-cover:nth-child(1) { transform: translate(-50%, -50%) translateX(-27%) rotate(-8deg); }
+  .wb-stack .wb-cover:nth-child(2) { transform: translate(-50%, -50%); z-index: 2; }
+  .wb-stack .wb-cover:nth-child(3) { transform: translate(-50%, -50%) translateX(27%) rotate(8deg); }
+  .wb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
+  .wb-name { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+  .wb-fmt { font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: #9AEDE0; }
+  .wb-card.set .wb-fmt { color: #F6C868; }
+  .wb-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .wb-price { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .wb-arrow { width: 16px; height: 16px; flex: none; color: #5EEAD4; filter: drop-shadow(0 0 5px rgba(94, 234, 212, 0.6)); transition: transform .18s ease; }
+  .wb-card.set .wb-arrow { color: #F5C45C; filter: drop-shadow(0 0 5px rgba(245, 196, 92, 0.6)); }
+  /* 워크북 4종 아래 → HTP 그림 심리검사 사이 은은한 구분선 */
+  .htp-sep {
+    grid-column: 1 / -1; height: 1px; margin: 6px 0 -2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(255, 255, 255, 0) 100%);
+  }
+  /* 카테고리 탭 필터 시(카드가 숨겨진 상태)에는 워크북 섹션·구분선도 함께 숨김 */
+  #test-grid:has(.card[hidden]) .wb-sec,
+  #test-grid:has(.card[hidden]) .htp-sep { display: none; }
+
   /* ── 스토어 배너 (민트→바이올렛 1px 그라데이션 테두리 글로우) ── */
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
   .store-sec { margin-top: 16px; }
@@ -478,16 +566,12 @@
     box-shadow: 0 0 30px -10px rgba(124, 108, 246, 0.55), 0 0 26px -12px rgba(110, 231, 183, 0.5), 0 20px 40px -26px rgba(0, 0, 0, 0.95);
   }
   .store-band {
-    display: flex; align-items: center; gap: 10px; padding: 14px 13px 14px 16px; border-radius: 17px;
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 16px; border-radius: 17px;
     background:
       radial-gradient(120% 170% at 0% 0%, rgba(45, 212, 191, 0.15) 0%, rgba(45, 212, 191, 0) 46%),
       radial-gradient(120% 160% at 100% 100%, rgba(139, 92, 246, 0.20) 0%, rgba(139, 92, 246, 0) 52%),
       linear-gradient(160deg, #131B2A 0%, #0E1420 100%);
-    transition: filter .18s ease;
-  }
-  @media (hover: hover) {
-    .store-frame:hover { filter: brightness(1.08); }
-    .store-frame:hover .store-go svg { transform: translateX(3px); }
+    text-align: center;
   }
   .store-text { flex: 1; min-width: 0; }
   .store-title {
@@ -498,14 +582,6 @@
   .store-title em { font-style: normal; font-weight: 800; color: #5EEAD4; letter-spacing: -0.01em; }
   .br-m { display: inline; }
   .store-title .st-second { display: inline; }
-  .store-go {
-    flex: none; display: inline-flex; align-items: center; gap: 4px;
-    height: 36px; padding: 0 14px; border-radius: 999px;
-    background: linear-gradient(95deg, #5EEAD4 0%, #7FE3C8 34%, #A78BFA 100%);
-    color: #0B1220; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
-    box-shadow: 0 0 20px -4px rgba(110, 231, 183, 0.55), 0 0 20px -6px rgba(167, 139, 250, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  }
-  .store-go svg { width: 14px; height: 14px; flex: none; transition: transform .18s ease; }
 
   /* ── 만든 사람 미니 바 ──────────────────────────────────── */
   .maker-sec { margin-top: 10px; }
@@ -603,15 +679,27 @@
     .htp .c-desc { margin-top: 3px; font-size: 13px; }
     .htp-foot { margin-top: 11px; }
 
+    .wb-sec { margin-top: 22px; padding-top: 30px; }
+    .wb-head { margin-bottom: 14px; gap: 6px; }
+    .wb-kicker { height: 23px; padding: 0 10px; font-size: 11.5px; }
+    .wb-title { font-size: 21px; }
+    .wb-sub { font-size: 12.5px; }
+    .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .wb-card { padding: 13px 14px 13px 12px; border-radius: 18px; gap: 13px; }
+    .wb-cover-wrap { width: 68px; }
+    .wb-name { font-size: 15px; }
+    .wb-foot { margin-top: 8px; }
+    .wb-price { font-size: 13.5px; }
+    .wb-arrow { width: 17px; height: 17px; }
+    .htp-sep { margin: 8px 0 -2px; }
+
     .wrap { padding: 0 32px; }
     .store-sec { margin-top: 22px; }
     .store-frame { border-radius: 20px; }
-    .store-band { padding: 17px 20px 17px 22px; gap: 16px; border-radius: 19px; }
+    .store-band { padding: 17px 22px; gap: 16px; border-radius: 19px; }
     .store-title { font-size: 14.5px; }
     .br-m { display: none; }
     .store-title .st-second { margin-left: 14px; }
-    .store-go { height: 40px; padding: 0 18px; font-size: 13px; gap: 5px; }
-    .store-go svg { width: 15px; height: 15px; }
 
     .maker-sec { margin-top: 12px; }
     .maker-in { padding: 13px 18px; border-radius: 18px; }
@@ -705,6 +793,17 @@
     .htp-tag.alt { border-color: rgba(167, 139, 250, 0.32); background: rgba(167, 139, 250, 0.09); color: #C4B5FD; }
     .htp-tag i { width: 5px; height: 5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 7px rgba(94, 234, 212, 0.9); flex: none; }
     .htp-tag.alt i { background: #A78BFA; box-shadow: 0 0 7px rgba(167, 139, 250, 0.9); }
+
+    .wb-sec { margin-top: 28px; padding-top: 36px; }
+    .wb-head { margin-bottom: 16px; }
+    .wb-kicker { height: 24px; padding: 0 11px; font-size: 11.5px; }
+    .wb-title { font-size: 24px; }
+    .wb-sub { font-size: 13px; }
+    .wb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .wb-card { padding: 13px 13px 13px 12px; border-radius: 20px; gap: 11px; }
+    .wb-cover-wrap { width: 60px; }
+    .wb-name { font-size: 14px; }
+    .htp-sep { margin: 10px 0 -2px; }
 
     .store-sec { margin-top: 20px; }
     .maker-sec { margin-top: 14px; }
@@ -1131,6 +1230,73 @@
         </div>
       </a>
 
+      <!-- 3단계 셀프 워크북 4종 -->
+      <section class="wb-sec" id="workbooks" aria-label="3단계 셀프 워크북">
+        <div class="wb-head">
+          <span class="wb-kicker">WORKBOOK · PDF</span>
+          <h2 class="wb-title">3단계 <em>셀프 워크북</em></h2>
+          <p class="wb-sub">단품 3권 · 3종 합본</p>
+        </div>
+        <div class="wb-grid">
+          <!-- 1호 마음경계 세우기 -->
+          <a class="wb-card" href="/workbooks/boundary.html">
+            <div class="wb-cover-wrap">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b1-cover.jpg?v=20261221v26" alt="3단계 마음경계 세우기 워크북 표지" width="864" height="1152" loading="lazy">
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name"><span class="wb-fmt">[PDF]</span> 3단계 마음경계 세우기 워크북</h3>
+              <span class="wb-foot">
+                <span class="wb-price">5,900원</span>
+                <svg class="wb-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+              </span>
+            </div>
+          </a>
+          <!-- 2호 번아웃 리셋 -->
+          <a class="wb-card" href="/workbooks/burnout.html">
+            <div class="wb-cover-wrap">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b2-cover.jpg?v=20261221v24" alt="3단계 번아웃 리셋 워크북 표지" width="864" height="1152" loading="lazy">
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name"><span class="wb-fmt">[PDF]</span> 3단계 번아웃 리셋 워크북</h3>
+              <span class="wb-foot">
+                <span class="wb-price">5,900원</span>
+                <svg class="wb-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+              </span>
+            </div>
+          </a>
+          <!-- 3호 완벽주의 내려놓기 -->
+          <a class="wb-card" href="/workbooks/perfectionism.html">
+            <div class="wb-cover-wrap">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b3-cover.jpg?v=20261221v24" alt="3단계 완벽주의 내려놓기 워크북 표지" width="864" height="1152" loading="lazy">
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name"><span class="wb-fmt">[PDF]</span> 3단계 완벽주의 내려놓기 워크북</h3>
+              <span class="wb-foot">
+                <span class="wb-price">5,900원</span>
+                <svg class="wb-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+              </span>
+            </div>
+          </a>
+          <!-- 3종 합본 -->
+          <a class="wb-card set" href="/workbooks/bundle.html">
+            <div class="wb-cover-wrap wb-stack" aria-hidden="true">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b3-cover.jpg?v=20261221v24" alt="" width="864" height="1152" loading="lazy">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b1-cover.jpg?v=20261221v26" alt="" width="864" height="1152" loading="lazy">
+              <img class="wb-cover" src="moonbada-lab/assets/books/b2-cover.jpg?v=20261221v24" alt="" width="864" height="1152" loading="lazy">
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name"><span class="wb-fmt">[PDF]</span> 3단계 마음경계 3종 합본</h3>
+              <span class="wb-foot">
+                <span class="wb-price">13,900원</span>
+                <svg class="wb-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <div class="htp-sep" aria-hidden="true"></div>
+
       <!-- HTP 그림 심리검사 -->
       <article class="card htp" data-cat="htp">
         <svg class="htp-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
@@ -1183,12 +1349,11 @@
     <section class="store-sec" id="store" aria-label="스토어">
       <div class="wrap">
         <div class="store-frame">
-          <a class="store-band" href="/moonbada-lab/" target="_blank" rel="noopener">
+          <div class="store-band">
             <span class="store-text">
               <span class="store-title">심층 웹 리포트 <b>55종</b><br class="br-m"><span class="st-second">워크북 3권</span></span>
             </span>
-            <span class="store-go">스토어 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
-          </a>
+          </div>
         </div>
       </div>
     </section>
