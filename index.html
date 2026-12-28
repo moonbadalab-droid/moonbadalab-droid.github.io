@@ -66,8 +66,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 17px;
+    line-height: 1.65;
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -194,7 +194,7 @@
   .hero-brand {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     margin-bottom: 8px;
-    font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.2;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.45;
     color: rgba(236, 242, 248, 0.88);
   }
   .hero-brand span { white-space: nowrap; }
@@ -204,15 +204,15 @@
   }
   .hero .eyebrow {
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 12px; font-weight: 600; letter-spacing: -0.005em;
-    color: rgba(205, 216, 232, 0.94); line-height: 1.4;
+    font-size: 13px; font-weight: 600; letter-spacing: -0.005em;
+    color: rgba(205, 216, 232, 0.94); line-height: 1.6;
   }
   .eyebrow > svg {
     width: 14px; height: 14px; flex: none;
     color: #F8D083; filter: drop-shadow(0 0 6px rgba(248, 208, 131, 0.6));
   }
   .hero h1 {
-    margin-top: 9px; font-size: 27px; line-height: 1.25; font-weight: 800;
+    margin-top: 9px; font-size: 28px; line-height: 1.35; font-weight: 800;
     letter-spacing: -0.04em; color: var(--ink); white-space: nowrap;
   }
   .hero h1 em {
@@ -245,11 +245,11 @@
     flex: 1 1 0; min-width: 0; height: 32px; padding: 0 2px; border: 0; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     background: transparent; color: rgba(203, 213, 228, 0.75);
-    font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
-    white-space: nowrap; cursor: pointer; line-height: 1;
+    font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer; line-height: 1.0;
     transition: color .16s ease, background .16s ease, box-shadow .16s ease;
   }
-  .tab .cnt { font-size: 12px; font-weight: 700; opacity: 0.85; }
+  .tab .cnt { font-size: 13px; font-weight: 700; opacity: 0.85; line-height: 1.0; }
   .tab:hover { color: #E8EEF8; }
   .tab.is-on {
     color: #F8FAFC;
@@ -432,10 +432,10 @@
     width: 36px; height: 36px; flex: none; margin: -2px -2px 0 0; display: block; overflow: visible;
     filter: drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 12px rgba(0, 0, 0, 0));
   }
-  .c-title { margin-top: 10px; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); }
-  .c-desc { margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--dim); }
+  .c-title { margin-top: 10px; font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); }
+  .c-desc { margin-top: 5px; font-size: 13px; font-weight: 500; line-height: 1.65; letter-spacing: -0.01em; color: var(--dim); }
   .c-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .c-meta { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); white-space: nowrap; line-height: 1.3; }
+  .c-meta { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); white-space: nowrap; line-height: 1.4; }
   .c-arrow {
     width: 17px; height: 17px; flex: none; color: var(--arrow);
     filter: drop-shadow(0 0 5px rgba(var(--arrow-rgb), 0.7));
@@ -482,15 +482,15 @@
   .wb-kicker {
     display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px;
     border: 1px solid rgba(127, 232, 216, 0.28); background: rgba(127, 232, 216, 0.07);
-    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #9AEDE0; line-height: 1;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #9AEDE0; line-height: 1;
   }
-  .wb-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); }
+  .wb-title { font-size: 20px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); }
   .wb-title em {
     font-style: normal;
     background: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .wb-sub { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+  .wb-sub { font-size: 13px; font-weight: 600; line-height: 1.65; letter-spacing: -0.01em; color: var(--dim); }
   .wb-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .wb-card {
     --glow: rgba(90, 220, 200, 0.26);
@@ -541,11 +541,11 @@
   .wb-stack .wb-cover:nth-child(2) { transform: translate(-50%, -50%); z-index: 2; }
   .wb-stack .wb-cover:nth-child(3) { transform: translate(-50%, -50%) translateX(27%) rotate(8deg); }
   .wb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
-  .wb-name { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
-  .wb-fmt { font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: #9AEDE0; }
+  .wb-name { font-size: 14px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+  .wb-fmt { font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; color: #9AEDE0; }
   .wb-card.set .wb-fmt { color: #F6C868; }
   .wb-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .wb-price { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .wb-price { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45; color: var(--ink); white-space: nowrap; }
   .wb-arrow { width: 16px; height: 16px; flex: none; color: #5EEAD4; filter: drop-shadow(0 0 5px rgba(94, 234, 212, 0.6)); transition: transform .18s ease; }
   .wb-card.set .wb-arrow { color: #F5C45C; filter: drop-shadow(0 0 5px rgba(245, 196, 92, 0.6)); }
   /* 워크북 4종 아래 → HTP 그림 심리검사 사이 은은한 구분선 */
@@ -587,11 +587,11 @@
   }
   .maker-intro {
     margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.07);
-    font-size: 12px; font-weight: 500; line-height: 1.58; letter-spacing: -0.015em;
+    font-size: 14px; font-weight: 500; line-height: 1.7; letter-spacing: -0.015em;
     color: rgba(216, 226, 240, 0.90);
   }
   .maker-note {
-    margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em;
+    margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.7; letter-spacing: -0.01em;
     color: rgba(168, 183, 205, 0.77);
   }
   .maker-avatar {
@@ -601,25 +601,25 @@
   }
   .maker-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0E1420; }
   .maker-name { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
-  .maker-name b { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.3; }
-  .maker-name i { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+  .maker-name b { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.45; }
+  .maker-name i { font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
   .maker-th {
     grid-column: 3; grid-row: 1; justify-self: end;
     display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 10px;
     border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 12px; font-weight: 600; letter-spacing: -0.005em; color: rgba(214, 226, 242, 0.92); white-space: nowrap;
+    font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: rgba(214, 226, 242, 0.92); white-space: nowrap;
   }
   .maker-th svg { width: 10px; height: 10px; flex: none; }
   .maker-cred {
     grid-column: 2 / 4; grid-row: 2; min-width: 0;
-    font-size: 12px; font-weight: 600; letter-spacing: -0.015em; color: rgba(178, 190, 210, 0.75);
+    font-size: 13px; font-weight: 600; letter-spacing: -0.015em; color: rgba(178, 190, 210, 0.75);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   /* ── 푸터 ───────────────────────────────────────────────── */
   footer { padding: 16px 18px 24px; text-align: center; }
-  footer span { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: rgba(180, 194, 214, 0.86); }
-  footer .foot-copy { margin: 4px auto 0; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: -0.005em; color: rgba(170, 185, 208, 0.78); word-break: keep-all; }
+  footer span { font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: rgba(180, 194, 214, 0.86); }
+  footer .foot-copy { margin: 4px auto 0; font-size: 12px; font-weight: 500; line-height: 1.65; letter-spacing: -0.005em; color: rgba(170, 185, 208, 0.78); word-break: keep-all; }
   footer .foot-sns { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; margin-bottom: 24px; }
   footer .foot-sns a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(190, 212, 240, .30); background: rgba(255, 255, 255, .035); color: rgba(226, 238, 255, .94); transition: color .2s ease, border-color .2s ease, background .2s ease; }
   footer .foot-sns a svg { width: 20px; height: 20px; }
@@ -632,8 +632,8 @@
   /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
   @media (min-width: 720px) {
     .hero { padding: 18px 32px 36px; }
-    .hero-brand { gap: 9px; margin-bottom: 8px; font-size: 13px; }
-    .hero .eyebrow { font-size: 13px; gap: 7px; }
+    .hero-brand { gap: 9px; margin-bottom: 8px; font-size: 15px; }
+    .hero .eyebrow { font-size: 14px; gap: 7px; }
     .eyebrow > svg { width: 15px; height: 15px; }
     .hero h1 { margin-top: 10px; font-size: 42px; letter-spacing: -0.045em; }
     .bg .g1 { left: calc(50% - 590px); top: -120px; }
@@ -645,37 +645,37 @@
 
     .tabs-wrap { padding: 0 32px 18px; text-align: center; }
     .tabs { display: inline-flex; padding: 4px; }
-    .tab { flex: none; height: 34px; padding: 0 20px; font-size: 12.5px; }
-    .tab .cnt { font-size: 12px; }
+    .tab { flex: none; height: 34px; padding: 0 20px; font-size: 13.5px; }
+    .tab .cnt { font-size: 13px; }
 
     .grid { padding: 0 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .card { min-height: 198px; padding: 17px 17px 15px; border-radius: 18px; }
     .chip, .soon { height: 23px; padding: 0 9px; font-size: 12px; }
     .ico { width: 42px; height: 42px; margin: -3px -3px 0 0; }
-    .c-title { margin-top: 13px; font-size: 19px; }
-    .c-desc { margin-top: 4px; font-size: 12.5px; }
+    .c-title { margin-top: 13px; font-size: 20px; }
+    .c-desc { margin-top: 4px; font-size: 13.5px; }
     .c-foot { padding-top: 12px; }
-    .c-meta { font-size: 12px; }
+    .c-meta { font-size: 13px; }
     .c-arrow { width: 18px; height: 18px; }
 
     .htp { grid-column: 1 / -1; padding: 18px 20px; gap: 16px; border-radius: 18px; }
     .htp-art { width: 132px; height: 112px; }
     .htp-head { gap: 6px; }
-    .htp .c-title { margin-top: 8px; font-size: 20px; }
-    .htp .c-desc { margin-top: 3px; font-size: 13px; }
+    .htp .c-title { margin-top: 8px; font-size: 21px; }
+    .htp .c-desc { margin-top: 3px; font-size: 13.5px; }
     .htp-foot { margin-top: 11px; }
 
     .wb-sec { margin-top: 22px; padding-top: 30px; }
     .wb-head { margin-bottom: 14px; gap: 6px; }
-    .wb-kicker { height: 23px; padding: 0 10px; font-size: 11.5px; }
-    .wb-title { font-size: 21px; }
-    .wb-sub { font-size: 12.5px; }
+    .wb-kicker { height: 23px; padding: 0 10px; font-size: 12px; }
+    .wb-title { font-size: 22px; }
+    .wb-sub { font-size: 13px; }
     .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .wb-card { padding: 13px 14px 13px 12px; border-radius: 18px; gap: 13px; }
     .wb-cover-wrap { width: 68px; }
     .wb-name { font-size: 15px; }
     .wb-foot { margin-top: 8px; }
-    .wb-price { font-size: 13.5px; }
+    .wb-price { font-size: 14px; }
     .wb-arrow { width: 17px; height: 17px; }
     .htp-sep { margin: 8px 0 -2px; }
 
@@ -687,10 +687,10 @@
     .maker-avatar { width: 44px; height: 44px; }
     .maker-name { order: 1; flex: none; }
     .maker-name b { font-size: 15px; }
-    .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 12px; overflow: visible; text-overflow: clip; }
-    .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 12px; }
-    .maker-intro { margin-top: 11px; padding-top: 10px; font-size: 12.5px; }
-    .maker-note { margin-top: 2px; font-size: 12px; }
+    .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 13px; overflow: visible; text-overflow: clip; }
+    .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 13px; }
+    .maker-intro { margin-top: 11px; padding-top: 10px; font-size: 14px; }
+    .maker-note { margin-top: 2px; font-size: 14px; }
 
     footer { padding: 20px 32px 28px; }
     footer span { font-size: 12px; }
@@ -702,7 +702,7 @@
     .htp { grid-column: 1 / -1; }
   }
   @media (max-width: 359px) {
-    .hero h1 { font-size: 25px; }
+    .hero h1 { font-size: 26px; }
     .tab { font-size: 12px; }
     .maker-cred { white-space: normal; overflow: visible; line-height: 1.4; }
   }
@@ -752,17 +752,17 @@
     .card { min-height: 232px; padding: 20px 20px 18px; border-radius: 20px; }
     .chip, .soon { height: 25px; padding: 0 10px; font-size: 12px; }
     .ico { width: 46px; height: 46px; margin: -4px -4px 0 0; }
-    .c-title { margin-top: 15px; font-size: 21px; }
-    .c-desc { margin-top: 5px; font-size: 13.5px; }
+    .c-title { margin-top: 15px; font-size: 22px; }
+    .c-desc { margin-top: 5px; font-size: 14.5px; }
     .c-foot { padding-top: 14px; }
-    .c-meta { font-size: 12.5px; }
+    .c-meta { font-size: 13.5px; }
     .c-arrow { width: 20px; height: 20px; }
 
     .htp { grid-column: 1 / -1; min-height: 232px; padding: 22px 22px; gap: 16px; border-radius: 20px; }
     .htp-art { width: 136px; height: 116px; }
     .htp-head { gap: 6px; }
-    .htp .c-title { margin-top: 9px; font-size: 21px; }
-    .htp .c-desc { margin-top: 4px; font-size: 13.5px; }
+    .htp .c-title { margin-top: 9px; font-size: 22px; }
+    .htp .c-desc { margin-top: 4px; font-size: 14.5px; }
     .htp-foot { margin-top: 12px; }
     .htp-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
     .htp-tag {
@@ -776,13 +776,13 @@
 
     .wb-sec { margin-top: 28px; padding-top: 36px; }
     .wb-head { margin-bottom: 16px; }
-    .wb-kicker { height: 24px; padding: 0 11px; font-size: 11.5px; }
-    .wb-title { font-size: 24px; }
-    .wb-sub { font-size: 13px; }
+    .wb-kicker { height: 24px; padding: 0 11px; font-size: 12px; }
+    .wb-title { font-size: 25px; }
+    .wb-sub { font-size: 14px; }
     .wb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .wb-card { padding: 13px 13px 13px 12px; border-radius: 20px; gap: 11px; }
     .wb-cover-wrap { width: 60px; }
-    .wb-name { font-size: 14px; }
+    .wb-name { font-size: 15px; }
     .htp-sep { margin: 10px 0 -2px; }
 
     .maker-sec { margin-top: 14px; }
