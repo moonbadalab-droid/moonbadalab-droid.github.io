@@ -585,8 +585,8 @@
     .maker-in:hover { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 34px -8px rgba(124, 108, 246, 0.70), 0 0 30px -10px rgba(110, 231, 183, 0.62), 0 20px 40px -26px rgba(0, 0, 0, 0.95); }
   }
   .maker-top {
-    display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center;
-    column-gap: 11px; row-gap: 2px;
+    display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center;
+    column-gap: 8px; row-gap: 4px; min-height: 56px; align-content: center;
   }
   .maker-intro {
     margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -598,7 +598,7 @@
     color: rgba(186, 198, 218, 0.78);
   }
   .maker-avatar {
-    grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%; padding: 1.5px; flex: none;
+    grid-row: 1 / span 2; width: 54px; height: 54px; border-radius: 50%; padding: 1.5px; flex: none;
     background: linear-gradient(140deg, #5EEAD4 0%, #7DD3FC 42%, #A78BFA 100%);
     box-shadow: 0 0 16px -4px rgba(94, 234, 212, 0.55), 0 0 18px -6px rgba(167, 139, 250, 0.65);
   }
@@ -615,7 +615,7 @@
   .maker-th svg { width: 10px; height: 10px; flex: none; }
   .maker-cred {
     grid-column: 2 / 4; grid-row: 2; min-width: 0;
-    font-size: 13px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: rgba(178, 190, 210, 0.75);
+    font-size: 13px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: rgba(178, 190, 210, 0.75);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
@@ -688,10 +688,10 @@
     .maker-sec { margin-top: 12px; }
     .maker-in { padding: 13px 18px; border-radius: 18px; }
     .maker-top { display: flex; align-items: center; gap: 12px; }
-    .maker-avatar { width: 44px; height: 44px; }
+    .maker-avatar { width: 52px; height: 52px; }
     .maker-name { order: 1; flex: none; align-self: center; }
     .maker-name b { font-size: 18px; }
-    .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 13px; line-height: 1.56; overflow: visible; text-overflow: clip; }
+    .maker-cred { order: 2; flex: 1; min-width: 0; font-size: 13px; line-height: 1.56; letter-spacing: -0.015em; overflow: visible; text-overflow: clip; }
     .maker-th { order: 3; margin-left: auto; height: 30px; padding: 0 12px; font-size: 13px; }
     .maker-intro { margin-top: 11px; padding-top: 10px; font-size: 13px; }
     .maker-note { margin-top: 2px; font-size: 13px; }
