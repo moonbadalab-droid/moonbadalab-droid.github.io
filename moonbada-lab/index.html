@@ -1115,7 +1115,7 @@
     <h2 class="serif">결제하면 PDF로 받습니다</h2>
     <div class="guide">
       <div class="guide-row"><b>형식</b><span>A4 PDF · 인쇄와 태블릿 필기 모두 가능 (종이책 아님)</span></div>
-      <div class="guide-row"><b>전달</b><span>결제 후 즉시 다운로드 · 파일이 열리지 않으면 재발송</span></div>
+      <div class="guide-row"><b>전달</b><span>결제 후 즉시 다운로드 · 파일이 열리지 않으면 <a href="mailto:moonbada.lab@gmail.com">moonbada.lab@gmail.com</a>으로 문의해 주시면 재발송</span></div>
       <div class="guide-row"><b>환불</b><span>디지털 상품 특성상 다운로드 후 환불은 어렵습니다</span></div>
       <div class="guide-row"><b>저작권</b><span>개인 사용 한정 · 2차 배포·재판매 금지</span></div>
     </div>
@@ -1209,11 +1209,11 @@
       </details>
       <details>
         <summary>결제와 파일 수령은 어떻게 되나요?</summary>
-        <p id="faq-buy">결제하시면 PDF 파일을 받으실 수 있습니다. 현재 상품 등록을 마무리하는 중이라, 등록이 끝나면 이 페이지의 구매 버튼이 결제창으로 바로 연결됩니다.</p>
+        <p id="faq-buy">결제하시면 PDF 파일을 받으실 수 있습니다. 파일이 열리지 않거나 오류가 있으면 <a href="mailto:moonbada.lab@gmail.com">moonbada.lab@gmail.com</a>으로 문의해 주시면 다시 보내 드립니다. 현재 상품 등록을 마무리하는 중이라, 등록이 끝나면 이 페이지의 구매 버튼이 결제창으로 바로 연결됩니다.</p>
       </details>
       <details>
         <summary>환불이 되나요?</summary>
-        <p>디지털 상품 특성상 다운로드 후에는 환불이 어렵습니다. 파일이 열리지 않거나 오류가 있으면 다시 보내 드립니다.</p>
+        <p>디지털 상품 특성상 다운로드 후에는 환불이 어렵습니다. 파일이 열리지 않거나 오류가 있으면 <a href="mailto:moonbada.lab@gmail.com">moonbada.lab@gmail.com</a>으로 문의해 주시면 다시 보내 드립니다.</p>
       </details>
       <details>
         <summary>테스트 결과가 저장되나요?</summary>
@@ -1303,7 +1303,7 @@
       var readyEl = document.getElementById("buy-ready");
       if (readyEl) readyEl.hidden = true;
       var faqBuy = document.getElementById("faq-buy");
-      if (faqBuy) faqBuy.textContent = "결제하시면 다운로드 링크로 PDF 파일을 받으실 수 있습니다. 파일이 열리지 않거나 오류가 있으면 다시 보내 드립니다.";
+      if (faqBuy) faqBuy.innerHTML = "결제하시면 다운로드 링크로 PDF 파일을 받으실 수 있습니다. 파일이 열리지 않거나 오류가 있으면 <a href=\"mailto:moonbada.lab@gmail.com\">moonbada.lab@gmail.com</a>으로 문의해 주시면 다시 보내 드립니다.";
     }
 
     // 각 테스트 페이지가 저장해 둔 "최근 결과"를 카드에 표시 (localStorage 사용 불가 시 조용히 건너뜀)
