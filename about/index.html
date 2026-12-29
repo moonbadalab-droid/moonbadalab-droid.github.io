@@ -534,24 +534,17 @@
     .test-card:hover, .btn-primary:hover { transform: none; }
   }
   /* 이용자 후기 */
-  .mbl-reviews { max-width: 1080px; margin: 0 auto; padding: 48px 20px; color: #1f2937; }
-  .mbl-reviews__head { text-align: center; margin-bottom: 32px; }
-  .mbl-reviews__eyebrow { font-size: 13px; color: #1f6f54; font-weight: 600; }
-  .mbl-reviews__title { margin: 8px 0; font-size: 28px; line-height: 1.3; }
-  .mbl-reviews__desc { margin: 0; color: #6b7280; font-size: 15px; }
-  .mbl-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .mbl-review-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .mbl-review-card__top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6b7280; }
-  .mbl-review-card__tag { color: #1f6f54; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-  .mbl-review-card__tag .dot { width: 7px; height: 7px; border-radius: 50%; background: #1f6f54; display: inline-block; }
-  .mbl-review-card__quote { margin: 0; font-size: 14.5px; line-height: 1.65; }
-  .mbl-review-card__quote strong { color: #1f6f54; font-weight: 600; }
-  .mbl-review-card__foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4b5563; }
+  .mbl-review-card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .mbl-review-card__top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--faint); }
+  .mbl-review-card__tag { color: var(--accent); font-weight: 800; letter-spacing: .02em; display: inline-flex; align-items: center; gap: 6px; }
+  .mbl-review-card__tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .mbl-review-card__quote { margin: 0; font-size: 17px; line-height: 1.7; color: var(--sub); }
+  .mbl-review-card__quote strong { color: var(--accent); font-weight: 600; }
+  .mbl-review-card__foot { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--faint); }
   .mbl-review-card__score { color: #f59e0b; }
-  .mbl-review-card__score strong { color: #111827; margin-left: 4px; }
+  .mbl-review-card__score strong { color: var(--ink); margin-left: 4px; }
   .mbl-review-card__user { display: inline-flex; align-items: center; gap: 6px; }
-  .mbl-review-card__user .avatar { width: 22px; height: 22px; border-radius: 999px; background: #e6f2ed; color: #1f6f54; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-  @media (max-width: 820px) { .mbl-reviews__grid { grid-template-columns: 1fr; } }
+  .mbl-review-card__user .avatar { width: 22px; height: 22px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 </style>
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음 · 운영 도메인에서만 전송) -->
 <script>
@@ -967,83 +960,85 @@
 <!-- ══════════════════════════════════════════════
      5-2. 이용자 후기
      ══════════════════════════════════════════════ -->
-<section class="mbl-reviews" aria-label="이용자 후기">
-  <div class="mbl-reviews__head">
-    <span class="mbl-reviews__eyebrow">✦ 이용자 후기</span>
-    <h2 class="mbl-reviews__title">직접 써 본 분들의 솔직한 한마디</h2>
-    <p class="mbl-reviews__desc">테스트와 워크북을 경험한 뒤 남겨 주신 별점과 후기를 모았어요.</p>
-  </div>
+<section class="sec mbl-reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#ico-spark"/></svg>이용자 후기</p>
+      <h2 id="reviews-title">직접 써 본 분들의 솔직한 한마디</h2>
+      <p class="lead">테스트와 워크북을 경험한 뒤 남겨 주신 별점과 후기를 모았어요.</p>
+    </div>
 
-  <div class="mbl-reviews__grid">
-    <article class="mbl-review-card">
-      <div class="mbl-review-card__top">
-        <span class="mbl-review-card__tag"><i class="dot"></i> 경계선 유형</span>
-        <time datetime="2026-12-18">2026.12.18</time>
-      </div>
-      <p class="mbl-review-card__quote">
-        "거절을 못 해서 늘 지쳤는데, 내가 왜 선을 못 긋는지 결과지 한 줄에 딱 정리됐어요. <strong>팩폭인데 따뜻해서 위로받았습니다.</strong>"
-      </p>
-      <div class="mbl-review-card__foot">
-        <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
-        <span class="mbl-review-card__user"><span class="avatar">S</span> seul***</span>
-      </div>
-    </article>
+    <div class="stories-grid">
+      <article class="mbl-review-card">
+        <div class="mbl-review-card__top">
+          <span class="mbl-review-card__tag"><i class="dot"></i> 경계선 유형</span>
+          <time datetime="2026-12-18">2026.12.18</time>
+        </div>
+        <p class="mbl-review-card__quote">
+          "거절을 못 해서 늘 지쳤는데, 내가 왜 선을 못 긋는지 결과지 한 줄에 딱 정리됐어요. <strong>팩폭인데 따뜻해서 위로받았습니다.</strong>"
+        </p>
+        <div class="mbl-review-card__foot">
+          <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
+          <span class="mbl-review-card__user"><span class="avatar">S</span> seul***</span>
+        </div>
+      </article>
 
-    <article class="mbl-review-card">
-      <div class="mbl-review-card__top">
-        <span class="mbl-review-card__tag"><i class="dot"></i> 7호 성인 애착유형</span>
-        <time datetime="2026-12-21">2026.12.21</time>
-      </div>
-      <p class="mbl-review-card__quote">
-        "가볍게 시작했는데 리포트 내용이 너무 알차서 놀랐어요. 연애할 때마다 <strong>반복되던 불안 패턴을 객관적으로 보게 됐습니다.</strong>"
-      </p>
-      <div class="mbl-review-card__foot">
-        <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
-        <span class="mbl-review-card__user"><span class="avatar">M</span> minj**</span>
-      </div>
-    </article>
+      <article class="mbl-review-card">
+        <div class="mbl-review-card__top">
+          <span class="mbl-review-card__tag"><i class="dot"></i> 7호 성인 애착유형</span>
+          <time datetime="2026-12-21">2026.12.21</time>
+        </div>
+        <p class="mbl-review-card__quote">
+          "가볍게 시작했는데 리포트 내용이 너무 알차서 놀랐어요. 연애할 때마다 <strong>반복되던 불안 패턴을 객관적으로 보게 됐습니다.</strong>"
+        </p>
+        <div class="mbl-review-card__foot">
+          <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
+          <span class="mbl-review-card__user"><span class="avatar">M</span> minj**</span>
+        </div>
+      </article>
 
-    <article class="mbl-review-card">
-      <div class="mbl-review-card__top">
-        <span class="mbl-review-card__tag"><i class="dot"></i> 8호 사랑의 색채</span>
-        <time datetime="2026-12-23">2026.12.23</time>
-      </div>
-      <p class="mbl-review-card__quote">
-        "결과 카드 디자인이 너무 예뻐서 바로 저장했어요! <strong>친구들이랑 서로 어떤 색채인지 비교해 보는 재미가 쏠쏠합니다.</strong>"
-      </p>
-      <div class="mbl-review-card__foot">
-        <span class="mbl-review-card__score">★★★★☆ <strong>4.9</strong></span>
-        <span class="mbl-review-card__user"><span class="avatar">H</span> hayeon_***</span>
-      </div>
-    </article>
+      <article class="mbl-review-card">
+        <div class="mbl-review-card__top">
+          <span class="mbl-review-card__tag"><i class="dot"></i> 8호 사랑의 색채</span>
+          <time datetime="2026-12-23">2026.12.23</time>
+        </div>
+        <p class="mbl-review-card__quote">
+          "결과 카드 디자인이 너무 예뻐서 바로 저장했어요! <strong>친구들이랑 서로 어떤 색채인지 비교해 보는 재미가 쏠쏠합니다.</strong>"
+        </p>
+        <div class="mbl-review-card__foot">
+          <span class="mbl-review-card__score">★★★★☆ <strong>4.9</strong></span>
+          <span class="mbl-review-card__user"><span class="avatar">H</span> hayeon_***</span>
+        </div>
+      </article>
 
-    <article class="mbl-review-card">
-      <div class="mbl-review-card__top">
-        <span class="mbl-review-card__tag"><i class="dot"></i> 이상형 투사 테스트</span>
-        <time datetime="2026-12-26">2026.12.26</time>
-      </div>
-      <p class="mbl-review-card__quote">
-        "내가 끌리는 상대가 사실 내 안의 결핍을 비추는 거울이었다니, <strong>소름 돋을 정도로 정확해서 한참을 다시 읽었어요.</strong>"
-      </p>
-      <div class="mbl-review-card__foot">
-        <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
-        <span class="mbl-review-card__user"><span class="avatar">Y</span> yuna***</span>
-      </div>
-    </article>
+      <article class="mbl-review-card">
+        <div class="mbl-review-card__top">
+          <span class="mbl-review-card__tag"><i class="dot"></i> 이상형 투사 테스트</span>
+          <time datetime="2026-12-26">2026.12.26</time>
+        </div>
+        <p class="mbl-review-card__quote">
+          "내가 끌리는 상대가 사실 내 안의 결핍을 비추는 거울이었다니, <strong>소름 돋을 정도로 정확해서 한참을 다시 읽었어요.</strong>"
+        </p>
+        <div class="mbl-review-card__foot">
+          <span class="mbl-review-card__score">★★★★★ <strong>5.0</strong></span>
+          <span class="mbl-review-card__user"><span class="avatar">Y</span> yuna***</span>
+        </div>
+      </article>
 
-    <article class="mbl-review-card">
-      <div class="mbl-review-card__top">
-        <span class="mbl-review-card__tag"><i class="dot"></i> 마음경계 워크북</span>
-        <time datetime="2026-12-28">2026.12.28</time>
-      </div>
-      <p class="mbl-review-card__quote">
-        "그냥 읽고 끝나는 글이 아니라 직접 쓰면서 정리하게 되어 있어서 좋아요. <strong>하루 10분씩 자기 전에 채우는 중입니다.</strong>"
-      </p>
-      <div class="mbl-review-card__foot">
-        <span class="mbl-review-card__score">★★★★☆ <strong>4.8</strong></span>
-        <span class="mbl-review-card__user"><span class="avatar">D</span> doyun**</span>
-      </div>
-    </article>
+      <article class="mbl-review-card">
+        <div class="mbl-review-card__top">
+          <span class="mbl-review-card__tag"><i class="dot"></i> 마음경계 워크북</span>
+          <time datetime="2026-12-28">2026.12.28</time>
+        </div>
+        <p class="mbl-review-card__quote">
+          "그냥 읽고 끝나는 글이 아니라 직접 쓰면서 정리하게 되어 있어서 좋아요. <strong>하루 10분씩 자기 전에 채우는 중입니다.</strong>"
+        </p>
+        <div class="mbl-review-card__foot">
+          <span class="mbl-review-card__score">★★★★☆ <strong>4.8</strong></span>
+          <span class="mbl-review-card__user"><span class="avatar">D</span> doyun**</span>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
