@@ -194,7 +194,7 @@
   /* ══════════════════════════════════════════════
      2. 공감 — 히어로 우주 배경이 이어지는 다크 구간
      ══════════════════════════════════════════════ */
-  .empathy { position: relative; padding: 30px 0 28px; }
+  .empathy { position: relative; padding: 30px 0 96px; }
   .empathy .sec-head { margin-bottom: 38px; }
   .empathy .eyebrow { color: #8FE9D6; }
   .empathy .sec-head h2 { color: #F6F9FF; text-shadow: 0 2px 20px rgba(5, 9, 18, .35); }
@@ -212,23 +212,9 @@
   .empathy-card p { margin-top: 8px; font-size: 17.5px; line-height: 1.7; color: rgba(240, 246, 255, .90); }
   .empathy-note { margin: 102px auto 0; max-width: 700px; text-align: center; font-size: 19px; line-height: 1.72; color: rgba(234, 242, 254, .90); }
   .empathy-note strong { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; }
-  /* 다크 우주 → 라이트 섹션으로 이어지는 수직 그라데이션 전환
-     (smootherstep eased 41스톱: 시작·끝 기울기 0 → 경계선/Mach 밴딩 없이 #0A0F1A → #FFFFFF) */
-  .cosmos-fade {
-    position: relative; z-index: 1; height: clamp(155px, 14vw, 180px);
-    background: linear-gradient(180deg,
-      rgba(10, 15, 26, 0) 0%, rgba(10, 15, 26, 0.4167) 2.5%, rgba(10, 15, 26, 0.8333) 5%, #0A0F1A 7.5%, #0A0F1A 10%,
-      #0A101B 12.5%, #0B111D 15%, #0D1220 17.5%, #0F1523 20%, #131828 22.5%,
-      #171C2D 25%, #1C2134 27.5%, #22283B 30%, #292F44 32.5%, #31374D 35%,
-      #3A4057 37.5%, #444961 40%, #4E546C 42.5%, #5A5F78 45%, #656A83 47.5%,
-      #71768F 50%, #7D829A 52.5%, #898EA6 55%, #9599B1 57.5%, #A1A5BB 60%,
-      #ADB1C5 62.5%, #B8BBCF 65%, #C3C6D7 67.5%, #CDCFDF 70%, #D6D8E6 72.5%,
-      #DFE0EC 75%, #E6E7F1 77.5%, #ECEDF6 80%, #F2F3F9 82.5%, #F6F7FB 85%,
-      #FAFAFD 87.5%, #FCFCFE 90%, #FEFEFF 92.5%, #FFFFFF 95%, #FFFFFF 97.5%,
-      #FFFFFF 100%);
-    pointer-events: none;
-  }
-  main > #why { padding-top: 40px; }
+  /* 다크 우주 → 라이트 섹션 경계: 그라데이션 없이 #0A0F1A → #FFFFFF 직선 컷
+     (.closing 상단의 흰→검 직선 컷과 대칭: 다크 하단 96px / 흰 상단 104px) */
+  main > #why { padding-top: 104px; }
 
   /* ══════════════════════════════════════════════
      3. 3가지 강점
@@ -492,8 +478,7 @@
     .hero-grid { padding-top: 12px; gap: 38px; }
     .hero h1 { margin-top: 26px; font-size: clamp(2.18rem, 9.2vw, 2.75rem); }
     .hero-sub { margin-top: 24px; font-size: 15px; }
-    .empathy { padding: 26px 0 22px; }
-    .cosmos-fade { height: clamp(115px, 34vw, 140px); }
+    .empathy { padding: 26px 0 64px; }
     .hero-cta { margin-top: 34px; flex-direction: column; align-items: stretch; gap: 18px; }
     .hero .btn, .closing .btn { width: 100%; height: 56px; font-size: 16.5px; }
     .hero .btn { font-size: 17.5px; height: 60px; }
@@ -509,7 +494,7 @@
     .series h3 { font-size: 24px; }
     .series-more { font-size: 15.5px; }
 
-    main > #why { padding-top: 28px; }
+    main > #why { padding-top: 72px; }
     .compare th, .compare td { padding: 13px 8px; font-size: 15.5px; }
     .compare thead th { font-size: 14.5px; padding-top: 16px; padding-bottom: 14px; }
     .compare tbody th { font-size: 14.5px; }
@@ -533,7 +518,7 @@
     .foot-warn { text-align: center; }
   }
   @media (max-width: 640px) {
-    .empathy { padding: 22px 0 18px; }
+    .empathy { padding: 22px 0 64px; }
     .empathy .sec-head { margin-bottom: 26px; }
     .empathy-grid { grid-template-columns: 1fr; gap: 12px; }
     .empathy-card { padding: 22px 20px 20px; }
@@ -670,7 +655,6 @@
   </div>
 </section>
 
-  <div class="cosmos-fade" aria-hidden="true"></div>
 </header>
 
 <main>
