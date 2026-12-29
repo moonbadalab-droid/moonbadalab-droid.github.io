@@ -243,14 +243,20 @@
   .empathy-card p { margin-top: 8px; font-size: 17.5px; line-height: 1.7; color: rgba(240, 246, 255, .90); }
   .empathy-note { margin: 102px auto 0; max-width: 700px; text-align: center; font-size: 19px; line-height: 1.72; color: rgba(234, 242, 254, .90); }
   .empathy-note strong { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; }
-  /* 다크 우주 → 라이트 섹션으로 이어지는 수직 그라데이션 전환 */
+  /* 다크 우주 → 라이트 섹션으로 이어지는 수직 그라데이션 전환
+     (smootherstep eased 41스톱: 시작·끝 기울기 0 → 경계선/Mach 밴딩 없이 #0A0F1A → #FFFFFF) */
   .cosmos-fade {
     position: relative; z-index: 1; height: clamp(300px, 26vw, 350px);
     background: linear-gradient(180deg,
-      rgba(10, 15, 26, 0) 0%, #0A0F1A 5%, #0B101D 10%, #0D1323 16%, #11182B 23%,
-      #172036 30%, #1F2944 38%, #293355 46%, #364068 54%, #464F7C 62%,
-      #596191 69%, #7178A4 76%, #8C90B8 82%, #A9ABCA 88%, #C5C6DC 93%,
-      #DEDEEB 96.5%, #F3F2F8 98.8%, #FFFFFF 100%);
+      rgba(10, 15, 26, 0) 0%, rgba(10, 15, 26, 0.4167) 2.5%, rgba(10, 15, 26, 0.8333) 5%, #0A0F1A 7.5%, #0A0F1A 10%,
+      #0A101B 12.5%, #0B111D 15%, #0D1220 17.5%, #0F1523 20%, #131828 22.5%,
+      #171C2D 25%, #1C2134 27.5%, #22283B 30%, #292F44 32.5%, #31374D 35%,
+      #3A4057 37.5%, #444961 40%, #4E546C 42.5%, #5A5F78 45%, #656A83 47.5%,
+      #71768F 50%, #7D829A 52.5%, #898EA6 55%, #9599B1 57.5%, #A1A5BB 60%,
+      #ADB1C5 62.5%, #B8BBCF 65%, #C3C6D7 67.5%, #CDCFDF 70%, #D6D8E6 72.5%,
+      #DFE0EC 75%, #E6E7F1 77.5%, #ECEDF6 80%, #F2F3F9 82.5%, #F6F7FB 85%,
+      #FAFAFD 87.5%, #FCFCFE 90%, #FEFEFF 92.5%, #FFFFFF 95%, #FFFFFF 97.5%,
+      #FFFFFF 100%);
     pointer-events: none;
   }
   main > #why { padding-top: 40px; }
