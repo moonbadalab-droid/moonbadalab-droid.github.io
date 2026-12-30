@@ -451,6 +451,52 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
+
+  /* ── CHAPTER 01 맛보기 공개 + 전문가 신뢰 배지 (전환 개선) ── */
+  .lb-chapter-preview { border-color: var(--sig-line); }
+  .lb-body-open { margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .lb-open-para {
+    margin: 0; font-size: 13.8px; line-height: 1.68; color: var(--ink); word-break: keep-all;
+  }
+  .lb-open-para:first-child {
+    padding: 10px 12px; border-radius: 12px; background: var(--sig-soft);
+    border-left: 3px solid var(--sig); color: var(--sig-ink);
+    font-weight: 700; font-size: 13.5px; line-height: 1.58;
+  }
+  .lb-open-para:nth-child(2) {
+    font-size: 12.6px; font-weight: 700; color: var(--sig-ink); line-height: 1.55;
+  }
+  .lb-blur-split {
+    display: flex; align-items: center; gap: 8px; margin: 12px 0 6px;
+    font-size: 11.5px; font-weight: 800; color: var(--sig-ink); letter-spacing: -.01em;
+  }
+  .lb-blur-split::after { content: ""; flex: 1; height: 1px; background: var(--sig-line); opacity: .75; }
+  .lb-jump-cta {
+    margin-top: 10px; width: 100%; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--sig-line); background: var(--sig-soft); color: var(--sig-ink);
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.02em;
+    cursor: pointer; transition: filter .15s ease, transform .12s ease;
+  }
+  .lb-jump-cta:active { transform: scale(.985); }
+  @media (hover: hover) { .lb-jump-cta:hover { filter: brightness(.97); } }
+  .cta-trust {
+    display: flex; flex-direction: column; gap: 8px; padding: 12px 13px;
+    border-radius: 14px; background: var(--sig-soft); border: 1px solid var(--sig-line);
+    text-align: left;
+  }
+  .cta-trust-top { display: flex; align-items: center; gap: 10px; }
+  .cta-trust-avatar {
+    width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none;
+    border: 1.5px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .cta-trust-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.35; }
+  .cta-trust-sub { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--sig-ink); line-height: 1.4; }
+  .cta-trust-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cta-trust-chips span {
+    padding: 3px 8px; border-radius: 999px; background: #ffffff;
+    border: 1px solid var(--sig-line); font-size: 11px; font-weight: 700; color: var(--ink);
+  }
+
 </style>
 </head>
 <body>
@@ -521,6 +567,18 @@
     <div id="lockZone" class="lock-zone hidden" aria-label="리포트 챕터 미리보기"></div>
 
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
+      <div class="cta-trust" aria-label="집필 전문가 자격">
+        <div class="cta-trust-top">
+          <img class="cta-trust-avatar" src="../moonbada-lab/assets/otter-author.png?v=3" alt="문바다 상담심리 전문가" width="36" height="36" loading="lazy">
+          <div>
+            <p class="cta-trust-title">상담심리 전문가 문바다 직접 집필</p>
+            <p class="cta-trust-sub">상담센터 1회 약 10만 원 · 심층 리포트 5챕터 1,500원</p>
+          </div>
+        </div>
+        <div class="cta-trust-chips">
+          <span>상담심리 석사</span><span>전문상담교사 2급</span><span>청소년상담사 2급</span><span>임상심리사 2급</span>
+        </div>
+      </div>
       <p class="cta-box-head"><span class="em">🔒</span> 잠긴 다섯 챕터는 결제 후 바로 펼쳐져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,500원</a>
       <button class="cta-sample" id="btn-sample" type="button">웹 리포트 예시 보기</button>
@@ -868,6 +926,32 @@ function renderLockZone(key, rxText) {
       </div>
     </section>` : "";
   host.innerHTML = data.chapters.map(ch => {
+    const isPreview = ch.no === "01" && ch.locked !== false && Array.isArray(ch.paras) && ch.paras.length >= 4;
+    if (isPreview) {
+      const openParas = ch.paras.slice(0, 3);
+      const lockedParas = ch.paras.slice(3);
+      return `
+    <section class="lb-chapter lb-chapter-preview" id="ch${ch.no}" data-chapter="${ch.no}">
+      <header class="lb-head">
+        <div class="lb-headrow">
+          <p class="lb-kicker"><i></i>CHAPTER ${ch.no}</p>
+          <span class="lb-freechip"><span class="em">📖</span> 맛보기 공개</span>
+        </div>
+        <h2 class="lb-title">${ch.title}</h2>
+      </header>
+      <div class="lb-body">
+        <p class="lb-lead">${ch.lead}</p>
+        <div class="lb-body-open">
+          ${openParas.map(p => `<p class="lb-open-para">${p}</p>`).join("")}
+        </div>
+        <p class="lb-blur-split">🔒 핵심 강점 · 지치는 지점부터 리포트에서 이어져요</p>
+        <div class="lb-body-blur" aria-hidden="true">
+          ${lockedParas.map(p => `<p class="lb-para">${p}</p>`).join("")}
+        </div>
+        <button type="button" class="lb-jump-cta" onclick="document.getElementById('cta')?.scrollIntoView({behavior:'smooth',block:'center'})">🔓 이어지는 내용 + 남은 4개 챕터 열기 · 1,500원 ↓</button>
+      </div>
+    </section>`;
+    }
     const isLocked = ch.locked !== false;
     const chip = isLocked
       ? `<span class="lb-lockchip"><span class="em">🔒</span> 잠김</span>`
