@@ -1907,7 +1907,7 @@ $("lite-cta").addEventListener("click", () => {
 });
 $("btn-sample").addEventListener("click", () => {
   if (typeof gtag === "function") gtag("event", "lite_report_sample_click", { test_name: TEST_NAME });
-  location.href = `./reports/${MODE}-sample.html`;
+  location.href = `./reports/${MODE}-sample.html` + (lastKey ? `?type=${encodeURIComponent(lastKey)}` : "");
 });
 document.getElementById("btn-save-card").addEventListener("click", saveResultCard);
 document.getElementById("btn-copy-link").addEventListener("click", copyTestLink);

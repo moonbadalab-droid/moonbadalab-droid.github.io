@@ -2464,6 +2464,8 @@ function showResult(opts) {
     cta.setAttribute("target", "_blank");
     cta.setAttribute("rel", "noopener");
   }
+  const sampleBtn = $("btn-sample");
+  if (sampleBtn) sampleBtn.setAttribute("href", "./reports/archetype-sample.html?type=" + encodeURIComponent(res.primary));
 
   $("copy-status").textContent = "";
   const saveBtn = $("btn-save-card");

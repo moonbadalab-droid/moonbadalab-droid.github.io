@@ -873,6 +873,117 @@
 <script data-mbl-copyguard>
 (function () {
   'use strict';
+
+  /* __PER_TYPE_SAMPLE_SYNC_START__ */
+  (function applySampleType() {
+    var CFG = {"defaultKey":"anxious","issueTitle":"7호 성인 애착유형","ctaPrefix":"7호 성인 애착유형","isJung":false,"types":{"secure":{"name":"등대지기형","icon":"🌟","traits":"성인 애착유형 · 안정","quote":"가까워져도 불안하지 않고 멀어져도 관계를 믿는 편이에요. 좋아하는 마음과 나를 함께 지켜요.","lead":"연락이 늦어도 바쁜가 보다 하고 서운하면 솔직하게 “그때 좀 서운했어”라고 말해요. 혼자만의 시간이 필요할 때도 미안해하기보다 “충전이 필요해”라고 전달하죠. 이건 상처를 안 겪어서가 아니라 흔들려도 돌아오는 자리가 있다는 걸 아는 안정감이에요.","flavors":["편안한 거리","안전 기지","솔직한 표현","회복 탄력","자기 주도"],"defText":"안정형은 다 잘하는 사람이 아니라 흔들려도 돌아올 자리를 아는 사람이에요.","keywords":["편안한 거리","안전 기지","솔직한 표현","회복 탄력","자기 주도"],"sum3":["함께 있어도 혼자여도 편안해요","서운하면 돌려 말하지 않고 솔직히 말해요","흔들려도 결국 내 자리로 돌아와요"],"ch1Sub":"등대지기형의 키워드와 강점 그리고 지치는 지점을 한눈에.","chapters":[{"no":"01","title":"한눈에 보는 나","lead":"등대지기형의 키워드와 강점 그리고 지치는 지점을 한눈에."},{"no":"02","title":"편안한 사랑이 빛나는 네 가지 순간","lead":"일상에서 이 유형이 드러나는 네 가지 장면."},{"no":"03","title":"흔들려도 무너지지 않는 진짜 이유 — 그리고 흔한 오해","lead":"왜 이렇게 되는가 — 그리고 흔한 오해."},{"no":"04","title":"오늘 바로 쓰는 3가지 미니 처방","lead":"가장 끌리는 하나만 오늘 한 번."},{"no":"05","title":"나의 애착 신호 한눈에 체크하기","lead":"지금 내 모습을 떠올리며 세 줄 체크."}],"url":"https://www.groble.im/payment/2ZKaQE"},"avoidant":{"name":"소라게형","icon":"🐚","traits":"성인 애착유형 · 회피","quote":"가까워질수록 한 발 물러나 혼자만의 공간을 찾아요. 차갑다기보다 혼자 충전해야 다정해져요.","lead":"연인이 자주 먼저 연락하면 부담스러워지고 진심을 다 표현하기엔 어딘가 쑥스러워요. 갈등이 생기면 깊이 들어가기보다 그냥 적당히 넘기려 하죠. 이건 차가워서가 아니라 가까움이 압박처럼 다가오지 않게 나를 지키는 방식이에요.","flavors":["혼자만의 공간","자기 보호","느린 신뢰","거리 조절","표현 연습"],"defText":"거리두기는 차가움이 아니라 나를 지키는 조용한 방법이에요.","keywords":["혼자만의 공간","자기 보호","느린 신뢰","거리 조절","표현 연습"],"sum3":["가까워질수록 혼자만의 공간이 필요해져요","진심을 말하기엔 어딘가 쑥스러워요","갈등은 적당히 넘기려 해요"],"ch1Sub":"소라게형의 키워드와 강점 그리고 지치는 지점을 한눈에.","chapters":[{"no":"01","title":"한눈에 보는 나","lead":"소라게형의 키워드와 강점 그리고 지치는 지점을 한눈에."},{"no":"02","title":"가까워질수록 뒤로 걷는 네 가지 순간","lead":"일상에서 이 유형이 드러나는 네 가지 장면."},{"no":"03","title":"혼자 충전해야 하는 진짜 이유 — 그리고 흔한 오해","lead":"왜 이렇게 되는가 — 그리고 흔한 오해."},{"no":"04","title":"오늘 바로 쓰는 3가지 미니 처방","lead":"가장 끌리는 하나만 오늘 한 번."},{"no":"05","title":"나의 거리두기 신호 한눈에 체크하기","lead":"지금 내 모습을 떠올리며 세 줄 체크."}],"url":"https://www.groble.im/payment/9tjkRh"},"fearful":{"name":"밀당 롤코형","icon":"🌪️","traits":"성인 애착유형 · 두려운 회피","quote":"같이 있고 싶은데 다가가면 도망가고 싶어지는 타입이에요. 가까움이 무섭고 멀어짐도 무서워요.","lead":"좋아하는 마음이 커질수록 내가 너무 빨리 다 열었나 불안해지고 먼저 붙잡으면 지는 것 같아 한 발 빠져요. 그런데 정작 멀어지면 이대로 끝나면 어쩌지 하고 계속 신경 쓰죠. 밀당을 하려는 게 아니라 상처받아 본 마음이 나를 지키려는 거예요.","flavors":["양가감정","밀당","상처 경계","불신","자기 위로"],"defText":"밀고 당기는 마음은 밀당이 아니라 상처받아 본 마음이 나를 지키려는 몸짓이에요.","keywords":["양가감정","밀당","상처 경계","불신","자기 위로"],"sum3":["좋아할수록 가까움이 무서워져요","먼저 붙잡으면 지는 기분이 들어요","멀어지면 또 끝날까 봐 계속 신경 써요"],"ch1Sub":"밀당 롤코형의 키워드와 강점 그리고 지치는 지점을 한눈에.","chapters":[{"no":"01","title":"한눈에 보는 나","lead":"밀당 롤코형의 키워드와 강점 그리고 지치는 지점을 한눈에."},{"no":"02","title":"끌어당기고 밀어내는 네 가지 장면","lead":"일상에서 이 유형이 드러나는 네 가지 장면."},{"no":"03","title":"가까움도 멀어짐도 무서운 진짜 이유 — 그리고 흔한 오해","lead":"왜 이렇게 되는가 — 그리고 흔한 오해."},{"no":"04","title":"오늘 바로 쓰는 3가지 미니 처방","lead":"가장 끌리는 하나만 오늘 한 번."},{"no":"05","title":"나의 양가 신호 한눈에 체크하기","lead":"지금 내 모습을 떠올리며 세 줄 체크."}],"url":"https://www.groble.im/payment/pe2v39"}}};
+    var qs = new URLSearchParams(window.location.search);
+    var raw = (qs.get('type') || '').trim();
+    if (!raw || raw === CFG.defaultKey || !CFG.types[raw]) return;
+    var d = CFG.types[raw];
+
+    document.title = '[무료 예시] ' + CFG.issueTitle + ' · ' + d.name + ' 심층 리포트 | 마음경계 연구소';
+
+    var brandStrong = document.querySelector('.topbar-brand strong');
+    if (brandStrong) brandStrong.textContent = d.icon + ' ' + d.name;
+
+    var sampleBadge = document.querySelector('.sample-badge');
+    if (sampleBadge) sampleBadge.textContent = '무료 미리보기 예시 · ' + d.name + ' 편';
+
+    var heroArt = document.querySelector('.hero-art');
+    if (heroArt) heroArt.style.display = 'none';
+
+    var heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) heroTitle.textContent = d.icon + ' ' + d.name;
+
+    var heroTraits = document.querySelector('.hero-traits');
+    if (heroTraits && d.traits) heroTraits.textContent = d.traits;
+
+    var heroQuote = document.querySelector('.hero-quote');
+    if (heroQuote && d.quote) heroQuote.textContent = d.quote;
+
+    var heroLead = document.querySelector('.hero-lead');
+    if (heroLead && d.lead) heroLead.textContent = d.lead;
+
+    var flavorRow = document.querySelector('.flavor-row');
+    if (flavorRow && d.flavors && d.flavors.length) {
+      flavorRow.innerHTML = '';
+      d.flavors.forEach(function (kw) {
+        var sp = document.createElement('span');
+        sp.className = 'flavor';
+        var ic = document.createElement('i');
+        sp.appendChild(ic);
+        sp.appendChild(document.createTextNode(kw));
+        flavorRow.appendChild(sp);
+      });
+    }
+
+    if (d.chapters && d.chapters.length) {
+      d.chapters.forEach(function (ch) {
+        var sid = 's' + ch.no;
+        var tid = 't' + ch.no;
+        var tocTxt = document.querySelector('.toc-btn[data-target="' + sid + '"] .toc-txt');
+        if (tocTxt) tocTxt.textContent = ch.title;
+        var h2 = document.getElementById(tid);
+        if (h2) h2.textContent = ch.title;
+        if (ch.no !== '01') {
+          var sec = document.getElementById(sid);
+          var leadEl = sec ? sec.querySelector('.chap-lead, .chap-sub') : null;
+          if (leadEl && ch.lead) leadEl.textContent = ch.lead;
+        }
+      });
+    }
+
+    var s01 = document.getElementById('s01');
+    if (s01) {
+      var sub01 = s01.querySelector('.chap-sub');
+      if (sub01 && d.ch1Sub) sub01.textContent = d.ch1Sub;
+
+      if (CFG.isJung) {
+        var pEls = s01.querySelectorAll(':scope > p.para');
+        if (d.paras && pEls.length) {
+          for (var i = 0; i < pEls.length; i++) {
+            if (d.paras[i]) {
+              pEls[i].textContent = d.paras[i];
+            } else {
+              pEls[i].style.display = 'none';
+            }
+          }
+        }
+      } else {
+        var defText = s01.querySelector('.def-text');
+        if (defText && d.defText) defText.textContent = d.defText;
+
+        var tagRow = s01.querySelector('.tag-row');
+        if (tagRow && d.keywords && d.keywords.length) {
+          tagRow.innerHTML = '';
+          d.keywords.forEach(function (kw) {
+            var sp = document.createElement('span');
+            sp.textContent = kw;
+            tagRow.appendChild(sp);
+          });
+        }
+
+        var dcards = s01.querySelectorAll(':scope > .dcard');
+        if (d.sum3 && dcards.length) {
+          for (var j = 0; j < dcards.length; j++) {
+            var spanEl = dcards[j].querySelector('div > span');
+            if (spanEl && d.sum3[j]) spanEl.textContent = d.sum3[j];
+          }
+        }
+      }
+    }
+
+    var ctaKicker = document.querySelector('.cta-kicker');
+    if (ctaKicker) ctaKicker.textContent = CFG.ctaPrefix + ' 심층 리포트 · ' + d.name;
+
+    if (d.url) {
+      document.querySelectorAll('a.cta-main').forEach(function (a) {
+        a.setAttribute('href', d.url);
+      });
+    }
+  })();
+    /* __PER_TYPE_SAMPLE_SYNC_END__ */
   /* 2026-12-26 · 본문 텍스트 우클릭·드래그·복사 방지 — 입력칸·링크·이미지는 예외 */
   var ALLOW_MENU = 'input, textarea, a, img';
   var ALLOW_EDIT = 'input, textarea, [contenteditable="true"]';

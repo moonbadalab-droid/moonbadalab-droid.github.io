@@ -912,7 +912,7 @@ function showResult(opts) {
   ctaBtn.dataset.type = key;
   const sampleBtn = $("btn-sample");
   if (sampleBtn) {
-    sampleBtn.setAttribute("href", `./reports/${REPORT_KEY}-sample.html`);
+    sampleBtn.setAttribute("href", `./reports/${REPORT_KEY}-sample.html?type=${encodeURIComponent(key)}`);
     sampleBtn.dataset.type = key;
   }
   renderLockZone(key, t.rx);
