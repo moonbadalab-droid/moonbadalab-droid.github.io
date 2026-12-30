@@ -1292,17 +1292,17 @@ function drawPixelResultCard(canvas, key) {
     pixelDrawText(ctx, subText, badX + 3 + 18 + 44 + 12, badY + badH / 2, subFont, "-0.5px", INK);
   }
 
-  // ④ 갈고리 문구 (9호 v7: ~타입 2줄 · 50px·500·#3F3F52 / 7·8호 유지)
+  // ④ 갈고리 문구 (9호: ~타입 2줄 · 44px·500·#3F3F52 / 7·8호 유지)
   const hook = CARD_HOOKS[key] || info.tag || "";
-  let hSize = IS_NINE ? 50 : 45;
-  const hookMaxW = IS_NINE ? 740 : 578, hookCy = IS_NINE ? 566 : 591;
+  let hSize = IS_NINE ? 44 : 45;
+  const hookMaxW = IS_NINE ? 740 : 578, hookCy = IS_NINE ? 598 : 591;
   const hookLines = IS_NINE ? hook.split(/\s*·\s*/) : [hook];
   if (IS_NINE) {
     while (hSize > 44 && hookLines.some(t => pixelMeasure(ctx, t, "500 " + hSize + "px " + PR, "-1.2px") > hookMaxW)) hSize -= 1;
   } else {
     while (hSize > 26 && pixelMeasure(ctx, hook, "500 " + hSize + "px " + PR, "-1.4px") > hookMaxW) hSize -= 1;
   }
-  const hookStep = IS_NINE ? Math.round(hSize * 1.24) : 0;
+  const hookStep = IS_NINE ? 54 : 0;
   hookLines.forEach((ln, i) => {
     if (IS_NINE) pixelDrawText(ctx, ln, L, hookCy + i * hookStep, "500 " + hSize + "px " + PR, "-1.2px", "#3F3F52");
     else pixelDrawText(ctx, ln, L, hookCy, "500 " + hSize + "px " + PR, "-1.4px", "#525264");
@@ -1727,6 +1727,7 @@ function prepareResultCard(key) {
         state.url = URL.createObjectURL(blob);
         if (img) { img.src = state.url; img.alt = `${info.title} 결과 카드`; }
         resolveReady(state);
+        if (typeof window.__kakaoPreupload === "function") { try { window.__kakaoPreupload(state); } catch (e) { /* 무시 */ } }
       }, "image/png");
     } catch (e) {
       console.error(e);
@@ -1955,6 +1956,74 @@ if (!restoreSaved()) show("view-intro");
     st.classList.remove("err");
     st.classList.add("show");
   }
+
+  // ── 내 결과 카드(1080×1350 PNG)를 카카오 서버에 사전 업로드 → 클릭 시 그 URL로 공유 ──
+  var RESULT_W = 1080, RESULT_H = 1350, UPLOAD_TIMEOUT_MS = 3000;
+  var cardUpload = { state: null, promise: null, url: "", done: false };
+  var loadHookAdded = false;
+  function kakaoShareReady() {
+    try {
+      if (!(KAKAO_JS_KEY && window.Kakao && typeof window.Kakao.init === "function")) return false;
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      if (!window.Kakao.isInitialized()) return false;
+      return !!(window.Kakao.Share && typeof window.Kakao.Share.uploadImage === "function");
+    } catch (e) { return false; }
+  }
+  function startUpload(state) {
+    if (!state || !state.blob || !kakaoShareReady()) return null;
+    if (cardUpload.state === state && cardUpload.promise && !cardUpload.done) return cardUpload.promise;
+    var file;
+    try { file = new File([state.blob], "mindboundary-result.png", { type: "image/png" }); } catch (e) { return null; }
+    var slot = { state: state, promise: null, url: "", done: false };
+    cardUpload = slot;
+    try {
+      slot.promise = window.Kakao.Share.uploadImage({ file: [file] })
+        .then(function(res) {
+          var u = res && res.infos && res.infos.original && res.infos.original.url;
+          if (u) slot.url = u;
+          return slot.url || "";
+        })
+        .catch(function() { return ""; })
+        .then(function(u) { slot.done = true; return u; });
+    } catch (e) { slot.done = true; slot.promise = Promise.resolve(""); }
+    return slot.promise;
+  }
+  function preupload(state) {
+    if (!state || !state.blob) return;
+    if (window.Kakao) { startUpload(state); return; }
+    if (loadHookAdded) return;
+    loadHookAdded = true;
+    var kick = function() {
+      var cur = window.__loveCard;
+      if (cur && cur.blob) startUpload(cur);
+      else if (cur && cur.readyPromise) cur.readyPromise.then(function(s) { if (s && s.blob) startUpload(s); });
+    };
+    if (document.readyState === "complete") setTimeout(kick, 0);
+    else window.addEventListener("load", kick, { once: true });
+  }
+  window.__kakaoPreupload = preupload;
+  function waitUpload(state, ms) {
+    return new Promise(function(resolve) {
+      var p = (cardUpload.state === state && cardUpload.promise && !cardUpload.done) ? cardUpload.promise : startUpload(state);
+      if (!p) { resolve(""); return; }
+      var settled = false;
+      var timer = setTimeout(function() { if (!settled) { settled = true; resolve(""); } }, ms);
+      p.then(function(u) { if (!settled) { settled = true; clearTimeout(timer); resolve(u || ""); } });
+    });
+  }
+  async function getCardImageUrl(state) {
+    if (!state || !state.blob) return "";
+    if (cardUpload.state === state) {
+      if (cardUpload.done) { if (cardUpload.url) return cardUpload.url; }
+      else if (cardUpload.promise) { return await waitUpload(state, UPLOAD_TIMEOUT_MS); }
+    }
+    return await waitUpload(state, UPLOAD_TIMEOUT_MS);
+  }
+  (function initPreupload() {
+    var cur = window.__loveCard;
+    if (cur && cur.blob) preupload(cur);
+    else if (cur && cur.readyPromise) cur.readyPromise.then(function(s) { if (s && s.blob) preupload(s); });
+  })();
   btn.addEventListener("click", async function() {
     if (typeof gtag === "function") gtag("event", "kakao_share_click", { test_name: "love9_horsemen" });
     var shareUrl = getMeta("og:url") || location.href.split("#")[0];
@@ -1969,14 +2038,18 @@ if (!restoreSaved()) show("view-intro");
     if (KAKAO_JS_KEY && window.Kakao) {
       try {
         if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+        var state = (window.__love && typeof window.__love.getCardState === "function") ? window.__love.getCardState() : (window.__loveCard || null);
+        var cardUrl = (state && state.blob && cardUpload.state === state && cardUpload.done && cardUpload.url) ? cardUpload.url : "";
+        if (!cardUrl) { try { cardUrl = await getCardImageUrl(state); } catch (e) { cardUrl = ""; } }
+        var hasCard = !!cardUrl;
         window.Kakao.Share.sendDefault({
           objectType: "feed",
           content: {
             title: rTitle ? "나의 결과: " + rTitle : ogTitle,
             description: ogDesc,
-            imageUrl: ogImg,
-            imageWidth: 1200,
-            imageHeight: 630,
+            imageUrl: hasCard ? cardUrl : ogImg,
+            imageWidth: hasCard ? RESULT_W : 1200,
+            imageHeight: hasCard ? RESULT_H : 630,
             link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
           },
           buttons: [{ title: "나도 테스트 해보기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }]
