@@ -2272,6 +2272,8 @@ function showResult(opts) {
     cta.setAttribute("target", "_blank");
     cta.setAttribute("rel", "noopener");
   }
+  const sampleBtn = $("btn-sample");
+  if (sampleBtn) sampleBtn.setAttribute("href", "./reports/individuation-sample.html?type=" + encodeURIComponent(res.stage));
 
   $("copy-status").textContent = "";
   const saveBtn = $("btn-save-card");

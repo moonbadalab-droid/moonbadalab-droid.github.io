@@ -1393,6 +1393,8 @@ function showResult(opts) {
     ctaBtn.textContent = "🔓 심층 리포트 열기 · 1,500원";
     ctaBtn.href = lite.url;
     ctaBtn.dataset.type = topKey;
+    const sampleBtn = $("btn-sample");
+    if (sampleBtn) sampleBtn.href = "./reports/burnout-sample.html?type=" + encodeURIComponent(topKey);
     $("cta-sub").textContent = CTA_SUB[topKey] || "";
     ctaBox.classList.remove("hidden");
   } else {
