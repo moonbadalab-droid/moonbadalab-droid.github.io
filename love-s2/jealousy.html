@@ -623,7 +623,7 @@
       <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
       <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
       <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
-      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
+      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 결과 카드 공유</button>
       <button class="share-link-btn" id="btn-copy-link" type="button"><svg class="link-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="link-btn-lbl">테스트 링크 복사</span></button>
       <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
     </div>
@@ -1586,6 +1586,7 @@ function prepareResultCard(key) {
         state.url = URL.createObjectURL(blob);
         if (img) { img.src = state.url; img.alt = `${info.title} 결과 카드`; }
         resolveReady(state);
+        if (typeof window.__kakaoPreupload === "function") { try { window.__kakaoPreupload(state); } catch (e) { /* 무시 */ } }
       }, "image/png");
     } catch (e) {
       console.error(e);
@@ -1815,6 +1816,73 @@ if (!restoreSaved()) show("view-intro");
     st.classList.remove("err");
     st.classList.add("show");
   }
+  // ── 내 결과 카드(1080×1350 PNG)를 카카오 서버에 사전 업로드 → 클릭 시 그 URL로 공유 ──
+  var RESULT_W = 1080, RESULT_H = 1350, UPLOAD_TIMEOUT_MS = 3000;
+  var cardUpload = { state: null, promise: null, url: "", done: false };
+  var loadHookAdded = false;
+  function kakaoShareReady() {
+    try {
+      if (!(KAKAO_JS_KEY && window.Kakao && typeof window.Kakao.init === "function")) return false;
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      if (!window.Kakao.isInitialized()) return false;
+      return !!(window.Kakao.Share && typeof window.Kakao.Share.uploadImage === "function");
+    } catch (e) { return false; }
+  }
+  function startUpload(state) {
+    if (!state || !state.blob || !kakaoShareReady()) return null;
+    if (cardUpload.state === state && cardUpload.promise && !cardUpload.done) return cardUpload.promise;
+    var file;
+    try { file = new File([state.blob], "mindboundary-result.png", { type: "image/png" }); } catch (e) { return null; }
+    var slot = { state: state, promise: null, url: "", done: false };
+    cardUpload = slot;
+    try {
+      slot.promise = window.Kakao.Share.uploadImage({ file: [file] })
+        .then(function(res) {
+          var u = res && res.infos && res.infos.original && res.infos.original.url;
+          if (u) slot.url = u;
+          return slot.url || "";
+        })
+        .catch(function() { return ""; })
+        .then(function(u) { slot.done = true; return u; });
+    } catch (e) { slot.done = true; slot.promise = Promise.resolve(""); }
+    return slot.promise;
+  }
+  function preupload(state) {
+    if (!state || !state.blob) return;
+    if (window.Kakao) { startUpload(state); return; }
+    if (loadHookAdded) return;
+    loadHookAdded = true;
+    var kick = function() {
+      var cur = window.__loveCard;
+      if (cur && cur.blob) startUpload(cur);
+      else if (cur && cur.readyPromise) cur.readyPromise.then(function(s) { if (s && s.blob) startUpload(s); });
+    };
+    if (document.readyState === "complete") setTimeout(kick, 0);
+    else window.addEventListener("load", kick, { once: true });
+  }
+  window.__kakaoPreupload = preupload;
+  function waitUpload(state, ms) {
+    return new Promise(function(resolve) {
+      var p = (cardUpload.state === state && cardUpload.promise && !cardUpload.done) ? cardUpload.promise : startUpload(state);
+      if (!p) { resolve(""); return; }
+      var settled = false;
+      var timer = setTimeout(function() { if (!settled) { settled = true; resolve(""); } }, ms);
+      p.then(function(u) { if (!settled) { settled = true; clearTimeout(timer); resolve(u || ""); } });
+    });
+  }
+  async function getCardImageUrl(state) {
+    if (!state || !state.blob) return "";
+    if (cardUpload.state === state) {
+      if (cardUpload.done) { if (cardUpload.url) return cardUpload.url; }
+      else if (cardUpload.promise) { return await waitUpload(state, UPLOAD_TIMEOUT_MS); }
+    }
+    return await waitUpload(state, UPLOAD_TIMEOUT_MS);
+  }
+  (function initPreupload() {
+    var cur = window.__loveCard;
+    if (cur && cur.blob) preupload(cur);
+    else if (cur && cur.readyPromise) cur.readyPromise.then(function(s) { if (s && s.blob) preupload(s); });
+  })();
   btn.addEventListener("click", async function() {
     if (typeof gtag === "function") gtag("event", "kakao_share_click", { test_name: "love11_jealousy" });
     var shareUrl = getMeta("og:url") || location.href.split("#")[0];
@@ -1829,14 +1897,18 @@ if (!restoreSaved()) show("view-intro");
     if (KAKAO_JS_KEY && window.Kakao) {
       try {
         if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+        var state = (window.__loveS2 && typeof window.__loveS2.getCardState === "function") ? window.__loveS2.getCardState() : (window.__loveCard || null);
+        var cardUrl = (state && state.blob && cardUpload.state === state && cardUpload.done && cardUpload.url) ? cardUpload.url : "";
+        if (!cardUrl) { try { cardUrl = await getCardImageUrl(state); } catch (e) { cardUrl = ""; } }
+        var hasCard = !!cardUrl;
         window.Kakao.Share.sendDefault({
           objectType: "feed",
           content: {
             title: rTitle ? "나의 결과: " + rTitle : ogTitle,
             description: ogDesc,
-            imageUrl: ogImg,
-            imageWidth: 1200,
-            imageHeight: 630,
+            imageUrl: hasCard ? cardUrl : ogImg,
+            imageWidth: hasCard ? RESULT_W : 1200,
+            imageHeight: hasCard ? RESULT_H : 630,
             link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
           },
           buttons: [{ title: "나도 테스트 해보기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }]
