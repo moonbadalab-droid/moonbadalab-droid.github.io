@@ -905,6 +905,7 @@
   }
 
 </style>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -2389,7 +2390,7 @@ if (!restoreSaved()) show("view-intro");
 (function(){
   var btn = document.getElementById("btn-share-kakao");
   if (!btn) return;
-  var KAKAO_JS_KEY = "";
+  var KAKAO_JS_KEY = "548b9b8128001902dbb84c0b0d6768e7";
   function getMeta(prop) {
     var el = document.querySelector('meta[property="' + prop + '"]');
     return el ? (el.getAttribute("content") || "") : "";
