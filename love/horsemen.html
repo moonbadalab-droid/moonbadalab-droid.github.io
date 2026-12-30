@@ -502,6 +502,10 @@
   .share-kakao-btn:active { transform: scale(.985); }
   @media (hover: hover) { .share-kakao-btn:hover { filter: brightness(.96); } }
 
+
+  .share-link-btn, .btn-link-copy { display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .link-ic { width: 18px; height: 18px; flex: none; }
+
 </style>
 </head>
 <body>
@@ -569,15 +573,6 @@
 
     <div id="lockZone" class="lock-zone hidden" aria-label="리포트 챕터 미리보기"></div>
 
-    <div class="share-box" id="share-card" aria-label="내 결과 카드">
-      <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
-      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
-      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
-      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
-      <button class="share-link-btn" id="btn-copy-link" type="button"><span class="em">🔗</span> 테스트 링크 복사</button>
-      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
-    </div>
-
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
       <p class="cta-box-head"><span class="em">🔒</span> 잠긴 다섯 챕터는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener"><span class="em">🔓</span> 심층 리포트 열기 · 1,500원</a>
@@ -603,6 +598,15 @@
     </div>
     <p class="author-line">상담 현장에서 만난 우리의 이야기를 일상의 언어로 풀어냅니다.</p>
   </section>
+
+    <div class="share-box" id="share-card" aria-label="내 결과 카드">
+      <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
+      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
+      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
+      <button class="share-link-btn" id="btn-copy-link" type="button"><svg class="link-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="link-btn-lbl">테스트 링크 복사</span></button>
+      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
 
     <p class="stable-note hidden" id="stable-note"></p>
 
@@ -1878,8 +1882,9 @@ async function copyTestLink() {
     status.classList.remove("err");
     status.classList.add("show");
     if (btn) {
-      btn.innerHTML = '<span class="em">🔗</span> 링크 복사됨 ✓';
-      setTimeout(() => { btn.innerHTML = '<span class="em">🔗</span> 테스트 링크 복사'; }, 1800);
+      const lbl = btn.querySelector(".link-btn-lbl") || btn;
+      lbl.textContent = "링크 복사됨 ✓";
+      setTimeout(() => { lbl.textContent = "테스트 링크 복사"; }, 1800);
     }
   } else {
     status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;

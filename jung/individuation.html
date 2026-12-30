@@ -1057,15 +1057,6 @@
 
     <div class="lock-zone" id="lockZone"></div>
 
-    <div class="share-box">
-      <b>📸 내 결과 카드</b>
-      <img class="share-card-img" id="r-card-preview" width="1080" height="1350" alt="내 개성화 여정 결과 카드" decoding="async">
-      <button class="btn-copy" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
-      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
-      <button class="btn-link-copy" id="btn-copy-link" type="button">🔗 테스트 링크 복사</button>
-      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-    </div>
-
     <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
     <div class="cta-box" id="ctaBox">
       <p class="cta-box-head">🔒 잠긴 네 챕터는 심층 리포트에서 이어져요<small>진짜 두려움부터 네 챕터가 여기서 이어져요</small></p>
@@ -1092,6 +1083,15 @@
       </div>
       <p class="author-line">상담 현장에서 만난 우리의 이야기를 일상의 언어로 풀어냅니다.</p>
     </section>
+
+    <div class="share-box">
+      <b>📸 내 결과 카드</b>
+      <img class="share-card-img" id="r-card-preview" width="1080" height="1350" alt="내 개성화 여정 결과 카드" decoding="async">
+      <button class="btn-copy" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
+      <button class="btn-link-copy" id="btn-copy-link" type="button"><svg class="link-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="link-btn-lbl">테스트 링크 복사</span></button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
 
     <div class="cta-stack">
       <button class="btn-ghost" id="btn-retry" type="button">↺ 테스트 다시 하기</button>
@@ -2138,8 +2138,9 @@ async function copyTestLink() {
   if (ok) {
     status.textContent = "테스트 링크가 복사됐어요 ✓ 붙여 넣어 공유해 보세요";
     if (btn) {
-      btn.textContent = "🔗 링크 복사됨 ✓";
-      setTimeout(() => { btn.textContent = "🔗 테스트 링크 복사"; }, 1800);
+      const lbl = btn.querySelector(".link-btn-lbl") || btn;
+      lbl.textContent = "링크 복사됨 ✓";
+      setTimeout(() => { lbl.textContent = "테스트 링크 복사"; }, 1800);
     }
   } else {
     status.textContent = `링크가 복사되지 않으면 직접 복사해 주세요: ${SHARE_URL}`;
@@ -2536,6 +2537,10 @@ if (!restoreSaved()) show("view-intro");
     border: 1px solid rgba(255, 255, 255, 0.12); font-size: 11.5px; font-weight: 700; color: var(--ink);
   }
   .author-line { margin: 11px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--muted); }
+
+
+  .share-link-btn, .btn-link-copy { display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .link-ic { width: 18px; height: 18px; flex: none; }
 
 </style>
 <div id="card-longpress-modal" role="dialog" aria-modal="true" aria-labelledby="clp-title" aria-hidden="true">
