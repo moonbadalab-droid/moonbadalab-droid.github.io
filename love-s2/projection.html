@@ -346,6 +346,36 @@
   }
   .lb-blur-split::after { content: ""; flex: 1; height: 1px; background: var(--sig-line); opacity: .75; }
 
+
+  /* ── 카카오톡 공유 버튼 + CH01 하단 블러 시인성 보강 ── */
+  .lb-chapter-preview .lb-body-blur { max-height: 74px; }
+  .share-kakao-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 15px;
+    background: #FEE500;
+    color: #191600;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(254, 229, 0, 0.28);
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .share-kakao-btn .kakao-ic { width: 19px; height: 19px; flex: none; }
+  .share-kakao-btn:active { transform: scale(0.985); }
+  @media (hover: hover) { .share-kakao-btn:hover { filter: brightness(0.96); } }
+
 </style>
 </head>
 <body>
@@ -415,6 +445,15 @@
 
     <div id="ch01Zone" class="lock-zone hidden" aria-label="CHAPTER 01 맛보기"></div>
 
+    <div class="share-box" id="share-card" aria-label="내 결과 카드">
+      <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
+      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
+      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
+      <button class="share-kakao-btn" id="btn-share-kakao" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 공유하기</button>
+      <button class="share-link-btn" id="btn-copy-link" type="button"><span class="em">🔗</span> 테스트 링크 복사</button>
+      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
     <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
       <p class="cta-box-head"><span class="em">🔒</span> 잠긴 다섯 챕터는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="./reports/projection-sample.html"><span class="em">🔓</span> 심층 리포트 열기 · 1,500원</a>
@@ -443,13 +482,6 @@
 
     <div id="lockZone" class="lock-zone hidden" aria-label="리포트 챕터 미리보기"></div>
 
-    <div class="share-box" id="share-card" aria-label="내 결과 카드">
-      <span class="share-kicker"><span class="em">📸</span> 내 결과 카드</span>
-      <img class="result-card-preview" id="r-card-preview" width="1080" height="1350" alt="내 결과 카드" decoding="async">
-      <button class="share-btn" id="btn-save-card" type="button">결과 카드 이미지 저장</button>
-      <button class="share-link-btn" id="btn-copy-link" type="button"><span class="em">🔗</span> 테스트 링크 복사</button>
-      <p class="share-toast" id="copy-status" role="status" aria-live="polite"></p>
-    </div>
 
     <p class="stable-note hidden" id="stable-note"></p>
 
@@ -1624,6 +1656,89 @@ window.__loveS2 = {
 
 // 저장된 결과가 있으면 결과 화면으로, 없으면 첫 화면
 if (!restoreSaved()) show("view-intro");
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById("btn-share-kakao");
+  if (!btn) return;
+  /* Kakao Developers JavaScript 앱 키를 입력하면 피드 카드(이미지+버튼)로 바로 전송됩니다. */
+  var KAKAO_JS_KEY = "";
+  function getMeta(prop) {
+    var el = document.querySelector('meta[property="' + prop + '"]');
+    return el ? (el.getAttribute("content") || "") : "";
+  }
+  function getResultTitle() {
+    var el = document.getElementById("r-title") || document.getElementById("res-name") || document.getElementById("res-title");
+    return el ? (el.textContent || "").trim() : "";
+  }
+  function showStatus(msg) {
+    var st = document.getElementById("copy-status");
+    if (!st) return;
+    st.textContent = msg;
+    st.classList.remove("err");
+    st.classList.add("show");
+  }
+  btn.addEventListener("click", async function() {
+    if (typeof gtag === "function") gtag("event", "kakao_share_click", { test_name: "love10_projection" });
+    var shareUrl = getMeta("og:url") || location.href.split("#")[0];
+    var ogTitle = getMeta("og:title") || document.title;
+    var ogDesc = getMeta("og:description") || "2분 무료 자기이해 심리 테스트";
+    var ogImg = getMeta("og:image") || "";
+    var rTitle = getResultTitle();
+    var text = rTitle
+      ? "🦦 마음경계 연구소\n나의 결과는 「" + rTitle + "」\n" + ogTitle + "\n나도 해보기 👉 " + shareUrl
+      : "🦦 " + ogTitle + "\n" + ogDesc + "\n👉 " + shareUrl;
+
+    if (KAKAO_JS_KEY && window.Kakao) {
+      try {
+        if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+        window.Kakao.Share.sendDefault({
+          objectType: "feed",
+          content: {
+            title: rTitle ? "나의 결과: " + rTitle : ogTitle,
+            description: ogDesc,
+            imageUrl: ogImg,
+            link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
+          },
+          buttons: [{ title: "나도 테스트 해보기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }]
+        });
+        return;
+      } catch (e) {}
+    }
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: rTitle ? "나의 결과: " + rTitle + " · 마음경계 연구소" : ogTitle, text: text, url: shareUrl });
+        showStatus("공유 창을 열었어요 · 카카오톡을 선택해 보내세요 ✓");
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+
+    var copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+    showStatus(copied
+      ? "카카오톡에 바로 붙여넣을 수 있게 결과와 링크를 복사했어요 ✓"
+      : "공유할 링크를 복사해 주세요: " + shareUrl);
+  });
+})();
 </script>
 </body>
 </html>
