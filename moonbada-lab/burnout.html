@@ -957,49 +957,33 @@
     opacity: 0.7;
   }
   .lb-jump-cta {
-    margin-top: 10px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    padding: 11px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--accent-line);
-    background: var(--accent-soft);
-    color: var(--accent-deep);
+    height: 54px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color: #ffffff;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1.4;
+    white-space: nowrap;
     cursor: pointer;
-    transition: filter 0.15s ease, transform 0.12s ease;
+    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
   }
   .lb-jump-cta:active { transform: scale(0.985); }
-  @media (hover: hover) { .lb-jump-cta:hover { filter: brightness(0.97); } }
-  .cta-trust {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 13px;
-    border-radius: 14px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-    text-align: left;
-  }
-  .cta-trust-top { display: flex; align-items: center; gap: 10px; }
-  .cta-trust-avatar {
-    width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none;
-    border: 1.5px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-  }
-  .cta-trust-title {
-    margin: 0; font-size: 13px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; line-height: 1.35;
-  }
-  .cta-trust-sub {
-    margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--accent-deep); line-height: 1.4;
-  }
-  .cta-trust-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .cta-trust-chips span {
-    padding: 3px 8px; border-radius: 999px; background: #ffffff;
-    border: 1px solid var(--accent-line); font-size: 11px; font-weight: 700; color: var(--text);
-  }
+  @media (hover: hover) { .lb-jump-cta:hover { filter: brightness(1.05); } }
 
+
+  .author-card { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -1068,23 +1052,30 @@
     <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
 
     <!-- 하단 단일 결제 CTA (IMG_3951 문구) -->
-    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
-      <div class="cta-trust" aria-label="집필 전문가 자격">
-        <div class="cta-trust-top">
-          <img class="cta-trust-avatar" src="assets/otter-author.png?v=3" alt="문바다 상담심리 전문가" width="36" height="36" loading="lazy">
-          <div>
-            <p class="cta-trust-title">상담심리 전문가 문바다 직접 집필</p>
-            <p class="cta-trust-sub">상담센터 1회 약 10만 원 · 심층 리포트 5챕터 1,500원</p>
-          </div>
-        </div>
-        <div class="cta-trust-chips">
-          <span>상담심리 석사</span><span>전문상담교사 2급</span><span>청소년상담사 2급</span><span>임상심리사 2급</span>
-        </div>
+    <!-- 만든 사람 (저자 소개) -->
+  <section class="author-card hidden" id="author-card" aria-label="만든 사람">
+    <div class="author-top">
+      <img class="author-avatar" src="assets/otter-author.png?v=3" alt="수달 소장님" width="52" height="52">
+      <div>
+        <div class="author-kicker">만든 사람</div>
+        <div class="author-name">문바다</div>
+        <div class="author-role">마음경계 연구소 · 상담심리 전공</div>
       </div>
-      <p class="cta-box-head">🔒 잠긴 CHAPTER 01~05는 결제 즉시 바로 펼쳐져요<small id="cta-sub"></small></p>
-      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">웹 리포트 열기 · 1,500원</a>
+    </div>
+    <div class="author-chips">
+      <span>상담심리 석사</span>
+      <span>전문상담교사 2급</span>
+      <span>청소년상담사 2급</span>
+      <span>임상심리사 2급</span>
+    </div>
+    <p class="author-line">상담 현장에서 만난 우리의 이야기를, 일상의 언어로 풀어냅니다.</p>
+  </section>
+
+    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
+      <p class="cta-box-head">🔒 잠긴 CHAPTER 01~05는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/burnout-sample.html">웹 리포트 예시 보기</a>
-      <p class="cta-note">결제 직후 전용 웹 링크 + 숫자 6자리 열람 비밀번호가 바로 안내돼요 · PDF 다운로드 없이 웹에서 바로 열기</p>
+      <p class="cta-note">결제 직후 전용 웹 링크로 잠긴 CHAPTER 01~05가 바로 펼쳐져요 · PDF 다운로드 없이 웹에서 바로 열기</p>
     </section>
 
     <!-- 📸 내 결과 카드 — 외곽 박스 없음 · 순백 플랫 4:5 PNG -->
@@ -1116,25 +1107,6 @@
       내 방전 유형에 맞춘 3단계 회복 루틴을 필요한 날, 조금씩 따라 해 볼 수 있는 A4 26쪽 PDF 워크북이에요.
     </p>
     <a class="btn btn-sage upsell-btn" href="index.html#book2" style="text-decoration:none">📗 워크북 자세히 보기 →</a>
-  </section>
-
-  <!-- 만든 사람 (저자 소개) -->
-  <section class="author-card hidden" id="author-card" aria-label="만든 사람">
-    <div class="author-top">
-      <img class="author-avatar" src="assets/otter-author.png?v=3" alt="수달 소장님" width="52" height="52">
-      <div>
-        <div class="author-kicker">만든 사람</div>
-        <div class="author-name">문바다</div>
-        <div class="author-role">마음경계 연구소 · 상담심리 전공</div>
-      </div>
-    </div>
-    <div class="author-chips">
-      <span>상담심리 석사</span>
-      <span>전문상담교사 2급</span>
-      <span>청소년상담사 2급</span>
-      <span>임상심리사 2급</span>
-    </div>
-    <p class="author-line">상담 현장에서 만난 우리의 이야기를, 일상의 언어로 풀어냅니다.</p>
   </section>
 
   <footer class="page-foot">
@@ -1623,7 +1595,7 @@ function legacyCopy(text) {
           <div class="lb-body-blur" aria-hidden="true">
             ${lockedParas.map(p => `<p class="lb-para">${p}</p>`).join("")}
           </div>
-          <button type="button" class="lb-jump-cta" onclick="document.getElementById('cta')?.scrollIntoView({behavior:'smooth',block:'center'})">🔓 이어지는 내용 + 남은 4개 챕터 열기 · 1,500원 ↓</button>
+          <button type="button" class="lb-jump-cta" onclick="document.getElementById('cta')?.scrollIntoView({behavior:'smooth',block:'center'})">🔓 심층 리포트 열기 · 1,500원</button>
         </div>
       </section>`;
       }
