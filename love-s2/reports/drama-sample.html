@@ -991,7 +991,7 @@
         var dcards = s01.querySelectorAll(':scope > .dcard');
         if (d.sum3 && dcards.length) {
           for (var j = 0; j < dcards.length; j++) {
-            var spanEl = dcards[j].querySelector('div > span');
+            var spanEl = dcards[j].querySelector('span:not(.num)');
             if (spanEl && d.sum3[j]) spanEl.textContent = d.sum3[j];
           }
         }
