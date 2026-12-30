@@ -1292,12 +1292,21 @@ function drawPixelResultCard(canvas, key) {
     pixelDrawText(ctx, subText, badX + 3 + 18 + 44 + 12, badY + badH / 2, subFont, "-0.5px", INK);
   }
 
-  // ④ 갈고리 문구 (9호 v5: 상단 540~594 · 폭 700)
+  // ④ 갈고리 문구 (9호 v6: ~타입 2줄 · 큰 글씨 · 진한 먹색 / 7·8호 유지)
   const hook = CARD_HOOKS[key] || info.tag || "";
-  let hSize = 45;
-  const hookMaxW = IS_NINE ? 688 : 578, hookCy = IS_NINE ? 567 : 591;
-  while (hSize > 26 && pixelMeasure(ctx, hook, "500 " + hSize + "px " + PR, "-1.4px") > hookMaxW) hSize -= 1;
-  pixelDrawText(ctx, hook, L, hookCy, "500 " + hSize + "px " + PR, "-1.4px", "#525264");
+  let hSize = IS_NINE ? 60 : 45;
+  const hookMaxW = IS_NINE ? 740 : 578, hookCy = IS_NINE ? 566 : 591;
+  const hookLines = IS_NINE ? hook.split(/\s*·\s*/) : [hook];
+  if (IS_NINE) {
+    while (hSize > 44 && hookLines.some(t => pixelMeasure(ctx, t, "700 " + hSize + "px " + PR, "-1.2px") > hookMaxW)) hSize -= 1;
+  } else {
+    while (hSize > 26 && pixelMeasure(ctx, hook, "500 " + hSize + "px " + PR, "-1.4px") > hookMaxW) hSize -= 1;
+  }
+  const hookStep = IS_NINE ? Math.round(hSize * 1.24) : 0;
+  hookLines.forEach((ln, i) => {
+    if (IS_NINE) pixelDrawText(ctx, ln, L, hookCy + i * hookStep, "700 " + hSize + "px " + PR, "-1.2px", INK);
+    else pixelDrawText(ctx, ln, L, hookCy, "500 " + hSize + "px " + PR, "-1.4px", "#525264");
+  });
 
   // ⑤ 키워드 칩
   const chips = CARD_CHIPS[key] || info.chips || [];
@@ -1308,7 +1317,7 @@ function drawPixelResultCard(canvas, key) {
   while (cSize > 20 && chipsTotal(cSize) > 590) cSize -= 1;
   let chipX = L;
   chips.forEach((t) => {
-    const cw = chipWOf(t, cSize), ch = 54, cy = IS_NINE ? 610 : 634;
+    const cw = chipWOf(t, cSize), ch = 54, cy = IS_NINE ? 716 : 634;
     ctx.fillStyle = INK;
     cardRoundRect(ctx, chipX + 4, cy + 4, cw, ch, 9); ctx.fill();
     ctx.fillStyle = "#FFFDF6";
@@ -1332,35 +1341,10 @@ function drawPixelResultCard(canvas, key) {
     ctx.restore();
   }
 
-  // ⑦ 2줄 설명 (7·8호) / 9호 v5: 해독제 인용 대화문 2줄(42px · #2A2344 · 상단 714~815)
-  let pixelAntidoteLines = [];
+  // ⑦ 2줄 설명 (7·8호) / 9호 v6: 해독제 인용 대사 블록 제거
+  let pixelAntidoteLines = null;
   let pixelAntidoteSize = null;
-  if (IS_NINE) {
-    const raw = (CARD_ANTIDOTES[key] || info.antidote || "").trim();
-    const sep = raw.indexOf(" — ");
-    const body = sep >= 0 ? raw.slice(sep + 3) : raw;
-    let srcLines = [body];
-    const cut = body.match(/[.?!]\s+(?=\S)/);
-    if (cut) srcLines = [body.slice(0, cut.index + 1), body.slice(cut.index + cut[0].length)];
-    const layout = (fs) => {
-      const f = "600 " + fs + "px " + PR;
-      let out = [];
-      srcLines.forEach((ln) => {
-        pixelFontSet(ctx, f, "-0.8px");
-        if (ctx.measureText(ln).width <= CW) { out.push(ln); return; }
-        out = out.concat(cardWrapText(ctx, ln, CW));
-      });
-      return out;
-    };
-    let aSize = 42, outLines = layout(aSize);
-    while (aSize > 34 && outLines.length > 2) { aSize -= 1; outLines = layout(aSize); }
-    if (outLines.length > 2) outLines = outLines.slice(0, 2);
-    pixelAntidoteLines = outLines; pixelAntidoteSize = aSize;
-    const adLH = aSize * 1.2;
-    outLines.forEach((ln, i) => {
-      pixelDrawText(ctx, ln, L, 714 + i * adLH + adLH / 2, "600 " + aSize + "px " + PR, "-0.8px", "#2A2344");
-    });
-  } else {
+  if (!IS_NINE) {
     const descLines = (CARD_DESCS[key] || info.desc || []).slice(0, 2);
     descLines.forEach((line, i) => {
       let dSize = 33;
@@ -1428,7 +1412,7 @@ function drawPixelResultCard(canvas, key) {
 
   ctx.restore();
   return { key: key, title: title, sub: subText, caption: CARD_CAPTION, pixel: true, titleSize: tSize, hookSize: hSize,
-           antidoteLines: IS_NINE ? pixelAntidoteLines : null, antidoteSize: pixelAntidoteSize };
+           antidoteLines: pixelAntidoteLines, antidoteSize: pixelAntidoteSize };
 }
 
 function drawResultCard(canvas, key) {
