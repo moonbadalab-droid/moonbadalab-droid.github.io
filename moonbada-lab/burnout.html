@@ -922,23 +922,67 @@
     white-space: nowrap;
   }
   .lb-chapter-preview { border-color: var(--accent-line); }
-  .lb-body-open { margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
-  .lb-open-para {
+  .lb-body-open { margin: 12px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .lb-pv-group { display: flex; flex-direction: column; gap: 7px; }
+  .lb-pv-label {
     margin: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--accent-deep);
+  }
+  .lb-pv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lb-pv-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-deep);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .lb-pv-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lb-pv-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
     font-size: 13.8px;
-    line-height: 1.68;
+    line-height: 1.65;
     color: var(--text);
     word-break: keep-all;
   }
-  .lb-open-para:first-child {
-    padding: 9px 12px;
-    border-radius: 12px;
+  .lb-pv-no {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--accent-soft);
     color: var(--accent-deep);
-    font-weight: 700;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 11px;
+    font-weight: 800;
   }
+  .lb-pv-txt { flex: 1; min-width: 0; }
+  .lb-pv-txt strong { color: var(--text); font-weight: 700; }
+  .lb-pv-txt .lb-pv-sub { display: block; margin-top: 3px; color: var(--text-dim); font-size: 13.2px; line-height: 1.6; }
+  .lb-open-para { margin: 0; font-size: 13.8px; line-height: 1.68; color: var(--text); word-break: keep-all; }
   .lb-blur-split {
     display: flex;
     align-items: center;
@@ -956,31 +1000,6 @@
     background: var(--accent-line);
     opacity: 0.7;
   }
-  .lb-jump-cta {
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 54px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    border: 0;
-    border-radius: 15px;
-    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(var(--accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    transition: transform 0.12s ease, filter 0.12s ease;
-  }
-  .lb-jump-cta:active { transform: scale(0.985); }
-  @media (hover: hover) { .lb-jump-cta:hover { filter: brightness(1.05); } }
 
 
   .author-card { margin-top: 16px; }
@@ -1049,9 +1068,15 @@
     <div class="axis-list" id="r-axes"></div>
 
     <!-- 1호 템플릿(7bd0a29): 블러 잠금 티저 5챕터 -->
-    <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
+    <div id="ch01Zone" class="lock-zone hidden" aria-label="CHAPTER 01 맛보기"></div>
 
-    <!-- 하단 단일 결제 CTA (IMG_3951 문구) -->
+    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
+      <p class="cta-box-head">🔒 잠긴 CHAPTER 01~05는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
+      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
+      <a class="cta-sample" id="btn-sample" href="./reports/burnout-sample.html">웹 리포트 예시 보기</a>
+      <p class="cta-note">결제 직후 전용 웹 링크로 잠긴 CHAPTER 01~05가 바로 펼쳐져요 · PDF 다운로드 없이 웹에서 바로 열기</p>
+    </section>
+
     <!-- 만든 사람 (저자 소개) -->
   <section class="author-card hidden" id="author-card" aria-label="만든 사람">
     <div class="author-top">
@@ -1071,12 +1096,7 @@
     <p class="author-line">상담 현장에서 만난 우리의 이야기를, 일상의 언어로 풀어냅니다.</p>
   </section>
 
-    <section class="cta-box hidden" id="cta" aria-label="심층 웹 리포트">
-      <p class="cta-box-head">🔒 잠긴 CHAPTER 01~05는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
-      <a class="lite-cta" id="lite-cta" href="#" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
-      <a class="cta-sample" id="btn-sample" href="./reports/burnout-sample.html">웹 리포트 예시 보기</a>
-      <p class="cta-note">결제 직후 전용 웹 링크로 잠긴 CHAPTER 01~05가 바로 펼쳐져요 · PDF 다운로드 없이 웹에서 바로 열기</p>
-    </section>
+    <div id="lockZone" class="lock-zone hidden" aria-label="잠긴 리포트 챕터 미리보기"></div>
 
     <!-- 📸 내 결과 카드 — 외곽 박스 없음 · 순백 플랫 4:5 PNG -->
     <div class="share-box" id="share-card" aria-label="내 결과 카드">
@@ -1549,13 +1569,16 @@ function legacyCopy(text) {
   let lastStable = false;
 
   function renderLockZone(key, rxText) {
+    const ch01Host = document.getElementById("ch01Zone");
     const host = document.getElementById("lockZone");
     const data = TEASER[key];
     if (!data) {
+      if (ch01Host) { ch01Host.innerHTML = ""; ch01Host.classList.add("hidden"); }
       host.innerHTML = "";
       host.classList.add("hidden");
       return;
     }
+    if (ch01Host) ch01Host.classList.remove("hidden");
     host.classList.remove("hidden");
     const bonusHtml = rxText ? `
       <section class="lb-chapter lb-bonus" id="chBonus" data-bonus="1">
@@ -1572,12 +1595,14 @@ function legacyCopy(text) {
           </div>
         </div>
       </section>` : "";
-    host.innerHTML = data.chapters.map(ch => {
+    const ch01Html = [];
+    const restHtml = [];
+    data.chapters.forEach(ch => {
       const isPreview = ch.no === "01" && Array.isArray(ch.paras) && ch.paras.length >= 3;
       if (isPreview) {
         const openParas = ch.paras.slice(0, 2);
         const lockedParas = ch.paras.slice(2);
-        return `
+        ch01Html.push(`
       <section class="lb-chapter lb-chapter-preview" id="ch${ch.no}" data-chapter="${ch.no}">
         <header class="lb-head">
           <div class="lb-headrow">
@@ -1589,17 +1614,43 @@ function legacyCopy(text) {
         <div class="lb-body">
           <p class="lb-lead">${ch.lead}</p>
           <div class="lb-body-open">
-            ${openParas.map(p => `<p class="lb-open-para">${p}</p>`).join("")}
+            ${(() => {
+              const blocks = [];
+              const p0 = openParas[0] || "";
+              const m0 = p0.match(/^([^—]+)—\s*(.+)$/);
+              if (m0) {
+                const tags = m0[2].replace(/\.\s*$/, "").split(/\s*·\s*/).filter(Boolean);
+                blocks.push(`<div class="lb-pv-group"><p class="lb-pv-label">${m0[1].trim()}</p><div class="lb-pv-tags">${tags.map(t => `<span class="lb-pv-tag">${t}</span>`).join("")}</div></div>`);
+              } else if (p0) {
+                blocks.push(`<p class="lb-open-para">${p0}</p>`);
+              }
+              const p1 = openParas[1] || "";
+              const m1 = p1.match(/^([^—]+)—\s*(.+)$/);
+              if (m1) {
+                const items = m1[2].split(/\s*(?:^|\s)[1-9]\)\s*/).map(s => s.trim()).filter(Boolean);
+                if (items.length >= 2) {
+                  blocks.push(`<div class="lb-pv-group"><p class="lb-pv-label">${m1[1].trim()}</p><ol class="lb-pv-list">${items.map((it, idx) => {
+                    const parts = it.split(/\s*—\s*/);
+                    const body = parts.length > 1 ? `<strong>${parts[0]}</strong><span class="lb-pv-sub">${parts.slice(1).join(" — ")}</span>` : it;
+                    return `<li class="lb-pv-item"><span class="lb-pv-no">${idx + 1}</span><span class="lb-pv-txt">${body}</span></li>`;
+                  }).join("")}</ol></div>`);
+                } else {
+                  blocks.push(`<p class="lb-open-para">${p1}</p>`);
+                }
+              } else if (p1) {
+                blocks.push(`<p class="lb-open-para">${p1}</p>`);
+              }
+              return blocks.join("");
+            })()}
           </div>
           <p class="lb-blur-split">🔒 강점 · 지치는 지점부터 리포트에서 이어져요</p>
           <div class="lb-body-blur" aria-hidden="true">
             ${lockedParas.map(p => `<p class="lb-para">${p}</p>`).join("")}
           </div>
-          <button type="button" class="lb-jump-cta" onclick="document.getElementById('cta')?.scrollIntoView({behavior:'smooth',block:'center'})">🔓 심층 리포트 열기 · 1,500원</button>
         </div>
-      </section>`;
+      </section>`); return;
       }
-      return `
+      restHtml.push(`
       <section class="lb-chapter" id="ch${ch.no}" data-chapter="${ch.no}">
         <header class="lb-head">
           <div class="lb-headrow">
@@ -1614,8 +1665,10 @@ function legacyCopy(text) {
             ${ch.paras.map(p => `<p class="lb-para">${p}</p>`).join("")}
           </div>
         </div>
-      </section>`;
-    }).join("") + bonusHtml;
+      </section>`);
+    });
+    if (ch01Host) ch01Host.innerHTML = ch01Html.join("");
+    host.innerHTML = restHtml.join("") + bonusHtml;
     const bonusPara = document.getElementById("lb-bonus-para");
     if (bonusPara) bonusPara.textContent = rxText;
   }

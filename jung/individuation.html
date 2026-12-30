@@ -972,9 +972,6 @@
 
 
   /* ── 전문가 신뢰 배지 + 빠른 점프 CTA (전환 개선) ── */
-  .lb-jump-cta {
-    margin: 0 0 14px;
-  }
 
 
   /* ── 만든 사람 카드 (기본 소개 · CTA 박스 밖 상단) ── */
@@ -1016,6 +1013,8 @@
     margin: 11px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--muted);
   }
 
+
+  .lock-zone { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -1096,8 +1095,13 @@
       </section>
     </div>
 
-    <button type="button" class="cta-report lb-jump-cta" onclick="document.getElementById('ctaBox')?.scrollIntoView({behavior:'smooth',block:'center'})">🔓 심층 리포트 열기 · 1,500원</button>
-    <div class="lock-zone" id="lockZone"></div>
+    <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
+    <div class="cta-box" id="ctaBox">
+      <p class="cta-box-head">🔒 잠긴 네 챕터는 심층 리포트에서 이어져요<small>진짜 두려움부터 네 챕터가 여기서 이어져요</small></p>
+      <a class="cta-report" id="btn-report-2" href="https://moonbadalab-droid.github.io/moonbada-lab/" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
+      <a class="cta-sample" id="btn-sample" href="./reports/individuation-sample.html">웹 리포트 예시 보기</a>
+      <p class="trust-line">결제 직후 전용 웹 링크로 잠긴 네 챕터가 바로 펼쳐져요 · PDF 다운로드 없이 웹에서 바로 열기</p>
+    </div>
 
     <!-- 만든 사람 -->
     <section class="author-card" id="author-card" aria-label="만든 사람">
@@ -1118,13 +1122,7 @@
       <p class="author-line">상담 현장에서 만난 우리의 이야기를 일상의 언어로 풀어냅니다.</p>
     </section>
 
-    <!-- ③ 전환 CTA 박스 · 잠금 구간 바로 아래 -->
-    <div class="cta-box" id="ctaBox">
-      <p class="cta-box-head">🔒 잠긴 네 챕터는 심층 리포트에서 이어져요<small>진짜 두려움부터 네 챕터가 여기서 이어져요</small></p>
-      <a class="cta-report" id="btn-report-2" href="https://moonbadalab-droid.github.io/moonbada-lab/" target="_blank" rel="noopener">🔓 심층 리포트 열기 · 1,500원</a>
-      <a class="cta-sample" id="btn-sample" href="./reports/individuation-sample.html">웹 리포트 예시 보기</a>
-      <p class="trust-line">결제 직후 전용 웹 링크로 잠긴 네 챕터가 바로 펼쳐져요 · PDF 다운로드 없이 웹에서 바로 열기</p>
-    </div>
+    <div class="lock-zone" id="lockZone"></div>
 
     <div class="share-box">
       <b>📸 내 결과 카드</b>
