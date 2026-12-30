@@ -594,7 +594,7 @@
       <p class="cta-box-head"><span class="em">🔒</span> 잠긴 다섯 챕터는 심층 리포트에서 이어져요<small id="cta-sub"></small></p>
       <a class="lite-cta" id="lite-cta" href="./reports/drama-sample.html"><span class="em">🔓</span> 심층 리포트 열기 · 1,500원</a>
       <a class="cta-sample" id="btn-sample" href="./reports/drama-sample.html">심층 리포트 예시 보기</a>
-      <p class="cta-note" id="cta-note">다음 화면에서 휴대폰 결제 → 결제 직후 전용 링크·6자리 비밀번호 알림톡 발송 (PDF 다운로드 없음)</p>
+      <p class="cta-note" id="cta-note">결제 직후 바로 열려요</p>
     </section>
 
     <!-- 만든 사람 -->
@@ -906,8 +906,8 @@ function showResult(opts) {
   }
   const ctaNote = $("cta-note");
   if (ctaNote) ctaNote.textContent = reportUrl
-    ? "다음 화면에서 휴대폰 결제 → 결제 직후 전용 링크·6자리 비밀번호 알림톡 발송 (PDF 다운로드 없음)"
-    : "상품 판매 등록 후 결제가 열려요 · 다음 화면에서 휴대폰 결제 → 결제 직후 전용 링크·6자리 비밀번호 알림톡 발송 (PDF 다운로드 없음)";
+    ? "결제 직후 바로 열려요"
+    : "상품 판매 등록 후 결제가 열려요 · 결제 직후 바로 열려요";
   ctaBtn.dataset.type = key;
   const sampleBtn = $("btn-sample");
   if (sampleBtn) {
