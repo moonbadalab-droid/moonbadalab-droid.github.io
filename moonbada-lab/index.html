@@ -534,19 +534,19 @@
      ══════════════════════════════════════════════════════════════ */
   :root {
     color-scheme: light;
-    --bg: #ECF2F0;
+    --bg: #F9FBFE;
     --bg-2: #FFFFFF;
     --surface: #FFFFFF;
-    --surface-2: #F1F3F6;
-    --line: #E5E7EB;
-    --line-soft: #E9EBEF;
+    --surface-2: #F1F5F9;
+    --line: rgba(15, 23, 42, 0.08);
+    --line-soft: rgba(15, 23, 42, 0.06);
     --ink: #171B1E;
     --muted: #232B32;
     --dim: #46505A;
-    --sage: #1B7A55;
-    --sage-fill: #1B7A55;
-    --sage-soft: rgba(27, 122, 85, 0.08);
-    --sage-line: rgba(27, 122, 85, 0.28);
+    --sage: #0E7A65;
+    --sage-fill: #0E7A65;
+    --sage-soft: rgba(14, 122, 101, 0.08);
+    --sage-line: rgba(14, 122, 101, 0.22);
     --terra: #c1583a;
     --terra-soft: #FDF3EF;
     --terra-line: rgba(193, 88, 58, 0.26);
@@ -594,31 +594,18 @@
     --mobile1-bg: #1d7d58;
   }
 
-  /* 배경 깊이감 [A안 · 세이지 & 틸 오로라 1.5배]: 딥 세이지(좌상) + 소프트 라벤더/블루(우중) + 웜 골드(좌하) + 옅은 틸(우하) — B-light 대비 농도 1.5배 */
+  /* 배경 깊이감 [A안 · 브랜드 오로라 화이트]: 순백(#F9FBFE) + 고정 브랜드 포인트컬러(민트·스카이·라벤더) 오로라 */
   body::before {
     background:
-      radial-gradient(76% 50% at 0% 0%, rgba(30, 128, 116, 0.225), rgba(30, 128, 116, 0) 66%),
-      radial-gradient(70% 46% at 102% 44%, rgba(136, 148, 226, 0.20), rgba(136, 148, 226, 0) 68%),
-      radial-gradient(78% 48% at 0% 100%, rgba(226, 174, 82, 0.21), rgba(226, 174, 82, 0) 68%),
-      radial-gradient(66% 38% at 88% 102%, rgba(42, 158, 150, 0.125), rgba(42, 158, 150, 0) 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 28%, rgba(20, 58, 52, 0.05) 100%);
+      radial-gradient(65% 42% at 8% 12%, rgba(121, 242, 216, 0.28), transparent 65%),
+      radial-gradient(60% 42% at 95% 32%, rgba(140, 224, 255, 0.26), transparent 65%),
+      radial-gradient(68% 45% at 22% 88%, rgba(196, 181, 253, 0.24), transparent 68%);
   }
-  /* 상단 화이트 페이드 [문서 기준 absolute]: '익혀 보세요.'(.hero-lead) 하단까지 완전 순백(#FFFFFF),
-     그 아래 버튼·카드 영역부터 --fade-len(240px) 구간에 걸쳐 세이지&틸 오로라가 사르르 드러남.
-     fixed가 아니라 문서 기준이라 스크롤을 내려도 화면 상단을 계속 하얗게 덮지 않음.
-     --fade-start 는 .hero-lead 하단 실측값으로 JS가 보정함(아래 스크립트) — 432px는 390px 폭 기본값 */
   :root { --fade-start: 432px; --fade-len: 240px; }
-  body::after {
-    content: ""; position: absolute; top: 0; left: 0; right: 0;
-    height: calc(var(--fade-start) + var(--fade-len));
-    pointer-events: none; z-index: 0;
-    background: linear-gradient(180deg,
-      #FFFFFF 0,
-      #FFFFFF var(--fade-start),
-      rgba(255, 255, 255, 0.86) calc(var(--fade-start) + var(--fade-len) * 0.25),
-      rgba(255, 255, 255, 0.62) calc(var(--fade-start) + var(--fade-len) * 0.50),
-      rgba(255, 255, 255, 0.32) calc(var(--fade-start) + var(--fade-len) * 0.75),
-      rgba(255, 255, 255, 0) calc(var(--fade-start) + var(--fade-len)));
+  body::after { display: none; }
+  .book, .test-card, .stat, .emp, .step, .author-card {
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.03);
+    border-color: rgba(15, 23, 42, 0.07);
   }
 
   .nav-cta { box-shadow: 0 3px 8px rgba(17, 82, 56, 0.22); }
