@@ -358,7 +358,7 @@
 
   .set { border-color: var(--gold-line); }
   .set .book-no { color: var(--gold); }
-  .set-covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .set-covers { display: block; max-width: 200px; margin-bottom: 16px; }
   .set-covers .book-cover { width: 100%; }
   .set .book-top { grid-template-columns: 1fr; gap: 0; }
   .set-badge {
@@ -1042,10 +1042,8 @@
 
     <!-- 3종 합본 -->
     <article class="book set" id="set">
-      <div class="set-covers" role="group" aria-label="1~3호 웹 워크북 썸네일 3종">
-        <img class="book-cover" src="assets/books/wb1-sq-thumb.webp?v=20261231e" alt="1호 3단계 마음경계 세우기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
-        <img class="book-cover" src="assets/books/wb2-sq-thumb.webp?v=20261231e" alt="2호 3단계 번아웃 리셋 웹 워크북 썸네일" width="800" height="800" loading="lazy">
-        <img class="book-cover" src="assets/books/wb3-sq-thumb.webp?v=20261231e" alt="3호 3단계 완벽주의 내려놓기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
+      <div class="set-covers">
+        <img class="book-cover" src="assets/books/wbset-sq-thumb.webp?v=20261231e" alt="1~3호 3단계 마음경계 3종 합본 웹 워크북 썸네일" width="800" height="800" loading="lazy">
       </div>
       <div class="book-top">
         <div>
