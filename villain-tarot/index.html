@@ -1107,7 +1107,11 @@
       const file = await pngFileFromCanvas(cv, card);
       if (canSharePngFile(file)) {
         try {
-          await navigator.share({ files: [file], title: '『내 안의 빌런』 타로카드 · NO. ' + pad(card.n) + ' ' + card.name });
+          await navigator.share({
+            files: [file],
+            title: '『내 안의 빌런』 타로카드 · NO. ' + pad(card.n) + ' ' + card.name,
+            text: '나도 해보기\nhttps://moonbadalab-droid.github.io/villain-tarot/'
+          });
           return;
         } catch(e){
           if (e && e.name === 'AbortError') return;   // 공유 취소는 조용히 무시
