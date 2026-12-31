@@ -534,12 +534,12 @@
      ══════════════════════════════════════════════════════════════ */
   :root {
     color-scheme: light;
-    --bg: #F9FBFE;
+    --bg: #F1F5F9;
     --bg-2: #FFFFFF;
     --surface: #FFFFFF;
     --surface-2: #F1F5F9;
-    --line: rgba(15, 23, 42, 0.08);
-    --line-soft: rgba(15, 23, 42, 0.06);
+    --line: rgba(15, 23, 42, 0.16);
+    --line-soft: rgba(15, 23, 42, 0.11);
     --ink: #171B1E;
     --muted: #232B32;
     --dim: #46505A;
@@ -594,18 +594,32 @@
     --mobile1-bg: #1d7d58;
   }
 
-  /* 배경 깊이감 [A안 · 브랜드 오로라 화이트]: 순백(#F9FBFE) + 고정 브랜드 포인트컬러(민트·스카이·라벤더) 오로라 */
+  /* 배경 깊이감 [A안 · 브랜드 오로라 화이트 + 글박스 가독성 강화] */
   body::before {
     background:
-      radial-gradient(65% 42% at 8% 12%, rgba(121, 242, 216, 0.28), transparent 65%),
-      radial-gradient(60% 42% at 95% 32%, rgba(140, 224, 255, 0.26), transparent 65%),
-      radial-gradient(68% 45% at 22% 88%, rgba(196, 181, 253, 0.24), transparent 68%);
+      radial-gradient(68% 45% at 6% 10%, rgba(121, 242, 216, 0.34), transparent 65%),
+      radial-gradient(62% 45% at 96% 32%, rgba(140, 224, 255, 0.32), transparent 65%),
+      radial-gradient(70% 48% at 22% 88%, rgba(196, 181, 253, 0.30), transparent 68%);
   }
   :root { --fade-start: 432px; --fade-len: 240px; }
   body::after { display: none; }
-  .book, .test-card, .stat, .emp, .step, .author-card {
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.03);
-    border-color: rgba(15, 23, 42, 0.07);
+  .book, .test-card, .stats, .emp, .step, .author-card, .guide, .fit-box, .price-strip, .final {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(15, 23, 42, 0.15);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .book.set {
+    border: 1.5px solid rgba(184, 132, 10, 0.42);
+    box-shadow: 0 12px 30px rgba(184, 132, 10, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .eyebrow, .book-meta span, .kw span {
+    border: 1px solid rgba(15, 23, 42, 0.16);
+  }
+  .highlight {
+    border: 1px solid rgba(193, 88, 58, 0.32);
+  }
+  .emp-close {
+    border: 1.5px solid rgba(14, 122, 101, 0.28);
   }
 
   .nav-cta { box-shadow: 0 3px 8px rgba(17, 82, 56, 0.22); }
