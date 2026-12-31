@@ -198,17 +198,18 @@
   .btn-row{display:flex;gap:12px;margin-top:14px}
   .btn.secondary{height:50px;border-radius:15px;font-size:14.5px;font-weight:700;color:#F0E6D2;background:rgba(201,169,110,.07);border:1px solid rgba(218,187,126,.38)}
   .btn.secondary:active{background:rgba(201,169,110,.14)}
-  /* 결과 카드 이미지 저장 — 테스트 이동 버튼과 쌍두마차로 빛나는 골드 시머 버튼 */
-  .btn.btn-save{height:56px;margin-top:12px;border-radius:16px;font-size:15px;font-weight:700;color:#F9ECCB;background:linear-gradient(180deg,rgba(235,210,155,.26) 0%,rgba(196,160,96,.14) 100%);border:2px solid #E9D2A0;box-shadow:0 6px 22px rgba(235,210,155,.22),inset 0 1px 0 rgba(255,245,214,.28);transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+  /* 결과카드 이미지 저장 · 테스트 링크 공유 — 2열 나란히 압축 아이콘 버튼 */
+  .share-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .share-duo .btn{height:52px;margin-top:0;border-radius:15px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;gap:5px;padding:0 4px;white-space:nowrap}
+  .share-duo .duo-ic{width:17px;height:17px;flex:none}
+  .btn.btn-save{color:#F9ECCB;background:linear-gradient(180deg,rgba(235,210,155,.26) 0%,rgba(196,160,96,.14) 100%);border:2px solid #E9D2A0;box-shadow:0 6px 22px rgba(235,210,155,.22),inset 0 1px 0 rgba(255,245,214,.28);font-weight:700;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
   .btn.btn-save:hover{border-color:#F6E4BA;background:linear-gradient(180deg,rgba(235,210,155,.34) 0%,rgba(196,160,96,.20) 100%);box-shadow:0 8px 26px rgba(235,210,155,.30),inset 0 1px 0 rgba(255,245,214,.34)}
   .btn.btn-save:active{transform:scale(.985)}
   .btn.btn-save:disabled{opacity:.65}
-  /* 카카오톡으로 결과 카드 공유 — 1~12호와 동일한 카카오 옐로 버튼 */
-  .btn.btn-kakao{gap:7px;height:54px;margin-top:14px;padding:0 12px;border-radius:16px;background:linear-gradient(180deg,#FFE91A 0%,#F8DC00 100%);color:#191600;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 14px rgba(254,229,0,.28),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s ease,filter .12s ease}
-  .btn.btn-kakao .kakao-ic{width:19px;height:19px;flex:none}
-  .btn.btn-kakao:active{transform:scale(.985)}
-  @media (hover: hover){.btn.btn-kakao:hover{filter:brightness(.96)}}
-  @media (max-width:340px){.btn.btn-kakao{font-size:13.5px;letter-spacing:-.03em}}
+  .btn.btn-share{color:#F4EEE4;background:rgba(201,169,110,.10);border:1px solid rgba(218,187,126,.55);box-shadow:inset 0 1px 0 rgba(255,245,214,.14);transition:transform .15s,background .2s,border-color .2s}
+  .btn.btn-share:hover{background:rgba(201,169,110,.18);border-color:rgba(233,210,160,.8)}
+  .btn.btn-share:active{transform:scale(.985)}
+  @media (max-width:340px){.share-duo .btn{font-size:11.5px;letter-spacing:-.03em;gap:4px;padding:0 2px}.share-duo .duo-ic{width:15px;height:15px}}
 
   /* ── 연계 테스트 후킹 버튼 (솔리드 브러시드 앤틱 골드 메인 CTA) ── */
   .test-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:58px;margin-top:14px;padding:9px 16px;border-radius:16px;border:1px solid rgba(255,245,214,.55);background:linear-gradient(180deg,#F3DFB0 0%,#C9A362 100%);color:#160E26;text-align:center;text-decoration:none;box-shadow:0 8px 26px rgba(235,210,155,.28),inset 0 1px 0 rgba(255,248,225,.6);transition:transform .15s,filter .2s,box-shadow .2s}
@@ -289,7 +290,6 @@
     .flip-inner{transition-duration:.01s}
   }
 </style>
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous" defer></script>
 </head>
 <body>
 <div class="cosmos" id="cosmos" aria-hidden="true"></div>
@@ -362,8 +362,10 @@
         <span class="cta-lead">이 빌런이 왜 생겼는지</span>
         <span class="cta-main"><span id="resTestCtaLabel"></span><span class="cta-arrow" aria-hidden="true">→</span></span>
       </a>
-      <button class="btn btn-kakao" id="shareKakaoBtn" type="button"><svg class="kakao-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.32 4.69 6.73-.15.56-.97 3.61-1 3.79 0 0-.02.17.09.23.11.07.24.01.24.01.32-.04 3.7-2.42 4.28-2.83.55.08 1.12.12 1.7.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>카카오톡으로 결과 카드 공유</button>
-      <button class="btn btn-save" id="saveBtn" type="button">결과 카드 이미지 저장</button>
+      <div class="share-duo">
+        <button class="btn btn-save" id="saveBtn" type="button"><svg class="duo-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v10.2M8.2 10l3.8 3.8L15.8 10M4.5 16.5v2.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="saveBtnLabel">결과카드 이미지 저장</span></button>
+        <button class="btn btn-share" id="shareLinkBtn" type="button"><svg class="duo-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 14.5V3.8M8.2 7.2 12 3.4l3.8 3.8M5 11.5v6.7a1.8 1.8 0 0 0 1.8 1.8h10.4a1.8 1.8 0 0 0 1.8-1.8v-6.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>테스트 링크 공유</span></button>
+      </div>
       <div class="btn-row">
         <button class="btn secondary" id="redrawBtn" type="button">다시 뽑기</button>
         <button class="btn secondary" id="dexBtn" type="button">22장 도감 보기</button>
@@ -695,7 +697,6 @@
   /* ───────────────────────────── 결과 화면 ───────────────────────────── */
   function showResult(card){
     state.current = card;
-    preuploadKakao(card);
     $('resFront').innerHTML = cardFrontHTML(card);
     $('resQuote').textContent = '“' + card.quote + '”';
     $('resBadge').innerHTML = '<i>연계 테스트</i>' + card.test;
@@ -1046,7 +1047,7 @@
 
   $('saveBtn').addEventListener('click', async () => {
     const card = state.current; if (!card) return;
-    const btn = $('saveBtn'); btn.disabled = true; btn.textContent = '카드를 그리는 중…';
+    const btn = $('saveBtn'); btn.disabled = true; $('saveBtnLabel').textContent = '그리는 중…';
     $('sheetCaption').textContent = '카드를 만들고 있어요…';
     $('sheetMedia').innerHTML = '<div class="sheet-loading">그리는 중…</div>';
     $('sheetDownload').style.pointerEvents = 'none'; $('sheetDownload').style.opacity = '.5';
@@ -1064,124 +1065,37 @@
       $('sheetMedia').innerHTML = '<div class="sheet-loading">이미지를 만들지 못했어요</div>';
       $('sheetCaption').textContent = '잠시 후 다시 시도해주세요.';
     } finally {
-      btn.disabled = false; btn.textContent = '결과 카드 이미지 저장';
+      btn.disabled = false; $('saveBtnLabel').textContent = '결과카드 이미지 저장';
     }
   });
   $('sheetClose').addEventListener('click', closeSheet);
   $('saveSheet').addEventListener('click', (e) => { if (e.target === $('saveSheet')) closeSheet(); });
 
-  /* ───────────────────────────── 카카오톡 결과 카드 공유 ───────────────────────────── */
-  const KAKAO_JS_KEY = '548b9b8128001902dbb84c0b0d6768e7';
+  /* ───────────────────────────── 테스트 링크 공유 ───────────────────────────── */
   const DECK_SHARE_URL = 'https://moonbadalab-droid.github.io/villain-tarot/';
-  const KAKAO_FALLBACK_IMG = 'https://moonbadalab-droid.github.io/assets/og-portal.png?v=20261229c';
-  const CARD_W = 1080, CARD_H = 1350, KAKAO_UPLOAD_TIMEOUT_MS = 3000;
-  let kakaoUpload = { card: null, blob: null, promise: null, url: '', done: false };
-  let kakaoLoadHooked = false;
-
-  function kakaoShareReady(){
+  async function copyText(str){
     try {
-      if (!(KAKAO_JS_KEY && window.Kakao && typeof window.Kakao.init === 'function')) return false;
-      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
-      if (!window.Kakao.isInitialized()) return false;
-      return !!(window.Kakao.Share && typeof window.Kakao.Share.uploadImage === 'function');
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(str); return true; }
+    } catch(e){}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy');
+      document.body.removeChild(ta); return ok;
     } catch(e){ return false; }
   }
-
-  // 결과 카드(1080×1350 PNG)를 카카오 서버에 미리 업로드 → 클릭 시 그 URL로 공유
-  function startKakaoUpload(card){
-    if (!card || !kakaoShareReady()) return null;
-    if (kakaoUpload.card === card && kakaoUpload.promise && !kakaoUpload.done) return kakaoUpload.promise;
-    const slot = { card: card, blob: null, promise: null, url: '', done: false };
-    kakaoUpload = slot;
-    slot.promise = buildShareCard(card)
-      .then((cv) => new Promise((res) => { try { cv.toBlob((b) => res(b || null), 'image/png'); } catch(e){ res(null); } }))
-      .then((blob) => {
-        if (!blob) return '';
-        slot.blob = blob;
-        let file;
-        try { file = new File([blob], 'villain-tarot-card.png', { type: 'image/png' }); } catch(e){ return ''; }
-        return window.Kakao.Share.uploadImage({ file: [file] }).then((res) => {
-          const u = res && res.infos && res.infos.original && res.infos.original.url;
-          if (u) slot.url = u;
-          return slot.url || '';
-        }).catch(() => '');
-      })
-      .catch(() => '')
-      .then((u) => { slot.done = true; return u; });
-    return slot.promise;
-  }
-
-  function waitKakaoUpload(card, ms){
-    return new Promise((res) => {
-      const p = startKakaoUpload(card);
-      if (!p) { res(''); return; }
-      let settled = false;
-      const timer = setTimeout(() => { if (!settled) { settled = true; res(''); } }, ms);
-      p.then((u) => { if (!settled) { settled = true; clearTimeout(timer); res(u || ''); } });
-    });
-  }
-
-  function preuploadKakao(card){
-    if (!card) return;
-    if (window.Kakao) { startKakaoUpload(card); return; }
-    if (kakaoLoadHooked) return;
-    kakaoLoadHooked = true;
-    const kick = () => { const cur = state.current; if (cur && window.Kakao) startKakaoUpload(cur); };
-    if (document.readyState === 'complete') setTimeout(kick, 0);
-    else window.addEventListener('load', kick, { once: true });
-  }
-
-  $('shareKakaoBtn').addEventListener('click', async () => {
+  $('shareLinkBtn').addEventListener('click', async () => {
     const card = state.current; if (!card) return;
-    if (typeof gtag === 'function') gtag('event', 'kakao_share_click', { test_name: 'villain_tarot' });
     const testUrl = TEST_URLS[card.test] || DECK_SHARE_URL;
     const title = '『내 안의 빌런』 타로카드 · NO. ' + pad(card.n) + ' ' + card.name;
-    const description = card.quote;
-    const shareText = title + '\n“' + description + '”\n👉 ' + DECK_SHARE_URL;
-
-    if (KAKAO_JS_KEY && window.Kakao) {
-      try {
-        if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
-        let cardUrl = '';
-        if (kakaoUpload.card === card && kakaoUpload.done && kakaoUpload.url) cardUrl = kakaoUpload.url;
-        else cardUrl = await waitKakaoUpload(card, KAKAO_UPLOAD_TIMEOUT_MS);
-        const hasCard = !!cardUrl;
-        window.Kakao.Share.sendDefault({
-          objectType: 'feed',
-          content: {
-            title: title,
-            description: description,
-            imageUrl: hasCard ? cardUrl : KAKAO_FALLBACK_IMG,
-            imageWidth: hasCard ? CARD_W : 1200,
-            imageHeight: hasCard ? CARD_H : 630,
-            link: { mobileWebUrl: DECK_SHARE_URL, webUrl: DECK_SHARE_URL }
-          },
-          buttons: [
-            { title: '내 테스트 하러가기 →', link: { mobileWebUrl: testUrl, webUrl: testUrl } },
-            { title: '나도 카드 뽑기', link: { mobileWebUrl: DECK_SHARE_URL, webUrl: DECK_SHARE_URL } }
-          ]
-        });
-        return;
-      } catch(e){}
-    }
-
-    // 카카오 SDK를 못 불러온 환경: 네이티브 공유 → 문장·링크 복사
+    const text = title + '\n“' + card.quote + '”';
+    if (typeof gtag === 'function') gtag('event', 'share_link_click', { test_name: 'villain_tarot' });
     if (navigator.share) {
-      try { await navigator.share({ title: title, text: shareText, url: DECK_SHARE_URL }); return; }
+      try { await navigator.share({ title: title, text: text, url: testUrl }); return; }
       catch(e){ if (e && e.name === 'AbortError') return; }
     }
-    let copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(shareText); copied = true; }
-    } catch(e){}
-    if (!copied) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = shareText; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); copied = document.execCommand('copy'); document.body.removeChild(ta);
-      } catch(e){}
-    }
-    toast(copied ? '카카오톡에 붙여넣을 수 있게 결과 문장을 복사했어요' : '공유 링크를 복사해 주세요: ' + DECK_SHARE_URL);
+    await copyText(testUrl);
+    toast('테스트 링크를 복사했어요!');
   });
 
   /* ───────────────────────────── 시작 ───────────────────────────── */
