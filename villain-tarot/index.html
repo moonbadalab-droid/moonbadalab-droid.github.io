@@ -203,6 +203,7 @@
   .badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;color:#F0DDB2;background:linear-gradient(#241738,#241738) padding-box,var(--grad) border-box;border:1px solid transparent}
   .badge i{font-style:normal;font-weight:600;font-size:11px;color:#C4B6D0}
   .owned-note{font-size:12px;font-weight:700;color:#E9D2A0}
+  .new-badge{display:inline-flex;align-items:center;vertical-align:1px;margin-right:6px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:.06em;color:#1b102d;background:linear-gradient(135deg,#FCEFC9,#DDB878);box-shadow:0 0 10px rgba(232,186,110,.5)}
   .block{margin-top:14px;padding:15px 18px 16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(44,29,68,.72),rgba(26,17,46,.78))}
   .block-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#E3C88E;margin-bottom:7px}
   .block-label::before{content:"";width:4px;height:11px;border-radius:2px;background:var(--grad)}
@@ -597,6 +598,7 @@
     '12호 연애 각본': 'https://moonbadalab-droid.github.io/love-s2/drama.html'
   };
   const STORE_KEY = 'mbl_shadow_deck_v1';
+  const DUP_STREAK_KEY = 'mbl_shadow_dup_streak_v1';
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
   const hexRgb = (h) => { const v = h.replace('#',''); return [parseInt(v.slice(0,2),16), parseInt(v.slice(2,4),16), parseInt(v.slice(4,6),16)].join(','); };
@@ -616,6 +618,7 @@
     deck: [],          // fan position -> card index
     current: null,
     owned: [],
+    dupStreak: 0,      // 연속 중복 뽑기 횟수 (3이면 다음 뽑기 미수집 100% 보장)
     busy: false,
     token: 0
   };
@@ -628,6 +631,14 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state.owned)); } catch(e){}
   }
   function isOwned(n){ return state.owned.indexOf(n) !== -1; }
+
+  function loadDupStreak(){
+    try { const v = parseInt(localStorage.getItem(DUP_STREAK_KEY), 10); state.dupStreak = (Number.isInteger(v) && v > 0) ? v : 0; }
+    catch(e){ state.dupStreak = 0; }
+  }
+  function saveDupStreak(){
+    try { localStorage.setItem(DUP_STREAK_KEY, String(state.dupStreak)); } catch(e){}
+  }
 
   /* ───────────────────────────── 별빛 배경 ───────────────────────────── */
   (function stars(){
@@ -755,9 +766,25 @@
     const chosenBtn = fan.querySelector(`.fan-card[data-pos="${pos}"]`);
     if (chosenBtn) chosenBtn.classList.add('picked');
     fan.classList.add('drawing');
-    const idx = state.deck[pos];
+    const idx = pickIdx(pos);
     const token = ++state.token;
-    setTimeout(() => { if (token === state.token) showResult(CARDS[idx]); }, 340);
+    setTimeout(() => {
+      if (token !== state.token) return;
+      const card = CARDS[idx];
+      state.dupStreak = isOwned(card.n) ? state.dupStreak + 1 : 0;
+      saveDupStreak();
+      showResult(card);
+    }, 340);
+  }
+
+  // 미수집 카드 확률 UP(가중치 3:1) + 3연속 중복이면 다음은 미수집 100% 보장
+  function pickIdx(pos){
+    const unowned = [], owned = [];
+    CARDS.forEach((c, i) => (isOwned(c.n) ? owned : unowned).push(i));
+    if (!unowned.length) return state.deck[pos];
+    if (state.dupStreak >= 3) return unowned[Math.floor(Math.random() * unowned.length)];
+    const pool = unowned.concat(unowned, unowned, owned);
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   /* ───────────────────────────── 결과 화면 ───────────────────────────── */
@@ -773,7 +800,7 @@
 
     const isNew = !isOwned(card.n);
     if (isNew){ state.owned.push(card.n); saveOwned(); }
-    $('ownedNote').textContent = isNew ? '도감에 담았어요 · ' + state.owned.length + '/22' : '이미 만난 빌런 · ' + state.owned.length + '/22';
+    $('ownedNote').innerHTML = isNew ? '<span class="new-badge">NEW</span>도감에 담았어요 · ' + state.owned.length + '/22' : '이미 만난 빌런 · ' + state.owned.length + '/22';
     updateCounts();
 
     // 화면 전환
@@ -880,7 +907,7 @@
       $('detailAction').textContent = c.action;
       $('detailBadge').innerHTML = '<i>연계 테스트</i>' + c.test;
       setTestCta($('detailTestCta'), $('detailTestCtaLabel'), c);
-      st.textContent = '도감에 수집한 빌런이에요 ✓';
+      st.textContent = '도감에 수집한 빌런 카드예요 ✓';
       st.classList.remove('locked');
     } else {
       // 미수집: 해석(심리 패턴·해독 행동)은 DOM에 넣지 않고 블러+글래스 글상자로만 가린다
@@ -1190,6 +1217,7 @@
 
   /* ───────────────────────────── 시작 ───────────────────────────── */
   loadOwned();
+  loadDupStreak();
   renderChips();
   renderFan();
   updateHint();
