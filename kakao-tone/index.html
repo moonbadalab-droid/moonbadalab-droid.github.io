@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FDF5D1">
+<meta name="robots" content="noindex, nofollow">
+<title>싸우지 않는 카톡 말투 사전 · 마음경계 연구소</title>
+<meta name="description" content="홧김에 보내면 싸움 나기 쉬운 카톡 말을 담백하게 바꿔 보내는 25가지 상황별 문장. 마음에 드는 문장은 저장해 두고, 눌러서 바로 복사해 보세요.">
+
+<!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음 · 운영 도메인에서만 전송) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var on = location.hostname === 'moonbadalab-droid.github.io';
+    window['ga-disable-G-7D7G8LSTXD'] = !on;
+    if (!on) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7D7G8LSTXD';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-7D7G8LSTXD');
+  })();
+</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  /* ════════════════════════════════════════════════════════════
+     싸우지 않는 카톡 말투 사전 — 마음경계 연구소 인터랙티브 치트시트
+     버터크림 네오팝 리디자인 (2026-12-31)
+     ════════════════════════════════════════════════════════════ */
+  :root {
+    --paper: #FDF5D1;
+    --card: #FEFAEF;
+    --ink: #181818;
+    --ink-2: #26261f;
+    --muted: #5E5D4C;
+    --grad: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
+    --mint: #4FDDB7;
+    --mint-2: #4AE1B6;
+    --kakao: #FEE500;
+    --kakao-bg: #E1E8F0;
+    --kakao-head: #F0F1F6;
+    --line-soft: #DCE3EC;
+    --maxw: 1080px;
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--paper); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -.008em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(560px 380px at 50% 220px, rgba(255, 251, 224, .5), rgba(255, 251, 224, 0) 72%),
+      var(--paper);
+  }
+  h1, h2, h3, p, ul, li { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  button { font-family: inherit; }
+  a { color: inherit; }
+  ::selection { background: rgba(79, 221, 183, .45); color: var(--ink); }
+  :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .wrap { width: min(var(--maxw), calc(100% - 36px)); margin-inline: auto; }
+
+  /* ── 상단 바 ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--card);
+    border-bottom: 2px solid var(--ink);
+  }
+  .topbar-in {
+    width: min(var(--maxw), calc(100% - 36px)); margin-inline: auto;
+    height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); text-decoration: none; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: #FDF7C5; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+    font-size: 18px; line-height: 1;
+  }
+  .top-saved {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px;
+    padding: 0 6px; border: none; border-radius: 12px; background: transparent;
+    color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+    justify-content: center;
+  }
+  .top-saved svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .top-saved[aria-pressed="true"] { color: #D92E5A; }
+  .top-saved[aria-pressed="true"] svg { fill: currentColor; }
+  .top-saved:hover { background: rgba(24, 24, 24, .06); }
+  .top-saved:active { transform: scale(.94); }
+
+  /* ── 히어로 ── */
+  .hero { padding: 33px 0 6px; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 3px 15px 3px 13px; border-radius: 999px;
+    background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--ink); letter-spacing: -.01em;
+  }
+  .hero-kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #2F9C7C; flex: none; }
+  .hero h1 {
+    margin-top: 20px;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 9.5vw, 62px);
+    line-height: 1.17;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .hero h1 > span { display: block; }
+  .h1-line2 { display: flex !important; align-items: center; gap: 2px; white-space: nowrap; }
+  .h1-grad {
+    position: relative; display: inline-block;
+    filter: drop-shadow(3px 3px 0 var(--ink));
+  }
+  .h1-grad::before {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; z-index: 0;
+    color: transparent; -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 5px var(--ink);
+    white-space: nowrap; pointer-events: none;
+  }
+  .h1-fill {
+    position: relative; z-index: 1; display: inline-block;
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .h1-spark {
+    flex: none; display: block; width: .9em; height: .96em; margin-left: 4px;
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+  .hero-lead {
+    margin-top: 14px; max-width: 620px;
+    font-size: 14.5px; line-height: 1.8; color: var(--ink-2); font-weight: 400;
+  }
+  .hero-stats { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+  .hero-stats > span { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .stat-num {
+    position: relative; display: inline-block;
+    font-size: 23px; font-weight: 900; line-height: 1; letter-spacing: -.02em;
+    margin-right: 5px; margin-left: 1px; vertical-align: baseline;
+    filter: drop-shadow(1.5px 1.5px 0 var(--ink));
+  }
+  .stat-num::before {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; z-index: 0;
+    color: transparent; -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 3px var(--ink);
+    white-space: nowrap; pointer-events: none;
+  }
+  .stat-fill {
+    position: relative; z-index: 1; display: inline-block; vertical-align: top; line-height: 1;
+    background: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .stat-word { font-size: 20px; letter-spacing: -.03em; }
+  .stat-word .stat-fill { background: linear-gradient(100deg, #8CE0FF 0%, #79F2D8 100%); -webkit-background-clip: text; background-clip: text; }
+
+  /* ── 검색·필터 ── */
+  .controls {
+    margin-top: 22px; padding: 14px 15px 15px;
+    background: var(--card);
+    border: 2px solid var(--ink); border-radius: 22px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .search { position: relative; display: flex; align-items: center; }
+  .search .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #5a5a50; pointer-events: none; display: block; }
+  .search input {
+    width: 100%; height: 50px; padding: 0 12px 0 43px;
+    border-radius: 14px; border: 2px solid var(--ink);
+    background: #FFFFFF; color: var(--ink);
+    font-family: inherit; font-size: 15px; letter-spacing: -.008em;
+    outline: none; appearance: none; -webkit-appearance: none;
+    transition: box-shadow .15s ease;
+  }
+  .search input:not(:placeholder-shown) { padding-right: 46px; }
+  .search input::placeholder { color: #8b8b80; opacity: 1; font-size: 13.5px; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search input:focus { box-shadow: 0 0 0 3px rgba(121, 242, 216, .55); }
+  .q-clear {
+    position: absolute; right: 3px; top: 3px; width: 44px; height: 44px;
+    border: none; border-radius: 12px; background: transparent;
+    color: #55554c; font-size: 24px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .q-clear:hover { color: var(--ink); background: rgba(24, 24, 24, .06); }
+  .q-clear[hidden] { display: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px 7px; margin-top: 13px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 13px; border-radius: 999px;
+    border: 2px solid var(--ink); background: #FFFFFF;
+    color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -.015em;
+    white-space: nowrap; cursor: pointer;
+    box-shadow: 2.5px 2.5px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease, background .12s ease;
+  }
+  .chip:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 var(--ink); }
+  .chip:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+  .chip .n { font-size: 13px; font-weight: 700; color: #6E6E64; font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] { background: var(--mint); color: var(--ink); }
+  .chip[aria-pressed="true"] .n { color: #1F5C4C; }
+  .chip-saved svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+  .chip-saved[aria-pressed="true"] svg { fill: currentColor; }
+
+  /* ── 카드 그리드 ── */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  .card {
+    display: flex; flex-direction: column; gap: 13px;
+    padding: 18px 15px 15px;
+    background: var(--card);
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+    min-width: 0;
+  }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 3px; min-width: 0; }
+  .cat { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -.012em; white-space: nowrap; }
+  .cat i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .cat-reply { color: #2E4C7E; }
+  .cat-hurt { color: #9C2B4C; }
+  .cat-jealous { color: #6240A2; }
+  .cat-boundary { color: #0D6B53; }
+  .cat-fight { color: #A04B12; }
+  .badge {
+    display: inline-flex; align-items: center; height: 27px; padding: 0 12px;
+    border-radius: 999px;
+    background: #FFFFFF; border: 2px solid var(--ink); color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -.005em; white-space: nowrap;
+  }
+
+  .save {
+    flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0;
+    display: grid; place-items: center;
+    border: none; border-radius: 50%; background: transparent;
+    color: #6E6E78; cursor: pointer;
+    transition: color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .save svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .save:hover { background: rgba(24, 24, 24, .06); color: var(--ink); }
+  .save:active { transform: scale(.92); }
+  .save[aria-pressed="true"] { color: #D92E5A; }
+  .save[aria-pressed="true"] svg { fill: currentColor; }
+
+  .card-title { display: flex; align-items: baseline; gap: 8px; font-size: 18px; font-weight: 800; line-height: 1.42; letter-spacing: -.02em; color: var(--ink); }
+  .card-title .idx { font-size: 15px; font-weight: 800; color: #6E6D5F; letter-spacing: .01em; font-variant-numeric: tabular-nums; flex: none; }
+
+  /* ── 카톡방 미니 목업 (Before/After) ── */
+  .kt-room {
+    position: relative; min-width: 0;
+    border-radius: 16px; overflow: hidden;
+    background: var(--kakao-bg);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .kt-head {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    height: 35px; padding: 0 36px;
+    background: var(--kakao-head);
+    border-bottom: 2px solid var(--ink);
+  }
+  .kt-back {
+    position: absolute; left: 15px; top: 50%;
+    width: 8px; height: 8px; margin-top: -5px;
+    border-left: 2.2px solid var(--ink); border-bottom: 2.2px solid var(--ink);
+    border-radius: 1px; transform: rotate(45deg);
+  }
+  .kt-title {
+    display: inline-flex; align-items: baseline; gap: 5px;
+    font-size: 13px; font-weight: 800; line-height: 1.2; letter-spacing: -.012em; color: var(--ink);
+    white-space: nowrap;
+  }
+  .kt-sep { font-weight: 800; color: #4A5464; }
+  .kt-sub { font-weight: 700; color: #3C4654; }
+  .kt-body { display: flex; flex-direction: column; gap: 9px; padding: 12px 11px 13px; }
+  .msg { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+  .msg-label {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -.012em;
+  }
+  .msg-label .mk { font-size: 13.5px; font-weight: 900; line-height: 1; }
+  .msg-before .msg-label { color: #B3141F; }
+  .msg-after .msg-label { color: #0A6B51; }
+  .msg-row { display: flex; align-items: flex-end; justify-content: flex-end; gap: 7px; max-width: 100%; min-width: 0; }
+  .kt-time {
+    flex: none; padding-bottom: 3px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: 0;
+    color: #46566A; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .bubble {
+    position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%;
+    padding: 9px 13px; border-radius: 16px;
+    border: 2px solid var(--ink);
+    font-size: 14px; line-height: 1.58; letter-spacing: -.012em;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .bubble::after {
+    content: ""; position: absolute; top: 11px; right: -8px;
+    width: 12px; height: 12px;
+    background: inherit;
+    border-top: 2px solid var(--ink); border-right: 2px solid var(--ink);
+    border-top-right-radius: 3px;
+    transform: rotate(45deg);
+  }
+  .bubble.before { background: #FFFFFF; color: var(--ink); }
+  .bubble.after { background: var(--kakao); color: var(--ink); font-weight: 500; }
+  /* ── '↓ 대신 이렇게' 공개 버튼 (44px 터치 타깃 · 네오팝 캡슐) ── */
+  .kt-divider { display: flex; justify-content: center; padding: 0; }
+  .kt-reveal-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px; padding: 5px 6px;
+    border: none; border-radius: 999px; background: transparent;
+    color: var(--ink); font: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .kt-reveal-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 32px; padding: 4px 15px; border-radius: 999px;
+    background: #FFFFFF; border: 2px solid var(--ink); color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 12.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.005em;
+    text-align: center; white-space: nowrap;
+    transition: transform .08s ease, box-shadow .08s ease, background .12s ease;
+  }
+  .kt-reveal-arrow { font-weight: 800; line-height: 1; }
+  .kt-reveal-btn:hover .kt-reveal-pill { background: #FFFDF2; }
+  .kt-reveal-btn:active .kt-reveal-pill { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); background: var(--mint); }
+  .kt-reveal-btn:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; border-radius: 999px; }
+
+  /* ── 카톡 말풍선: Before 자동 등장(650ms) → '↓ 대신 이렇게' 탭 → After 등장(650ms) ── */
+  @keyframes ktPop {
+    0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes ktNudge {
+    0%, 100% { transform: translateY(0) scale(1); }
+    14% { transform: translateY(-2px) scale(1.035); }
+    28% { transform: translateY(0) scale(1); }
+  }
+  .kt-room { cursor: pointer; }
+  .kt-room .msg-before,
+  .kt-room .msg-after { transform-origin: 100% 100%; }
+  .kt-room .kt-divider { transform-origin: 50% 50%; }
+  /* JS가 애니메이션 가능할 때만 .kt-armed를 붙인다 → 미지원·오류 시엔 기본으로 그대로 보임 */
+  .kt-room.kt-armed .msg-before,
+  .kt-room.kt-armed .kt-divider { opacity: 0; }
+  .kt-room.kt-played .msg-before { animation: ktPop 1050ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+  .kt-room.kt-played .kt-divider { animation: ktPop 480ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both; }
+  /* Before가 뜬 뒤, 아직 누르지 않았을 때만 은은하게 바운스 */
+  .kt-room.kt-played:not(.kt-revealed) .kt-reveal-btn { animation: ktNudge 1.8s ease-in-out 1.6s infinite; }
+  .kt-room.kt-played:not(.kt-revealed) .kt-reveal-btn:active { animation: none; }
+
+  /* After 노란 말풍선은 '↓ 대신 이렇게'를 누르기 전엔 접어 두고 숨김 → kt-revealed로 펼치며 공개 */
+  .kt-after-wrap {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .kt-after-clip { overflow: hidden; min-height: 0; margin: 0 -11px; padding: 0 11px; }
+  .kt-room.kt-revealed .kt-after-wrap { grid-template-rows: 1fr; }
+  .kt-room .msg-after { opacity: 0; visibility: hidden; }
+  .kt-room.kt-revealed .msg-after {
+    opacity: 1; visibility: visible;
+    animation: ktPop 950ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+
+  /* 문장 복사 버튼은 After 공개 후 접힌 자리에서 펼쳐지며 은은하게 등장 */
+  .copy-row {
+    display: grid; grid-template-rows: 0fr; justify-items: end; margin-top: 1px;
+    opacity: 0; visibility: hidden;
+    transition: grid-template-rows 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity .4s ease, visibility 0s linear .65s;
+  }
+  .copy-clip { display: flex; justify-content: flex-end; overflow: visible; min-height: 0; padding: 2px 5px 5px 2px; margin: -2px -5px -5px -2px; }
+  .card.kt-revealed .copy-row {
+    grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity .45s ease .2s, visibility 0s linear 0s;
+  }
+  .copy {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; min-width: 148px; padding: 0 20px;
+    white-space: nowrap; flex-shrink: 0;
+    border: 2px solid var(--ink); border-radius: 14px;
+    background: var(--mint-2); color: var(--ink);
+    font-size: 15px; font-weight: 800; letter-spacing: -.012em; cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .copy svg { width: 19px; height: 19px; flex: none; }
+  .copy:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .copy:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  @keyframes copyPop {
+    0% { transform: scale(1); }
+    25% { transform: scale(0.91) translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    58% { transform: scale(1.07) translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    100% { transform: scale(1); box-shadow: 3px 3px 0 var(--ink); }
+  }
+  @keyframes sparkBurst {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    65% { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+  }
+  .copy-spark {
+    position: absolute; left: 50%; top: 50%; z-index: 4;
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--ink); pointer-events: none;
+    animation: sparkBurst 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .copy.copied {
+    background: var(--mint-2); color: var(--ink);
+    animation: copyPop 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 한 줄 포인트 — 은은한 각주/메모 스타일 (배경·테두리 박스·그림자 없음, 얇은 상단 점선만) */
+  .point {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 10px 4px 2px;
+    background: transparent; border: none; border-top: 1px dashed rgba(24, 24, 24, .18);
+    border-radius: 0; box-shadow: none;
+  }
+  .point-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #181818; letter-spacing: -.008em; }
+  .point-bulb { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+  .point-text { font-size: 14px; font-weight: 500; line-height: 1.62; color: #22221D; letter-spacing: -.008em; }
+  /* ── 문장 복사 밑에 나중에 팝핑으로 뜨는 '내 말투가 왜 이럴까?' 버튼 ── */
+  .reason-row {
+    display: grid; grid-template-rows: 0fr; margin-top: 2px;
+    opacity: 0; visibility: hidden;
+    transition: grid-template-rows 560ms cubic-bezier(0.22, 1, 0.36, 1) .62s, opacity .38s ease .68s, visibility 0s linear 1.2s;
+  }
+  .reason-clip { overflow: hidden; min-height: 0; padding: 2px 5px 6px 2px; margin: -2px -5px -6px -2px; }
+  .card.kt-revealed .reason-row {
+    grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows 560ms cubic-bezier(0.22, 1, 0.36, 1) .62s, opacity .4s ease .68s, visibility 0s linear 0s;
+  }
+  .card.kt-revealed .reason-btn {
+    animation: ktPop 680ms cubic-bezier(0.22, 1, 0.36, 1) .65s both;
+  }
+  .reason-btn {
+    width: 100%; min-height: 48px; padding: 12px 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: #FFF3B8; color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.2;
+    cursor: pointer; touch-action: manipulation;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .reason-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .reason-arrow { font-weight: 700; }
+  /* 한 줄 포인트 아래 아주 작고 얌전한 텍스트 링크 (팝업을 닫은 뒤 다시 가는 길) */
+  .point-link {
+    align-self: flex-end;
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 44px; margin-top: -10px; padding: 0 4px;
+    font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: -.005em;
+    color: #525248; text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-color: rgba(24, 24, 24, .3);
+    text-align: right;
+  }
+  .point-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  .point-link:active { color: var(--ink); }
+  .point-link .point-link-arrow { font-weight: 800; }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 46px 18px;
+    border: 2px dashed rgba(24, 24, 24, .38); border-radius: 22px; background: var(--card);
+  }
+  .empty-t { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .empty-d { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .empty-btn {
+    margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+    border: 2px solid var(--ink); background: var(--mint); box-shadow: 2.5px 2.5px 0 var(--ink);
+    color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .empty-btn:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 var(--ink); }
+  .empty-btn:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+
+  /* ── 유형별 팁 ── */
+  .tips { margin-top: 44px; }
+  .sec-title {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+  }
+  .sec-sub { margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+  .tips-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .tip {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    padding: 16px; border-radius: 18px;
+    background: var(--card); border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .tip-key { font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); }
+  .tip-line { font-size: 14px; line-height: 1.65; color: var(--ink-2); letter-spacing: -.008em; }
+
+  /* ── 푸터 ── */
+  .footer { margin-top: 44px; padding: 24px 0 42px; border-top: 1.5px solid rgba(24, 24, 24, .22); text-align: center; }
+  .hub-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 18px; margin-bottom: 14px;
+    border: 2px solid var(--ink); border-radius: 999px; background: #FFFFFF;
+    box-shadow: 2.5px 2.5px 0 var(--ink);
+    font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; color: var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease, background .12s ease;
+  }
+  .hub-link:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 var(--ink); background: #FFFDF2; }
+  .hub-link:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); background: var(--mint); }
+  .hub-link .hub-arrow { font-weight: 800; line-height: 1; }
+  .foot-brand { font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: -.005em; }
+  .foot-note { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  /* ── 맨 위로 ── */
+  .totop {
+    position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 40; width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--ink); background: #FFFFFF;
+    color: var(--ink); display: grid; place-items: center; cursor: pointer;
+    opacity: 0; pointer-events: none; transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+    box-shadow: 2.5px 2.5px 0 var(--ink);
+  }
+  .totop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .totop svg { width: 20px; height: 20px; }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 80; max-width: min(92vw, 420px);
+    padding: 11px 22px; border-radius: 999px;
+    background: var(--mint-2); color: var(--ink);
+    border: 2px solid var(--ink);
+    font-size: 14px; font-weight: 800; letter-spacing: -.01em; text-align: center;
+    box-shadow: 3px 3px 0 var(--ink);
+    opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── '내 말투가 왜 이럴까?' 전용 팝업 모달 ── */
+  body.modal-open { overflow: hidden; }
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    opacity: 0; visibility: hidden;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+  }
+  .modal.open { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s linear 0s; }
+  .modal-dim { position: absolute; inset: 0; background: rgba(24, 24, 24, .5); }
+  .modal-card {
+    position: relative; width: min(100%, 370px);
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 20px 18px 12px;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: translateY(14px) scale(.97);
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .modal.open .modal-card { transform: none; }
+  .modal-card:focus, .modal-card:focus-visible { outline: none; }
+  .modal-x {
+    position: absolute; top: 4px; right: 4px;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border: none; border-radius: 50%; background: transparent;
+    color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .modal-x:hover { background: rgba(24, 24, 24, .06); }
+  .modal-x:active { transform: scale(.94); }
+  .modal-badge { align-self: flex-start; }
+  .modal-title { padding-right: 34px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
+  .modal-desc { font-size: 14px; line-height: 1.62; color: var(--ink-2); letter-spacing: -.008em; }
+  .modal-go {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 52px; margin-top: 4px; padding: 12px 14px;
+    border: 2px solid var(--ink); border-radius: 14px;
+    background: var(--mint-2); color: var(--ink);
+    font-size: 15.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.012em;
+    text-decoration: none; text-align: center;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .modal-go:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .modal-go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .modal-go .modal-arrow { font-weight: 900; line-height: 1; }
+  .modal-later {
+    align-self: center; min-height: 44px; padding: 0 12px;
+    border: none; background: transparent;
+    color: #525248; font-size: 14px; font-weight: 700; letter-spacing: -.008em;
+    text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-color: rgba(24, 24, 24, .3); cursor: pointer;
+  }
+  .modal-later:hover { color: var(--ink); }
+
+  /* ── 데스크톱 ── */
+  @media (min-width: 920px) {
+    .hero { padding: 50px 0 8px; }
+    .hero-lead { font-size: 16px; }
+    .controls { padding: 18px; margin-top: 30px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .card { padding: 22px 22px 20px; gap: 14px; }
+    .tips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tips { margin-top: 54px; }
+    .totop { right: 24px; bottom: 24px; }
+    .toast { bottom: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: .01ms !important; transition-delay: 0s !important;
+      animation-duration: .01ms !important; animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+    /* 모션만 줄이고 '탭해서 여는' UX는 유지: Before·버튼은 바로, After는 누른 뒤 바로 */
+    .kt-room .msg-before,
+    .kt-room .kt-divider { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .kt-room .msg-after { opacity: 0 !important; visibility: hidden !important; animation: none !important; transform: none !important; }
+    .kt-room.kt-revealed .msg-after { opacity: 1 !important; visibility: visible !important; animation: none !important; transform: none !important; }
+    .card .copy-row { opacity: 0 !important; visibility: hidden !important; transition: none !important; }
+    .card.kt-revealed .copy-row { opacity: 1 !important; visibility: visible !important; transition: none !important; }
+    .kt-room.kt-played:not(.kt-revealed) .kt-reveal-btn { animation: none !important; }
+    .modal, .modal-card { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">🦦</span><span>마음경계 연구소</span></div>
+    <button id="topSaved" class="top-saved" type="button" aria-pressed="false" aria-label="저장한 문장만 보기" title="저장한 문장만 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C9.7 18.7 3.6 14.8 3.6 9.9 3.6 7.1 5.7 5 8.4 5c1.5 0 2.8.7 3.6 1.8C12.8 5.7 14.1 5 15.6 5c2.7 0 4.8 2.1 4.8 4.9 0 4.9-6.1 8.8-8.4 10.4z"/></svg>
+      <span id="topSavedN">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>마음경계 연구소 · 카톡 말투 치트시트</p>
+    <h1><span class="h1-line1">싸우지 않는</span><span class="h1-line2" aria-hidden="true"><span class="h1-grad" data-text="카톡 말투 사전"><span class="h1-fill">카톡 말투 사전</span></span><svg class="h1-spark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M29 7 Q32.5 20.5 46 24 Q32.5 27.5 29 41 Q25.5 27.5 12 24 Q25.5 20.5 29 7 Z" fill="#FFE05A" stroke="#181818" stroke-width="2.4" stroke-linejoin="round"/><path d="M9.5 3 Q11 9.5 17.5 11 Q11 12.5 9.5 19 Q8 12.5 1.5 11 Q8 9.5 9.5 3 Z" fill="#FFE87A" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 30.5 Q13.2 35.8 18.5 37 Q13.2 38.2 12 43.5 Q10.8 38.2 5.5 37 Q10.8 35.8 12 30.5 Z" fill="#FFB9A0" stroke="#181818" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="sr-only">카톡 말투 사전</span></h1>
+    <p class="hero-lead">홧김에 보내면 싸움 나기 쉬운 말을 담백하게 바꿔 보내는 25가지 문장이에요. 마음에 드는 문장은 하트로 저장해 두고, 눌러서 바로 복사해 보세요.</p>
+    <div class="hero-stats" aria-label="구성 안내">
+      <span><b class="stat-num" data-text="25"><span class="stat-fill">25</span></b>개 상황별 문장</span>
+      <span><b class="stat-num" data-text="5"><span class="stat-fill">5</span></b>가지 상황 묶음</span>
+      <span><b class="stat-num stat-word" data-text="원터치"><span class="stat-fill">원터치</span></b> 문장 복사</span>
+    </div>
+  </section>
+
+  <section class="controls wrap" aria-label="검색과 필터">
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <label class="sr-only" for="q">상황이나 문장 검색</label>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="상황이나 문장 검색 (예: 답장, 읽씹, 서운)">
+      <button id="qClear" class="q-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="상황별 필터">
+      <button class="chip" type="button" data-cat-btn="all" aria-pressed="true">전체 <span class="n">25</span></button>
+      <button class="chip" type="button" data-cat-btn="reply" aria-pressed="false">답장 늦을 때 <span class="n">5</span></button>
+      <button class="chip" type="button" data-cat-btn="hurt" aria-pressed="false">서운할 때 <span class="n">5</span></button>
+      <button class="chip" type="button" data-cat-btn="jealous" aria-pressed="false">질투·불안 올라올 때 <span class="n">5</span></button>
+      <button class="chip" type="button" data-cat-btn="boundary" aria-pressed="false">거절·선 그을 때 <span class="n">5</span></button>
+      <button class="chip" type="button" data-cat-btn="fight" aria-pressed="false">싸움 커질 때 <span class="n">5</span></button>
+      <button class="chip chip-saved" id="savedChip" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C9.7 18.7 3.6 14.8 3.6 9.9 3.6 7.1 5.7 5 8.4 5c1.5 0 2.8.7 3.6 1.8C12.8 5.7 14.1 5 15.6 5c2.7 0 4.8 2.1 4.8 4.9 0 4.9-6.1 8.8-8.4 10.4z"/></svg>
+        저장한 문장만 보기 <span class="n" id="savedChipN">0</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="상황별 문장 카드">
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <section class="wrap tips" aria-labelledby="tipsTitle">
+    <h2 id="tipsTitle" class="sec-title">급할 때 꺼내 쓰는 유형별 팁</h2>
+    <p class="sec-sub">내 유형이 기억 안 나도 괜찮아요. 지금 바로 쓸 수 있는 한 줄만 챙겨 가세요.</p>
+    <ul class="tips-grid">
+      <li class="tip">
+        <span class="badge b1">1호 경계</span>
+        <p class="tip-key">거절이 어려울 때</p>
+        <p class="tip-line">거절은 짧게, 대안은 구체적으로. 이유를 길게 늘어놓지 말고 지금 내 사정만 담담하게 말해요.</p>
+      </li>
+      <li class="tip">
+        <span class="badge b7">7호 애착</span>
+        <p class="tip-key">답장이 늦어 불안할 때</p>
+        <p class="tip-line">추궁하는 대신 기다리고 있다는 마음만 한 줄로 전해요. 확인하려는 말이 길어질수록 상대는 답장할 마음이 줄어요.</p>
+      </li>
+      <li class="tip">
+        <span class="badge b9">9호 갈등패턴</span>
+        <p class="tip-key">말이 날카로워질 때</p>
+        <p class="tip-line">바로 반박하기 전에 “잠깐 멈추자”를 먼저 꺼내요. 상대가 마음을 닫으면 문을 두드리기보다 시간을 줘요.</p>
+      </li>
+      <li class="tip">
+        <span class="badge b11">11호 질투</span>
+        <p class="tip-key">질투가 올라올 때</p>
+        <p class="tip-line">비꼬는 질문 대신 “나 조금 신경 쓰였어”라고 솔직하게 말해요. 확인하기 전에 결론부터 내리지 않아요.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <a class="hub-link" href="https://moonbadalab-droid.github.io/" target="_blank" rel="noopener noreferrer">전체 테스트 12종 보기 <span class="hub-arrow" aria-hidden="true">→</span></a>
+  <p class="foot-brand">© 마음경계 연구소 · 상담심리 전문가 문바다</p>
+  <p class="foot-note">이 사전은 관계 심리를 이해하도록 돕는 안내예요. 전문 상담이나 진단을 대신하지 않아요.</p>
+</footer>
+
+<button id="toTop" class="totop" type="button" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg>
+</button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="toneModal" class="modal" aria-hidden="true">
+  <div class="modal-dim" data-modal-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+    <button class="modal-x" type="button" data-modal-close aria-label="팝업 닫기">×</button>
+    <span class="badge modal-badge" id="modalBadge">7호 애착</span>
+    <h2 class="modal-title" id="modalTitle">내 말투가 왜 이럴까?</h2>
+    <p class="modal-desc" id="modalDesc">지금 이 말투, 반복되는 심리 패턴에서 나와요.</p>
+    <a class="modal-go" id="modalGo" href="https://moonbadalab-droid.github.io/love/attach.html" target="_blank" rel="noopener noreferrer"><span id="modalGoText">7호 애착 테스트 하러 가기</span><span class="modal-arrow" aria-hidden="true">→</span></a>
+    <button class="modal-later" type="button" data-modal-close>괜찮아요, 더 볼래요</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CAT_LABEL = {
+    reply: '답장 늦을 때',
+    hurt: '서운할 때',
+    jealous: '질투·불안 올라올 때',
+    boundary: '거절·선 그을 때',
+    fight: '싸움 커질 때'
+  };
+  var BADGE = {
+    b1: { cls: 'b1', label: '1호 경계' },
+    b7: { cls: 'b7', label: '7호 애착' },
+    b9: { cls: 'b9', label: '9호 갈등패턴' },
+    b11: { cls: 'b11', label: '11호 질투' }
+  };
+  /* 카드 배지와 1:1로 맞는 실제 라이브 테스트 URL (HTTP 200 실측) */
+  var TEST_URLS = {
+    b1: 'https://moonbadalab-droid.github.io/moonbada-lab/boundary.html',
+    b7: 'https://moonbadalab-droid.github.io/love/attach.html',
+    b9: 'https://moonbadalab-droid.github.io/love/horsemen.html',
+    b11: 'https://moonbadalab-droid.github.io/love-s2/jealousy.html'
+  };
+
+  var DATA = [
+    /* ── 답장 늦을 때 ── */
+    { id: 'r1', cat: 'reply', badge: 'b7',
+      title: '읽씹하고 3시간째 답이 없을 때',
+      before: '읽은 거 다 보이는데 왜 답이 없어? 나 기다리는 거 알지?',
+      after: '바쁜가 보다 ㅎㅎ 저녁 먹고 나서 연락 줘~',
+      point: '추궁하면 상대는 변명부터 찾아요. “바쁜가 보다” 하고 한발 물러서 주면 상대도 편하게 답장할 수 있어요.',
+      keys: '읽씹 안읽씹 답장 기다리다 세시간' },
+    { id: 'r2', cat: 'reply', badge: 'b7',
+      title: '답장이 “ㅇㅇ” 한 글자일 때',
+      before: '아 그거 끝이야? 나랑은 말하기 싫은가 보네',
+      after: '어 오늘 일 많았나 보다 ㅠㅠ 저녁에 얘기 좀 하자',
+      point: '짧은 답장을 “마음이 식었나” 하고 받아들이면 대화가 거기서 끊겨요. 오늘 있었던 일을 물어보면 다시 이어지기 쉬워요.',
+      keys: '짧은 답장 단답 건성 답장' },
+    { id: 'r3', cat: 'reply', badge: 'b11',
+      title: '내 메시지에 답하기 전에 스토리부터 올렸을 때',
+      before: '스토리 볼 시간은 있으면서 답장할 시간은 없어?',
+      after: '재밌어 보이던데 ㅋㅋ 나중에 무슨 일이었는지 얘기해 줘',
+      point: '누가 먼저냐 따지면 괜히 서운한 티가 나요. 스토리에 관심을 보여 주면 상대도 자연스럽게 얘기를 이어 가요.',
+      keys: '스토리 인스타 답장 순서' },
+    { id: 'r4', cat: 'reply', badge: 'b1',
+      title: '답 주겠다고 해 놓고 하루 넘게 밀렸을 때',
+      before: '어제 답 준다고 했잖아. 나는 그 말 믿고 기다렸어.',
+      after: '어제 말한 거 깜빡했을 수도 있어. 오늘 안에 짧게라도 답 주면 좋겠어.',
+      point: '잘잘못을 따지기보다 내가 원하는 걸 차분히 말해요. “오늘 안에”처럼 기한을 콕 집어 주면 요청이 분명해져요.',
+      keys: '약속 답장 밀림 어제' },
+    { id: 'r5', cat: 'reply', badge: 'b7',
+      title: '먼저 연락하는 게 늘 나일 때',
+      before: '연락은 항상 내가 먼저 하네. 나 아니면 안 하는 거지?',
+      after: '요즘 내가 먼저 연락하는 일이 많더라. 가끔은 너도 먼저 해 주면 좋겠어.',
+      point: '타박하는 대신 바라는 걸 말하면 상대도 “그래 해 볼게”라고 답하기 쉬워요.',
+      keys: '먼저 연락 안부 카톡' },
+
+    /* ── 서운할 때 ── */
+    { id: 'h1', cat: 'hurt', badge: 'b1',
+      title: '내 얘기를 흘려들었을 때',
+      before: '내가 말한 거 하나도 기억 안 나? 관심 없는 거지?',
+      after: '아까 내가 한 얘기, 조금 아쉬웠어. 나는 그런 얘기 기억해 주면 좋아서.',
+      point: '“관심 없는 거지?”라고 하면 상대는 변명부터 해요. 아쉬웠던 점과 내가 바라는 걸 같이 말하면 서운한 마음이 잘 전해져요.',
+      keys: '흘려듣다 기억 관심 서운' },
+    { id: 'h2', cat: 'hurt', badge: 'b9',
+      title: '약속을 당일에 취소했을 때',
+      before: '또 취소야? 그럼 나는 뭐 하라고ㅋㅋ 됐어.',
+      after: '오늘 기대하고 있었는데 좀 아쉽다 ㅠㅠ 다음엔 언제 될까?',
+      point: '“또”와 “됐어”는 싸움의 불씨가 돼요. 아쉬운 마음을 솔직히 말하고 다음 약속을 바로 잡으면 감정이 오래 남지 않아요.',
+      keys: '약속 취소 당일 서운' },
+    { id: 'h3', cat: 'hurt', badge: 'b1',
+      title: '친구들 앞에서 내 얘기가 웃음거리가 됐을 때',
+      before: '아 그거 다들 웃으라고 한 거야? 나는 하나도 안 웃긴데.',
+      after: '아까 그 얘기, 사람들 앞에선 좀 그랬어. 다음엔 둘만 있을 때 해 줘.',
+      point: '핀잔을 주기보다 “다음엔 이렇게 해 줘”를 붙이면 상대도 기분 상하지 않고 고치기 쉬워요.',
+      keys: '농담 놀림 친구들 창피 서운' },
+    { id: 'h4', cat: 'hurt', badge: 'b7',
+      title: '기념일을 깜빡했을 때',
+      before: '이런 날도 까먹는 거 보면 나는 별로 중요한가 봐.',
+      after: '까먹은 건 알겠는데 나 좀 서운했어. 오늘 밥 같이 먹으면서 풀자 :)',
+      point: '서운하다고만 하면 상대는 변명만 하게 돼요. 서운한 마음에 “오늘 같이 풀자”는 한마디를 보태면 금방 괜찮아져요.',
+      keys: '기념일 생일 까먹다 서운' },
+    { id: 'h5', cat: 'hurt', badge: 'b7',
+      title: '힘들다고 했는데 반응이 없을 때',
+      before: '나 힘들다는데 이게 뭐야? 그냥 혼자 있을게.',
+      after: '그때 내가 위로받고 싶었나 봐. 한 마디만 해 줘도 좋았을 것 같아.',
+      point: '상대는 보통 뭘 해 줘야 할지 몰라서 그냥 있어요. 원하는 걸 짧게 말해 주면 훨씬 잘 알아들어요.',
+      keys: '위로 공감 힘들다 반응 서운' },
+
+    /* ── 질투·불안 올라올 때 ── */
+    { id: 'j1', cat: 'jealous', badge: 'b11',
+      title: '연인이 다른 이성 얘기를 자주 할 때',
+      before: '걔 얘기 그렇게 재밌어? 나랑 있을 때는 다른 얘기 하지.',
+      after: '아 그 사람 얘기가 자주 나와서 나는 좀 신경 쓰였어 ㅎㅎ 어떤 사람인지 궁금해졌어.',
+      point: '비꼬면 상대는 얘기를 숨기게 돼요. 신경 쓰였다고 솔직히 말하면 오히려 설명해 주려고 해요.',
+      keys: '이성친구 질투 다른 사람 불안' },
+    { id: 'j2', cat: 'jealous', badge: 'b11',
+      title: '단체 사진에 누군가와 붙어 있을 때',
+      before: '저 사람이랑 뭐야? 왜 이렇게 붙어 찍어?',
+      after: '사진 재밌어 보였다 ㅋㅋ 옆에 있는 사람 누구야?',
+      point: '캐묻는 질문은 취조처럼 들려요. 가볍게 물으면 상대도 아무렇지 않게 설명해 줘요.',
+      keys: '단체 사진 질투 붙어 불안' },
+    { id: 'j3', cat: 'jealous', badge: 'b11',
+      title: '답장 속도가 갑자기 느려졌을 때',
+      before: '요즘 나한테 식은 거지? 어제는 두 시간, 오늘은 다섯 시간이네.',
+      after: '요즘 바쁜 일 생겼어? 연락이 뜸해서 괜히 마음이 쓰였어.',
+      point: '시간을 하나하나 세어 보여 주면 추궁하는 느낌이에요. 걱정된다고 먼저 말하면 상대는 상황을 설명해 주고 싶어져요.',
+      keys: '답장 속도 연락 뜸 식다 불안' },
+    { id: 'j4', cat: 'jealous', badge: 'b11',
+      title: '연인 SNS에 낯선 사람 댓글이 달렸을 때',
+      before: '댓글에 저 사람 뭐야? 괜히 신경 쓰이게ㅋㅋ',
+      after: '댓글에 낯선 사람이 있어서 잠깐 신경 쓰였어. 아는 사람이야?',
+      point: '불안한 걸 숨기고 비꼬면 상대도 대답해 주지 않아요. 신경 쓰였다고 솔직하게 물으면 바로 답이 와요.',
+      keys: 'sns 인스타 댓글 질투 불안' },
+    { id: 'j5', cat: 'jealous', badge: 'b7',
+      title: '연인이 주말에 나 없이 약속을 잡았을 때',
+      before: '어? 나 없이 주말에 뭐 해? 보고 싶을 줄 알았는데.',
+      after: '주말에 뭐 하려고? 나도 시간 맞춰 볼까 해서 ㅎㅎ',
+      point: '“보고 싶을 줄 알았는데”는 시험처럼 들려요. 상대 계획에 관심을 보이면 편하게 얘기해 줘요.',
+      keys: '주말 약속 질투 보고싶다 불안' },
+
+    /* ── 거절·선 그을 때 ── */
+    { id: 'b1', cat: 'boundary', badge: 'b1',
+      title: '오늘은 혼자 쉬고 싶을 때',
+      before: '오늘은 좀… 다음에 볼까? 미안 미안 ㅠ',
+      after: '오늘은 혼자 쉬고 싶어. 금요일에 보는 건 어때?',
+      point: '얼버무리면 상대는 나 때문인가 하고 지레짐작해요. 이유는 짧게, 대안은 콕 집어서 말하면 거절해도 어색하지 않아요.',
+      keys: '거절 약속 혼자 쉬고 싶다' },
+    { id: 'b2', cat: 'boundary', badge: 'b1',
+      title: '친하지 않은 사람의 부탁을 거절할 때',
+      before: '아 그건 좀… 저도 잘 몰라서요… 죄송해요 ㅠㅠ',
+      after: '아 그건 제가 도와드리기 어려울 것 같아요. 다른 건 찾아볼게요.',
+      point: '길게 변명할수록 상대가 다시 부탁할 틈이 생겨요. “어려울 것 같아요”로 짧게 끝내면 선이 깔끔해요.',
+      keys: '부탁 거절 도와주다' },
+    { id: 'b3', cat: 'boundary', badge: 'b9',
+      title: '불편한 농담이 반복될 때',
+      before: '하…… 진짜 웃기다 ㅋㅋ 그만 좀 해.',
+      after: '그 농담은 나 좀 불편해. 안 웃길 때도 있어서 그만했으면 좋겠어.',
+      point: '웃으면서 받아치면 분위기만 싸해지고 농담은 계속돼요. 불편하다고 담담하게 말하는 게 제일 빨라요.',
+      keys: '농담 불편 반복 장난 거절' },
+    { id: 'b4', cat: 'boundary', badge: 'b1',
+      title: '답장하기 버거운 날',
+      before: '(읽고 한참 뒤) 아 미안 늦었어… 뭐 했어?',
+      after: '오늘 너무 지쳐서 답장이 늦어질 것 같아. 내일 꼭 연락할게!',
+      point: '꾹 참았다가 뒤늦게 사과하면 오해가 쌓여요. 늦어질 것 같다고 먼저 알려 주는 것만으로도 둘 다 편해져요.',
+      keys: '답장 미루다 연락 지치다' },
+    { id: 'b5', cat: 'boundary', badge: 'b1',
+      title: '휴가 중에 업무 메시지가 올 때',
+      before: '(바로 답) 네 지금 확인해서 처리하겠습니다 ㅠ',
+      after: '오늘은 휴가라 내일 오전에 확인할게요. 급한 일이면 연락 주세요.',
+      point: '바로 답할수록 내 휴가가 계속 침범당해요. 언제 확인할 수 있는지 알려 주면 상대도 그때까지 기다려 줘요.',
+      keys: '휴가 업무 회사 카톡 거절' },
+
+    /* ── 싸움 커질 때 ── */
+    { id: 'f1', cat: 'fight', badge: 'b9',
+      title: '말다툼이 감정 싸움으로 커질 때',
+      before: '아니 그건 네가 잘못했잖아. 아까부터 말이 다 그래.',
+      after: '잠깐 멈추자. 나 지금 화가 나서 말이 막 나와. 30분만 쉬고 다시 얘기하자.',
+      point: '화가 났을 때 상대 말을 받아치면 싸움만 더 커져요. “잠깐 멈추자”고 먼저 말하고 시간을 정해 두면 대화를 이어 갈 수 있어요.',
+      keys: '말다툼 싸움 감정 격해' },
+    { id: 'f2', cat: 'fight', badge: 'b9',
+      title: '상대가 됐어 알겠어 하고 닫았을 때',
+      before: '또 됐어? 그럼 말을 하지 말든가.',
+      after: '“됐어”라고 하니까 끝내자는 것 같아서 나는 속상해. 지금 얘기 힘들면 나중에 하자.',
+      point: '“됐어”는 상대가 대화를 끝내려는 말이에요. 소리치기보다 내가 어떻게 느꼈는지 짧게 전해요.',
+      keys: '됐어 알겠어 닫다 싸움' },
+    { id: 'f3', cat: 'fight', badge: 'b9',
+      title: '과거 이야기가 다시 꺼내졌을 때',
+      before: '또 그 얘기야? 그때 일을 지금까지 끌고 오네.',
+      after: '그 얘기 나올 때마다 나도 좀 힘들어. 오늘은 그때 일 말고 지금 내가 뭘 바라는지 얘기해 볼래?',
+      point: '옛날 일로 싸우면 둘 다 지치기만 해요. 지금 내가 바라는 걸 말하면 무엇을 풀어야 할지 분명해져요.',
+      keys: '과거 옛날 일 화제 싸움' },
+    { id: 'f4', cat: 'fight', badge: 'b1',
+      title: '화난 김에 상처 되는 말을 보냈을 때',
+      before: '네가 그렇게 말할 거면 나도 할 말 없어. 진짜 최악이다.',
+      after: '아까 나도 심하게 말했어. 지금은 좀 정리하고 나중에 다시 얘기하자.',
+      point: '맞받아치면 싸움은 두 배로 커져요. 내가 보낸 말부터 먼저 정리하면 대화를 되돌리기 쉬워요.',
+      keys: '상처 말 심하게 후회 싸움' },
+    { id: 'f5', cat: 'fight', badge: 'b7',
+      title: '사과했는데 아직 안 풀렸을 때',
+      before: '내가 이렇게 사과했는데 아직도 화가 안 풀렸어?',
+      after: '사과 받아 주기까지 시간이 걸릴 수 있다고 생각해. 화가 덜 풀리면 말해 줘.',
+      point: '바로 용서받으려고 하면 상대는 마음을 더 닫아요. 시간을 주겠다는 말이 오히려 사과를 믿게 해요.',
+      keys: '사과 화해 용서' }
+  ];
+
+  var KEY = 'mb_kakao_tone_dict_saved_v1';
+  var state = { cat: 'all', q: '', savedOnly: false, saved: new Set() };
+
+  // 말풍선 순차 팝인: 모션 축소 설정이거나 IntersectionObserver 미지원이면 아예 끄고 바로 보여 준다.
+  var ANIM_OK = !!(window.IntersectionObserver) && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var cardsEl = document.getElementById('cards');
+  var chipsEl = document.getElementById('chips');
+  var qInput = document.getElementById('q');
+  var qClear = document.getElementById('qClear');
+  var savedChip = document.getElementById('savedChip');
+  var savedChipN = document.getElementById('savedChipN');
+  var topSaved = document.getElementById('topSaved');
+  var topSavedN = document.getElementById('topSavedN');
+  var toastEl = document.getElementById('toast');
+  var toTop = document.getElementById('toTop');
+
+  /* ── '내 말투가 왜 이럴까?' 전용 팝업 모달 ── */
+  var modalEl = document.getElementById('toneModal');
+  var modalCard = modalEl.querySelector('.modal-card');
+  var modalBadge = document.getElementById('modalBadge');
+  var modalGo = document.getElementById('modalGo');
+  var modalGoText = document.getElementById('modalGoText');
+  var modalTrigger = null;
+  var modalTimer = null;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function byId(id) {
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
+    return null;
+  }
+  function numberOf(c) { return DATA.indexOf(c) + 1; }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = JSON.parse(raw || '[]');
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (id) { return typeof id === 'string' && !!byId(id); });
+    } catch (e) { return []; }
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(state.saved))); } catch (e) {}
+  }
+
+  function visible() {
+    var tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return DATA.filter(function (c) {
+      if (state.cat !== 'all' && c.cat !== state.cat) return false;
+      if (state.savedOnly && !state.saved.has(c.id)) return false;
+      if (tokens.length) {
+        var hay = [c.title, c.before, c.after, c.point, BADGE[c.badge].label, CAT_LABEL[c.cat], c.keys].join(' ').toLowerCase();
+        for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function cardHTML(c) {
+    var b = BADGE[c.badge];
+    var isSaved = state.saved.has(c.id);
+    var n = String(numberOf(c)).padStart(2, '0');
+    return '' +
+      '<article class="card" data-id="' + c.id + '" data-cat="' + c.cat + '">' +
+        '<div class="card-head">' +
+          '<div class="tags">' +
+            '<span class="cat cat-' + c.cat + '"><i aria-hidden="true"></i>' + CAT_LABEL[c.cat] + '</span>' +
+            '<span class="badge ' + b.cls + '">' + b.label + '</span>' +
+          '</div>' +
+          '<button class="save" type="button" data-save="' + c.id + '" aria-pressed="' + isSaved + '" aria-label="' + (isSaved ? '문장 저장 해제' : '문장 저장') + '">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C9.7 18.7 3.6 14.8 3.6 9.9 3.6 7.1 5.7 5 8.4 5c1.5 0 2.8.7 3.6 1.8C12.8 5.7 14.1 5 15.6 5c2.7 0 4.8 2.1 4.8 4.9 0 4.9-6.1 8.8-8.4 10.4z"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<h3 class="card-title"><span class="idx">' + n + '</span><span class="t">' + esc(c.title) + '</span></h3>' +
+        '<div class="kt-room' + (ANIM_OK ? ' kt-armed' : '') + '" role="group" aria-label="카톡 대화 예시">' +
+          '<div class="kt-head">' +
+            '<span class="kt-back" aria-hidden="true"></span>' +
+            '<span class="kt-title">카톡 대화 예시</span>' +
+          '</div>' +
+          '<div class="kt-body">' +
+            '<div class="msg msg-before">' +
+              '<p class="msg-label"><span class="mk" aria-hidden="true">✕</span> 이렇게 보내면 분위기 싸해져요</p>' +
+              '<div class="msg-row">' +
+                '<span class="kt-time">오후 7:12</span>' +
+                '<p class="bubble before">' + esc(c.before) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="kt-divider">' +
+              '<button class="kt-reveal-btn" type="button" data-reveal="' + c.id + '" aria-expanded="false" aria-controls="after-' + c.id + '">' +
+                '<span class="kt-reveal-pill"><span class="kt-reveal-arrow" aria-hidden="true">↓</span> 대신 이렇게</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="kt-after-wrap"><div class="kt-after-clip">' +
+              '<div class="msg msg-after" id="after-' + c.id + '">' +
+                '<p class="msg-label"><span class="mk" aria-hidden="true">✓</span> 이렇게 보내 보세요</p>' +
+                '<div class="msg-row">' +
+                  '<span class="kt-time">오후 7:13</span>' +
+                  '<p class="bubble after">' + esc(c.after) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="copy-row"><div class="copy-clip">' +
+          '<button class="copy" type="button" data-copy="' + c.id + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>' +
+            '<span class="copy-t">문장 복사</span>' +
+          '</button>' +
+        '</div></div>' +
+        '<div class="reason-row"><div class="reason-clip">' +
+          '<button type="button" class="reason-btn" data-open-modal="' + c.id + '">' +
+            '<span>내 말투가 왜 이럴까?</span>' +
+            '<span class="reason-arrow">→ ' + b.label + ' 테스트</span>' +
+          '</button>' +
+        '</div></div>' +
+        '<div class="point">' +
+          '<p class="point-label"><svg class="point-bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.4h5.6c.2-1.5 1-2.4 1.9-3.4a6.8 6.8 0 1 0-9.4 0c.9 1 1.7 1.9 1.9 3.4Z" fill="#FEE500" stroke="#181818" stroke-width="2.1" stroke-linejoin="round"/><path d="M9.5 19.2h5M10.4 21.6h3.2" stroke="#181818" stroke-width="2.1" stroke-linecap="round"/></svg>한 줄 포인트</p>' +
+          '<p class="point-text">' + esc(c.point) + '</p>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function emptyHTML() {
+    var t, d;
+    if (state.savedOnly && state.saved.size === 0) {
+      t = '아직 저장한 문장이 없어요';
+      d = '카드 오른쪽 위 하트를 누르면 여기에 모여요.';
+    } else if (state.q.trim() || state.cat !== 'all') {
+      t = '찾는 문장이 없어요';
+      d = '검색어나 필터를 바꿔 보세요.';
+    } else {
+      t = '찾는 문장이 없어요';
+      d = '검색어나 필터를 바꿔 보세요.';
+    }
+    return '<div class="empty"><p class="empty-t">' + t + '</p><p class="empty-d">' + d + '</p>' +
+      '<button class="empty-btn" type="button" data-reset>전체 문장 보기</button></div>';
+  }
+
+  function syncUI() {
+    var catBtns = chipsEl.querySelectorAll('[data-cat-btn]');
+    for (var i = 0; i < catBtns.length; i++) {
+      catBtns[i].setAttribute('aria-pressed', catBtns[i].getAttribute('data-cat-btn') === state.cat ? 'true' : 'false');
+    }
+    savedChip.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
+    topSaved.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
+    savedChipN.textContent = String(state.saved.size);
+    topSavedN.textContent = String(state.saved.size);
+    qClear.hidden = state.q.length === 0;
+  }
+
+  /* ── 말풍선 순차 팝인 ── */
+  var roomObserver = null;
+  var roomFallbackTimers = [];
+  var roomRaf = 0;
+
+  function clearRoomWatch() {
+    if (roomObserver) { try { roomObserver.disconnect(); } catch (e) {} roomObserver = null; }
+    for (var i = 0; i < roomFallbackTimers.length; i++) clearTimeout(roomFallbackTimers[i]);
+    roomFallbackTimers = [];
+    if (roomRaf) { cancelAnimationFrame(roomRaf); roomRaf = 0; }
+  }
+
+  function playRoom(room) {
+    if (!room || room.classList.contains('kt-played')) return;
+    if (roomObserver) { try { roomObserver.unobserve(room); } catch (e) {} }
+    room.classList.add('kt-played');
+  }
+
+  function roomShownRatio(room) {
+    var r = room.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (!(r.height > 0)) return 0;
+    var shown = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return shown > 0 ? shown / r.height : 0;
+  }
+
+  function setupRooms() {
+    clearRoomWatch();
+    if (!ANIM_OK) return;
+    var rooms = cardsEl.querySelectorAll('.kt-room.kt-armed:not(.kt-played)');
+    if (!rooms.length) return;
+    try {
+      if (!roomObserver) {
+        roomObserver = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) playRoom(entries[i].target);
+          }
+        }, { threshold: 0.25 });
+      }
+      for (var j = 0; j < rooms.length; j++) roomObserver.observe(rooms[j]);
+      // 첫 화면에 이미 보이는 카드는 렌더 직후 바로 순서대로 재생
+      roomRaf = requestAnimationFrame(function () {
+        roomRaf = 0;
+        var list = cardsEl.querySelectorAll('.kt-room.kt-armed:not(.kt-played)');
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        for (var k = 0; k < list.length; k++) {
+          var rr = list[k].getBoundingClientRect();
+          if (roomShownRatio(list[k]) >= 0.25 || (rr.bottom > 0 && rr.top < vh)) playRoom(list[k]);
+        }
+      });
+      // 안전장치: IO 콜백이 늦거나 안 와도 화면 안의 방은 확실히 재생
+      roomFallbackTimers.push(setTimeout(function () {
+        var list = cardsEl.querySelectorAll('.kt-room.kt-armed:not(.kt-played)');
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        for (var k = 0; k < list.length; k++) {
+          var q = list[k].getBoundingClientRect();
+          if (q.bottom > 0 && q.top < vh) playRoom(list[k]);
+        }
+      }, 1400));
+    } catch (e) {
+      // 오류 시 숨김 상태를 풀어 말풍선이 영원히 안 보이는 일을 막는다.
+      for (var m = 0; m < rooms.length; m++) rooms[m].classList.add('kt-played');
+    }
+  }
+
+  function replayRoom(room) {
+    if (!room || !room.classList.contains('kt-armed')) return;
+    if (roomObserver) { try { roomObserver.unobserve(room); } catch (e) {} }
+    room.classList.remove('kt-played');
+    void room.offsetWidth; // reflow → 애니메이션을 처음부터 다시
+    room.classList.add('kt-played');
+  }
+
+  /* '↓ 대신 이렇게' → After 공개. 이미 열린 뒤 다시 누르면 닫지 않고 After만 다시 재생 */
+  function revealAfter(btn) {
+    var room = btn.closest ? btn.closest('.kt-room') : null;
+    if (!room) return;
+    var card = room.closest ? room.closest('.card') : null;
+    if (!room.classList.contains('kt-revealed')) {
+      room.classList.add('kt-revealed');
+      if (card) card.classList.add('kt-revealed');
+      btn.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    if (roomObserver) { try { roomObserver.unobserve(room); } catch (e) {} }
+    var after = room.querySelector('.msg-after');
+    if (after) {
+      after.style.animation = 'none';
+      void after.offsetWidth; // reflow → After 말풍선 애니메이션만 처음부터
+      after.style.animation = '';
+    }
+  }
+
+  function render() {
+    var list = visible();
+    var html = list.map(cardHTML).join('');
+    cardsEl.innerHTML = html || emptyHTML();
+    syncUI();
+    setupRooms();
+  }
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ── 복사 (navigator.clipboard + textarea fallback) ── */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ── '내 말투가 왜 이럴까?' 팝업 열기/닫기 ── */
+  function openToneModal(id, trigger) {
+    var c = byId(id);
+    if (!c) return;
+    var b = BADGE[c.badge];
+    modalBadge.textContent = b.label;
+    modalBadge.className = 'badge modal-badge ' + b.cls;
+    modalGo.href = TEST_URLS[c.badge];
+    modalGoText.textContent = b.label + ' 테스트 하러 가기';
+    modalTrigger = trigger || null;
+    modalEl.classList.add('open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    try { modalCard.focus({ preventScroll: true }); } catch (e) { modalCard.focus(); }
+  }
+
+  function closeToneModal() {
+    if (!modalEl.classList.contains('open')) return;
+    modalEl.classList.remove('open');
+    modalEl.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (modalTrigger && document.contains(modalTrigger)) {
+      try { modalTrigger.focus({ preventScroll: true }); } catch (e) {}
+    }
+    modalTrigger = null;
+  }
+
+  modalEl.addEventListener('click', function (e) {
+    if (e.target === modalEl) { closeToneModal(); return; }
+    if (e.target.closest && e.target.closest('[data-modal-close]')) { closeToneModal(); return; }
+    if (e.target.closest && e.target.closest('#modalGo')) closeToneModal();
+  });
+  window.addEventListener('keydown', function (e) {
+    if (!modalEl.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeToneModal(); return; }
+    if (e.key === 'Tab') {
+      var f = modalEl.querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      var idx = Array.prototype.indexOf.call(f, document.activeElement);
+      if (idx === -1) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function copySentence(id, btn) {
+    var c = byId(id);
+    if (!c) return;
+    var text = c.after;
+
+    function fireSparks(el) {
+      var specs = [
+        [-68, -28, '#FEE500'],
+        [-34, -40, '#79F2D8'],
+        [0, -44, '#C4B5FD'],
+        [34, -40, '#8CE0FF'],
+        [68, -26, '#FEE500'],
+        [56, 26, '#79F2D8']
+      ];
+      for (var i = 0; i < specs.length; i++) {
+        var dot = document.createElement('span');
+        dot.className = 'copy-spark';
+        dot.style.setProperty('--dx', specs[i][0] + 'px');
+        dot.style.setProperty('--dy', specs[i][1] + 'px');
+        dot.style.background = specs[i][2];
+        el.appendChild(dot);
+        (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 560); })(dot);
+      }
+    }
+
+    function done(ok) {
+      /* 미니앱 샌드박스에서 copy가 false여도 사용자가 누른 의도대로 650ms 뒤 팝업은 항상 오픈 */
+      clearTimeout(modalTimer);
+      modalTimer = setTimeout(function () { openToneModal(id, btn); }, 650);
+      if (ok) {
+        if (btn) {
+          var label = btn.querySelector('.copy-t');
+          btn.classList.remove('copied');
+          void btn.offsetWidth;
+          btn.classList.add('copied');
+          fireSparks(btn);
+          if (label) {
+            label.textContent = '복사했어요!';
+            clearTimeout(btn._copyT);
+            btn._copyT = setTimeout(function () {
+              btn.classList.remove('copied');
+              label.textContent = '문장 복사';
+            }, 1600);
+          }
+        }
+      } else {
+        toast('복사가 안 됐어요. 문장을 길게 눌러서 복사해 주세요.');
+      }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(fallbackCopy(text)); }
+      );
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ── 저장(북마크) ── */
+  function toggleSaved(id) {
+    var nowSaved;
+    if (state.saved.has(id)) { state.saved.delete(id); nowSaved = false; }
+    else { state.saved.add(id); nowSaved = true; }
+    persist();
+
+    // 저장한 문장만 보기 중에 해제하면 카드가 목록에서 빠져야 하므로 다시 그린다.
+    if (state.savedOnly && !nowSaved) {
+      render();
+    } else {
+      var btns = cardsEl.querySelectorAll('[data-save]');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-save') === id) {
+          btns[i].setAttribute('aria-pressed', nowSaved ? 'true' : 'false');
+          btns[i].setAttribute('aria-label', nowSaved ? '문장 저장 해제' : '문장 저장');
+        }
+      }
+      syncUI();
+    }
+    toast(nowSaved ? '저장했어요' : '저장 취소했어요');
+  }
+
+  /* ── 이벤트 ── */
+  chipsEl.addEventListener('click', function (e) {
+    var catBtn = e.target.closest ? e.target.closest('[data-cat-btn]') : null;
+    if (catBtn) {
+      state.cat = catBtn.getAttribute('data-cat-btn');
+      render();
+      return;
+    }
+    if (e.target.closest && e.target.closest('#savedChip')) {
+      state.savedOnly = !state.savedOnly;
+      render();
+    }
+  });
+
+  topSaved.addEventListener('click', function () {
+    state.savedOnly = !state.savedOnly;
+    render();
+    if (state.savedOnly && cardsEl.scrollIntoView) {
+      cardsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  qInput.addEventListener('input', function () {
+    state.q = qInput.value;
+    render();
+  });
+  qInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && qInput.value) {
+      qInput.value = '';
+      state.q = '';
+      render();
+    }
+  });
+  qClear.addEventListener('click', function () {
+    qInput.value = '';
+    state.q = '';
+    render();
+    qInput.focus();
+  });
+
+  cardsEl.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var revealBtn = e.target.closest('[data-reveal]');
+    if (revealBtn) { revealAfter(revealBtn); return; }
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) { copySentence(copyBtn.getAttribute('data-copy'), copyBtn); return; }
+    var openModalBtn = e.target.closest('[data-open-modal]');
+    if (openModalBtn) { openToneModal(openModalBtn.getAttribute('data-open-modal'), openModalBtn); return; }
+    var saveBtn = e.target.closest('[data-save]');
+    if (saveBtn) { toggleSaved(saveBtn.getAttribute('data-save')); return; }
+    var resetBtn = e.target.closest('[data-reset]');
+    if (resetBtn) {
+      state.savedOnly = false;
+      state.cat = 'all';
+      state.q = '';
+      qInput.value = '';
+      render();
+      return;
+    }
+    // 카톡방을 탭하면 톡·톡·톡! 다시 재생
+    var room = e.target.closest('.kt-room');
+    if (room) replayRoom(room);
+  });
+
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ── 시작 ── */
+  loadSaved().forEach(function (id) { state.saved.add(id); });
+  render();
+})();
+</script>
+</body>
+</html>

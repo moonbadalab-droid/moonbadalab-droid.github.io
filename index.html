@@ -820,6 +820,64 @@
     .bg-mesh, .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5, .bg-spark, .spark { will-change: auto; }
     * { transition: none !important; }
   }
+
+  /* ── 훅 배너 (『내 안의 빌런』 타로카드 · 싸우지 않는 카톡 말투 사전) ── */
+  .hook-sec { padding: 0 18px 14px; }
+  .hook-grid {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
+  }
+  .hook-card {
+    --glow: rgba(140, 224, 255, 0.30);
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 8px;
+    min-height: 88px; padding: 14px 12px 13px 14px; border-radius: 16px;
+    background:
+      radial-gradient(160px 130px at 100% 0%, rgba(140, 224, 255, 0.15) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.84) 0%, rgba(15, 20, 32, 0.88) 60%, rgba(12, 17, 27, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 22px 38px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px -14px var(--glow);
+    color: var(--text); text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .hook-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2; pointer-events: none;
+    background: linear-gradient(140deg, rgba(121, 242, 216, 0.44) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0.02) 62%, rgba(196, 181, 253, 0.36) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .hook-card::after {
+    content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; border-radius: 0 0 2px 2px;
+    background: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
+    opacity: 0.85; pointer-events: none;
+  }
+  @media (hover: hover) {
+    .hook-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 42px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 32px -12px var(--glow);
+    }
+    .hook-card:hover .hook-arrow { transform: translateX(3px); }
+  }
+  .hook-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .hook-title { font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; }
+  .hook-desc { font-size: 12px; font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; color: var(--dim); word-break: keep-all; }
+  .hook-arrow { flex: none; width: 16px; height: 16px; color: #8CE0FF; filter: drop-shadow(0 0 5px rgba(140, 224, 255, 0.55)); transition: transform .18s ease; }
+  @media (max-width: 359px) {
+    .hook-grid { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 720px) {
+    .hook-sec { padding: 0 32px 18px; }
+  }
+  @media (min-width: 1024px) {
+    .hook-sec { padding: 0 36px 20px; }
+    .hook-grid { max-width: 1160px; gap: 16px; }
+    .hook-card { min-height: 108px; padding: 18px 20px 17px 22px; border-radius: 20px; gap: 12px; }
+    .hook-title { font-size: 20px; }
+    .hook-desc { font-size: 14px; }
+    .hook-arrow { width: 20px; height: 20px; }
+  }
 </style>
 </head>
 <body>
@@ -916,6 +974,26 @@
     <span class="stat"><i aria-hidden="true"></i><b>3권</b> 워크북</span>
     <span class="stat"><i aria-hidden="true"></i>약 <b>2분</b> 소요</span>
   </div>
+
+  <!-- 훅 배너 : 『내 안의 빌런』 타로카드 · 싸우지 않는 카톡 말투 사전 -->
+  <section class="hook-sec" aria-label="추천 콘텐츠">
+    <div class="hook-grid">
+      <a class="hook-card" href="/villain-tarot/">
+        <span class="hook-txt">
+          <span class="hook-title">『내 안의 빌런』 타로카드</span>
+          <span class="hook-desc">22장 중 오늘의 카드 뽑기</span>
+        </span>
+        <svg class="hook-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+      </a>
+      <a class="hook-card" href="/kakao-tone/">
+        <span class="hook-txt">
+          <span class="hook-title">싸우지 않는 카톡 말투 사전</span>
+          <span class="hook-desc">상황별 25가지 원터치 복사</span>
+        </span>
+        <svg class="hook-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+      </a>
+    </div>
+  </section>
 
   <!-- 필터 탭 바 -->
   <div class="tabs-wrap" id="tests">
