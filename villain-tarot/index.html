@@ -707,7 +707,7 @@
 
   function renderFan(){
     state.deck = shuffle(CARDS.map((_, i) => i));
-    const fan = $('fan'); fan.innerHTML = '';
+    const fan = $('fan'); fan.innerHTML = ''; fan.classList.remove('drawing');
     const N = 22, MAXA = 26;   // ±26° around pivot 240px below card centre
     for (let k = 0; k < N; k++){
       const theta = (-MAXA + (2 * MAXA) * (k / (N - 1)));
@@ -905,10 +905,7 @@
     $('detail').classList.remove('open');
     $('detail').setAttribute('aria-hidden', 'true');
     closeDex();
-    state.token++; state.busy = false;
-    $('screen-result').classList.remove('active');
-    $('screen-home').classList.add('active');
-    window.scrollTo(0, 0);
+    backHome();
     toast('카드를 한 장 뽑아보세요');
     setTimeout(() => {
       const fan = document.querySelector('.fan-zone');
@@ -927,10 +924,7 @@
     e.preventDefault();
     if ($('dex').classList.contains('open')) closeDex();
     if ($('detail').classList.contains('open')) $('detailClose').click();
-    state.token++; state.busy = false;
-    $('screen-result').classList.remove('active');
-    $('screen-home').classList.add('active');
-    window.scrollTo(0, 0);
+    backHome();
   });
 
   /* ───────────────────────────── 토스트 ───────────────────────────── */
