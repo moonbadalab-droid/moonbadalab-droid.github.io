@@ -1729,7 +1729,7 @@ const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoj
 //  meta(cx·cy·ch·w·h)는 원본 픽셀 좌표계 — 표시 높이 760px 기준으로 환산해 배치한다.
 const CARD_SHADOW4_ASSETS = "assets/shadow4/";
 const CARD_EMBLEM_META = {
-  tyrant: { file: "emblem_tyrant.webp", cx: 709.0, cy: 713.5, ch: 1098, w: 1419, h: 1428, bg: "#0e0a1b" },
+  tyrant: { file: "emblem_tyrant.webp", cx: 709.0, cy: 713.5, ch: 1098, w: 1419, h: 1428, bg: "#0e0a1b", hTarget: 700 },   // 폭군만 표시 높이 700px(760→700 · 약 8% 축소)
   envy: { file: "emblem_envy.webp", cx: 722.5, cy: 834.5, ch: 1340, w: 1446, h: 1670, bg: "#140f25" },
   selfish: { file: "emblem_selfish.webp", cx: 532.5, cy: 796.5, ch: 1264, w: 1066, h: 1594, bg: "#130f25" },
   dependent: { file: "emblem_dependent.webp", cx: 593.0, cy: 794.5, ch: 1260, w: 1187, h: 1590, bg: "#130e24" }
@@ -1967,7 +1967,7 @@ function drawResultCard(canvas, res) {
   const emblemImg = em ? CARD_ASSETS.emblems[key] : null;
   let emRect = null;
   if (em) {
-    const s = CARD_EMBLEM_H / em.ch;
+    const s = (em.hTarget || CARD_EMBLEM_H) / em.ch;
     emRect = { left: CARD_EMBLEM_CX - em.cx * s, top: CARD_EMBLEM_CY - em.cy * s - CARD_EMBLEM_UP, w: em.w * s, h: em.h * s };
   }
   if (emblemImg && emRect) {
