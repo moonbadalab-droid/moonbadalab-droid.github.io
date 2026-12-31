@@ -1542,9 +1542,8 @@ function buildShareText(res) {
     `나의 그림자 유형은 「${t.name}」 — ${t.traits}`,
     t.tag,
     lastLine,
-    "",
     `나도 해 보기 👉 ${SHARE_URL}`
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
 let idx = 0;
@@ -2150,7 +2149,7 @@ async function saveResultCard() {
         title: "마음경계 연구소 · 4호 내면의 그림자",
         text: buildShareText(state.res)
       });
-      status.textContent = "공유 창을 열었어요 ✓";
+      status.textContent = "";
       shared = true;
     } catch (e) {
       if (e && e.name === "AbortError") { status.textContent = ""; return; } // 사용자가 공유 시트를 닫음 — 조용히 종료
@@ -2509,7 +2508,8 @@ if (!restoreSaved()) show("view-intro");
     if (navigator.share) {
       try {
         await navigator.share({ title: rTitle ? "나의 결과: " + rTitle + " · 마음경계 연구소" : ogTitle, text: text, url: shareUrl });
-        showStatus("공유 창을 열었어요 · 카카오톡을 선택해 보내세요 ✓");
+        var stClear = document.getElementById("copy-status");
+        if (stClear) { stClear.textContent = ""; stClear.classList.remove("show", "err"); }
         return;
       } catch (e) {
         if (e && e.name === "AbortError") return;

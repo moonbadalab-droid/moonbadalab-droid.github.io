@@ -1452,7 +1452,12 @@
   const SHARE_URL = "https://moonbadalab-droid.github.io/moonbada-lab/boundary.html";
   function buildShareText(key) {
     const t = key === "stable" ? STABLE : TYPES[key];
-    return `🦦 마음경계 연구소 · 관계 경계선 유형 테스트\n나의 유형은 「${t.name}」\n${t.sub}\n\n나도 해 보기 👉 ${SHARE_URL}`;
+    return [
+      "🦦 마음경계 연구소 · 관계 경계선 유형 테스트",
+      `나의 유형은 「${t.name}」`,
+      t.sub,
+      `나도 해 보기 👉 ${SHARE_URL}`
+    ].filter(Boolean).join("\n");
   }
 
   const elIntro = document.getElementById("screen-intro");
@@ -2395,12 +2400,16 @@
           title: "마음경계 연구소 · 1호 관계 경계선 테스트",
           text: buildShareText(lastDetailKey)
         });
-        status.textContent = "공유 창을 열었어요 ✓";
-        status.classList.remove("err");
-        status.classList.add("show");
+        if (status) {
+          status.textContent = "";
+          status.classList.remove("show", "err");
+        }
         shared = true;
       } catch (e) {
-        if (e && e.name === "AbortError") return; // 사용자가 공유 시트를 닫음 — 조용히 종료
+        if (e && e.name === "AbortError") {
+          if (status) { status.textContent = ""; status.classList.remove("show", "err"); }
+          return;
+        }
         shared = false;
       }
     }
@@ -2717,7 +2726,8 @@
     if (navigator.share) {
       try {
         await navigator.share({ title: rTitle ? "나의 결과: " + rTitle + " · 마음경계 연구소" : ogTitle, text: text, url: shareUrl });
-        showStatus("공유 창을 열었어요 · 카카오톡을 선택해 보내세요 ✓");
+        var stClear = document.getElementById("copy-status");
+        if (stClear) { stClear.textContent = ""; stClear.classList.remove("show", "err"); }
         return;
       } catch (e) {
         if (e && e.name === "AbortError") return;
