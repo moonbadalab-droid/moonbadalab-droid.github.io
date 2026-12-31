@@ -190,7 +190,7 @@
   .page { position: relative; z-index: 1; }
 
   /* ── 컴팩트 히어로 ───────────────────────────────────────── */
-  .hero { position: relative; padding: 12px 18px 31px; text-align: center; }
+  .hero { position: relative; padding: 12px 18px 14px; text-align: center; }
   .hero-brand {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     margin-bottom: 8px;
@@ -674,7 +674,7 @@
 
   /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
   @media (min-width: 720px) {
-    .hero { padding: 18px 32px 36px; }
+    .hero { padding: 18px 32px 16px; }
     .hero-brand { gap: 9px; margin-bottom: 8px; font-size: 15px; }
     .hero .eyebrow { font-size: 14px; gap: 7px; }
     .eyebrow > svg { width: 15px; height: 15px; }
@@ -768,14 +768,14 @@
     .bg .g4 { left: calc(50% - 790px); top: 280px; width: 580px; height: 660px; }
     .bg .g5 { right: calc(50% - 790px); top: 340px; width: 600px; height: 700px; }
 
-    .hero { padding: 20px 36px 36px; }
+    .hero { padding: 20px 36px 22px; }
     .hero h1 { font-size: 46px; }
 
     /* 글래스 미니 통계 바 */
     .stats {
       display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
       gap: 0 30px; width: fit-content; max-width: 100%;
-      margin: 2px auto 20px; padding: 10px 30px;
+      margin: 2px auto 12px; padding: 10px 30px;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(24, 32, 48, 0.60) 0%, rgba(13, 19, 31, 0.66) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -854,6 +854,7 @@
   /* ── 바로 해보는 미니 콘텐츠 (싸우지 않는 카톡 말투 사전 · 『내 안의 빌런』 타로카드) ── */
   .hook-sec { padding: 0 18px 14px; }
   .hook-sec .wb-sec::before { display: none; }
+  .hook-sec .wb-sec { margin-top: 0; padding-top: 12px; }
   .hook-grid {
     max-width: 1120px; margin: 0 auto;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
