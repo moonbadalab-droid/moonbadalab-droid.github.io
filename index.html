@@ -193,10 +193,17 @@
   .hero { position: relative; padding: 12px 18px 14px; text-align: center; }
   .hero-brand {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    margin-bottom: 8px;
-    font-size: 14px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.32;
-    color: rgba(236, 242, 248, 0.88);
+    height: 28px; padding: 0 14px; margin-bottom: 8px;
+    border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px; font-weight: 600; letter-spacing: -0.005em; line-height: 1;
+    color: rgba(214, 226, 242, 0.92); vertical-align: top;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
   }
+  @media (hover: hover) {
+    .hero-brand:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .09); }
+  }
+  .hero-brand:active { color: #FFFFFF; border-color: rgba(255, 255, 255, .40); background: rgba(255, 255, 255, .12); }
+  .hero-brand:focus-visible { outline: 2px solid rgba(140, 224, 255, .85); outline-offset: 2px; }
   .hero-brand span { white-space: nowrap; }
   .hero-divider {
     width: min(76%, 760px); height: 1px; margin: 0 auto 26px;
@@ -675,7 +682,7 @@
   /* ── 데스크톱 (PC 웹사이트) ──────────────────────────────── */
   @media (min-width: 720px) {
     .hero { padding: 18px 32px 16px; }
-    .hero-brand { gap: 9px; margin-bottom: 8px; font-size: 15px; }
+    .hero-brand { height: 30px; padding: 0 15px; margin-bottom: 8px; font-size: 12.5px; }
     .hero .eyebrow { font-size: 14px; gap: 7px; }
     .eyebrow > svg { width: 15px; height: 15px; }
     .hero h1 { margin-top: 10px; font-size: 42px; letter-spacing: -0.045em; }
@@ -1459,7 +1466,7 @@
         <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
         <div class="wb-head">
           <span class="wb-kicker">1:1 REPORT</span>
-          <h2 class="wb-title">1:1 맞춤형 <em>해석 보고서</em></h2>
+          <h2 class="wb-title">전문 심리검사 <em>1:1 맞춤 해설</em></h2>
           <p class="wb-sub">상담심리 전문가 서면 분석 · 오픈 예정</p>
         </div>
         <div class="wb-grid report-grid">
@@ -1483,7 +1490,7 @@
               </span>
             </div>
             <div class="wb-info">
-              <h3 class="wb-name">TCI 기질·성격 1:1 해석 보고서</h3>
+              <h3 class="wb-name">TCI 기질 및 성격검사</h3>
               <span class="wb-foot">
                 <span class="wb-price">39,000원</span>
                 <span class="soon"><i aria-hidden="true"></i>오픈 예정</span>
@@ -1513,7 +1520,7 @@
               </span>
             </div>
             <div class="wb-info">
-              <h3 class="wb-name">MMPI-2 다면적 인성검사 1:1 해석 보고서</h3>
+              <h3 class="wb-name">MMPI-2 다면적 인성검사</h3>
               <span class="wb-foot">
                 <span class="wb-price">59,000원</span>
                 <span class="soon"><i aria-hidden="true"></i>오픈 예정</span>
