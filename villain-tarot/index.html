@@ -133,6 +133,9 @@
   .chip:active{transform:scale(.97)}
   .chip.on{border-color:#EBD29B;background:linear-gradient(180deg,rgba(92,62,36,.58),rgba(50,32,32,.62));box-shadow:0 0 0 1px rgba(233,210,160,.30),0 0 18px rgba(233,196,124,.30),inset 0 0 12px rgba(233,196,124,.14);color:#F9E6BE}
   .chip.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#EBD29B;box-shadow:0 0 6px rgba(242,206,134,.85);margin-right:7px;vertical-align:1px}
+  .chips.attn .chip{border-color:#EBD29B;box-shadow:0 0 18px rgba(233,196,124,.42)}
+  .step.attn{color:#F9E6BE}
+  .step.attn b{text-shadow:0 0 12px rgba(233,196,124,.9)}
 
   /* 부채꼴 */
   .fan-zone{position:relative;margin:0 -4px;padding-bottom:38px}
@@ -140,9 +143,11 @@
   .fan-zone::after{content:"";position:absolute;left:0;right:0;top:44%;height:400px;transform:translateY(-50%);pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(247,214,150,.105) 0deg 1.2deg,transparent 1.2deg 10deg);-webkit-mask-image:radial-gradient(closest-side,transparent 26%,#000 48%,transparent 76%);mask-image:radial-gradient(closest-side,transparent 26%,#000 48%,transparent 76%)}
   .fan{position:relative;height:190px;touch-action:manipulation;user-select:none;-webkit-user-select:none;z-index:1}
   .fan::after{content:"";position:absolute;left:50%;bottom:0;width:300px;height:46px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(240,196,116,.30),transparent 70%);filter:blur(6px);pointer-events:none}
-  .fan-card{position:absolute;left:50%;top:5px;width:92px;height:138px;margin-left:-46px;padding:0;border:0;background:none;transform-origin:50% 309px;transform:rotate(var(--rot));z-index:var(--z);transition:transform .38s cubic-bezier(.2,.8,.25,1),filter .3s;will-change:transform}
+  .fan-card{position:absolute;left:50%;top:5px;width:92px;height:138px;margin-left:-46px;padding:0;border:0;background:none;transform-origin:50% 309px;transform:rotate(var(--rot));z-index:var(--z);transition:transform .38s cubic-bezier(.2,.8,.25,1),filter .3s,opacity .3s;will-change:transform}
   .fan-card .cardback{border-radius:8px;box-shadow:0 0 14px rgba(232,186,110,.20),0 10px 22px rgba(0,0,0,.58)}
   .fan-card:hover .cardback{border-color:rgba(242,220,170,.95)}
+  .fan.locked .fan-card{filter:saturate(.5) brightness(.8);opacity:.72}
+  .fan.locked .fan-card:hover .cardback{border-color:#C9A96E}
   .fan-card.picked{z-index:99 !important;transform:rotate(var(--rot)) translateY(-30px) scale(1.1);filter:drop-shadow(0 0 18px rgba(240,200,120,.65))}
   .fan-card.picked .cardback{border-color:#F2DAA6;box-shadow:0 0 20px rgba(240,200,120,.55),0 10px 20px rgba(0,0,0,.55)}
   .fan-hint{margin-top:18px;text-align:center;font-size:14px;font-weight:600;color:#F2EADC;min-height:24px;padding:0 8px}
@@ -644,11 +649,22 @@
   }
   function updateHint(){
     const h = $('fanHint');
-    if (state.worry){
+    const locked = !state.worry;
+    $('fan').classList.toggle('locked', locked);
+    if (!locked){
       h.innerHTML = `<b>‘${state.worry}’</b> 마음으로 카드를 한 장 골라보세요`;
     } else {
-      h.textContent = '카드를 탭하면 한 장이 뒤집혀요';
+      h.textContent = '먼저 위에서 주제를 골라주세요';
     }
+  }
+  function nudgeWorry(){
+    const box = $('worryChips'), step = box.previousElementSibling;
+    box.classList.remove('attn'); if (step) step.classList.remove('attn');
+    void box.offsetWidth;
+    box.classList.add('attn'); if (step) step.classList.add('attn');
+    clearTimeout(nudgeWorry._t);
+    nudgeWorry._t = setTimeout(() => { box.classList.remove('attn'); if (step) step.classList.remove('attn'); }, 1400);
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ box.scrollIntoView(); }
   }
 
   function shuffle(arr){
@@ -691,6 +707,7 @@
 
   $('fan').addEventListener('click', (e) => {
     if (state.busy) return;
+    if (!state.worry){ nudgeWorry(); toast('먼저 위에서 주제를 하나 골라주세요!'); return; }
     let pos;
     const btn = e.target.closest ? e.target.closest('.fan-card') : null;
     if (e.detail === 0 && btn) pos = Number(btn.dataset.pos);     // keyboard activation
