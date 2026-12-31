@@ -203,7 +203,6 @@
   .badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;color:#F0DDB2;background:linear-gradient(#241738,#241738) padding-box,var(--grad) border-box;border:1px solid transparent}
   .badge i{font-style:normal;font-weight:600;font-size:11px;color:#C4B6D0}
   .owned-note{font-size:12px;font-weight:700;color:#E9D2A0}
-  .new-badge{display:inline-flex;align-items:center;vertical-align:1px;margin-right:6px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.3;letter-spacing:.06em;color:#1b102d;background:linear-gradient(135deg,#FCEFC9,#DDB878);box-shadow:0 0 10px rgba(232,186,110,.5)}
   .block{margin-top:14px;padding:15px 18px 16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(44,29,68,.72),rgba(26,17,46,.78))}
   .block-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#E3C88E;margin-bottom:7px}
   .block-label::before{content:"";width:4px;height:11px;border-radius:2px;background:var(--grad)}
@@ -261,6 +260,7 @@
   .dex-card{position:relative;display:flex;flex-direction:column;align-items:center;padding:11px 8px 12px 8px;border-radius:18px;border:1px solid rgba(218,187,126,.20);background:linear-gradient(180deg,rgba(44,29,68,.78),rgba(24,16,44,.84));color:var(--ink);text-align:center;transition:transform .15s,border-color .2s}
   .dex-card:active{transform:scale(.97)}
   .dex-card .dx-no{position:absolute;left:9px;top:7px;z-index:2;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#E3C88E;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+  .dex-card .dx-new{position:absolute;right:6px;top:6px;z-index:2;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:1.3;letter-spacing:.06em;color:#1b102d;background:linear-gradient(135deg,#FCEFC9,#DDB878);box-shadow:0 0 10px rgba(242,206,134,.6)}
   .dex-card.owned{border-color:rgba(218,187,126,.75);box-shadow:0 0 0 1px rgba(233,210,160,.18),0 8px 20px rgba(0,0,0,.4),0 0 16px rgba(232,186,110,.12)}
   .dex-card:not(.owned){border-color:rgba(218,187,126,.14)}
   .dex-card .dx-art{position:relative;display:block;width:100%;aspect-ratio:204/300;margin-top:0;border-radius:10px;overflow:hidden;background:#1a1130;border:1px solid rgba(218,187,126,.22)}
@@ -617,6 +617,7 @@
     current: null,
     owned: [],
     dupStreak: 0,      // 연속 중복 뽑기 횟수 (3이면 다음 뽑기 미수집 100% 보장)
+    newIds: [],        // 방금 새로 뽑은 카드 번호 (도감 그리드 NEW 알약 배지·임시)
     busy: false,
     token: 0
   };
@@ -769,7 +770,9 @@
     setTimeout(() => {
       if (token !== state.token) return;
       const card = CARDS[idx];
-      state.dupStreak = isOwned(card.n) ? state.dupStreak + 1 : 0;
+      const isNewCard = !isOwned(card.n);
+      state.dupStreak = isNewCard ? 0 : state.dupStreak + 1;
+      state.newIds = isNewCard ? [card.n] : [];
       saveDupStreak();
       showResult(card);
     }, 340);
@@ -798,7 +801,7 @@
 
     const isNew = !isOwned(card.n);
     if (isNew){ state.owned.push(card.n); saveOwned(); }
-    $('ownedNote').innerHTML = isNew ? '<span class="new-badge">NEW</span>도감에 담았어요 · ' + state.owned.length + '/22' : '이미 만난 빌런 · ' + state.owned.length + '/22';
+    $('ownedNote').textContent = isNew ? '도감에 담았어요 · ' + state.owned.length + '/22' : '이미 만난 빌런 · ' + state.owned.length + '/22';
     updateCounts();
 
     // 화면 전환
@@ -867,7 +870,7 @@
       b.dataset.n = c.n;
       b.style.cssText = cssVars(c);
       b.setAttribute('aria-label', owned ? `NO.${c.n} ${c.name} 수집 완료` : `NO.${c.n} 미수집 빌런 카드`);
-      b.innerHTML = `<span class="dx-no">${pad(c.n)}</span>
+      b.innerHTML = `<span class="dx-no">${pad(c.n)}</span>${state.newIds.indexOf(c.n) !== -1 ? '<span class="dx-new">NEW</span>' : ''}
         <span class="dx-art"><img src="${ART[c.n]}" alt="" loading="lazy" draggable="false"></span>
         <span class="dx-name">${owned ? c.name : '???'}</span>
         <span class="dx-test">${c.test}</span>`;
@@ -884,6 +887,7 @@
     $('dex').scrollTop = 0;
   }
   function closeDex(){
+    state.newIds = [];
     $('dex').classList.remove('open');
     $('dex').setAttribute('aria-hidden', 'true');
     if (!$('detail').classList.contains('open') && !$('saveSheet').classList.contains('open')) document.body.classList.remove('no-scroll');
@@ -895,6 +899,12 @@
   function openDetail(n){
     const c = CARDS[n - 1];
     const owned = isOwned(c.n);
+    const ni = state.newIds.indexOf(c.n);
+    if (ni !== -1){
+      state.newIds.splice(ni, 1);
+      const newPill = document.querySelector(`.dex-card[data-n="${c.n}"] .dx-new`);
+      if (newPill) newPill.remove();
+    }
     $('detailInner').classList.toggle('locked', !owned);
     $('detailCard').innerHTML = cardFrontHTML(c, !owned);
     $('detailCard').style.cssText = cssVars(c);
