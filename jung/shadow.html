@@ -1729,7 +1729,7 @@ const CARD_FONT_EMOJI = "'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoj
 //  meta(cx·cy·ch·w·h)는 원본 픽셀 좌표계 — 표시 높이 760px 기준으로 환산해 배치한다.
 const CARD_SHADOW4_ASSETS = "assets/shadow4/";
 const CARD_EMBLEM_META = {
-  tyrant: { file: "emblem_tyrant.webp", cx: 745.5, cy: 768.5, ch: 1208, w: 1492, h: 1538, bg: "#120d23" },
+  tyrant: { file: "emblem_tyrant.webp", cx: 709.0, cy: 713.5, ch: 1098, w: 1419, h: 1428, bg: "#0e0a1b" },
   envy: { file: "emblem_envy.webp", cx: 722.5, cy: 834.5, ch: 1340, w: 1446, h: 1670, bg: "#140f25" },
   selfish: { file: "emblem_selfish.webp", cx: 532.5, cy: 796.5, ch: 1264, w: 1066, h: 1594, bg: "#130f25" },
   dependent: { file: "emblem_dependent.webp", cx: 593.0, cy: 794.5, ch: 1260, w: 1187, h: 1590, bg: "#130e24" }
@@ -1956,8 +1956,8 @@ function drawResultCard(canvas, res) {
   ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
   ctx.clearRect(0, 0, W, H);
 
-  // ① 배경 — 유형별 실측 배경 hex (#120d23 · #140f25 · #130f25 · #130e24)
-  ctx.fillStyle = (em && em.bg) || "#120d23";
+  // ① 배경 — 유형별 실측 배경 hex (#0e0a1b · #140f25 · #130f25 · #130e24)
+  ctx.fillStyle = (em && em.bg) || "#0e0a1b";
   ctx.fillRect(0, 0, W, H);
 
   // ② 비네트 — ellipse 840×1040 at (540,660), 58% → 100%
@@ -1993,20 +1993,9 @@ function drawResultCard(canvas, res) {
     ctx.restore();
   }
 
-  // ⑥ 이중 앤틱 골드 테두리 + 코너 다이아몬드
+  // ⑥ 이중 앤틱 골드 테두리 (코너 장식 점 없음 — 둥근 이중 테두리만)
   cardV5Frame(ctx, 28, 1.5, 28, "rgba(214, 180, 108, 0.62)", { outer: "rgba(214, 180, 108, 0.10)", inner: "rgba(214, 180, 108, 0.05)", blur: 24 });
   cardV5Frame(ctx, 40, 1, 19, "rgba(214, 180, 108, 0.27)", null);
-  const corners = [[43.2, 43.2], [W - 43.2 - 7, 43.2], [43.2, H - 43.2 - 7], [W - 43.2 - 7, H - 43.2 - 7]];
-  ctx.save();
-  ctx.fillStyle = "rgba(226, 196, 128, 0.85)";
-  corners.forEach(([cx0, cy0]) => {
-    ctx.save();
-    ctx.translate(cx0 + 3.5, cy0 + 3.5);
-    ctx.rotate(Math.PI / 4);
-    ctx.fillRect(-3.5, -3.5, 7, 7);
-    ctx.restore();
-  });
-  ctx.restore();
 
   // ⑦ 텍스트 블록 — 상단 라벨·컬러 카피 없음 / 제목 74 · 칩 28 · 설명 26 1줄 · 푸터 22
   const TITLE_SIZE = 74, TITLE_LH = TITLE_SIZE * 1.06, TITLE_TOP = 934;
