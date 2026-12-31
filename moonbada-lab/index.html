@@ -321,7 +321,7 @@
   .book-top { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: start; }
   @media (min-width: 480px) { .book-top { grid-template-columns: 150px 1fr; gap: 20px; } }
   .book-cover {
-    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px;
     border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); background: #ffffff;
   }
   .book-no { font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--terra); }
@@ -375,10 +375,21 @@
     margin: 22px -20px 0; padding-left: 20px; padding-right: 20px;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
   }
-  .gallery figure { flex: 0 0 auto; width: 62%; max-width: 270px; margin: 0; scroll-snap-align: center; }
+  .gallery figure { flex: 0 0 auto; width: 62%; max-width: 248px; margin: 0; scroll-snap-align: center; }
+  .gallery .g-phone {
+    padding: 8px; border-radius: 30px; background: #141922;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .gallery .g-screen {
+    position: relative; border-radius: 22px; overflow: hidden; background: #ffffff;
+  }
+  .gallery .g-screen::before {
+    content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    width: 56px; height: 15px; border-radius: 999px; background: #141922; z-index: 2;
+  }
   .gallery img {
-    width: 100%; border-radius: 10px; border: 1px solid var(--line);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12); background: var(--fig-bg);
+    width: 100%; height: auto; display: block; border-radius: 0; border: 0;
+    box-shadow: none; background: #ffffff;
   }
   .gallery figcaption { margin-top: 8px; font-size: 13px; color: var(--dim); text-align: left; word-break: keep-all; }
 
@@ -968,7 +979,7 @@
     <!-- 1호 -->
     <article class="book" id="book1">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b1-cover.jpg?v=20261221v26" alt="스마트폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북 표지" width="864" height="1152" loading="lazy">
+        <img class="book-cover" src="assets/books/wb1-sq-thumb.webp?v=20261231e" alt="스마트폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
         <div>
           <div class="book-no">1호 · 관계 경계선</div>
           <h3 class="serif">3단계 마음경계<br>세우기 웹 워크북</h3>
@@ -995,7 +1006,7 @@
     <!-- 2호 -->
     <article class="book" id="book2">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b2-cover.jpg?v=20261221v24" alt="스마트폰에서 바로 하는 3단계 번아웃 리셋 웹 워크북 표지" width="864" height="1152" loading="lazy">
+        <img class="book-cover" src="assets/books/wb2-sq-thumb.webp?v=20261231e" alt="스마트폰에서 바로 하는 3단계 번아웃 리셋 웹 워크북 썸네일" width="800" height="800" loading="lazy">
         <div>
           <div class="book-no">2호 · 번아웃</div>
           <h3 class="serif">3단계 번아웃 리셋<br>웹 워크북</h3>
@@ -1022,7 +1033,7 @@
     <!-- 3호 -->
     <article class="book" id="book3">
       <div class="book-top">
-        <img class="book-cover" src="assets/books/b3-cover.jpg?v=20261221v24" alt="스마트폰에서 바로 하는 3단계 완벽주의 내려놓기 웹 워크북 표지" width="864" height="1152" loading="lazy">
+        <img class="book-cover" src="assets/books/wb3-sq-thumb.webp?v=20261231e" alt="스마트폰에서 바로 하는 3단계 완벽주의 내려놓기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
         <div>
           <div class="book-no">3호 · 완벽주의</div>
           <h3 class="serif">3단계 완벽주의<br>내려놓기 웹 워크북</h3>
@@ -1048,10 +1059,10 @@
 
     <!-- 3종 합본 -->
     <article class="book set" id="set">
-      <div class="set-covers" role="group" aria-label="1~3호 웹 워크북 표지 3종">
-        <img class="book-cover" src="assets/books/b1-cover.jpg?v=20261221v26" alt="1호 3단계 마음경계 세우기 웹 워크북 표지" width="864" height="1152" loading="lazy">
-        <img class="book-cover" src="assets/books/b2-cover.jpg?v=20261221v24" alt="2호 3단계 번아웃 리셋 웹 워크북 표지" width="864" height="1152" loading="lazy">
-        <img class="book-cover" src="assets/books/b3-cover.jpg?v=20261221v24" alt="3호 3단계 완벽주의 내려놓기 웹 워크북 표지" width="864" height="1152" loading="lazy">
+      <div class="set-covers" role="group" aria-label="1~3호 웹 워크북 썸네일 3종">
+        <img class="book-cover" src="assets/books/wb1-sq-thumb.webp?v=20261231e" alt="1호 3단계 마음경계 세우기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
+        <img class="book-cover" src="assets/books/wb2-sq-thumb.webp?v=20261231e" alt="2호 3단계 번아웃 리셋 웹 워크북 썸네일" width="800" height="800" loading="lazy">
+        <img class="book-cover" src="assets/books/wb3-sq-thumb.webp?v=20261231e" alt="3호 3단계 완벽주의 내려놓기 웹 워크북 썸네일" width="800" height="800" loading="lazy">
       </div>
       <div class="book-top">
         <div>
@@ -1083,26 +1094,30 @@
     <!-- 안 미리보기 -->
     <h2 class="serif" style="font-size:30px; margin-top:40px;">안을 먼저 들여다보세요</h2>
     <p class="sub">빈칸을 채우는 페이지예요. 옆으로 넘겨 보실 수 있습니다.</p>
-    <div class="gallery" role="group" aria-label="워크북 미리보기">
+    <div class="gallery" role="group" aria-label="웹 워크북 모바일 화면 미리보기">
       <figure>
-        <img src="assets/books/b1-page.jpg?v=20261221v25" alt="1호 워크북 죄책감 없는 거절 3단계 공식 페이지" width="700" height="989" loading="lazy">
-        <figcaption>1호 · STEP 2 죄책감 없는 거절 3단계</figcaption>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb1_0.webp?v=20261231i" alt="1호 마음경계 세우기 웹 워크북 홈 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>1호 홈 · 5분 진행률</figcaption>
       </figure>
       <figure>
-        <img src="assets/books/b1-page2.jpg?v=20261221v25" alt="1호 워크북 상황별 거절 대화 스크립트 페이지" width="700" height="989" loading="lazy">
-        <figcaption>1호 · STEP 2 거절 대화 스크립트 20선</figcaption>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb1_2.webp?v=20261231i" alt="1호 마음경계 세우기 웹 워크북 STEP 2 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>1호 · STEP 2 멈추기</figcaption>
       </figure>
       <figure>
-        <img src="assets/books/b2-page.jpg?v=20261221v24" alt="2호 워크북 에너지 누수 지도 페이지" width="700" height="989" loading="lazy">
-        <figcaption>2호 · STEP 1 에너지 누수 지도</figcaption>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb1_4.webp?v=20261231i" alt="1호 마음경계 세우기 웹 워크북 나의 관계 헌법 5줄 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>1호 · STEP 3 나의 관계 헌법 5줄</figcaption>
       </figure>
       <figure>
-        <img src="assets/books/b2-page2.jpg?v=20261221v25" alt="2호 워크북 5분 마이크로 리셋 카드 페이지" width="700" height="989" loading="lazy">
-        <figcaption>2호 · 부록 5분 마이크로 리셋 카드</figcaption>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb2_0.webp?v=20261231i" alt="2호 번아웃 리셋 웹 워크북 홈 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>2호 홈 · 번아웃 리셋</figcaption>
       </figure>
       <figure>
-        <img src="assets/books/b3-page.jpg?v=20261221v24" alt="3호 노트 70점 통과 기준 페이지" width="700" height="989" loading="lazy">
-        <figcaption>3호 · STEP 1 100점 기준표 · 70점 통과 기준</figcaption>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb2_3.webp?v=20261231i" alt="2호 번아웃 리셋 웹 워크북 10초 보류 문장 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>2호 · STEP 2 10초 보류 문장 5선</figcaption>
+      </figure>
+      <figure>
+        <div class="g-phone"><div class="g-screen"><img src="/workbooks/assets/slides/wb3_0.webp?v=20261231i" alt="3호 완벽주의 내려놓기 웹 워크북 홈 모바일 화면" width="780" height="1434" loading="lazy" decoding="async"></div></div>
+        <figcaption>3호 홈 · 완벽주의 내려놓기</figcaption>
       </figure>
     </div>
   </div>
