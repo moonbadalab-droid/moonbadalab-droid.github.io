@@ -102,21 +102,8 @@
   /* 히어로 */
   .hero { padding: 24px 0 6px; }
   .hero-grid { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-  .cover-wrap { flex: none; width: 168px; position: relative; }
-  .cover {
-    width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.15); background: #F4EDE3;
-    box-shadow: 0 28px 48px -24px rgba(0, 0, 0, 0.95), 0 0 44px -16px rgba(90, 220, 200, 0.42);
-  }
-  .stack { position: relative; width: 186px; aspect-ratio: 3 / 4; }
-  .stack img {
-    position: absolute; top: 50%; left: 50%; width: 66%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
-    border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.17); background: #F4EDE3;
-    box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.95);
-  }
-  .stack img:nth-child(1) { transform: translate(-50%, -50%) translateX(-27%) rotate(-8deg); }
-  .stack img:nth-child(2) { transform: translate(-50%, -50%); z-index: 2; box-shadow: 0 22px 38px -18px rgba(0, 0, 0, 0.98), 0 0 34px -14px rgba(90, 220, 200, 0.45); }
-  .stack img:nth-child(3) { transform: translate(-50%, -50%) translateX(27%) rotate(8deg); }
+  .cover-wrap { flex: none; width: 196px; position: relative; }
+  .cover { width: 100%; height: auto; display: block; }
 
   .hero-body { min-width: 0; display: flex; flex-direction: column; align-items: center; }
   .badge {
@@ -363,8 +350,7 @@
     .topbar-in { padding: 11px 32px; }
     .hero { padding: 38px 0 8px; }
     .hero-grid { flex-direction: row; align-items: center; text-align: left; gap: 36px; }
-    .cover-wrap { width: 228px; }
-    .stack { width: 252px; }
+    .cover-wrap { width: 252px; }
     .hero-body { align-items: flex-start; flex: 1; }
     .hero h1 { margin-top: 15px; font-size: 34px; }
     .lead { margin-top: 15px; font-size: 17px; }
@@ -413,12 +399,12 @@
     <!-- 히어로 -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="cover-wrap"><img class="cover" src="/moonbada-lab/assets/books/b3-cover.jpg?v=20261221v24" alt="폰에서 바로 하는 3단계 완벽주의 내려놓기 웹 워크북 표지" width="864" height="1152"></div>
+        <div class="cover-wrap"><img class="cover" src="/workbooks/assets/wb3-phone-mockup.webp?v=20261231" alt="폰에서 바로 하는 3단계 완벽주의 내려놓기 웹 워크북 스마트폰 화면" width="1000" height="1900"></div>
         <div class="hero-body">
           <span class="badge ">3호 · 폰에서 바로 하는 웹 워크북</span>
           <h1>3단계 <em>완벽주의</em> 내려놓기 웹 워크북</h1>
-          <p class="lead">남에게는 70점도 통과인데, 나에게만 100점을 요구한다면. 세 STEP을, 필요한 날, 한 번에 5~10분으로. 기준표에 <b>‘통과’ 칸</b>을 만들고, 나에게 쓰는 말투를 바꿉니다.</p>
-          <div class="stats"><div class="stat"><b>3단계</b><span>STEP 1·2·3</span></div><div class="stat"><b>5~10분</b><span>필요한 날</span></div><div class="stat"><b>웹 워크북</b><span>폰에서 바로 · 자동 저장</span></div></div>
+          <p class="lead">남에게는 70점도 통과인데, 나에게만 100점을 요구한다면. 세 STEP을, 필요한 날, 한 번에 5분으로. 기준표에 <b>‘통과’ 칸</b>을 만들고, 나에게 쓰는 말투를 바꿉니다.</p>
+          <div class="stats"><div class="stat"><b>3단계</b><span>STEP 1·2·3</span></div><div class="stat"><b>5분</b><span>필요한 날</span></div><div class="stat"><b>웹 워크북</b><span>폰에서 바로 · 자동 저장</span></div></div>
           <div class="price-row">
             <span class="price-now">5,900원</span>
             <span class="price-was">9,900원</span>
@@ -470,7 +456,7 @@
       <h2>본문은 이렇게 생겼습니다</h2>
       <p class="sub">읽는 책이 아니라 쓰는 책이에요. 빈칸이 있는 페이지를 그대로 보여 드립니다.</p>
       <div class="previews"><figure><img src="/workbooks/preview/b3-p10.jpg" alt="STEP 1 · 100점 기준표 · 70점 통과 기준 (p.10)" width="1240" height="1754" loading="lazy"><figcaption>STEP 1 · 100점 기준표 · 70점 통과 기준 (p.10)</figcaption></figure><figure><img src="/workbooks/preview/b3-p13.jpg" alt="STEP 1 · 완벽주의 함정 돌아보기 (p.13)" width="1240" height="1754" loading="lazy"><figcaption>STEP 1 · 완벽주의 함정 돌아보기 (p.13)</figcaption></figure><figure><img src="/workbooks/preview/b3-p22.jpg" alt="STEP 3 · 자기자비 세 문장 (p.22)" width="1240" height="1754" loading="lazy"><figcaption>STEP 3 · 자기자비 세 문장 (p.22)</figcaption></figure></div>
-      <ul class="uses"><li>매일 안 써도 됩니다. 필요한 날, 한 번에 5~10분.</li><li>폰에서 바로 쓰고, 적은 내용은 자동으로 저장됩니다.</li><li>엄격도가 올라갈 때 통과 기준서 한 장만 다시 폅니다.</li></ul>
+      <ul class="uses"><li>매일 안 써도 됩니다. 필요한 날, 한 번에 5분.</li><li>폰에서 바로 쓰고, 적은 내용은 자동으로 저장됩니다.</li><li>엄격도가 올라갈 때 통과 기준서 한 장만 다시 폅니다.</li></ul>
     </div>
   </section>
 
