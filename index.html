@@ -546,6 +546,27 @@
   .wb-price { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.32; color: var(--ink); white-space: nowrap; }
   .wb-arrow { width: 16px; height: 16px; flex: none; color: #5EEAD4; filter: drop-shadow(0 0 5px rgba(94, 234, 212, 0.6)); transition: transform .18s ease; }
   .wb-card.set .wb-arrow { color: #F5C45C; filter: drop-shadow(0 0 5px rgba(245, 196, 92, 0.6)); }
+  /* ── 1:1 맞춤형 해석 보고서 2종 (오픈 예정 · 워크북 가로 카드 .wb-card 재사용) ── */
+  .wb-grid.report-grid { grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .wb-grid.report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .report-card.alt { --glow: rgba(167, 139, 250, 0.26); }
+  .report-thumb {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
+    background:
+      radial-gradient(90px 80px at 100% 100%, rgba(56, 189, 248, 0.16) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.90) 0%, rgba(14, 19, 30, 0.94) 100%);
+    box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .report-thumb svg { width: 36px; height: 36px; display: block; overflow: visible; filter: drop-shadow(0 0 5px rgba(94, 234, 212, 0.30)); }
+  .report-card.alt .report-thumb {
+    background:
+      radial-gradient(90px 80px at 100% 100%, rgba(196, 181, 253, 0.18) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.90) 0%, rgba(14, 19, 30, 0.94) 100%);
+  }
+  .report-card.alt .report-thumb svg { filter: drop-shadow(0 0 5px rgba(245, 196, 92, 0.30)); }
+  .report-card .wb-foot { gap: 8px; }
+  .report-card .soon i { flex: none; }
   /* 워크북 4종 아래 → HTP 그림 심리검사 사이 은은한 구분선 */
   .htp-sep {
     grid-column: 1 / -1; height: 1px; margin: 6px 0 -2px;
@@ -816,23 +837,22 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .card, .bg-mesh, .bg i, .bg-spark, .spark { animation: none !important; }
+    .card, .bg-mesh, .bg i, .bg-spark, .spark, .sec-spark { animation: none !important; }
     .bg-mesh, .bg .g1, .bg .g2, .bg .g3, .bg .g4, .bg .g5, .bg-spark, .spark { will-change: auto; }
     * { transition: none !important; }
   }
 
+  /* ── 섹션 헤더 — 3단계 셀프 워크북 헤더(.wb-sec/.wb-head/.wb-kicker/.wb-title/.wb-sub) 구조 그대로 재사용 ── */
+  .sec-head { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .sec-wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .sec-spark {
+    position: absolute; left: -13px; top: 7px; width: 11px; height: 11px; display: block; pointer-events: none;
+    color: #5EEAD4; opacity: 0.45; filter: drop-shadow(0 0 6px #5EEAD4);
+    animation: sparkPulse 3.7s ease-in-out infinite; animation-delay: -1.2s;
+  }
+  .sec-spark svg { display: block; width: 100%; height: 100%; }
   /* ── 바로 해보는 미니 콘텐츠 (싸우지 않는 카톡 말투 사전 · 『내 안의 빌런』 타로카드) ── */
   .hook-sec { padding: 0 18px 14px; }
-  .hook-head {
-    max-width: 1120px; margin: 0 auto 9px; padding-left: 2px;
-    display: flex; align-items: center; gap: 7px;
-  }
-  .hook-head::before {
-    content: ""; width: 3px; height: 13px; border-radius: 2px; flex: none;
-    background: linear-gradient(180deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
-  }
-  .hook-head-title { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; color: rgba(226, 234, 246, 0.94); }
-  .hook-head-wrap { padding: 0 18px; }
   .hook-grid {
     max-width: 1120px; margin: 0 auto;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
@@ -842,6 +862,7 @@
     --rim1: rgba(94, 234, 212, 0.42); --rim2: rgba(140, 224, 255, 0.24);
     --glow: rgba(94, 234, 212, 0.32); --neon: rgba(125, 211, 252, 0.55);
     --arrow: #67E8F9; --arrow-rgb: 103, 232, 249;
+    --a-rgb: 94, 234, 212; --a-ink: #74ECD9;
     position: relative; isolation: isolate; overflow: hidden;
     display: flex; flex-direction: column; align-items: stretch;
     padding: 13px 13px 12px; border-radius: 16px;
@@ -866,46 +887,31 @@
     --rim1: rgba(245, 196, 92, 0.42); --rim2: rgba(196, 181, 253, 0.28);
     --glow: rgba(245, 196, 92, 0.30); --neon: rgba(196, 181, 253, 0.55);
     --arrow: #C4B5FD; --arrow-rgb: 196, 181, 253;
+    --a-rgb: 245, 196, 92; --a-ink: #F6C86A;
   }
   @media (hover: hover) {
     .hook-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 26px 42px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 32px -12px var(--glow);
     }
-    .hook-card:hover .hook-arrow { transform: translateX(3px); }
+    .hook-card:hover .c-arrow { transform: translateX(3px); }
   }
-  .hook-top { display: flex; align-items: flex-start; justify-content: flex-end; }
-  .hook-ico {
-    width: 36px; height: 36px; flex: none; margin: -2px -2px 0 0; display: block; overflow: visible;
-    filter: drop-shadow(0 0 5px var(--neon));
-  }
-  .hook-title { margin-top: 6px; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; text-wrap: balance; }
-  .hook-desc { margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; color: var(--dim); word-break: keep-all; text-wrap: balance; }
-  .hook-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: flex-end; }
-  .hook-arrow { width: 17px; height: 17px; flex: none; color: var(--arrow); filter: drop-shadow(0 0 5px rgba(var(--arrow-rgb), 0.7)); transition: transform .18s ease; }
+  /* 테스트 카드 .c-top/.chip/.ico/.c-title/.c-desc/.c-foot/.c-arrow 공용 스타일 그대로 사용 */
+  .hook-foot { justify-content: flex-end; }
   @media (max-width: 359px) {
     .hook-grid { grid-template-columns: 1fr; }
   }
   @media (min-width: 720px) {
+    .sec-wrap { padding: 0 32px; }
     .hook-sec { padding: 0 32px 18px; }
-    .hook-head-wrap { padding: 0 32px; }
-    .hook-ico { width: 42px; height: 42px; margin: -3px -3px 0 0; }
-    .hook-title { font-size: 17px; }
-    .hook-desc { font-size: 13px; }
-    .hook-arrow { width: 18px; height: 18px; }
+    .hook-card { padding: 17px 17px 15px; border-radius: 18px; }
   }
   @media (min-width: 1024px) {
+    .sec-head { max-width: 1160px; }
+    .sec-wrap { max-width: 1160px; padding: 0 36px; }
     .hook-sec { padding: 0 36px 20px; }
-    .hook-head-wrap { padding: 0 36px; }
-    .hook-head { max-width: 1160px; margin-bottom: 11px; }
-    .hook-head-title { font-size: 15px; }
     .hook-grid { max-width: 1160px; gap: 16px; }
     .hook-card { padding: 20px 20px 18px; border-radius: 20px; }
-    .hook-ico { width: 46px; height: 46px; margin: -4px -4px 0 0; }
-    .hook-title { margin-top: 8px; font-size: 20px; }
-    .hook-desc { margin-top: 5px; font-size: 14px; }
-    .hook-foot { padding-top: 12px; }
-    .hook-arrow { width: 18px; height: 18px; }
   }
 </style>
 </head>
@@ -1006,11 +1012,19 @@
 
   <!-- 미니 콘텐츠 : 싸우지 않는 카톡 말투 사전 · 『내 안의 빌런』 타로카드 -->
   <section class="hook-sec" aria-label="바로 해보는 미니 콘텐츠">
-    <div class="hook-head"><h2 class="hook-head-title">바로 해보는 미니 콘텐츠</h2></div>
+    <div class="wb-sec sec-head">
+      <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <div class="wb-head">
+        <span class="wb-kicker">MINI CONTENT</span>
+        <h2 class="wb-title">바로 해보는 <em>미니 콘텐츠</em></h2>
+        <p class="wb-sub">카톡 말투 사전 · 빌런 타로카드</p>
+      </div>
+    </div>
     <div class="hook-grid">
       <a class="hook-card" href="/kakao-tone/">
-        <span class="hook-top">
-          <svg class="hook-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <div class="c-top">
+          <div class="chips"><span class="chip">미니</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="hookG2" x1="6" y1="7" x2="34" y2="34" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#7DD3FC"/>
@@ -1019,14 +1033,15 @@
             <path d="M35 18.8c0 6.7-6.7 12-15 12-1.7 0-3.3-.2-4.8-.7L7 33.4l2-5.9C6 25.7 5 22.4 5 18.8c0-6.7 6.7-12 15-12s15 5.3 15 12Z" stroke="url(#hookG2)" stroke-width="2" stroke-linejoin="round"/>
             <circle cx="13.7" cy="18.8" r="1.6" fill="url(#hookG2)"/><circle cx="20" cy="18.8" r="1.6" fill="url(#hookG2)"/><circle cx="26.3" cy="18.8" r="1.6" fill="url(#hookG2)"/>
           </svg>
-        </span>
-        <span class="hook-title">싸우지 않는 카톡 말투 사전</span>
-        <span class="hook-desc">25가지 원터치 복사</span>
-        <span class="hook-foot"><svg class="hook-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </div>
+        <h3 class="c-title">싸우지 않는 카톡 말투 사전</h3>
+        <p class="c-desc">25가지 원터치 복사</p>
+        <div class="c-foot hook-foot"><svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></div>
       </a>
       <a class="hook-card villain" href="/villain-tarot/">
-        <span class="hook-top">
-          <svg class="hook-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <div class="c-top">
+          <div class="chips"><span class="chip">미니</span></div>
+          <svg class="ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="hookG1" x1="5" y1="4" x2="35" y2="35" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stop-color="#F5C45C"/><stop offset="1" stop-color="#C4B5FD"/>
@@ -1035,16 +1050,25 @@
             <path d="M34 24A14.3 14.3 0 0 1 16 6a14.3 14.3 0 1 0 18 18Z" stroke="url(#hookG1)" stroke-width="2" stroke-linejoin="round"/>
             <path d="M29.2 5.2l1.5 3.6 3.6 1.5-3.6 1.5-1.5 3.6-1.5-3.6-3.6-1.5 3.6-1.5 1.5-3.6Z" stroke="url(#hookG1)" stroke-width="1.9" stroke-linejoin="round"/>
           </svg>
-        </span>
-        <span class="hook-title">『내 안의 빌런』 타로카드</span>
-        <span class="hook-desc">22장 중 오늘의 카드 뽑기</span>
-        <span class="hook-foot"><svg class="hook-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+        </div>
+        <h3 class="c-title">『내 안의 빌런』 타로카드</h3>
+        <p class="c-desc">22장 중 오늘의 카드 뽑기</p>
+        <div class="c-foot hook-foot"><svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></div>
       </a>
     </div>
   </section>
 
   <!-- 심리 테스트 섹션 헤더 -->
-  <div class="hook-head-wrap"><div class="hook-head"><h2 class="hook-head-title">심리 테스트</h2></div></div>
+  <div class="sec-wrap">
+    <div class="wb-sec sec-head">
+      <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <div class="wb-head">
+        <span class="wb-kicker">SELF TEST</span>
+        <h2 class="wb-title">심리 <em>테스트</em></h2>
+        <p class="wb-sub">일상 · 무의식 · 사랑</p>
+      </div>
+    </div>
+  </div>
 
   <!-- 필터 탭 바 -->
   <div class="tabs-wrap" id="tests">
@@ -1366,6 +1390,7 @@
 
       <!-- 3단계 셀프 워크북 4종 -->
       <section class="wb-sec" id="workbooks" aria-label="3단계 셀프 워크북">
+        <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
         <div class="wb-head">
           <span class="wb-kicker">WORKBOOK · PDF</span>
           <h2 class="wb-title">3단계 <em>셀프 워크북</em></h2>
@@ -1423,6 +1448,75 @@
               <span class="wb-foot">
                 <span class="wb-price">13,900원</span>
                 <svg class="wb-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 1:1 맞춤형 해석 보고서 2종 (오픈 예정) -->
+      <section class="wb-sec" id="reports-1on1" aria-label="1:1 맞춤형 해석 보고서">
+        <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+        <div class="wb-head">
+          <span class="wb-kicker">1:1 REPORT</span>
+          <h2 class="wb-title">1:1 맞춤형 <em>해석 보고서</em></h2>
+          <p class="wb-sub">상담심리 전문가 서면 분석 · 오픈 예정</p>
+        </div>
+        <div class="wb-grid report-grid">
+          <!-- TCI 기질·성격 -->
+          <a class="wb-card report-card" href="mailto:moonbada.lab@gmail.com?subject=%5B%EC%98%A4%ED%94%88%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD%5D%20TCI%20%EA%B8%B0%EC%A7%88%C2%B7%EC%84%B1%EA%B2%A9%201%3A1%20%ED%95%B4%EC%84%9D%20%EB%B3%B4%EA%B3%A0%EC%84%9C" aria-label="TCI 기질·성격 1:1 해석 보고서 오픈 알림 신청 메일 보내기">
+            <div class="wb-cover-wrap">
+              <span class="report-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rptG1" x1="8" y1="5" x2="32" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#79F2D8"/><stop offset=".55" stop-color="#8CE0FF"/><stop offset="1" stop-color="#C4B5FD"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="url(#rptG1)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="6" width="22" height="28" rx="4"/>
+                    <circle cx="20" cy="15.5" r="3.2"/>
+                    <path d="M14.4 25.6c1-2.4 3.1-3.6 5.6-3.6s4.6 1.2 5.6 3.6"/>
+                    <path d="M14.5 29.4h11" opacity=".7"/>
+                  </g>
+                </svg>
+              </span>
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name">TCI 기질·성격 1:1 해석 보고서</h3>
+              <span class="wb-foot">
+                <span class="wb-price">39,000원</span>
+                <span class="soon"><i aria-hidden="true"></i>오픈 예정</span>
+              </span>
+            </div>
+          </a>
+          <!-- MMPI-2 다면적 인성검사 -->
+          <a class="wb-card report-card alt" href="mailto:moonbada.lab@gmail.com?subject=%5B%EC%98%A4%ED%94%88%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD%5D%20MMPI-2%20%EB%8B%A4%EB%A9%B4%EC%A0%81%20%EC%9D%B8%EC%84%B1%EA%B2%80%EC%82%AC%201%3A1%20%ED%95%B4%EC%84%9D%20%EB%B3%B4%EA%B3%A0%EC%84%9C" aria-label="MMPI-2 다면적 인성검사 1:1 해석 보고서 오픈 알림 신청 메일 보내기">
+            <div class="wb-cover-wrap">
+              <span class="report-thumb" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rptG2" x1="8" y1="5" x2="32" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#F5C45C"/><stop offset=".55" stop-color="#C4B5FD"/><stop offset="1" stop-color="#A78BFA"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="url(#rptG2)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="6" width="22" height="28" rx="4"/>
+                    <path d="M13 13.6l1.5 1.6 2.6-3"/>
+                    <path d="M20 14h7"/>
+                    <path d="M13 20.6l1.5 1.6 2.6-3"/>
+                    <path d="M20 21h7"/>
+                    <path d="M13 27.6l1.5 1.6 2.6-3"/>
+                    <path d="M20 28h7"/>
+                  </g>
+                </svg>
+              </span>
+            </div>
+            <div class="wb-info">
+              <h3 class="wb-name">MMPI-2 다면적 인성검사 1:1 해석 보고서</h3>
+              <span class="wb-foot">
+                <span class="wb-price">59,000원</span>
+                <span class="soon"><i aria-hidden="true"></i>오픈 예정</span>
               </span>
             </div>
           </a>
