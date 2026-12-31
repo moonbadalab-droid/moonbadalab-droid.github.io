@@ -1079,16 +1079,42 @@
     return cv;
   }
 
+  function pngFileFromCanvas(cv, card){
+    return new Promise((resolve) => {
+      try {
+        cv.toBlob((blob) => {
+          if (!blob) { resolve(null); return; }
+          const fname = `내안의빌런_${pad(card.n)}_${card.name.replace(/\s+/g, '')}.png`;
+          resolve(new File([blob], fname, { type: 'image/png' }));
+        }, 'image/png');
+      } catch(e){ resolve(null); }
+    });
+  }
+  function canSharePngFile(file){
+    try { return !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch(e){ return false; }
+  }
+
   $('saveBtn').addEventListener('click', async () => {
     const card = state.current; if (!card) return;
     const btn = $('saveBtn'); btn.disabled = true; $('saveBtnLabel').textContent = '그리는 중…';
     $('sheetCaption').textContent = '카드를 만들고 있어요…';
     $('sheetMedia').innerHTML = '<div class="sheet-loading">그리는 중…</div>';
     $('sheetDownload').style.pointerEvents = 'none'; $('sheetDownload').style.opacity = '.5';
-    openSheet();
     try {
       const cv = await makeShareImage(card);
       lastDataURL = cv.toDataURL('image/png');
+      // 모바일: PNG 파일을 네이티브 공유 시트로 바로 전달 (files만 · text/url 없음)
+      const file = await pngFileFromCanvas(cv, card);
+      if (canSharePngFile(file)) {
+        try {
+          await navigator.share({ files: [file], title: '『내 안의 빌런』 타로카드 · NO. ' + pad(card.n) + ' ' + card.name });
+          return;
+        } catch(e){
+          if (e && e.name === 'AbortError') return;   // 공유 취소는 조용히 무시
+          // 그 외 실패는 아래 저장 시트 폴백
+        }
+      }
+      openSheet();
       const img = new Image(); img.alt = '내 안의 빌런 결과 카드'; img.className = 'sheet-img'; img.src = lastDataURL;
       $('sheetMedia').innerHTML = ''; $('sheetMedia').appendChild(img);
       const fname = `내안의빌런_${pad(card.n)}_${card.name.replace(/\s+/g, '')}.png`;
@@ -1096,6 +1122,7 @@
       dl.click();   // 자동 다운로드
       $('sheetCaption').textContent = '결과 카드가 준비됐어요. 저장되지 않으면 이미지를 길게 눌러 저장해주세요.';
     } catch(e){
+      openSheet();
       $('sheetMedia').innerHTML = '<div class="sheet-loading">이미지를 만들지 못했어요</div>';
       $('sheetCaption').textContent = '잠시 후 다시 시도해주세요.';
     } finally {
@@ -1120,15 +1147,14 @@
   }
   $('shareLinkBtn').addEventListener('click', async () => {
     const card = state.current; if (!card) return;
-    const testUrl = TEST_URLS[card.test] || DECK_SHARE_URL;
     const title = '『내 안의 빌런』 타로카드 · NO. ' + pad(card.n) + ' ' + card.name;
-    const text = title + '\n“' + card.quote + '”';
+    const text = title + '\n“' + card.quote + '”\n' + DECK_SHARE_URL;
     if (typeof gtag === 'function') gtag('event', 'share_link_click', { test_name: 'villain_tarot' });
     if (navigator.share) {
-      try { await navigator.share({ title: title, text: text, url: testUrl }); return; }
+      try { await navigator.share({ title: title, text: text }); return; }
       catch(e){ if (e && e.name === 'AbortError') return; }
     }
-    await copyText(testUrl);
+    await copyText(text);
     toast('테스트 링크를 복사했어요!');
   });
 
