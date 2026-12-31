@@ -911,7 +911,7 @@
         await document.fonts.load('700 38px Pretendard', card.quote);
         await document.fonts.load('500 35px Pretendard', card.interp);
         await document.fonts.load('700 26px Pretendard', '심리 패턴');
-        await document.fonts.load('600 22px Pretendard', '마음경계 연구소 · 상담심리 전문가 문바다');
+        await document.fonts.load('600 22px Pretendard', '마음경계 연구소');
       }
     } catch(e){}
     const W = 1080, H = 1350;
@@ -1056,8 +1056,8 @@
 
     // 푸터 (하단 프레임 y=1266 ↔ 푸터 y=1312 ↔ 캔버스 하단 1350)
     x.textAlign = 'center'; x.fillStyle = 'rgba(200,180,142,.9)'; x.font = '600 22px Pretendard, sans-serif';
-    x.fillText('마음경계 연구소 · 상담심리 전문가 문바다', 540, FOOTER_Y);
-    info.rects.footer = tb('마음경계 연구소 · 상담심리 전문가 문바다', 540, FOOTER_Y, 'center');
+    x.fillText('마음경계 연구소', 540, FOOTER_Y);
+    info.rects.footer = tb('마음경계 연구소', 540, FOOTER_Y, 'center');
 
     info.artLoaded = !!img;
     window.__shareInfo = info;
