@@ -281,6 +281,26 @@
   .detail-status.locked{color:#9C90B4}
   .detail .block{margin-top:16px}
 
+  /* 도감 상세 · 미수집 '설명 영역'만 자연 블러 + 다크 글래스 (v3 시안) */
+  .detail-inner.locked > #detailStatus,
+  .detail-inner.locked > .block,
+  .detail-inner.locked > .meta-row,
+  .detail-inner.locked > #detailTestCta{display:none !important}
+  .detail-inner:not(.locked) > #detailLocked{display:none !important}
+  .detail-locked{margin-top:0}
+  .dl-desc{position:relative;margin-top:14px;padding:4px 0 6px}
+  .dl-desc-blur{filter:blur(5.6px);-webkit-filter:blur(5.6px);opacity:.42;transform:scale(1.008);transform-origin:50% 50%;pointer-events:none;user-select:none;-webkit-user-select:none;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 10%,#000 87%,rgba(0,0,0,0) 100%);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 10%,#000 87%,rgba(0,0,0,0) 100%)}
+  .dl-desc-blur > .block{margin-top:0;background:none;border-color:transparent}
+  .dl-desc-blur > .block + .block{margin-top:12px}
+  .dl-desc-blur .block-text{margin:0;color:#EFE7F8}
+  .dl-glass{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(292px,calc(100% - 28px));padding:19px 20px 18px;border-radius:20px;border:1px solid rgba(233,210,160,.38);background:linear-gradient(180deg,rgba(32,21,56,.76) 0%,rgba(15,10,30,.86) 100%);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);box-shadow:0 18px 42px rgba(4,2,12,.55),inset 0 1px 0 rgba(255,240,205,.16),0 0 30px rgba(201,169,110,.12);text-align:center}
+  .dl-glass-main{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:#F6ECD9}
+  .dl-glass-main svg{width:16px;height:16px;flex:none;display:block;color:#E9D2A0;filter:drop-shadow(0 0 5px rgba(233,196,124,.35))}
+  .dl-glass-sub{margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.5;color:#C2B4D8}
+  .btn.dl-draw{margin-top:12px}
+
   /* ── 저장 시트 ────────────────────────── */
   .overlay.sheet{z-index:100;background:rgba(8,5,16,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none}
   .overlay.sheet.open{display:flex;align-items:center;justify-content:center;padding:20px}
@@ -413,11 +433,28 @@
 
 <!-- 도감 상세 -->
 <div class="overlay detail" id="detail" role="dialog" aria-modal="true" aria-label="카드 자세히 보기" aria-hidden="true">
-  <div class="detail-inner">
+  <div class="detail-inner" id="detailInner">
     <button class="detail-close" id="detailClose" type="button">← 도감으로</button>
     <div class="detail-card" id="detailCard"></div>
     <p class="detail-quote" id="detailQuote"></p>
     <p class="detail-status" id="detailStatus"></p>
+    <div class="detail-locked" id="detailLocked">
+      <div class="dl-desc" role="img" aria-label="아직 수집하지 못한 빌런의 해석 영역">
+        <div class="dl-desc-blur" aria-hidden="true">
+          <div class="block"><p class="block-label">심리 패턴</p>
+            <p class="block-text">마음속에서 반복되는 작은 목소리를 가만히 들여다보면, 그 안에 감춰 둔 진짜 이유가 조금씩 드러나요.</p>
+          </div>
+          <div class="block antidote"><p class="block-label">오늘의 작은 해독 행동</p>
+            <p class="block-text">오늘은 5분만 창밖을 바라보며 숨을 길게 내쉬어 보세요. 그걸로 충분해요.</p>
+          </div>
+        </div>
+        <div class="dl-glass">
+          <p class="dl-glass-main"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.8" y="10.8" width="14.4" height="9.4" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.7" r="1.2" stroke="currentColor" stroke-width="1.5"/><path d="M12 15.9v1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>수집하지 못한 빌런 카드예요</span></p>
+          <p class="dl-glass-sub">카드를 뽑아 도감을 먼저 수집해 주세요!</p>
+        </div>
+      </div>
+      <button class="btn primary dl-draw" id="detailDrawBtn" type="button">카드 뽑으러 가기</button>
+    </div>
     <div class="block"><p class="block-label">심리 패턴</p><p class="block-text" id="detailInterp"></p></div>
     <div class="block antidote"><p class="block-label">오늘의 작은 해독 행동</p><p class="block-text" id="detailAction"></p></div>
     <div class="meta-row"><span class="badge" id="detailBadge"></span></div>
@@ -804,10 +841,10 @@
       b.className = 'dex-card' + (owned ? ' owned' : '');
       b.dataset.n = c.n;
       b.style.cssText = cssVars(c);
-      b.setAttribute('aria-label', `NO.${c.n} ${c.name}${owned ? ' 수집 완료' : ' 아직 뽑지 않음'}`);
+      b.setAttribute('aria-label', owned ? `NO.${c.n} ${c.name} 수집 완료` : `NO.${c.n} 미수집 빌런 카드`);
       b.innerHTML = `<span class="dx-no">${pad(c.n)}</span><span class="dx-check" aria-hidden="true">✓</span>
         <span class="dx-art"><img src="${ART[c.n]}" alt="" loading="lazy" draggable="false"></span>
-        <span class="dx-name">${c.name}</span>
+        <span class="dx-name">${owned ? c.name : '???'}</span>
         <span class="dx-test">${c.test}</span>`;
       b.addEventListener('click', () => openDetail(c.n));
       grid.appendChild(b);
@@ -833,16 +870,29 @@
   function openDetail(n){
     const c = CARDS[n - 1];
     const owned = isOwned(c.n);
+    $('detailInner').classList.toggle('locked', !owned);
     $('detailCard').innerHTML = cardFrontHTML(c);
     $('detailCard').style.cssText = cssVars(c);
     $('detailQuote').textContent = '“' + c.quote + '”';
-    $('detailInterp').textContent = c.interp;
-    $('detailAction').textContent = c.action;
-    $('detailBadge').innerHTML = '<i>연계 테스트</i>' + c.test;
-    setTestCta($('detailTestCta'), $('detailTestCtaLabel'), c);
     const st = $('detailStatus');
-    st.textContent = owned ? '도감에 수집한 빌런이에요 ✓' : '아직 뽑지 못한 빌런이에요. 카드를 뽑으면 도감에 체크돼요.';
-    st.classList.toggle('locked', !owned);
+    if (owned){
+      $('detailInterp').textContent = c.interp;
+      $('detailAction').textContent = c.action;
+      $('detailBadge').innerHTML = '<i>연계 테스트</i>' + c.test;
+      setTestCta($('detailTestCta'), $('detailTestCtaLabel'), c);
+      st.textContent = '도감에 수집한 빌런이에요 ✓';
+      st.classList.remove('locked');
+    } else {
+      // 미수집: 해석(심리 패턴·해독 행동)은 DOM에 넣지 않고 블러+글래스 글상자로만 가린다
+      $('detailInterp').textContent = '';
+      $('detailAction').textContent = '';
+      $('detailBadge').innerHTML = '';
+      $('detailTestCtaLabel').textContent = '';
+      $('detailTestCta').removeAttribute('href');
+      $('detailTestCta').removeAttribute('aria-label');
+      st.textContent = '아직 뽑지 못한 빌런이에요. 카드를 뽑으면 도감에 체크돼요.';
+      st.classList.add('locked');
+    }
     $('detail').classList.add('open');
     $('detail').setAttribute('aria-hidden', 'false');
     $('detail').scrollTop = 0;
@@ -850,6 +900,20 @@
   $('detailClose').addEventListener('click', () => {
     $('detail').classList.remove('open');
     $('detail').setAttribute('aria-hidden', 'true');
+  });
+  $('detailDrawBtn').addEventListener('click', () => {
+    $('detail').classList.remove('open');
+    $('detail').setAttribute('aria-hidden', 'true');
+    closeDex();
+    state.token++; state.busy = false;
+    $('screen-result').classList.remove('active');
+    $('screen-home').classList.add('active');
+    window.scrollTo(0, 0);
+    toast('카드를 한 장 뽑아보세요');
+    setTimeout(() => {
+      const fan = document.querySelector('.fan-zone');
+      if (fan) try { fan.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ fan.scrollIntoView(); }
+    }, 150);
   });
 
   document.addEventListener('keydown', (e) => {
