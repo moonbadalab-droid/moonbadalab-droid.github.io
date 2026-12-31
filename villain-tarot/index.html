@@ -905,12 +905,11 @@
     $('detail').classList.remove('open');
     $('detail').setAttribute('aria-hidden', 'true');
     closeDex();
+    state.worry = null;
+    document.querySelectorAll('#worryChips .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     backHome();
+    $('fanHint').textContent = '카드를 탭하면 한 장이 뒤집혀요';
     toast('카드를 한 장 뽑아보세요');
-    setTimeout(() => {
-      const fan = document.querySelector('.fan-zone');
-      if (fan) try { fan.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ fan.scrollIntoView(); }
-    }, 150);
   });
 
   document.addEventListener('keydown', (e) => {
