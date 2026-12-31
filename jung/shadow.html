@@ -1818,8 +1818,8 @@ function cardTextWidth(ctx, text, font, lsCss, ls) {
 const CARD_BASE = {
   title: 69.67,   // Hahmlet 800 74px · line-height 1.06 (934 + 78.44) 라인박스 상단 기준
   chip: 9.30,     // Pretendard 700 28px — 칩 중심 기준
-  desc: 25.50,    // Pretendard 500 26px · line-height 1.4 라인박스 상단 기준
-  footer: 21.10   // Pretendard 500 22px · line-height 1.3 라인박스 상단 기준
+  desc: 29.42,    // Pretendard 500 30px · line-height 1.4 라인박스 상단 기준
+  footer: 23.98   // Pretendard 500 25px · line-height 1.3 라인박스 상단 기준
 };
 
 // 글자 단위 그리기 — 자간(letter-spacing)을 글자 사이에 직접 넣어 모든 브라우저에서 동일하게 재현
@@ -1997,11 +1997,11 @@ function drawResultCard(canvas, res) {
   cardV5Frame(ctx, 28, 1.5, 28, "rgba(214, 180, 108, 0.62)", { outer: "rgba(214, 180, 108, 0.10)", inner: "rgba(214, 180, 108, 0.05)", blur: 24 });
   cardV5Frame(ctx, 40, 1, 19, "rgba(214, 180, 108, 0.27)", null);
 
-  // ⑦ 텍스트 블록 — 상단 라벨·컬러 카피 없음 / 제목 74 · 칩 28 · 설명 26 1줄 · 푸터 22
+  // ⑦ 텍스트 블록 — 상단 라벨·컬러 카피 없음 / 제목 74 · 칩 28 · 설명 30 1줄 · 푸터 25
   const TITLE_SIZE = 74, TITLE_LH = TITLE_SIZE * 1.06, TITLE_TOP = 934;
   const CHIP_H = 56, CHIP_PAD = 30, CHIP_BW = 1.5, CHIP_GAP = 14, CHIP_LS = 28 * 0.02;
-  const DESC_SIZE = 26, DESC_LH = DESC_SIZE * 1.4;
-  const FOOT_SIZE = 22, FOOT_LH = FOOT_SIZE * 1.3, FOOT_TOP = 1252, FOOT_LS = FOOT_SIZE * 0.13;
+  const DESC_SIZE = 30, DESC_LH = DESC_SIZE * 1.4;
+  const FOOT_SIZE = 25, FOOT_LH = FOOT_SIZE * 1.3, FOOT_TOP = 1252, FOOT_LS = FOOT_SIZE * 0.13;
 
   const titleFont = "800 " + TITLE_SIZE + "px " + CARD_FONT_SERIF;
   const chipFont = "700 28px " + CARD_FONT_UI;
@@ -2058,21 +2058,21 @@ function drawResultCard(canvas, res) {
     chipX += cw + CHIP_GAP;
   });
 
-  // 한 줄 설명 — Pretendard 500 26px · line-height 1.4 · #CDC6BA · 1줄 고정(CARD_SHADOW_DESCS 첫 줄)
+  // 한 줄 설명 — Pretendard 500 30px · line-height 1.4 · #DFD8C8 · 1줄 고정(CARD_SHADOW_DESCS 첫 줄)
   const descText = (info.desc && info.desc[0]) || "";
   const descTop = chipsTop + CHIP_H + 30;
   if (descText) {
     const descBase = descTop + CARD_BASE.desc;
     cardDrawText(ctx, descText, {
-      font: descFont, ls: DESC_SIZE * -0.005, lsCss: "-0.005em", color: "#CDC6BA",
+      font: descFont, ls: DESC_SIZE * -0.005, lsCss: "-0.005em", color: "#DFD8C8",
       align: "center", x: 540, baseline: descBase
     });
   }
 
-  // 하단 푸터 — Pretendard 500 22px · letter-spacing .13em · rgba(214,180,108,.72) · 양옆 선 없음
+  // 하단 푸터 — Pretendard 500 25px · letter-spacing .13em · rgba(233,210,160,.85) · 양옆 선 없음
   const footBase = FOOT_TOP + CARD_BASE.footer;
   cardDrawText(ctx, "마음경계 연구소 · 4호 내면의 그림자", {
-    font: footFont, ls: FOOT_LS, lsCss: "0.13em", color: "rgba(214, 180, 108, 0.72)",
+    font: footFont, ls: FOOT_LS, lsCss: "0.13em", color: "rgba(233, 210, 160, 0.85)",
     align: "centerPad", x: 540, baseline: footBase
   });
 
@@ -2153,8 +2153,8 @@ function prepareResultCard(res) {
     ? Promise.all([
         document.fonts.load("800 74px Hahmlet", info.title + "숨겨진폭군가면쓴질투자냉혹한이기주의자부서진의존자"),
         document.fonts.load("700 28px Pretendard", info.chips.join(" ") + "공격성권력욕질투열등감이기심자기애의존성취약성"),
-        document.fonts.load("500 26px Pretendard", (info.desc || []).join(" ") + "겉으론 차분하고 이성적인 척하는 타입."),
-        document.fonts.load("500 22px Pretendard", "마음경계 연구소 · 4호 내면의 그림자")
+        document.fonts.load("500 30px Pretendard", (info.desc || []).join(" ") + "겉으론 차분하고 이성적인 척하는 타입."),
+        document.fonts.load("500 25px Pretendard", "마음경계 연구소 · 4호 내면의 그림자")
       ].map(p => p.catch(() => null)))
       .then(() => (document.fonts.ready ? document.fonts.ready : null))
       .catch(() => null)
