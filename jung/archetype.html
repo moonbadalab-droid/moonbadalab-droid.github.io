@@ -1042,7 +1042,7 @@
   <!-- 첫 화면 (원형 이름 비노출) -->
   <section id="view-intro" class="card">
     <span class="pill">2분 자가체크 · 12문항</span>
-    <h1>내 안에<br>어떤 원형이<br>잠들어 있을까?</h1>
+    <h1>내 안에<br>어떤 본캐가<br>잠들어 있을까?</h1>
     <p class="lead">성격을 하나로 정의하지 않아요. 상황마다 반복해서 꺼내 쓰는 8가지 원형 중, 지금 나를 가장 크게 움직이는 주 원형 하나를 찾아봐요.</p>
     <div class="meta-grid">
       <div class="meta-box"><strong>12문항</strong><span>약 2분 소요</span></div>
@@ -1822,14 +1822,14 @@ function scoreArchetype(ans) {
 
 const SHARE_URL = "https://moonbadalab-droid.github.io/jung/archetype.html";
 const TEST_NAME = "archetype";
-const SHARE_TITLE = "마음경계 연구소 · 5호 나의 원형";
-const CARD_CAPTION = "마음경계 연구소 · 5호 나의 원형";
+const SHARE_TITLE = "마음경계 연구소 · 5호 나를 움직이는 본캐";
+const CARD_CAPTION = "마음경계 연구소 · 5호 나를 움직이는 본캐";
 const CARD_HOST = "moonbadalab-droid.github.io/jung/archetype.html";
 
 function buildShareText(res) {
   const t = TYPES[res.primary];
   return [
-    "🦦 마음경계 연구소 · 5호 나의 원형 테스트",
+    "🦦 마음경계 연구소 · 5호 나를 움직이는 본캐 테스트",
     `나의 원형은 「${t.alias}」 — ${t.sub}`,
     t.lightLine,
     "나를 움직이는 건 성격 하나가 아니라 반복해서 꺼내 쓰는 원형이에요.",
