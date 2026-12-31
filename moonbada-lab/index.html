@@ -594,26 +594,35 @@
     --mobile1-bg: #1d7d58;
   }
 
-  /* 배경 깊이감 [A안 · 브랜드 오로라 화이트 + 글박스 가독성 강화] */
-  body::before {
-    background:
-      radial-gradient(68% 45% at 6% 10%, rgba(121, 242, 216, 0.34), transparent 65%),
-      radial-gradient(62% 45% at 96% 32%, rgba(140, 224, 255, 0.34), transparent 65%),
-      radial-gradient(68% 46% at 22% 88%, rgba(140, 224, 255, 0.24), transparent 68%);
+  /* 배경 깊이감 [1안 · about 화이트 — 순백 배경 + #F4F6FB 페이퍼 카드] */
+  html, body { background: #FFFFFF; }
+  body::before { display: none; background: none; }
+  :root {
+    --bg: #FFFFFF;
+    --bg-2: #F4F6FB;
+    --surface: #F4F6FB;
+    --surface-2: #FFFFFF;
+    --line: rgba(14, 22, 38, 0.08);
+    --line-soft: rgba(14, 22, 38, 0.06);
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --ink: #0E1626;
+    --muted: #222C3D;
+    --dim: #3F4756;
+    --fade-start: 432px;
+    --fade-len: 240px;
   }
-  :root { --fade-start: 432px; --fade-len: 240px; }
   body::after { display: none; }
-  .book, .test-card, .stats, .emp, .step, .author-card, .guide, .fit-box, .price-strip, .final {
-    background: #FFFFFF;
-    border: 1px solid rgba(13, 148, 136, 0.14);
-    box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(13, 148, 136, 0.04);
+  .nav { background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(14, 22, 38, 0.07); }
+  .book, .test-card, .stats, .emp, .step, .author-card, .guide, .fit-box, .price-strip, .final, .book.set {
+    background: #F4F6FB;
+    border: 1px solid rgba(14, 22, 38, 0.08);
+    box-shadow: none;
   }
-  .book.set {
-    border: 1px solid rgba(13, 148, 136, 0.14);
-    box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(13, 148, 136, 0.04);
-  }
+  .stat { background: #F4F6FB; }
   .eyebrow, .book-meta span, .kw span {
-    border: 1px solid rgba(15, 23, 42, 0.16);
+    background: #FFFFFF;
+    border: 1px solid rgba(14, 22, 38, 0.12);
+    box-shadow: none;
   }
   .highlight {
     border: 1px solid rgba(193, 88, 58, 0.32);
