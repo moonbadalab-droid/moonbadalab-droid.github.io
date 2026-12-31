@@ -2162,8 +2162,8 @@ function cardSymbolAndTitle(ctx, accent, info) {
   return { titleSize, tagSize, tagLines: tagLines.length, chipsCy };
 }
 
-// 인앱 브라우저(스레드·인스타·카톡·네이버·라인 등)는 <a download>·navigator.share(files)가 막혀 있어
-// 결과 카드를 '꾹 눌러 저장'하는 전체 화면 모달로 안내한다.
+// 인앱 브라우저(스레드·인스타·카톡·네이버·라인 등) 판별 — 공유 시트(navigator.share)를 먼저 시도한 뒤
+// 지원이 없거나 실패했을 때만 '꾹 눌러 저장' 전체 화면 모달로 안내하는 폴백 판단에 쓴다.
 function isInAppBrowser() {
   try {
     const ua = navigator.userAgent || "";
@@ -2207,16 +2207,13 @@ async function saveResultCard() {
     status.textContent = "이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요";
     return;
   }
-  // 인앱 브라우저에서는 공유·다운로드가 막혀 있으니 바로 '꾹 눌러 저장' 모달로 안내
-  if (isInAppBrowser()) {
-    status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
-    openCardLongPressModal();
-    return;
-  }
-  const file = new File([state.blob], state.fileName, { type: "image/png" });
+  // 결과 화면에서 미리 만들어 둔 PNG File(state.file)로 공유 시트(navigator.share)를
+  // 인앱 브라우저(스레드·인스타·카톡 등)에서도 먼저 연다 — 클릭 핸들러 안에서 await 없이 바로 호출해
+  // iOS WebView의 사용자 제스처가 만료되지 않게 한다.
+  const file = state.file || new File([state.blob], state.fileName, { type: "image/png" });
   let shared = false;
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  if (typeof navigator.share === "function") {
+    try {
       await navigator.share({
         files: [file],
         title: SHARE_TITLE,
@@ -2224,12 +2221,19 @@ async function saveResultCard() {
       });
       status.textContent = "공유 창을 열었어요 ✓";
       shared = true;
+    } catch (e) {
+      if (e && e.name === "AbortError") { status.textContent = ""; return; } // 사용자가 공유 시트를 닫음 — 조용히 종료
+      shared = false;
     }
-  } catch (e) {
-    if (e && e.name === "AbortError") { status.textContent = ""; return; }
-    shared = false;
   }
   if (shared) return;
+
+  // 공유 시트가 없거나(AbortError 외) 실패했을 때만 폴백: 인앱 브라우저는 '꾹 눌러 저장' 모달로 안내
+  if (isInAppBrowser()) {
+    status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
+    openCardLongPressModal();
+    return;
+  }
 
   // 공유 시트를 지원하지 않으면(또는 공유가 안 되면) 바로 PNG 다운로드 — 실패·미지원이면 꾹 눌러 저장 모달로
   try {
@@ -2547,6 +2551,7 @@ function prepareResultCard(res) {
         if (cardState !== state) { resolveReady(state); return; }
         if (!blob) { state.error = "toBlob failed"; resolveReady(state); return; }
         state.blob = blob;
+        state.file = new File([blob], state.fileName, { type: "image/png" });  // 결과 화면 그려질 때 미리 만들어 캐시
         state.url = URL.createObjectURL(blob);
         if (img) {
           img.src = state.url;

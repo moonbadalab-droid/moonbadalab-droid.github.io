@@ -1702,6 +1702,7 @@ function prepareResultCard(key) {
         if (cardState !== state) { resolveReady(state); return; }
         if (!blob) { resolveReady(state); return; }
         state.blob = blob;
+        state.file = new File([blob], state.fileName, { type: "image/png" });  // 결과 화면 그려질 때 미리 만들어 캐시
         state.url = URL.createObjectURL(blob);
         if (img) { img.src = state.url; img.alt = `${info.title} 결과 카드`; }
         resolveReady(state);
@@ -1780,17 +1781,13 @@ async function saveResultCard() {
     status.classList.add("show");
     return;
   }
-  if (isInAppBrowser()) {
-    status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
-    status.classList.remove("err");
-    status.classList.add("show");
-    openCardLongPressModal();
-    return;
-  }
-  const file = new File([state.blob], state.fileName, { type: "image/png" });
+  // 결과 화면에서 미리 만들어 둔 PNG File(state.file)로 공유 시트(navigator.share)를
+  // 인앱 브라우저(스레드·인스타·카톡 등)에서도 먼저 연다 — 클릭 핸들러 안에서 await 없이 바로 호출해
+  // iOS WebView의 사용자 제스처가 만료되지 않게 한다.
+  const file = state.file || new File([state.blob], state.fileName, { type: "image/png" });
   let shared = false;
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+  if (typeof navigator.share === "function") {
+    try {
       await navigator.share({
         files: [file],
         title: CFG.caption,
@@ -1800,12 +1797,20 @@ async function saveResultCard() {
       status.classList.remove("err");
       status.classList.add("show");
       shared = true;
+    } catch (e) {
+      if (e && e.name === "AbortError") return; // 사용자가 공유 시트를 닫음 — 조용히 종료
+      shared = false;
     }
-  } catch (e) {
-    if (e && e.name === "AbortError") return;
-    shared = false;
   }
   if (shared) return;
+  // 공유 시트가 없거나(AbortError 외) 실패했을 때만 폴백: 인앱 브라우저는 '꾹 눌러 저장' 모달로 안내
+  if (isInAppBrowser()) {
+    status.textContent = "이미지를 꾹 눌러 사진 앱에 저장하세요";
+    status.classList.remove("err");
+    status.classList.add("show");
+    openCardLongPressModal();
+    return;
+  }
   try {
     if (!("download" in document.createElement("a"))) throw new Error("download unsupported");
     const a = document.createElement("a");
