@@ -621,6 +621,44 @@
   .emp-close {
     border: 1.5px solid rgba(14, 122, 101, 0.28);
   }
+  /* 브랜드 고정 오로라 그라데이션 포인트 (#79F2D8 → #8CE0FF → #C4B5FD) */
+  :root {
+    --aurora: linear-gradient(100deg, #79F2D8 0%, #8CE0FF 55%, #C4B5FD 100%);
+    --aurora-mark: linear-gradient(100deg, rgba(121, 242, 216, 0.56) 0%, rgba(140, 224, 255, 0.56) 55%, rgba(196, 181, 253, 0.56) 100%);
+  }
+  .eyebrow {
+    background: var(--aurora);
+    color: #0F172A;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 14px rgba(140, 224, 255, 0.34);
+  }
+  h1 em {
+    font-style: normal;
+    color: #0F172A;
+    background: linear-gradient(transparent 58%, rgba(121, 242, 216, 0.58) 58%, rgba(140, 224, 255, 0.58) 80%, rgba(196, 181, 253, 0.58) 100%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 2px;
+  }
+  h2 .pt {
+    color: #0F172A;
+    background: var(--aurora-mark);
+    background-size: 100% 34%;
+    background-repeat: no-repeat;
+    background-position: 0 90%;
+    padding: 0 2px;
+  }
+  .chapter::after {
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #79F2D8 0%, #8CE0FF 45%, #C4B5FD 80%, transparent 100%);
+  }
+  .band-label {
+    background: var(--aurora);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
   .nav-cta { box-shadow: 0 3px 8px rgba(17, 82, 56, 0.22); }
 
