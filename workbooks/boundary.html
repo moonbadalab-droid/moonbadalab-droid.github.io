@@ -28,11 +28,11 @@
 <meta property="og:title" content="폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북 — 마음경계 연구소">
 <meta property="og:description" content="관계에서 새는 에너지를 줄이고, 죄책감 없는 거절과 감정 분리를 연습하는 폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북. 전용 링크로 바로 열람 · 자동 저장 · 5,900원.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/workbooks/boundary.html">
-<meta property="og:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/books/b1-cover.jpg?v=20261221v26">
+<meta property="og:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/books/wb1-sq-thumb.webp?v=20261231d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북 — 마음경계 연구소">
 <meta name="twitter:description" content="관계에서 새는 에너지를 줄이고, 죄책감 없는 거절과 감정 분리를 연습하는 폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북. 전용 링크로 바로 열람 · 자동 저장 · 5,900원.">
-<meta name="twitter:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/books/b1-cover.jpg?v=20261221v26">
+<meta name="twitter:image" content="https://moonbadalab-droid.github.io/moonbada-lab/assets/books/wb1-sq-thumb.webp?v=20261231d">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090D16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
@@ -102,8 +102,12 @@
   /* 히어로 */
   .hero { padding: 24px 0 6px; }
   .hero-grid { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-  .cover-wrap { flex: none; width: 196px; position: relative; }
-  .cover { width: 100%; height: auto; display: block; }
+  .cover-wrap { flex: none; width: 214px; position: relative; }
+  .cover {
+    width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+    border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.10); background: #10151F;
+    box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.85);
+  }
 
   .hero-body { min-width: 0; display: flex; flex-direction: column; align-items: center; }
   .badge {
@@ -222,6 +226,12 @@
   .week-out { margin-top: 9px; font-size: 13.5px; font-weight: 800; color: #C4B5FD; letter-spacing: -0.005em; }
 
   /* 04 미리보기 */
+  /* 미리보기 상단 폰 목업 */
+  .phone-preview { margin-top: 20px; display: flex; flex-direction: column; align-items: center; }
+  .phone-preview-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; color: #F1F6FC; text-align: center; }
+  .phone-preview img { width: 100%; max-width: 236px; height: auto; display: block; margin-top: 14px; }
+  .phone-preview.set img { max-width: 360px; }
+
   .previews {
     margin-top: 18px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch; margin-left: -18px; margin-right: -18px; padding: 2px 18px 8px;
@@ -350,7 +360,7 @@
     .topbar-in { padding: 11px 32px; }
     .hero { padding: 38px 0 8px; }
     .hero-grid { flex-direction: row; align-items: center; text-align: left; gap: 36px; }
-    .cover-wrap { width: 252px; }
+    .cover-wrap { width: 250px; }
     .hero-body { align-items: flex-start; flex: 1; }
     .hero h1 { margin-top: 15px; font-size: 34px; }
     .lead { margin-top: 15px; font-size: 17px; }
@@ -365,6 +375,9 @@
     .sub { font-size: 16px; }
     .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .phone-preview { margin-top: 24px; }
+    .phone-preview img { max-width: 268px; }
+    .phone-preview.set img { max-width: 440px; }
     .previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin: 18px 0 0; padding: 0; }
     .previews figure { width: auto; max-width: none; }
     .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -399,7 +412,7 @@
     <!-- 히어로 -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="cover-wrap"><img class="cover" src="/workbooks/assets/wb1-phone-mockup.webp?v=20261231" alt="폰에서 바로 하는 3단계 마음경계 세우기 웹 워크북 스마트폰 화면" width="1000" height="1900"></div>
+        <div class="cover-wrap"><img class="cover" src="/moonbada-lab/assets/books/wb1-sq-thumb.webp?v=20261231d" alt="3D 수달 소장님이 마음경계를 안고 손을 흔드는 1호 마음경계 세우기 웹 워크북 썸네일" width="800" height="800"></div>
         <div class="hero-body">
           <span class="badge ">1호 · 폰에서 바로 하는 웹 워크북</span>
           <h1>3단계 <em>마음경계</em> 세우기 웹 워크북</h1>
@@ -455,6 +468,7 @@
       <span class="kicker">04 · 미리보기</span>
       <h2>본문은 이렇게 생겼습니다</h2>
       <p class="sub">읽는 책이 아니라 쓰는 책이에요. 빈칸이 있는 페이지를 그대로 보여 드립니다.</p>
+      <div class="phone-preview"><p class="phone-preview-title">폰에서 바로 이렇게 열려요</p><img src="/workbooks/assets/wb1-phone-mockup.webp?v=20261231d" alt="1호 웹 워크북 홈 화면이 담긴 스마트폰 목업" width="848" height="1651" loading="lazy"></div>
       <div class="previews"><figure><img src="/workbooks/preview/b1-p08.jpg" alt="STEP 1 · 몸의 신호 지도 (p.8)" width="1240" height="1754" loading="lazy"><figcaption>STEP 1 · 몸의 신호 지도 (p.8)</figcaption></figure><figure><img src="/workbooks/preview/b1-p14.jpg" alt="STEP 2 · 죄책감 없는 거절 3단계 공식 (p.14)" width="1240" height="1754" loading="lazy"><figcaption>STEP 2 · 죄책감 없는 거절 3단계 공식 (p.14)</figcaption></figure><figure><img src="/workbooks/preview/b1-p17.jpg" alt="STEP 2 · 상황별 거절 스크립트 20선 (p.17)" width="1240" height="1754" loading="lazy"><figcaption>STEP 2 · 상황별 거절 스크립트 20선 (p.17)</figcaption></figure></div>
       <ul class="uses"><li>매일 안 써도 됩니다. 필요한 날, 한 번에 5분.</li><li>폰에서 바로 쓰고, 적은 내용은 자동으로 저장됩니다.</li><li>STEP 3의 ‘나의 관계 헌법’은 흔들릴 때 다시 펴는 한 장입니다.</li></ul>
     </div>
