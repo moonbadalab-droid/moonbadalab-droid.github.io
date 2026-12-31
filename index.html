@@ -207,7 +207,6 @@
   .hero-brand span { white-space: nowrap; }
   .hero-divider {
     width: min(76%, 760px); height: 1px; margin: 0 auto 26px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 18%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.22) 82%, transparent 100%);
   }
   .hero .eyebrow {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -574,6 +573,19 @@
   .report-card.alt .report-thumb svg { filter: drop-shadow(0 0 5px rgba(245, 196, 92, 0.30)); }
   .report-card .wb-foot { gap: 8px; }
   .report-card .soon i { flex: none; }
+  /* ── 1:1 REPORT 공인된 전문 심리검사 안내 박스 ── */
+  .exam-info {
+    margin-bottom: 12px; padding: 14px 15px 13px; border-radius: 16px;
+    background: linear-gradient(158deg, rgba(24, 31, 46, 0.78) 0%, rgba(14, 19, 30, 0.84) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 34px -26px rgba(0, 0, 0, 0.9);
+  }
+  .exam-info-title { font-size: 14px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+  .exam-info-desc { margin-top: 5px; font-size: 12.5px; font-weight: 500; line-height: 1.6; letter-spacing: -0.01em; color: var(--dim); word-break: keep-all; }
+  .exam-info-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exam-info-list li { position: relative; padding-left: 11px; font-size: 12.5px; font-weight: 500; line-height: 1.55; letter-spacing: -0.01em; color: var(--dim); word-break: keep-all; }
+  .exam-info-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #7FE8D8; box-shadow: 0 0 6px rgba(127, 232, 216, .8); }
+  .exam-info-list b { font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
   /* 워크북 4종 아래 → HTP 그림 심리검사 사이 은은한 구분선 */
   .htp-sep {
     grid-column: 1 / -1; height: 1px; margin: 6px 0 -2px;
@@ -1042,7 +1054,7 @@
             <circle cx="13.7" cy="18.8" r="1.6" fill="url(#hookG2)"/><circle cx="20" cy="18.8" r="1.6" fill="url(#hookG2)"/><circle cx="26.3" cy="18.8" r="1.6" fill="url(#hookG2)"/>
           </svg>
         </div>
-        <h3 class="c-title">싸우지 않는 카톡 말투 사전</h3>
+        <h3 class="c-title">싸우지 않는<br>카톡 말투 사전</h3>
         <p class="c-desc">25가지 원터치 복사</p>
         <div class="c-foot hook-foot"><svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></div>
       </a>
@@ -1468,6 +1480,14 @@
           <span class="wb-kicker">1:1 REPORT</span>
           <h2 class="wb-title">전문 심리검사 <em>1:1 맞춤 해설</em></h2>
           <p class="wb-sub">상담심리 전문가 서면 분석 · 오픈 예정</p>
+        </div>
+        <div class="exam-info" aria-label="공인된 전문 심리검사 안내">
+          <p class="exam-info-title">공인된 전문 심리검사 안내</p>
+          <p class="exam-info-desc">병원·상담센터 등 실제 임상 현장에서 쓰이는, 타당도가 검증된 표준화 심리검사예요. 자격을 갖춘 전문가만 정식 해석을 진행할 수 있어요.</p>
+          <ul class="exam-info-list">
+            <li><b>TCI (기질 및 성격검사)</b> — 타고난 기질과 경험으로 형성된 성격을 함께 살피는 검사</li>
+            <li><b>MMPI-2 (다면적 인성검사)</b> — 성격 특성·정서 상태·대처 방식을 다각도로 확인하는 검사</li>
+          </ul>
         </div>
         <div class="wb-grid report-grid">
           <!-- TCI 기질·성격 -->
