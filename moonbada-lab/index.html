@@ -659,6 +659,18 @@
     background-clip: text;
     color: transparent;
   }
+  /* 기본 초록 CTA 버튼 → 브랜드 오로라 그라데이션 (테스트 카드 .card-cta 고유색은 제외) */
+  .btn-primary,
+  .band .btn-fill,
+  .btn-buy:not(.is-pending),
+  .mobile-cta .m1,
+  .nav-cta {
+    background: var(--aurora) !important;
+    background-image: var(--aurora) !important;
+    color: #0F172A !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 6px 18px rgba(140, 224, 255, 0.36) !important;
+  }
 
   .nav-cta { box-shadow: 0 3px 8px rgba(17, 82, 56, 0.22); }
 
