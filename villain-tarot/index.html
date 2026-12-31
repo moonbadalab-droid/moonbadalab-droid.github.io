@@ -650,12 +650,12 @@
   })();
 
   /* ───────────────────────────── 카드 마크업 ───────────────────────────── */
-  function cardFrontHTML(c){
+  function cardFrontHTML(c, masked){
     return `<div class="cardfront" style="${cssVars(c)}">
       <img class="cf-img" src="${ART[c.n]}" alt="" draggable="false">
       <div class="cf-plate">
         <div class="cf-meta"><span class="cf-no">NO. ${pad(c.n)}</span><span class="cf-en">${c.en}</span></div>
-        <div class="cf-name">${c.name}</div>
+        <div class="cf-name">${masked ? '???' : c.name}</div>
         <div class="cf-quote">“${c.quote}”</div>
         <div class="cf-foot"><span>내 안의 빌런 타로카드</span><span>${c.test}</span></div>
       </div>
@@ -871,7 +871,7 @@
     const c = CARDS[n - 1];
     const owned = isOwned(c.n);
     $('detailInner').classList.toggle('locked', !owned);
-    $('detailCard').innerHTML = cardFrontHTML(c);
+    $('detailCard').innerHTML = cardFrontHTML(c, !owned);
     $('detailCard').style.cssText = cssVars(c);
     $('detailQuote').textContent = '“' + c.quote + '”';
     const st = $('detailStatus');
