@@ -632,12 +632,14 @@
     border: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow: 0 4px 14px rgba(140, 224, 255, 0.34);
   }
-  h1 em {
-    font-style: normal;
-    color: #0E7A65;
-  }
+  h1 em,
   h2 .pt {
-    color: #0E7A65;
+    font-style: normal;
+    background: linear-gradient(100deg, #0D9488 0%, #0284C7 52%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
   .chapter::after {
     height: 2px;
