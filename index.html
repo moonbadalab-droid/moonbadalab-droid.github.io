@@ -961,6 +961,89 @@
   }
 
   @media (min-width: 1024px) { .hook-grid.best-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hook-card.best-card { grid-template-columns: 44% 1fr; column-gap: 13px; } .best-card h3 { font-size: 16px; } }
+  /* ── 심층 리포트 올패스 3종 (테스트 12종 아래 · 워크북 4종 위) ──────── */
+  .pass-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .pass-card {
+    --a-rgb: 236, 128, 168; --a-ink: #F198BA;
+    --aurora: rgba(236, 128, 168, 0.20);
+    --rim1: rgba(236, 128, 168, 0.46); --rim2: rgba(236, 128, 168, 0.22);
+    --glow: rgba(236, 128, 168, 0.32);
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 13px;
+    padding: 12px 12px 12px 11px; border-radius: 16px;
+    background:
+      radial-gradient(150px 140px at 100% 100%, var(--aurora) 0%, rgba(0, 0, 0, 0) 72%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.84) 0%, rgba(15, 20, 32, 0.88) 60%, rgba(12, 17, 27, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 22px 38px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px -14px var(--glow);
+    color: var(--text); text-decoration: none;
+  }
+  .pass-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 2; pointer-events: none;
+    background: linear-gradient(140deg, var(--rim1) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0.02) 64%, var(--rim2) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  /* 💗 연애 올패스 — 로즈핑크 */
+  .pass-card.love {
+    --a-rgb: 236, 128, 168; --a-ink: #F198BA;
+    --aurora: rgba(236, 128, 168, 0.20);
+    --rim1: rgba(236, 128, 168, 0.46); --rim2: rgba(207, 88, 134, 0.22);
+    --glow: rgba(236, 128, 168, 0.34);
+  }
+  /* 🌑 무의식 패스 — 달빛 라벤더 */
+  .pass-card.jung {
+    --a-rgb: 151, 139, 236; --a-ink: #B6ACF8;
+    --aurora: rgba(110, 96, 220, 0.24);
+    --rim1: rgba(151, 139, 236, 0.46); --rim2: rgba(81, 64, 184, 0.24);
+    --glow: rgba(126, 112, 235, 0.38);
+  }
+  /* 🌿 마음경계 패스 — 민트 */
+  .pass-card.mind {
+    --a-rgb: 110, 231, 183; --a-ink: #7BE8BF;
+    --aurora: rgba(52, 211, 153, 0.20);
+    --rim1: rgba(110, 231, 183, 0.44); --rim2: rgba(52, 211, 153, 0.20);
+    --glow: rgba(94, 234, 212, 0.36);
+  }
+  .pass-ico {
+    position: relative; flex: none; width: 64px; height: 64px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(var(--a-rgb), 0.34);
+    background:
+      radial-gradient(48px 48px at 50% 40%, rgba(var(--a-rgb), 0.30) 0%, rgba(var(--a-rgb), 0) 74%),
+      linear-gradient(158deg, rgba(27, 35, 51, 0.94) 0%, rgba(13, 18, 29, 0.96) 100%);
+    box-shadow: 0 10px 18px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 0 18px -8px var(--glow);
+  }
+  .pass-ico svg { width: 36px; height: 36px; display: block; overflow: visible; filter: drop-shadow(0 0 5px rgba(var(--a-rgb), 0.6)); }
+  .pass-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .pass-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pass-name { font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; }
+  .pass-off {
+    flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+    border: 1px solid rgba(var(--a-rgb), 0.42); background: rgba(var(--a-rgb), 0.13);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--a-ink); line-height: 1; white-space: nowrap;
+  }
+  .pass-meta {
+    margin-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px;
+    font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -0.012em; color: var(--dim);
+  }
+  .pass-meta b { font-weight: 800; color: #EAF0F9; letter-spacing: -0.01em; }
+  .pass-meta .dot { color: rgba(148, 163, 184, 0.55); }
+  .pass-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pass-price { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+  .pass-was { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: rgba(170, 184, 206, 0.78); text-decoration: line-through; text-decoration-thickness: 1.4px; }
+  .pass-now { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.2; }
+  .pass-more { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; letter-spacing: -0.015em; color: var(--a-ink); white-space: nowrap; }
+  .pass-more svg { width: 14px; height: 14px; flex: none; color: var(--a-ink); filter: drop-shadow(0 0 5px rgba(var(--a-rgb), 0.6)); }
+  @media (min-width: 720px) {
+    .pass-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .pass-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border-radius: 18px; }
+    .pass-ico { width: 58px; height: 58px; }
+    .pass-foot { margin-top: 10px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1450,6 +1533,97 @@
           <svg class="c-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg>
         </div>
       </a>
+
+      <!-- 💎 심층 리포트 올패스 3종 -->
+      <section class="wb-sec" id="passes" aria-label="심층 리포트 올패스">
+        <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+        <div class="wb-head">
+          <span class="wb-kicker">PASS · 심층 리포트</span>
+          <h2 class="wb-title">심층 리포트 <em>올패스</em></h2>
+          <p class="wb-sub">테스트별 심층 리포트를 시리즈로 묶어 한 번에 · 3종 패스</p>
+        </div>
+        <div class="pass-grid">
+
+          <!-- 💗 연애 올패스 -->
+          <a class="pass-card love" href="/pass/love.html">
+            <span class="pass-ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pgLove" x1="8" y1="8" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#F8B4CE"/><stop offset=".55" stop-color="#F198BA"/><stop offset="1" stop-color="#C874D8"/>
+                  </linearGradient>
+                </defs>
+                <path d="M20 32.2C10.8 25.6 7.4 20 7.4 15.2 7.4 11.3 10.3 8.5 13.9 8.5c2.5 0 4.7 1.3 6.1 3.4 1.4-2.1 3.6-3.4 6.1-3.4 3.6 0 6.5 2.8 6.5 6.7 0 4.8-3.4 10.4-12.6 17Z" stroke="url(#pgLove)" stroke-width="2" stroke-linejoin="round" fill="url(#pgLove)" fill-opacity=".14"/>
+                <path d="M20 21.4c1.3-2.4 3.6-2.5 4.3-.5.5 1.5-.9 2.9-4.3 4.6-3.4-1.7-4.8-3.1-4.3-4.6.7-2 3-1.9 4.3.5Z" fill="url(#pgLove)" fill-opacity=".5"/>
+              </svg>
+            </span>
+            <div class="pass-info">
+              <div class="pass-top">
+                <h3 class="pass-name">연애 올패스</h3>
+                <span class="pass-off">500원 할인</span>
+              </div>
+              <p class="pass-meta"><span>7~12호 연애 테스트 <b>6종</b></span><span class="dot">·</span><span>심층 리포트 <b>27개</b> 전체</span></p>
+              <div class="pass-foot">
+                <span class="pass-price"><s class="pass-was">9,000원</s><b class="pass-now">8,500원</b></span>
+                <span class="pass-more">자세히 보기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 🌑 무의식 패스 -->
+          <a class="pass-card jung" href="/pass/unconscious.html">
+            <span class="pass-ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pgJung" x1="8" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#C4B5FD"/><stop offset=".55" stop-color="#A99BF5"/><stop offset="1" stop-color="#8CE0FF"/>
+                  </linearGradient>
+                </defs>
+                <path d="M28.6 26.9A11.9 11.9 0 0 1 13.1 11.4 11.9 11.9 0 1 0 28.6 26.9Z" stroke="url(#pgJung)" stroke-width="2" stroke-linejoin="round" fill="url(#pgJung)" fill-opacity=".14"/>
+                <path d="M25.6 13.2l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z" fill="url(#pgJung)"/>
+              </svg>
+            </span>
+            <div class="pass-info">
+              <div class="pass-top">
+                <h3 class="pass-name">무의식 패스</h3>
+                <span class="pass-off">500원 할인</span>
+              </div>
+              <p class="pass-meta"><span>4~6호 칼 융 테스트 <b>3종</b></span><span class="dot">·</span><span>심층 리포트 <b>16개</b> 전체</span></p>
+              <div class="pass-foot">
+                <span class="pass-price"><s class="pass-was">4,500원</s><b class="pass-now">4,000원</b></span>
+                <span class="pass-more">자세히 보기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 🌿 마음경계 패스 -->
+          <a class="pass-card mind" href="/pass/boundary.html">
+            <span class="pass-ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pgMind" x1="8" y1="7" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#79F2D8"/><stop offset=".55" stop-color="#8CE0FF"/><stop offset="1" stop-color="#C4B5FD"/>
+                  </linearGradient>
+                </defs>
+                <path d="M9.5 30.5c-.6-9.6 4.9-16.4 20.5-16.9.5 10.4-4.9 17.3-20.5 16.9Z" stroke="url(#pgMind)" stroke-width="2" stroke-linejoin="round" fill="url(#pgMind)" fill-opacity=".14"/>
+                <path d="M9.8 30.2c3.4-4.6 7.6-7.9 12.9-10.3" stroke="url(#pgMind)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="pass-info">
+              <div class="pass-top">
+                <h3 class="pass-name">마음경계 패스</h3>
+                <span class="pass-off">500원 할인</span>
+              </div>
+              <p class="pass-meta"><span>1~3호 마음경계 테스트 <b>3종</b></span><span class="dot">·</span><span>심층 리포트 <b>12개</b> 전체</span></p>
+              <div class="pass-foot">
+                <span class="pass-price"><s class="pass-was">4,500원</s><b class="pass-now">4,000원</b></span>
+                <span class="pass-more">자세히 보기<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arrow-r"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
 
       <!-- 3단계 셀프 워크북 4종 -->
       <section class="wb-sec" id="workbooks" aria-label="3단계 셀프 워크북">
