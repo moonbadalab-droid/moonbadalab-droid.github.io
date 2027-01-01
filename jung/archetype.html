@@ -1834,7 +1834,7 @@ function buildShareText(res) {
     "🦦 마음경계 연구소 · 5호 나를 움직이는 본캐 테스트",
     `나의 원형은 「${t.alias}」 — ${t.sub}`,
     t.lightLine,
-    "나를 움직이는 건 성격 하나가 아니라 반복해서 꺼내 쓰는 원형이에요.",
+    "너는 어떤 유형이야?",
     `나도 해 보기 👉 ${SHARE_URL}`
   ].filter(Boolean).join("\n");
 }
@@ -2807,8 +2807,10 @@ if (!restoreSaved()) show("view-intro");
     var ogDesc = getMeta("og:description") || "2분 무료 자기이해 심리 테스트";
     var ogImg = getMeta("og:image") || "";
     var rTitle = getResultTitle();
+    var myName = (rTitle.match(/「(.+)」/) || [, rTitle])[1].replace(/\s*\(.*\)$/, "");
+    var myLine = rTitle ? "나는 「" + myName + "」" + ((myName.charCodeAt(myName.length - 1) - 0xAC00) % 28 ? "이" : "가") + " 나왔어!" : "";
     var text = rTitle
-      ? "🦦 마음경계 연구소\n나의 결과는 「" + rTitle + "」\n" + ogTitle + "\n나도 해보기 👉 " + shareUrl
+      ? "🦦 마음경계 연구소\n" + myLine + "\n" + ogTitle + "\n너는 어떤 유형이야?\n나도 해보기 👉 " + shareUrl
       : "🦦 " + ogTitle + "\n" + ogDesc + "\n👉 " + shareUrl;
 
     if (KAKAO_JS_KEY && window.Kakao) {
@@ -2821,8 +2823,8 @@ if (!restoreSaved()) show("view-intro");
         window.Kakao.Share.sendDefault({
           objectType: "feed",
           content: {
-            title: rTitle ? "나의 결과: " + rTitle : ogTitle,
-            description: ogDesc,
+            title: myLine || ogTitle,
+            description: rTitle ? "너는 어떤 유형이야? 무료 · 12문항 · 2분" : ogDesc,
             imageUrl: hasCard ? cardUrl : ogImg,
             imageWidth: hasCard ? RESULT_W : 1200,
             imageHeight: hasCard ? RESULT_H : 630,
@@ -2836,7 +2838,7 @@ if (!restoreSaved()) show("view-intro");
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: rTitle ? "나의 결과: " + rTitle + " · 마음경계 연구소" : ogTitle, text: text, url: shareUrl });
+        await navigator.share({ title: myLine ? myLine + " · 마음경계 연구소" : ogTitle, text: text, url: shareUrl });
         var stClear = document.getElementById("copy-status");
         if (stClear) { stClear.textContent = ""; stClear.classList.remove("show", "err"); }
         return;
