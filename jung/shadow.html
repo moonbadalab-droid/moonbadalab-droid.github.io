@@ -1941,6 +1941,52 @@ function cardV5Frame(ctx, inset, bw, radius, color, shadow) {
   ctx.restore();
 }
 
+// ── 결과카드 대비 UP 톤 보정 — 승인 보드 v6_contrast_up (Contrast 1.10 · Brightness 1.05 · Color 1.06)
+//  승인 보드와 같은 Pillow ImageEnhance 순서(Contrast → Brightness → Color)를 float32 연산 그대로 재현한다.
+//  iOS Safari 는 캔버스 ctx.filter 를 무시하므로 필터 대신 최종 픽셀을 직접 보정한다.
+const CARD_TONE_UP = { contrast: 1.10, brightness: 1.05, color: 1.06 };
+function cardApplyContrastUp(ctx, W, H) {
+  let img;
+  try { img = ctx.getImageData(0, 0, W, H); } catch (e) { return false; }
+  const d = img.data, n = W * H, f = Math.fround;
+  // ① 루마(PIL convert("L") 고정소수점)와 평균 → Contrast 피벗
+  let sum = 0;
+  for (let i = 0, p = 0; i < n; i++, p += 4) {
+    sum += (d[p] * 19595 + d[p + 1] * 38470 + d[p + 2] * 7471 + 32768) >> 16;
+  }
+  const pivot = Math.floor(sum / n + 0.5);
+  // ② Contrast 1.10 → Brightness 1.05 : 채널별 LUT (a + alpha*(b-a), float32)
+  const ac = f(CARD_TONE_UP.contrast), ab = f(CARD_TONE_UP.brightness), al = f(CARD_TONE_UP.color);
+  const lut1 = new Uint8Array(256), lut2 = new Uint8Array(256);
+  for (let v = 0; v < 256; v++) {
+    let x = Math.floor(f(pivot + f(ac * f(v - pivot))));
+    lut1[v] = x < 0 ? 0 : (x > 255 ? 255 : x);
+  }
+  for (let v = 0; v < 256; v++) {
+    let x = Math.floor(f(ab * v));
+    lut2[v] = x < 0 ? 0 : (x > 255 ? 255 : x);
+  }
+  // ③ Color 1.06 : gray + alpha*(v-gray) — 루마(gray)×채널값 256×256 LUT
+  const lut3 = new Uint8Array(65536);
+  for (let g = 0; g < 256; g++) {
+    const base = g << 8;
+    for (let v = 0; v < 256; v++) {
+      let x = Math.floor(f(g + f(al * f(v - g))));
+      lut3[base | v] = x < 0 ? 0 : (x > 255 ? 255 : x);
+    }
+  }
+  for (let i = 0, p = 0; i < n; i++, p += 4) {
+    const r2 = lut2[lut1[d[p]]], g2 = lut2[lut1[d[p + 1]]], b2 = lut2[lut1[d[p + 2]]];
+    const l2 = (r2 * 19595 + g2 * 38470 + b2 * 7471 + 32768) >> 16;
+    const base = l2 << 8;
+    d[p] = lut3[base | r2];
+    d[p + 1] = lut3[base | g2];
+    d[p + 2] = lut3[base | b2];
+  }
+  ctx.putImageData(img, 0, 0);
+  return true;
+}
+
 // ── 결과카드 v5 (1080×1350) — 기준: work_shadow4/card_template_v5.html ────────
 function drawResultCard(canvas, res) {
   const W = CARD_W, H = CARD_H;
@@ -2078,8 +2124,12 @@ function drawResultCard(canvas, res) {
 
   ctx.restore();
 
+  // ⑧ 최종 톤 보정 — 승인 보드 v6_contrast_up 과 동일한 Contrast 1.10 · Brightness 1.05 · Color 1.06
+  const toneUp = cardApplyContrastUp(ctx, W, H);
+
   return {
     v: 5,
+    toneUp: toneUp,
     key: cardKeyOf(res),
     title: info.title,
     titleSize: TITLE_SIZE,
@@ -2095,6 +2145,7 @@ function drawResultCard(canvas, res) {
     emblem: emRect,
     emblemLoaded: !!emblemImg,
     grainLoaded: !!CARD_ASSETS.grain,
+    tone: "contrast_up_1.10_1.05_1.06",
     width: W,
     height: H
   };
