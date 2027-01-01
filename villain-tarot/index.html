@@ -605,6 +605,14 @@
   const hexRgb = (h) => { const v = h.replace('#',''); return [parseInt(v.slice(0,2),16), parseInt(v.slice(2,4),16), parseInt(v.slice(4,6),16)].join(','); };
   const hexA = (h, a) => 'rgba(' + hexRgb(h) + ',' + a + ')';
   const cssVars = (c) => `--a:${c.accent};--a2:${c.accent2};--a-rgb:${hexRgb(c.accent)};--a2-rgb:${hexRgb(c.accent2)}`;
+
+  // GA4 이벤트 전송 (운영 도메인에서만 · gtag가 없거나 실패해도 화면에는 영향 없음)
+  function gaEvent(name, params){
+    try {
+      if (location.hostname !== 'moonbadalab-droid.github.io') return;
+      if (typeof gtag === 'function') gtag('event', name, params);
+    } catch(e){}
+  }
   function setTestCta(linkEl, labelEl, card){
     const url = TEST_URLS[card.test];
     if (!url) return;
@@ -806,6 +814,9 @@
     $('resNewOverlay').hidden = !isNew;
     updateCounts();
 
+    gaEvent('villain_draw', { card_no: card.n, dex_count: state.owned.length });
+    if (isNew) gaEvent('villain_new', { card_no: card.n, dex_count: state.owned.length });
+
     // 화면 전환
     $('screen-home').classList.remove('active');
     $('screen-result').classList.add('active');
@@ -887,6 +898,7 @@
     $('dex').setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
     $('dex').scrollTop = 0;
+    gaEvent('dex_open', { dex_count: state.owned.length });
   }
   function closeDex(){
     $('dex').classList.remove('open');
