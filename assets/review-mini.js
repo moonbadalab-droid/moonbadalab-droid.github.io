@@ -1,7 +1,7 @@
 /* 한 줄 후기 미니 폼 — <div class="rv" data-page="..."></div> 를 채움 */
 (function () {
-  // shortcut: 저장 주소가 비어 있으면 화면만 동작하고 저장되지 않음. 수집 경로가 정해지면 여기에 주소를 넣을 것.
-  var ENDPOINT = "";
+  // 후기 모음 구글시트에 묶인 Apps Script 웹 앱 주소
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbx1yryMSUp7gN2k2FnkhybkmazO0QddMeNQIgxeOpz5WQetbv2LSphjUTZWvJBLJRlY7w/exec";
 
   Array.prototype.forEach.call(document.querySelectorAll(".rv[data-page]"), function (box, n) {
     var id = "rv" + n, stars = 5, picked = false;
@@ -42,7 +42,8 @@
       if (!ENDPOINT) { thanks(); return; }
       send.disabled = true;
       fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ page: box.dataset.page, stars: stars, picked: picked, text: text.value.trim(), name: $("input").value.trim() }) })
-        .then(function (r) { if (!r.ok) throw 0; thanks(); })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { if (t !== "ok") throw 0; thanks(); }) // Apps Script는 실패해도 200을 줄 수 있어 본문으로 확인
         .catch(function () { msg.textContent = "전송되지 않았어요. 잠시 후 다시 눌러 주세요"; send.disabled = false; });
     });
   });
