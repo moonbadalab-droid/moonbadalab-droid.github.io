@@ -934,6 +934,22 @@
     .hook-grid { max-width: 1160px; gap: 16px; }
     .hook-card { padding: 20px 20px 18px; border-radius: 20px; }
   }
+  /* ── 지금 가장 많이 찾는 BEST 3 (리틀리와 같은 3개) — 박스는 .hook-card 스타일 재사용 ── */
+  .hook-grid.best-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .hook-card.best-card { padding: 8px 8px 12px; text-align: center; }
+  .best-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+  .best-card h3 { flex: 1; display: flex; align-items: center; justify-content: center; margin: 10px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; color: var(--ink); }
+  .best-card p { margin: 5px 0 0; font-size: 12px; font-weight: 600; color: var(--a-ink); }
+  .best-card.pink { --aurora: rgba(236, 128, 168, 0.20); --rim1: rgba(236, 128, 168, 0.42); --rim2: rgba(241, 152, 186, 0.26); --glow: rgba(236, 128, 168, 0.32); --a-ink: #F198BA; }
+  .best-card.lav { --aurora: rgba(139, 92, 246, 0.22); --rim1: rgba(167, 139, 250, 0.42); --rim2: rgba(180, 152, 255, 0.26); --glow: rgba(167, 139, 250, 0.34); --a-ink: #BBA8FA; }
+  @media (min-width: 720px) {
+    .hook-grid.best-grid { gap: 16px; }
+    .hook-card.best-card { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; padding: 12px; text-align: left; }
+    .best-card img { grid-row: 1 / -1; }
+    .best-card h3 { grid-area: 2 / 2; justify-content: flex-start; margin: 0; font-size: 17px; }
+    .best-card p { grid-area: 3 / 2; font-size: 14px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1030,6 +1046,22 @@
     <span class="stat"><i aria-hidden="true"></i><b>3권</b> 워크북</span>
     <span class="stat"><i aria-hidden="true"></i>약 <b>2분</b> 소요</span>
   </div>
+
+  <!-- 지금 가장 많이 찾는 BEST 3 -->
+  <section class="hook-sec" aria-label="지금 가장 많이 찾는 BEST 3">
+    <div class="wb-sec sec-head">
+      <span class="sec-spark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg></span>
+      <div class="wb-head">
+        <span class="wb-kicker">POPULAR</span>
+        <h2 class="wb-title">지금 가장 많이 찾는 <em>BEST 3</em></h2>
+      </div>
+    </div>
+    <div class="hook-grid best-grid">
+      <a class="hook-card best-card pink" href="/love/attach.html"><img src="/assets/best-07-attach.webp" alt="" width="480" height="480"><h3>성인 애착유형</h3><p>무료 · 2분</p></a>
+      <a class="hook-card best-card lav" href="/love-s2/jealousy.html"><img src="/assets/best-11-jealousy.webp" alt="" width="480" height="480"><h3>질투·불안 트리거</h3><p>무료 · 2분</p></a>
+      <a class="hook-card best-card" href="/workbooks/bundle.html"><img src="/moonbada-lab/assets/books/wbset-sq-thumb.webp" alt="" width="480" height="480"><h3>셀프 워크북 통합팩</h3><p>13,900원</p></a>
+    </div>
+  </section>
 
   <!-- 미니 콘텐츠 : 싸우지 않는 카톡 말투 사전 · 『내 안의 빌런』 타로카드 -->
   <section class="hook-sec" aria-label="바로 해보는 미니 콘텐츠">
