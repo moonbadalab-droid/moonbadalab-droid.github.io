@@ -292,17 +292,12 @@
     margin-top: 20px; padding-bottom: 8px;
   }
   .back-link {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    height: 54px; padding: 0 20px; box-sizing: border-box;
-    font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4;
-    color: var(--ink); white-space: nowrap;
-    text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 15px;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 16px; box-sizing: border-box; border-radius: 999px;
+    background: transparent; border: 1px solid var(--ink);
+    color: var(--ink); font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
+    line-height: 1.4; white-space: nowrap; text-decoration: none;
   }
-  .back-link:active { transform: scale(0.985); }
-  @media (hover: hover) and (pointer: fine) { .back-link:hover { background: #3A4452; border-color: #3A4452; } }
   .foot-note {
     margin: 0; font-size: 11px; line-height: 1.65;
     color: var(--muted); word-break: keep-all;
@@ -495,8 +490,6 @@
   .cta-link.cta-primary { background: var(--terra-fill); color: #ffffff; }
   .cta-link.cta-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
   .btn-ghost { color: var(--muted); }
-  .back-link { background: var(--surface); border-color: var(--line); color: var(--ink); box-shadow: none; }
-  @media (hover: hover) and (pointer: fine) { .back-link:hover { background: #3A4452; border-color: #3A4452; } }
   .author-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
   .author-name { color: var(--ink); }
   .author-chips span { background: var(--sage-soft); color: var(--sage); }
@@ -694,7 +687,7 @@
   .cta-sample:active { transform: scale(0.985); }
   @media (hover: hover) and (pointer: fine) { .cta-sample:hover { background: #3A4452; border-color: #3A4452; } }
   .cta-sample:focus-visible { outline: 2px solid #F6F1E9; outline-offset: 3px; }
-  @media (max-width: 340px) { .cta-report, .cta-sample, .btn-copy, .btn-main, .back-link { font-size: 13.5px; letter-spacing: -0.03em; } }
+  @media (max-width: 340px) { .cta-report, .cta-sample, .btn-copy, .btn-main { font-size: 13.5px; letter-spacing: -0.03em; } }
   .trust-line {
     margin: 10px 2px 0;
     font-size: 11.5px; line-height: 1.6; font-weight: 500;
