@@ -961,6 +961,15 @@
   }
 
   @media (min-width: 1024px) { .hook-grid.best-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hook-card.best-card { grid-template-columns: 44% 1fr; column-gap: 13px; } .best-card h3 { font-size: 16px; } }
+
+  /* 휴대폰 전용: 수달소장이 BEST 4 카드 뒤에서 빼꼼 */
+  .peek { display: none; }
+  @media (max-width: 719px) {
+    .peek { display: block; position: relative; height: 0; pointer-events: none; }
+    .peek img { position: absolute; right: 2px; bottom: 0; width: min(112px, calc(100vw - 272px)); height: auto; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); animation: peekUp .7s cubic-bezier(.2, .8, .2, 1) .35s both; }
+  }
+  @keyframes peekUp { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { .peek img { animation: none; } }
 </style>
 </head>
 <body>
@@ -1067,6 +1076,7 @@
         <h2 class="wb-title">지금 가장 많이 찾는 <em>BEST 4</em></h2>
       </div>
     </div>
+    <div class="peek" aria-hidden="true"><img src="/assets/otter-peek.webp" alt="" width="360" height="267"></div>
     <div class="hook-grid best-grid">
       <a class="hook-card best-card gold" href="/jung/shadow.html"><img src="/assets/best-04-shadow.webp" alt="" width="480" height="480"><h3>그림자 찾기</h3><p>무료 · 2분</p></a>
       <a class="hook-card best-card pink" href="/love/attach.html"><img src="/assets/best-07-attach.webp?v=2" alt="" width="480" height="480"><h3>성인 애착유형</h3><p>무료 · 2분</p></a>
