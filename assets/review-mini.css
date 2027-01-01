@@ -1,0 +1,29 @@
+/* 한 줄 후기 — 색은 각 페이지의 기존 CSS 변수를 그대로 받아 씀 */
+.rv { --rv-bg: var(--surface); --rv-line: var(--line); --rv-ink: var(--ink); --rv-dim: var(--muted); --rv-pt: var(--gold); --rv-field: var(--surface-2);
+  box-sizing: border-box; width: 100%; margin: 16px 0; border: 1px solid var(--rv-line); border-radius: 14px; background: var(--rv-bg); color: var(--rv-ink); overflow: hidden; text-align: left; word-break: keep-all; }
+.rv-lab { --rv-line: var(--border, var(--line)); --rv-ink: var(--text, var(--ink)); --rv-dim: var(--text-dim, var(--muted)); --rv-pt: var(--accent-deep); }
+.rv-love { --rv-bg: var(--card-bg); --rv-pt: var(--sig-ink); --rv-field: #fff; }
+.rv :where(button:not(.rv-send), input, textarea) { font: inherit; color: inherit; letter-spacing: -0.01em; }
+.rv button { cursor: pointer; }
+.rv :focus-visible { outline: 2px solid var(--rv-pt); outline-offset: -2px; }
+.rv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: none; }
+.rv .rv-head { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; text-align: left; }
+.rv-head b { color: var(--rv-pt); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 359px) { .rv .rv-head { padding: 0 12px; gap: 6px; font-size: 13.5px; } .rv-head b { font-size: 12.5px; } }
+.rv-body { padding: 2px 16px 16px; border-top: 1px solid var(--rv-line); }
+.rv-body[hidden], .rv-form[hidden], .rv-done[hidden] { display: none; }
+.rv-label { display: block; margin: 14px 0 7px; font-size: 13.5px; font-weight: 700; color: var(--rv-ink); }
+.rv-stars { display: flex; margin: 8px 0 6px -3px; }
+.rv .rv-stars button { width: 32px; height: 44px; padding: 0; border: 0; background: none; font-size: 27px; line-height: 1; color: var(--rv-dim); opacity: .38; }
+.rv .rv-stars button.on { color: var(--rv-pt); opacity: 1; }
+.rv-body textarea, .rv-body input { display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 11px 13px; border: 1px solid var(--rv-line); border-radius: 11px; background: var(--rv-field); font-size: 16px !important; line-height: 1.5; }
+.rv-body textarea { min-height: 98px; resize: none; overflow: hidden; }
+.rv-body ::placeholder { color: var(--rv-dim); opacity: .72; font-size: 14px; }
+.rv-count { margin: 5px 2px 0; text-align: right; font-size: 12.5px; color: var(--rv-dim); }
+.rv-msg { min-height: 0; margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--rv-pt); }
+.rv-msg:empty { display: none; }
+/* 보내기 버튼은 그 페이지의 '결과카드 공유하기' 버튼 클래스를 그대로 받아 씀 */
+.rv .rv-send { display: block; width: 100%; margin: 14px 0 0; }
+.rv-send:disabled { opacity: .55; }
+.rv-note { margin: 11px 0 0; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--rv-dim); }
+.rv-done { margin: 0; padding: 20px 0 6px; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
