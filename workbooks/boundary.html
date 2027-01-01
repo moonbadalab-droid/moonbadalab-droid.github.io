@@ -213,8 +213,8 @@
   .price-note { margin-top: 12px; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--dim); letter-spacing: -0.01em; }
   .price-note a { color: #7FEAD8; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
-  .reassure { margin: 12px auto 0; display: flex; align-items: flex-start; justify-content: center; gap: 6px; max-width: 342px; font-size: 13.5px; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em; color: var(--dim); text-align: left; }
-  .reassure svg { width: 15px; height: 15px; flex: none; margin-top: 3px; color: #7FEAD8; }
+  .reassure { margin: 12px auto 0; display: block; max-width: 360px; font-size: 13.5px; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em; color: var(--dim); text-align: center; word-break: keep-all; }
+  .reassure svg { display: inline-block; width: 15px; height: 15px; margin: 0 5px 0 0; vertical-align: -2px; color: #7FEAD8; }
   .reassure b { color: #F8FAFC; font-weight: 800; }
 
   /* 섹션 공통 */
@@ -475,8 +475,7 @@
             <span class="off">40% 할인</span>
           </div>
           <a class="buy-btn" href="https://www.groble.im/payment/QhGLnF" target="_blank" rel="noopener noreferrer">구매하기 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><use href="#arr"/></svg></a>
-          <p class="reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>결제 후 받은 전용 링크는 내 것으로 남아요</b><br>적은 내용은 자동 저장되고, PDF·이미지·백업 파일로 저장할 수 있어요.</span></p>
-          <p class="price-note">3종 합본 13,900원으로 세 권을 한 번에 받을 수 있습니다.<br><a href="/workbooks/bundle.html">합본 보기 →</a></p>
+          <p class="reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>결제 후 받은 전용 링크는 내 것으로 남아요</b><br>적은 내용은 자동 저장되고, <br>PDF·이미지·백업 파일로 저장할 수 있어요.</span></p>
         </div>
       </div>
     </section>
