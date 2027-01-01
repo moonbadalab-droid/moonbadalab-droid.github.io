@@ -942,6 +942,15 @@
   .best-card p { margin: 5px 0 0; font-size: 12px; font-weight: 600; color: var(--a-ink); }
   .best-card.pink { --aurora: rgba(236, 128, 168, 0.20); --rim1: rgba(236, 128, 168, 0.42); --rim2: rgba(241, 152, 186, 0.26); --glow: rgba(236, 128, 168, 0.32); --a-ink: #F198BA; }
   .best-card.lav { --aurora: rgba(139, 92, 246, 0.22); --rim1: rgba(167, 139, 250, 0.42); --rim2: rgba(180, 152, 255, 0.26); --glow: rgba(167, 139, 250, 0.34); --a-ink: #BBA8FA; }
+  /* 휴대폰: 크게 보여 주고 옆으로 넘기기 — 다음 카드가 살짝 보이게 */
+  @media (max-width: 719px) {
+    .hook-grid.best-grid { display: flex; gap: 12px; margin: 0 -18px; padding: 0 18px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .best-grid::-webkit-scrollbar { display: none; }
+    .hook-card.best-card { flex: 0 0 43%; scroll-snap-align: start; padding: 8px 8px 13px; border-radius: 18px; }
+    .best-card img { border-radius: 12px; }
+    .best-card h3 { margin-top: 11px; font-size: 15px; }
+    .best-card p { font-size: 13px; }
+  }
   @media (min-width: 720px) {
     .hook-grid.best-grid { gap: 16px; }
     .hook-card.best-card { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; padding: 12px; text-align: left; }
@@ -1057,8 +1066,8 @@
       </div>
     </div>
     <div class="hook-grid best-grid">
-      <a class="hook-card best-card pink" href="/love/attach.html"><img src="/assets/best-07-attach.webp" alt="" width="480" height="480"><h3>성인 애착유형</h3><p>무료 · 2분</p></a>
-      <a class="hook-card best-card lav" href="/love-s2/jealousy.html"><img src="/assets/best-11-jealousy.webp" alt="" width="480" height="480"><h3>질투·불안 트리거</h3><p>무료 · 2분</p></a>
+      <a class="hook-card best-card pink" href="/love/attach.html"><img src="/assets/best-07-attach.webp?v=2" alt="" width="480" height="480"><h3>성인 애착유형</h3><p>무료 · 2분</p></a>
+      <a class="hook-card best-card lav" href="/love-s2/jealousy.html"><img src="/assets/best-11-jealousy.webp?v=2" alt="" width="480" height="480"><h3>질투·불안 트리거</h3><p>무료 · 2분</p></a>
       <a class="hook-card best-card" href="/workbooks/bundle.html"><img src="/moonbada-lab/assets/books/wbset-sq-thumb.webp" alt="" width="480" height="480"><h3>셀프 워크북 통합팩</h3><p>13,900원</p></a>
     </div>
   </section>
