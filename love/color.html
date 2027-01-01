@@ -1426,8 +1426,8 @@ function drawPixelResultCard(canvas, key) {
         g.addColorStop(0, "#FF86B5"); g.addColorStop(1, "#F2438A");
         ctx.fillStyle = g;
         cardRoundRect(ctx, sx + 1.25, barY + 1.25, segW - 2.5, barH - 2.5, 2); ctx.fill();
-      } else if (isTop) {
-        ctx.fillStyle = "#FFFBF2";
+      } else if (isTop || s < filled) {
+        ctx.fillStyle = s < filled ? "#F7C3D6" : "#FFFBF2";
         cardRoundRect(ctx, sx + 1.25, barY + 1.25, segW - 2.5, barH - 2.5, 2); ctx.fill();
       }
       ctx.strokeStyle = isTop ? INK : "#B4AAC6";
