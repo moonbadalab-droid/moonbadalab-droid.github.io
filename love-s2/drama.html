@@ -1239,17 +1239,24 @@ function holoDrawAurora(ctx, W, H) {
 }
 
 // ── 글래스 프레임 (40,40 · 1000×1270 · r46 · 3px 흰 테두리) ─────────────────────────────────
+// CSS box-shadow처럼 도형 바깥에만 그림자를 그린다 (반투명 채움에 캔버스 그림자를 걸면 흐려지거나 안쪽이 탁해짐)
+function holoOuterShadow(ctx, x, y, w, h, r, color, blur, offsetY) {
+  ctx.save();
+  cardRoundRect(ctx, x, y, w, h, r);
+  ctx.rect(0, 0, CARD_W, CARD_H);
+  ctx.clip("evenodd");
+  ctx.shadowColor = color;
+  ctx.shadowBlur = blur;
+  ctx.shadowOffsetY = offsetY;
+  ctx.fillStyle = "#000";
+  cardRoundRect(ctx, x, y, w, h, r);
+  ctx.fill();
+  ctx.restore();
+}
 function holoDrawFrame(ctx) {
   const FX = 40, FY = 40, FW = 1000, FH = 1270, R = 46;
   // 바깥 소프트 섀도
-  ctx.save();
-  ctx.shadowColor = "rgba(88,84,158,0.16)";
-  ctx.shadowBlur = 64;
-  ctx.shadowOffsetY = 30;
-  ctx.fillStyle = "rgba(255,255,255,0.04)";
-  cardRoundRect(ctx, FX, FY, FW, FH, R);
-  ctx.fill();
-  ctx.restore();
+  holoOuterShadow(ctx, FX, FY, FW, FH, R, "rgba(88,84,158,0.20)", 64, 24);
 
   ctx.save();
   cardRoundRect(ctx, FX, FY, FW, FH, R);
@@ -1328,7 +1335,7 @@ function holoDrawObject(ctx, key, im) {
 // ── 알약 태그 3개 (한 줄 가운데 정렬 · 높이 52 · 글래스 필) ────────────────────────────────
 function holoDrawPills(ctx, chips, cy) {
   if (!chips || !chips.length) return;
-  const h = 52, gap = 35;
+  const h = 52, gap = 31;
   let size = 26, padX = 27, ls = "0px";
   const totalOf = () => {
     let t = gap * (chips.length - 1);
@@ -1341,10 +1348,8 @@ function holoDrawPills(ctx, chips, cy) {
   chips.forEach(c => {
     const tw = holoMeasure(ctx, c, 700, size, ls);
     const pw = Math.ceil(tw) + padX * 2;
+    holoOuterShadow(ctx, x, cy - h / 2, pw, h, 99, "rgba(104,100,176,0.13)", 20, 10);
     ctx.save();
-    ctx.shadowColor = "rgba(104,100,176,0.13)";
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 10;
     cardRoundRect(ctx, x, cy - h / 2, pw, h, 99);
     const g = ctx.createLinearGradient(0, cy - h / 2, 0, cy + h / 2);
     g.addColorStop(0, "rgba(255,255,255,0.64)");
@@ -1383,17 +1388,15 @@ function holoDrawDesc(ctx, lines, firstCy) {
 // ── 하단 분포 패널 (68,1009 · 944×272 · r30) — 실제 점수 비율 ───────────────────────────────
 function holoDrawPanel(ctx, key, scores) {
   const PX = 68, PY = 1009, PW = 944, PH = 272, PR = 30;
-  const CX0 = PX + 33, CX1 = PX + PW - 33;         // 101 .. 979
+  const CX0 = PX + 35, CX1 = PX + PW - 35;         // 103 .. 977
   const HEAD_H = 57;
   const COL_NO = CX0, COL_NAME = CX0 + 71, COL_BAR = CX0 + 71 + 201;
   const ROW_H = 47.3;
   const ROWS_TOP = PY + HEAD_H + 9;
 
   // 패널 유리 필 + 섀도
+  holoOuterShadow(ctx, PX, PY, PW, PH, PR, "rgba(96,98,170,0.13)", 30, 16);
   ctx.save();
-  ctx.shadowColor = "rgba(96,98,170,0.13)";
-  ctx.shadowBlur = 30;
-  ctx.shadowOffsetY = 16;
   cardRoundRect(ctx, PX, PY, PW, PH, PR);
   const g = ctx.createLinearGradient(0, PY, 0, PY + PH);
   g.addColorStop(0, "rgba(255,255,255,0.50)");
@@ -1445,7 +1448,7 @@ function holoDrawPanel(ctx, key, scores) {
     }
     holoText(ctx, CARD_TYPE_NAMES[k], COL_NAME, ty, { weight: 700, size: nSize, ls: nLs, color: "#0B0C1C" });
     // 막대 트랙 498×22
-    const BW = 498, BH = 22, by = boxCy - BH / 2;
+    const BW = 498, BH = 22, by = boxCy - BH / 2 + 2;
     cardRoundRect(ctx, COL_BAR, by, BW, BH, 99);
     ctx.fillStyle = "rgba(150,172,205,0.34)";
     ctx.fill();
