@@ -1175,7 +1175,7 @@ const TYPES = {
 
 // 특정 유형이 두드러지지 않는 '안정형' 결과
 const STABLE = {
-  name: "완충 · 안정 상태",
+  name: "완충형",
   badge: "🔋 안정 · 충전 양호",
   color: "#1f6f54",
   batPct: "92%",
@@ -2065,7 +2065,7 @@ $("lite-cta").addEventListener("click", () => {
     };
     if (document.fonts && document.fonts.load) {
       const loads = [
-        document.fonts.load("900 150px Hahmlet", info.title + "과열형누전형무감각형저전력형완충 · 안정 상태"),
+        document.fonts.load("900 150px Hahmlet", info.title + "과열형누전형무감각형저전력형완충형"),
         document.fonts.load("800 25px Pretendard", "MIND BOUNDARY LAB"),
         document.fonts.load("700 27px Pretendard", CARD_TOP_RIGHT + " " + info.chips.join(" ")),
         document.fonts.load("700 40px Pretendard", info.tag),

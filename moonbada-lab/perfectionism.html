@@ -1167,7 +1167,7 @@ const TYPES = {
 
 // 특정 유형이 두드러지지 않는 '안정형' 결과
 const STABLE = {
-  name: "유연 · 자기친절 상태",
+  name: "자기친절형",
   badge: "🕊️ 안정 · 자기친절 양호",
   color: "#1f6f54",
   sub: "지금은 스스로를 몰아세우는 신호가 거의 없어요",
@@ -1818,12 +1818,28 @@ $("lite-cta").addEventListener("click", () => {
     // ② 대형 타이틀 + 보조 유형명(괄호 없음 · 세미볼드 600) — 키커 삭제로 위쪽 정돈
     //    v5: 상단 실선 아래 여백을 넉넉히 보이도록 타이틀·보조명·스탬프를 +24px 하향
     ctx.textAlign = "left";
-    const titleSize = cardFitFont(ctx, info.title, 900, CARD_FONT_SERIF, 150, 60, 604);
+    let titleSize = cardFitFont(ctx, info.title, 900, CARD_FONT_SERIF, 150, 60, 604);
+    // 안정형 5글자 제목(자기친절형)도 다른 유형과 같은 150px 크기를 유지 —
+    // 글자 크기를 줄이는 대신 가로로만 604px 폭에 맞춰 줄인다.
+    let titleScaleX = 1;
+    if (info.key === "stable" && titleSize < 150) {
+      titleSize = 150;
+      ctx.font = `900 ${titleSize}px ${CARD_FONT_SERIF}`;
+      setLS(`${Math.round(-titleSize * 0.02)}px`);
+      titleScaleX = Math.min(1, 604 / ctx.measureText(info.title).width);
+    }
+    ctx.save();
+    if (titleScaleX < 1) {
+      ctx.translate(L, 0);
+      ctx.scale(titleScaleX, 1);
+      ctx.translate(-L, 0);
+    }
     ctx.font = `900 ${titleSize}px ${CARD_FONT_SERIF}`;
     setLS(`${Math.round(-titleSize * 0.02)}px`);
     ctx.fillStyle = INK;
     ctx.fillText(info.title, L, 219 + Math.round(titleSize * 0.807));
     setLS("0px");
+    ctx.restore();
 
     let subSize = 0;
     if (info.sub) {
@@ -2056,7 +2072,7 @@ $("lite-cta").addEventListener("click", () => {
     };
     if (document.fonts && document.fonts.load) {
       const loads = [
-        document.fonts.load("900 150px Hahmlet", info.title + "감독관형눈치형미루기형자책형유연 · 자기친절 상태"),
+        document.fonts.load("900 150px Hahmlet", info.title + "감독관형눈치형미루기형자책형자기친절형"),
         document.fonts.load("800 25px Pretendard", "MIND BOUNDARY LAB"),
         document.fonts.load("700 27px Pretendard", CARD_TOP_RIGHT + " " + info.chips.join(" ")),
         document.fonts.load("700 40px Pretendard", info.tag),
