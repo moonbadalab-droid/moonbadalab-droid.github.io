@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4호 내면의 그림자 테스트 · 마음경계 연구소</title>
+<title>4호 그림자 찾기 테스트 · 마음경계 연구소</title>
 <meta name="description" content="유독 싫은 그 사람은 사실 내 무의식에 숨어 있던 나였어요. 10문항 상황 선택형으로 내 안의 어두운 그림자 유형을 알아봐요. 약 2분.">
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음 · 운영 도메인에서만 전송) -->
 <script>
@@ -29,15 +29,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
+<meta property="og:title" content="4호 · 그림자 찾기 테스트 | 마음경계 연구소">
 <meta property="og:description" content="유독 싫은 그 사람은 사실 내 무의식에 숨어 있던 나였어요. 10문항 상황 선택형으로 내 안의 어두운 그림자 유형을 알아봐요. 약 2분.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/jung/shadow.html">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-shadow.png?v=20261223">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="마음경계 연구소 내면의 그림자 테스트">
+<meta property="og:image:alt" content="마음경계 연구소 그림자 찾기 테스트">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="4호 · 내면의 그림자 테스트 | 마음경계 연구소">
+<meta name="twitter:title" content="4호 · 그림자 찾기 테스트 | 마음경계 연구소">
 <meta name="twitter:description" content="유독 싫은 그 사람은 사실 내 무의식에 숨어 있던 나였어요. 10문항 상황 선택형으로 내 안의 어두운 그림자 유형을 알아봐요. 약 2분.">
 <meta name="twitter:image" content="https://moonbadalab-droid.github.io/jung/assets/og-jung-shadow.png?v=20261223">
 
@@ -1062,7 +1062,7 @@
 
 
 <script>
-// 4호 · 내면의 그림자 찾기 — 10문항 상황 선택형 (무의식의 어두운 면 4유형 × 10문항 · 답지 순서 고정 셔플)
+// 4호 · 그림자 찾기 — 10문항 상황 선택형 (무의식의 어두운 면 4유형 × 10문항 · 답지 순서 고정 셔플)
 const QUESTIONS = [
  {
   "q": "내 아이디어가 넘어가고 후배가 그 말로 칭찬받을 때",
@@ -1524,7 +1524,7 @@ const SHARE_URL = "https://moonbadalab-droid.github.io/jung/shadow.html";
 function buildShareText(res) {
   const t = TYPES[res.topKey];
   return [
-    "🦦 마음경계 연구소 · 4호 내면의 그림자 테스트",
+    "🦦 마음경계 연구소 · 4호 그림자 찾기 테스트",
     `나의 그림자 유형은 「${t.name}」 — ${t.traits}`,
     t.tag,
     "너는 어떤 유형이야?",
@@ -2103,7 +2103,7 @@ function drawResultCard(canvas, res) {
 
   // 하단 푸터 — Pretendard 500 25px · letter-spacing .13em · rgba(233,210,160,.85) · 양옆 선 없음
   const footBase = FOOT_TOP + CARD_BASE.footer;
-  cardDrawText(ctx, "마음경계 연구소 · 4호 내면의 그림자", {
+  cardDrawText(ctx, "마음경계 연구소 · 4호 그림자 찾기", {
     font: footFont, ls: FOOT_LS, lsCss: "0.13em", color: "rgba(233, 210, 160, 0.85)",
     align: "centerPad", x: 540, baseline: footBase
   });
@@ -2191,7 +2191,7 @@ function prepareResultCard(res) {
         document.fonts.load("800 74px Hahmlet", info.title + "숨겨진폭군가면쓴질투자냉혹한이기주의자부서진의존자"),
         document.fonts.load("700 28px Pretendard", info.chips.join(" ") + "공격성권력욕질투열등감이기심자기애의존성취약성"),
         document.fonts.load("500 30px Pretendard", (info.desc || []).join(" ") + "겉으론 차분하고 이성적인 척하는 타입."),
-        document.fonts.load("500 25px Pretendard", "마음경계 연구소 · 4호 내면의 그림자")
+        document.fonts.load("500 25px Pretendard", "마음경계 연구소 · 4호 그림자 찾기")
       ].map(p => p.catch(() => null)))
       .then(() => (document.fonts.ready ? document.fonts.ready : null))
       .catch(() => null)
@@ -2257,7 +2257,7 @@ async function saveResultCard() {
     try {
       await navigator.share({
         files: [file],
-        title: "마음경계 연구소 · 4호 내면의 그림자",
+        title: "마음경계 연구소 · 4호 그림자 찾기",
         text: buildShareText(state.res)
       });
       status.textContent = "";

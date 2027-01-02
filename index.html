@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마음경계 연구소 · 내 마음을 읽는 심리 테스트</title>
-<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 12종과 그림 심리검사(HTP). 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정, 애착유형·사랑의 색채·갈등의 4기사, 이상형 투사·질투·불안 트리거·연애 역할 각본까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
+<meta name="description" content="상담심리 기반 2분 자기이해 심리 테스트 12종. 관계 경계선·번아웃 배터리·완벽주의부터 그림자·원형·개성화 여정, 애착유형·사랑의 색채·연애 싸움 습관, 이상형 투사·질투·불안 트리거·반복되는 연애 각본까지, 내 마음을 읽는 심리 테스트를 만나보세요.">
 <link rel="canonical" href="https://moonbadalab-droid.github.io/">
 
 <!-- Google Analytics 4 (방문 통계 · 화면에는 표시되지 않음 · 운영 도메인에서만 전송) -->
@@ -27,7 +27,7 @@
 <meta property="og:site_name" content="마음경계 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="마음경계 연구소 · 내 마음을 읽는 심리 테스트">
-<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 12종과 그림 심리검사(HTP). 이상형 투사·질투·불안 트리거·연애 역할 각본까지, 내 마음을 읽는 심리 테스트 모음.">
+<meta property="og:description" content="상담심리 기반 2분 자기이해 심리 테스트 12종. 이상형 투사·질투·불안 트리거·반복되는 연애 각본까지, 내 마음을 읽는 심리 테스트 모음.">
 <meta property="og:url" content="https://moonbadalab-droid.github.io/">
 <meta property="og:image" content="https://moonbadalab-droid.github.io/assets/og-portal.png?v=20261229c">
 <meta property="og:image:width" content="1200">
@@ -248,7 +248,7 @@
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
   .tab {
-    flex: 1 1 0; min-width: 0; height: 32px; padding: 0 2px; border: 0; border-radius: 999px;
+    flex: 1 1 0; min-width: 0; height: 40px; padding: 0 2px; border: 0; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     background: transparent; color: rgba(203, 213, 228, 0.75);
     font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
@@ -655,8 +655,8 @@
   .maker-th svg { width: 10px; height: 10px; flex: none; }
   .maker-cred {
     grid-column: 2 / 4; grid-row: 2; min-width: 0;
-    font-size: 11px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: rgba(178, 190, 210, 0.75);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: #C0C8D8;
+    word-break: keep-all; text-wrap: balance;
   }
   /* 모바일: @moonbada_lab 알약 버튼을 '문바다' 잉크 중심선에 맞춰 3.3px 내림 (데스크톱 flex 레이아웃은 그대로) */
   @media (max-width: 719px) {
@@ -1154,7 +1154,7 @@
       <a class="hook-card best-card gold" href="/jung/shadow.html"><img src="/assets/best-04-shadow.webp" alt="" width="480" height="480"><h3>그림자 찾기</h3><p>무료 · 2분</p></a>
       <a class="hook-card best-card pink" href="/love/attach.html"><img src="/assets/best-07-attach.webp?v=2" alt="" width="480" height="480"><h3>성인 애착유형</h3><p>무료 · 2분</p></a>
       <a class="hook-card best-card lav" href="/love-s2/jealousy.html"><img src="/assets/best-11-jealousy.webp?v=2" alt="" width="480" height="480"><h3>질투·불안 트리거</h3><p>무료 · 2분</p></a>
-      <a class="hook-card best-card" href="/workbooks/bundle.html"><img src="/moonbada-lab/assets/books/wbset-sq-thumb.webp" alt="" width="480" height="480"><h3>셀프 워크북 통합팩</h3><p>13,900원</p></a>
+      <a class="hook-card best-card" href="/love-s2/projection.html"><img src="/assets/best-10-projection.webp" alt="" width="480" height="480"><h3>이상형 투사</h3><p>무료 · 2분</p></a>
     </div>
   </section>
 
@@ -1329,7 +1329,7 @@
             </g>
           </svg>
         </div>
-        <h3 class="c-title">그림자</h3>
+        <h3 class="c-title">그림자 찾기</h3>
         <p class="c-desc">가면 뒤에 숨은 어두운 나</p>
         <div class="c-foot">
           <span class="c-meta">10문항 · 2분</span>
@@ -1439,7 +1439,7 @@
         </div>
       </a>
 
-      <!-- 9호 갈등의 4기사 -->
+      <!-- 9호 연애 싸움 습관 -->
       <a class="card c9" href="/love/horsemen.html" data-cat="love">
         <div class="c-top">
           <div class="chips"><span class="chip">9호</span></div>
@@ -1455,7 +1455,7 @@
             </g>
           </svg>
         </div>
-        <h3 class="c-title">갈등의 4기사</h3>
+        <h3 class="c-title">연애 싸움 습관</h3>
         <p class="c-desc">싸울 때 나는, 어떤 무기를 먼저 꺼낼까?</p>
         <div class="c-foot">
           <span class="c-meta">12문항 · 2분</span>
@@ -1509,7 +1509,7 @@
         </div>
       </a>
 
-      <!-- 12호 연애 역할 각본 -->
+      <!-- 12호 반복되는 연애 각본 -->
       <a class="card c12" href="/love-s2/drama.html" data-cat="love">
         <div class="c-top">
           <div class="chips"><span class="chip">12호</span></div>
@@ -1526,7 +1526,7 @@
             <path d="M24 30.9c-2.7-1.8-4.3-3.3-4.3-5.3a2.55 2.55 0 0 1 4.3-1.6 2.55 2.55 0 0 1 4.3 1.6c0 2-1.6 3.5-4.3 5.3Z" stroke="url(#g12)" stroke-width="1.9" stroke-linejoin="round" fill="url(#g12)" fill-opacity=".12"/>
           </svg>
         </div>
-        <h3 class="c-title">연애 역할 각본</h3>
+        <h3 class="c-title">반복되는 연애 각본</h3>
         <p class="c-desc">연애가 자꾸 같은 각본으로 끝나는 이유</p>
         <div class="c-foot">
           <span class="c-meta">12문항 · 2분</span>
